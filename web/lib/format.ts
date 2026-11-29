@@ -23,6 +23,14 @@ export function formatXp(points: number): string {
   return points.toFixed(1);
 }
 
+// The captain's tag on the pitch: his xP times the armband (2, or 3 with
+// Triple Captain), so the tags add up to the week's total. `multiplier` is
+// shown beside the number, and `label` is what screen readers hear.
+export function armbandXp(points: number, multiplier: number): { text: string; multiplier: string; label: string } {
+  const total = formatXp(points * multiplier);
+  return { text: total, multiplier: `×${multiplier}`, label: `${total} expected points as captain (${formatXp(points)} × ${multiplier})` };
+}
+
 // Shows "+5.4" or "-0.9" for differences, so the sign is never missing.
 export function formatGain(points: number): string {
   return `${points >= 0 ? "+" : ""}${points.toFixed(1)}`;

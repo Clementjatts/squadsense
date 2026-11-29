@@ -312,6 +312,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
             week={selectedWeek}
             selectedId={pitchMode === "transfers" ? swapOutId : lineupPick}
             incomingIds={incomingIds}
+            captainMultiplier={weekPlan.chip === "3xc" ? 3 : 2}
             onPlayerClick={pitchMode === "transfers" ? pickPlayerToReplace : pickForLineup}
           />
 

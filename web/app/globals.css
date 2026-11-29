@@ -372,6 +372,8 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 .bc-token-xp { height: 22px; padding: 1px 10px; background: var(--accent); color: var(--bg); font-family: var(--condensed); font-weight: 800; font-size: 15px; line-height: 20px; transform: skewX(-12deg); font-variant-numeric: tabular-nums; }
 .bc-token-sub .bc-token-name { background: #c9d3e3; }
 .bc-token-sub .bc-token-xp { background: #6e8f3a; }
+/* The captain's "×2" or "×3" beside his armband xP. */
+.bc-token-times { margin-left: 3px; font-size: 0.75em; opacity: 0.8; }
 .bc-subs { padding: 14px 20px 18px; background: linear-gradient(180deg, #0c1d15 0%, #0a1610 100%); border-top: 2px solid rgba(207, 232, 214, 0.14); display: flex; flex-direction: column; gap: 10px; }
 .bc-subs-head { height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .bc-subs-note { font-size: 12px; color: #9db5a6; }

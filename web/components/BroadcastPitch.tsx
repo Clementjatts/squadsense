@@ -4,9 +4,10 @@
 // Planner and the Review. Every player sits in the same fixed-size slot
 // (shirt, name plate, tag), so long names never push the layout around.
 // The tag shows this week's xP, or what the page gives instead (the Review
-// shows real points). What a click does is up to the page.
+// shows real points). The captain's xP tag counts the armband, so the tags
+// add up to the week's total. What a click does is up to the page.
 
-import { formatXp } from "@/lib/format";
+import { armbandXp, formatXp } from "@/lib/format";
 import { formation, pitchRows } from "@/lib/dashboard";
 import { rowDepthScale } from "@/lib/pitchDepth";
 import type { PitchPlayer } from "@/lib/types";
@@ -28,6 +29,7 @@ interface BroadcastPitchProps {
   hint?: string; // a short line under the title, e.g. "Click a player to replace him"
   tagFor?: (playerId: number) => PlayerTag; // replaces the xP tag (Review: points scored)
   benchNote?: string; // replaces the note beside "Substitutes"
+  captainMultiplier?: number; // 2 normally, 3 in a Triple Captain week (Planner)
 }
 
 /** What a player's tag says, and its color: lime when he beat his forecast, orange when he fell short. */
@@ -38,7 +40,7 @@ export interface PlayerTag {
 }
 
 export function BroadcastPitch(props: BroadcastPitchProps) {
-  const { title, starters, bench, captain, viceCaptain, players, week, onPlayerClick, selectedId = null, incomingIds = [], hint, tagFor, benchNote } = props;
+  const { title, starters, bench, captain, viceCaptain, players, week, onPlayerClick, selectedId = null, incomingIds = [], hint, tagFor, benchNote, captainMultiplier = 2 } = props;
   const stateOf = (id: number) => (id === selectedId ? "selected" : incomingIds.includes(id) ? "incoming" : undefined);
   const rows = pitchRows(starters, players);
   return (
@@ -65,6 +67,7 @@ export function BroadcastPitch(props: BroadcastPitchProps) {
                 player={players[id]}
                 week={week}
                 armband={id === captain ? "captain" : id === viceCaptain ? "vice" : undefined}
+                captainMultiplier={captainMultiplier}
                 state={stateOf(id)}
                 tag={tagFor?.(id)}
                 onClick={onPlayerClick}
@@ -92,6 +95,7 @@ interface PlayerTokenProps {
   player: PitchPlayer;
   week: number;
   armband?: "captain" | "vice";
+  captainMultiplier?: number;
   subLabel?: string;
   state?: "selected" | "incoming";
   tag?: PlayerTag;
@@ -99,10 +103,13 @@ interface PlayerTokenProps {
 }
 
 // One player: shirt, name plate and a tag (this week's xP unless the page gives another), in fixed rows.
-function PlayerToken({ player, week, armband, subLabel, state, tag, onClick }: PlayerTokenProps) {
-  const xp = formatXp(player.xp[String(week)] ?? 0);
-  const tagText = tag ? tag.text : xp;
-  const tagLabel = tag ? tag.label : `${xp} expected points`;
+// The captain's xP tag shows his xP times the armband, with "×2" or "×3" beside it.
+function PlayerToken({ player, week, armband, captainMultiplier = 2, subLabel, state, tag, onClick }: PlayerTokenProps) {
+  const weekXp = player.xp[String(week)] ?? 0;
+  const asCaptain = !tag && armband === "captain" ? armbandXp(weekXp, captainMultiplier) : null;
+  const xp = formatXp(weekXp);
+  const tagText = tag ? tag.text : asCaptain ? asCaptain.text : xp;
+  const tagLabel = tag ? tag.label : asCaptain ? asCaptain.label : `${xp} expected points`;
   const classes = ["bc-token"];
   if (subLabel) classes.push("bc-token-sub");
   if (state) classes.push(`bc-token-${state}`);
@@ -123,7 +130,10 @@ function PlayerToken({ player, week, armband, subLabel, state, tag, onClick }: P
         {player.setPieces?.penalties === 1 && <span className="bc-token-pen" title="First-choice penalty taker">P</span>}
       </span>
       <span className="bc-token-name">{player.name}</span>
-      <span className={tag ? `bc-token-xp bc-token-xp-${tag.tone}` : "bc-token-xp"}>{tagText}</span>
+      <span className={tag ? `bc-token-xp bc-token-xp-${tag.tone}` : "bc-token-xp"}>
+        {tagText}
+        {asCaptain && <span className="bc-token-times">{asCaptain.multiplier}</span>}
+      </span>
     </button>
   );
 }
