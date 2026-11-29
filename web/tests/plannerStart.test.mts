@@ -1,13 +1,16 @@
 // Checks what the Transfer Planner opens with (lib/drafts.ts). With no
-// draft of your own it opens on the five-week plan, so a Free Hit week
-// shows the plan's one-week squad and a Wildcard week shows the plan's new
-// squad. A draft you changed yourself opens as you left it.
+// changes of your own it shows the newest five-week plan, so a Free Hit
+// week shows the plan's one-week squad and a Wildcard week shows the plan's
+// new squad, and it moves on when the plan changes. A draft you changed
+// yourself opens as you left it, with a note when the plan has changed.
 // Run with: npm test
 
 import { readFileSync } from "node:fs";
-import { followsPlan, openingDraft, planWildcardMoves, recommendedDraft, type PlannerDraft } from "../lib/drafts.ts";
+import {
+  DRAFT_VERSION, draftSaveProblem, isPlanCopy, newerPlan, openingDraft, planChangedSince, planKey, planWildcardMoves, recommendedDraft, type PlannerDraft,
+} from "../lib/drafts.ts";
 import { simulatePlan } from "../lib/planning.ts";
-import type { Snapshot } from "../lib/types.ts";
+import type { Snapshot, SolverWeek } from "../lib/types.ts";
 
 const snapshot: Snapshot = JSON.parse(readFileSync(new URL("../data/sample-snapshot.json", import.meta.url), "utf8"));
 const plan = snapshot.solverPlan!;
@@ -18,30 +21,61 @@ const check = (label: string, cond: boolean) => {
   if (!cond) process.exitCode = 1;
 };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-const emptyDraft: PlannerDraft = { moves: [], chips: {}, captains: {}, lineups: {} };
+const emptyDraft: PlannerDraft = { moves: [], chips: {}, captains: {}, lineups: {}, version: DRAFT_VERSION };
+
+// The same snapshot with its plan's weeks replaced, as after a sync that changed the plan.
+const withPlanWeeks = (weeks: SolverWeek[]): Snapshot => ({ ...snapshot, solverPlan: { ...plan, weeks } });
 
 // The sample plan plays Free Hit in GW16 and makes moves in GW13 and GW14.
 const freeHitWeek = plan.weeks.find((week) => week.chip === "freehit")!;
 const planMoves = plan.weeks.flatMap((week) => week.moves.map((move) => ({ week: week.gameweek, outId: move.out, inId: move.in })));
 const recommended = recommendedDraft(snapshot);
 
+// An older plan: Triple Captain moved to GW15 and no GW14 moves, so it differs from today's.
+const olderSnapshot = withPlanWeeks(
+  plan.weeks.map((week) => (week.gameweek === 13 ? { ...week, chip: null } : week.gameweek === 14 ? { ...week, moves: [] } : week.gameweek === 15 ? { ...week, chip: "3xc" } : week)),
+);
+const olderCopy = recommendedDraft(olderSnapshot);
+
 check("the recommended draft has every move in the plan", same(recommended.moves, planMoves));
 check("the recommended draft has the plan's chips, Free Hit included", recommended.chips[freeHitWeek.gameweek] === "freehit" && recommended.chips[13] === "3xc");
+check("the recommended draft records which plan it came from", recommended.planKey === planKey(snapshot));
 check("a snapshot with no plan gives an empty draft", same(recommendedDraft({ ...snapshot, solverPlan: null }), emptyDraft));
+check("the older plan really is different", planKey(olderSnapshot) !== planKey(snapshot));
 
 check("with no saved draft the Planner opens on the plan", same(openingDraft(null, snapshot), recommended));
 check("an empty saved draft opens on the plan", same(openingDraft(emptyDraft, snapshot), recommended));
 
-// A draft you changed yourself: one move of your own, no chips.
-const ownMove = { week: 13, outId: planMoves[0].outId, inId: planMoves[0].inId };
-const ownDraft: PlannerDraft = { moves: [ownMove], chips: {}, captains: {}, lineups: {} };
-check("a draft of your own opens as you left it", same(openingDraft(ownDraft, snapshot).moves, [ownMove]));
-check("your own draft doesn't follow the plan", !followsPlan(ownDraft, snapshot));
-check("the recommended draft follows the plan", followsPlan(recommended, snapshot));
+// The bug from 29 November: an unchanged copy of an older plan must open on today's plan.
+check("an unchanged copy of the plan is a plan copy", isPlanCopy(recommended));
+check("an unchanged copy of an older plan is still a plan copy", isPlanCopy(olderCopy));
+check("an unchanged copy of an older plan opens on today's plan", same(openingDraft(olderCopy, snapshot), recommended));
+check("drafts saved with followsPlan before plan keys existed open on today's plan", same(openingDraft({ ...olderCopy, planKey: undefined, followsPlan: true }, snapshot), recommended));
 
-// A saved copy of an older plan (it had no chips) is replaced by today's plan.
-const olderPlan: PlannerDraft = { ...ownDraft, followsPlan: true };
-check("a saved copy of an older plan opens on today's plan", same(openingDraft(olderPlan, snapshot), recommended));
+// The second bug from 29 November: a page opened before the fix kept saving
+// the old plan copy with no marks at all, which read as a draft of your own.
+const oldPageDraft: PlannerDraft = { moves: olderCopy.moves, chips: olderCopy.chips, captains: {}, lineups: {} };
+check("a draft saved by a page from before drafts had a version opens on today's plan", same(openingDraft(oldPageDraft, snapshot), recommended));
+check("the drafts route refuses a save from an out-of-date page", draftSaveProblem(oldPageDraft) === "This page is out of date. Reload it to keep planning.");
+check("the drafts route accepts a save from today's Planner", draftSaveProblem(recommended) === null && draftSaveProblem({ ...oldPageDraft, version: DRAFT_VERSION }) === null);
+
+// A plan that changes while the page is open replaces an unchanged copy, and nothing else.
+check("a newer plan replaces an unchanged copy of the old one", same(newerPlan(olderCopy, snapshot), recommended));
+check("an unchanged copy of today's plan has nothing newer", newerPlan(recommended, snapshot) === null);
+
+// Your own change on top of the older plan: kept, with a note that the plan has changed.
+const ownChange: PlannerDraft = { ...olderCopy, captains: { 13: planMoves[0].inId } };
+check("a change of your own is not a plan copy", !isPlanCopy(ownChange));
+check("a draft with your own change opens as you left it", same(openingDraft(ownChange, snapshot).captains, ownChange.captains));
+check("a newer plan never replaces your own changes", newerPlan(ownChange, snapshot) === null);
+check("your own changes on an older plan get the 'plan changed' note", planChangedSince(ownChange, snapshot));
+check("your own changes on today's plan get no note", !planChangedSince({ ...recommended, captains: { 13: planMoves[0].inId } }, snapshot));
+
+// A draft you built yourself, never from the plan: kept, and no note.
+const ownMove = { week: 13, outId: planMoves[0].outId, inId: planMoves[0].inId };
+const ownDraft: PlannerDraft = { moves: [ownMove], chips: {}, captains: {}, lineups: {}, version: DRAFT_VERSION };
+check("a draft built from scratch opens as you left it", same(openingDraft(ownDraft, snapshot).moves, [ownMove]));
+check("a draft built from scratch gets no 'plan changed' note", !planChangedSince(ownDraft, snapshot));
 
 // On the plan, the Free Hit week plays the one-week squad and the week after goes back to yours.
 const plans = simulatePlan(snapshot, recommended.moves, recommended.chips, plan.freeHitSquads);
@@ -54,15 +88,9 @@ check("the week after a Free Hit shows your own squad again", [...weekAfter.star
 // A plan with a Wildcard in GW15: picking Wildcard that week loads the plan's Wildcard transfers.
 const wildcardOut = snapshot.squad.slice(0, 2);
 const wildcardIn = Object.values(snapshot.players).filter((player) => !snapshot.squad.includes(player.id)).slice(0, 2).map((player) => player.id);
-const wildcardSnapshot: Snapshot = {
-  ...snapshot,
-  solverPlan: {
-    ...plan,
-    weeks: plan.weeks.map((week) =>
-      week.gameweek === 15 ? { ...week, chip: "wildcard", moves: wildcardOut.map((out, index) => ({ out, in: wildcardIn[index], value: 1 })) } : week,
-    ),
-  },
-};
+const wildcardSnapshot = withPlanWeeks(
+  plan.weeks.map((week) => (week.gameweek === 15 ? { ...week, chip: "wildcard", moves: wildcardOut.map((out, index) => ({ out, in: wildcardIn[index], value: 1 })) } : week)),
+);
 check(
   "picking Wildcard in the plan's Wildcard week gives the plan's transfers",
   same(planWildcardMoves(wildcardSnapshot, 15), wildcardOut.map((outId, index) => ({ week: 15, outId, inId: wildcardIn[index] }))),

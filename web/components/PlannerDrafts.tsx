@@ -39,6 +39,7 @@ export function usePlannerDrafts({ snapshot, current, onRestore }: DraftsOptions
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const restoreOnce = useRef(onRestore);
+  const hasRestored = useRef(false); // the saved draft goes back in once per visit; a newer snapshot is the Planner's job
 
   // Load every draft once. The current draft goes back into the Planner; the named ones become scenarios.
   useEffect(() => {
@@ -49,7 +50,8 @@ export function usePlannerDrafts({ snapshot, current, onRestore }: DraftsOptions
       // Your own last draft, or the latest five-week plan when you haven't changed anything.
       const last = drafts.find((saved) => saved.name === CURRENT_DRAFT);
       const draft = openingDraft(last?.draft ?? null, snapshot);
-      if (!isEmptyDraft(draft)) restoreOnce.current(draft);
+      if (!hasRestored.current && !isEmptyDraft(draft)) restoreOnce.current(draft);
+      hasRestored.current = true;
       setScenarios(drafts.filter((saved) => saved.name !== CURRENT_DRAFT));
       setRestored(true);
     });

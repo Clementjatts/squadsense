@@ -21,7 +21,7 @@ import {
   MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
   type FreeHitSquads, type LineupChoice, type PlannedCaptains, type PlannedChips, type PlannedLineups, type PlannedMove, type PlannerChip, type WeekPlan,
 } from "@/lib/planning";
-import { followsPlan, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
+import { DRAFT_VERSION, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
 import type { Player, SolverPlan, Snapshot, Suggestion } from "@/lib/types";
 
 // The same width the phone CSS uses, so the scrolling below only happens on phones.
@@ -82,6 +82,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   const [pitchMode, setPitchMode] = useState<"transfers" | "lineup">("transfers");
   const [lineupPick, setLineupPick] = useState<number | null>(null); // player waiting for a swap or armband
   const [lineupMessage, setLineupMessage] = useState<string | null>(null);
+  const [planBase, setPlanBase] = useState<string | undefined>(undefined); // planKey of the plan these moves were copied from
   const replaceCardRef = useRef<HTMLElement>(null);
   const sellListRef = useRef<HTMLElement>(null);
 
@@ -108,12 +109,12 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   // Saved drafts: your last plan comes back when the Planner opens, and every
   // change is saved. A player-panel link (?captain=...) wins over the saved
   // captain for that week, and moves already made here aren't replaced.
-  // followsPlan marks an unchanged copy of the five-week plan, so the next
-  // visit opens on the newest plan instead of this one.
-  const currentDraft = useMemo<PlannerDraft>(() => {
-    const draft = { moves, chips, captains, lineups };
-    return { ...draft, followsPlan: followsPlan(draft, snapshot) };
-  }, [moves, chips, captains, lineups, snapshot]);
+  // The draft keeps the planKey of the plan it was copied from, so it is
+  // only "yours" once it differs from that plan (see isPlanCopy).
+  const currentDraft = useMemo<PlannerDraft>(
+    () => ({ moves, chips, captains, lineups, planKey: planBase, version: DRAFT_VERSION }),
+    [moves, chips, captains, lineups, planBase],
+  );
   const drafts = usePlannerDrafts({
     snapshot,
     current: currentDraft,
@@ -122,8 +123,35 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
       setChips((planned) => ({ ...draft.chips, ...planned }));
       setCaptains((planned) => ({ ...draft.captains, ...planned }));
       setLineups((planned) => ({ ...draft.lineups, ...planned }));
+      setPlanBase(draft.planKey);
     },
   });
+
+  // Puts the snapshot's newest five-week plan in the Planner, replacing
+  // everything planned so far (captains and lineups picked for the old
+  // squad wouldn't fit the plan's).
+  function loadPlan() {
+    const planDraft = recommendedDraft(snapshot);
+    setMoves(planDraft.moves);
+    setChips(planDraft.chips);
+    setCaptains({});
+    setLineups({});
+    setPlanBase(planDraft.planKey);
+    setSwapOutId(null);
+    setBringInId(null);
+  }
+
+  // New data can arrive while the page is open. If you're looking at an
+  // unchanged copy of the old plan, switch to the new one straight away.
+  useEffect(() => {
+    const next = newerPlan(currentDraft, snapshot);
+    if (!next) return;
+    setMoves(next.moves);
+    setChips(next.chips);
+    setCaptains({});
+    setLineups({});
+    setPlanBase(next.planKey);
+  }, [currentDraft, snapshot]);
 
   // Swaps the whole plan for a saved scenario.
   function loadScenario(draft: PlannerDraft) {
@@ -131,6 +159,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     setChips(draft.chips);
     setCaptains(draft.captains);
     setLineups(draft.lineups);
+    setPlanBase(undefined); // a scenario you chose is yours, so a newer plan never swaps it out
     setSwapOutId(null);
     setBringInId(null);
     setLineupPick(null);
@@ -262,6 +291,17 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
           { label: "Points hit", value: totalHits === 0 ? "0" : `-${totalHits}` },
         ]}
       />
+
+      {/* Your own changes were made on a plan that has since changed: offer the new one, never replace yours silently. */}
+      {planChangedSince(currentDraft, snapshot) && (
+        <section className="card planner-plan-changed">
+          <div className="card-head">
+            <h2>The 5-week plan changed since you made these changes</h2>
+            <button type="button" className="btn primary" onClick={loadPlan}>Load the new plan</button>
+          </div>
+          <p className="muted" style={{ margin: 0 }}>The pitch shows your own version. Loading the new plan replaces your moves, chips, captains and lineups.</p>
+        </section>
+      )}
 
       <section className="weeks" aria-label="Plan by gameweek">
         {plans.map((plan) => (
@@ -433,14 +473,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
             <SolverPlanCard
               plan={snapshot.solverPlan}
               snapshot={snapshot}
-              onApply={() => {
-                const planDraft = recommendedDraft(snapshot);
-                setMoves(planDraft.moves);
-                setChips(planDraft.chips);
-                setLineups({}); // lineups picked for the old squad wouldn't fit the plan's
-                setSwapOutId(null);
-                setBringInId(null);
-              }}
+              onApply={loadPlan}
             />
           )}
           {/* Lineup mode on a Mac: the editor sits beside the pitch. */}
@@ -725,7 +758,7 @@ function SolverPlanCard({ plan, snapshot, onApply }: { plan: SolverPlan; snapsho
       <div className="solver-actions">
         <button type="button" className="btn primary" onClick={onApply}>Load into planner</button>
         <span className="muted">
-          Replaces the moves and chips you&apos;ve planned so far.
+          Replaces everything you&apos;ve planned so far.
           {!plan.finishedSearch && " The solver hit its time limit, so a slightly better plan may exist."}
         </span>
       </div>

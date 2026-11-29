@@ -13,15 +13,23 @@ export const CURRENT_DRAFT = "current";
 export const MAX_NAMED_DRAFTS = 3;
 const NAME_LENGTH = 30;
 const BROWSER_KEY = "squadsense.plannerDrafts";
+// Every draft today's Planner saves carries this. A draft without it came
+// from a page opened before 29 November 2026, which can't tell a copy of
+// the plan from your own changes.
+export const DRAFT_VERSION = 2;
+const OUT_OF_DATE = "This page is out of date. Reload it to keep planning.";
 
 export interface PlannerDraft {
   moves: PlannedMove[];
   chips: PlannedChips;
   captains: PlannedCaptains;
   lineups: PlannedLineups;
-  // True when the draft was the five-week plan, unchanged, when it was saved.
-  // Such a draft opens on the latest plan instead, so it never goes stale.
+  // The five-week plan this draft was copied from (planKey), if it was.
+  // While the draft still matches it, the Planner follows the newest plan.
+  planKey?: string;
+  // Older drafts (29 November 2026) marked a plan copy this way instead. Read only.
   followsPlan?: boolean;
+  version?: number; // DRAFT_VERSION for drafts saved by today's Planner
 }
 
 export interface SavedDraft {
@@ -63,6 +71,8 @@ export function draftForSnapshot(draft: Partial<PlannerDraft>, snapshot: Snapsho
     chips: keepWeeks(draft.chips, snapshot.weeks),
     captains: keepWeeks(draft.captains, snapshot.weeks),
     lineups: keepWeeks<LineupChoice>(draft.lineups, snapshot.weeks),
+    planKey: draft.planKey,
+    version: draft.version,
   };
 }
 
@@ -71,13 +81,8 @@ export function isEmptyDraft(draft: PlannerDraft): boolean {
   return draft.moves.length === 0 && [draft.chips, draft.captains, draft.lineups].every((record) => Object.values(record).every((value) => value === undefined));
 }
 
-/**
- * The five-week plan as a Planner draft: every move and every chip, Free
- * Hit and Wildcard included. With it loaded, a Free Hit week shows the
- * plan's one-week squad and a Wildcard week shows the squad after the
- * plan's Wildcard transfers. Empty when the snapshot has no plan.
- */
-export function recommendedDraft(snapshot: Snapshot): PlannerDraft {
+// The plan's moves and chips as a draft, before it's stamped with its planKey.
+function planMovesAndChips(snapshot: Snapshot): PlannerDraft {
   const weeks = snapshot.solverPlan?.weeks ?? [];
   const chips: PlannedChips = {};
   for (const week of weeks) if (week.chip) chips[week.gameweek] = week.chip;
@@ -86,31 +91,82 @@ export function recommendedDraft(snapshot: Snapshot): PlannerDraft {
     chips,
     captains: {},
     lineups: {},
+    version: DRAFT_VERSION,
   };
 }
 
-// The draft without empty entries or the followsPlan mark, written out the
-// same way every time, so two drafts can be compared as text.
+// The draft's moves, chips, captains and lineups, without empty entries or
+// any plan marks, written out the same way every time so two drafts can be
+// compared as text.
 function draftKey(draft: PlannerDraft): string {
   const filled = <T>(record: Partial<Record<number, T>>) => Object.fromEntries(Object.entries(record).filter(([, value]) => value !== undefined));
   return JSON.stringify({ moves: draft.moves, chips: filled(draft.chips), captains: filled(draft.captains), lineups: filled(draft.lineups) });
 }
 
-/** True when the draft is exactly the snapshot's five-week plan, with nothing changed. */
-export function followsPlan(draft: PlannerDraft, snapshot: Snapshot): boolean {
-  return snapshot.solverPlan !== null && snapshot.solverPlan !== undefined && draftKey(draft) === draftKey(recommendedDraft(snapshot));
+/** A fingerprint of the snapshot's five-week plan, or undefined when there is no plan. */
+export function planKey(snapshot: Snapshot): string | undefined {
+  return snapshot.solverPlan ? draftKey(planMovesAndChips(snapshot)) : undefined;
+}
+
+/**
+ * The five-week plan as a Planner draft: every move and every chip, Free
+ * Hit and Wildcard included, stamped with the plan it came from. With it
+ * loaded, a Free Hit week shows the plan's one-week squad and a Wildcard
+ * week shows the squad after the plan's Wildcard transfers. Empty when the
+ * snapshot has no plan.
+ */
+export function recommendedDraft(snapshot: Snapshot): PlannerDraft {
+  const key = planKey(snapshot);
+  return key === undefined ? planMovesAndChips(snapshot) : { ...planMovesAndChips(snapshot), planKey: key };
+}
+
+/**
+ * True when the draft is still exactly the plan it was copied from, so
+ * nothing in it is yours. It is judged against that plan, not today's: a
+ * copy of an older plan is still a copy, and moves on to the newest one.
+ */
+export function isPlanCopy(draft: PlannerDraft): boolean {
+  if (draft.planKey !== undefined) return draftKey(draft) === draft.planKey;
+  return draft.followsPlan === true;
 }
 
 /**
  * What the Planner opens with. A draft you changed yourself comes back as
  * you left it (fitted to today's snapshot). Otherwise it opens on the
- * latest five-week plan: when nothing is saved, when the saved draft is
- * empty, and when the saved draft was an unchanged copy of an older plan.
+ * newest five-week plan: when nothing is saved, when the saved draft is
+ * empty, when it is an unchanged copy of any plan, and when an old page
+ * saved it (no version or plan mark, so it can't be told apart from a copy).
  */
 export function openingDraft(saved: PlannerDraft | null, snapshot: Snapshot): PlannerDraft {
   const fitted = saved ? draftForSnapshot(saved, snapshot) : null;
-  if (fitted && !saved?.followsPlan && !isEmptyDraft(fitted)) return fitted;
+  const yours = saved !== null && (saved.version === DRAFT_VERSION || saved.followsPlan !== undefined) && !isPlanCopy(saved);
+  if (yours && fitted && !isEmptyDraft(fitted)) return fitted;
   return recommendedDraft(snapshot);
+}
+
+/**
+ * Why /api/drafts won't save this draft, or null when it can. Only today's
+ * Planner may save, so a page left open from before can't put an old plan
+ * copy back over your draft.
+ */
+export function draftSaveProblem(draft: Partial<PlannerDraft>): string | null {
+  return draft.version === DRAFT_VERSION ? null : OUT_OF_DATE;
+}
+
+/**
+ * The newest plan, when the Planner is showing an unchanged copy of an
+ * older one (new data arrived while the page was open), or null when
+ * there's nothing to switch to. Your own changes are never replaced.
+ */
+export function newerPlan(current: PlannerDraft, snapshot: Snapshot): PlannerDraft | null {
+  if (!isPlanCopy(current) || current.planKey === planKey(snapshot)) return null;
+  return recommendedDraft(snapshot);
+}
+
+/** True when your own changes were made on a plan that has since changed, so the Planner can offer the new one. */
+export function planChangedSince(draft: PlannerDraft, snapshot: Snapshot): boolean {
+  const today = planKey(snapshot);
+  return draft.planKey !== undefined && today !== undefined && draft.planKey !== today && !isPlanCopy(draft);
 }
 
 /**

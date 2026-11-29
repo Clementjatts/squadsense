@@ -10,7 +10,7 @@
 import { NextResponse } from "next/server";
 import { serverDatabase } from "@/lib/accounts";
 import { currentTeam } from "@/lib/currentTeam";
-import { CURRENT_DRAFT, MAX_NAMED_DRAFTS, cleanDraftName } from "@/lib/drafts";
+import { CURRENT_DRAFT, MAX_NAMED_DRAFTS, cleanDraftName, draftSaveProblem, type PlannerDraft } from "@/lib/drafts";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +47,9 @@ export async function PUT(request: Request) {
   const body = (await request.json()) as { name?: string; draft?: unknown };
   const name = cleanDraftName(body.name ?? "");
   if (!name || !body.draft) return NextResponse.json({ error: "A draft needs a name and its plan." }, { status: 400 });
+  // A page opened before drafts had a version is refused, so it can't overwrite today's draft.
+  const outOfDate = draftSaveProblem(body.draft as Partial<PlannerDraft>);
+  if (outOfDate) return NextResponse.json({ error: outOfDate }, { status: 409 });
 
   // A new named scenario only fits while there are fewer than MAX_NAMED_DRAFTS.
   if (name !== CURRENT_DRAFT) {
