@@ -1,13 +1,14 @@
 "use client";
 
 // Saved drafts for the Transfer Planner. usePlannerDrafts restores your
-// last draft when the Planner opens and saves it again a second after each
-// change. ScenariosCard keeps up to three named drafts side by side, each
+// last draft when the Planner opens (or the latest five-week plan, if you
+// haven't changed it) and saves it again a second after each change.
+// ScenariosCard keeps up to three named drafts side by side, each
 // with its five-week total, so two ideas can be compared before you load one.
 
 import { useEffect, useRef, useState } from "react";
 import {
-  CURRENT_DRAFT, MAX_NAMED_DRAFTS, cleanDraftName, deleteDraft, draftForSnapshot, isEmptyDraft, loadDrafts, saveDraft,
+  CURRENT_DRAFT, MAX_NAMED_DRAFTS, cleanDraftName, deleteDraft, draftForSnapshot, isEmptyDraft, loadDrafts, openingDraft, saveDraft,
   type DraftStore, type PlannerDraft, type SavedDraft,
 } from "@/lib/drafts";
 import { formatGain, formatXp } from "@/lib/format";
@@ -45,9 +46,10 @@ export function usePlannerDrafts({ snapshot, current, onRestore }: DraftsOptions
     loadDrafts().then(({ store: found, drafts }) => {
       if (cancelled) return;
       setStore(found);
+      // Your own last draft, or the latest five-week plan when you haven't changed anything.
       const last = drafts.find((saved) => saved.name === CURRENT_DRAFT);
-      const draft = last ? draftForSnapshot(last.draft, snapshot) : null;
-      if (draft && !isEmptyDraft(draft)) restoreOnce.current(draft);
+      const draft = openingDraft(last?.draft ?? null, snapshot);
+      if (!isEmptyDraft(draft)) restoreOnce.current(draft);
       setScenarios(drafts.filter((saved) => saved.name !== CURRENT_DRAFT));
       setRestored(true);
     });

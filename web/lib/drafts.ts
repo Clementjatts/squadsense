@@ -19,6 +19,9 @@ export interface PlannerDraft {
   chips: PlannedChips;
   captains: PlannedCaptains;
   lineups: PlannedLineups;
+  // True when the draft was the five-week plan, unchanged, when it was saved.
+  // Such a draft opens on the latest plan instead, so it never goes stale.
+  followsPlan?: boolean;
 }
 
 export interface SavedDraft {
@@ -66,6 +69,58 @@ export function draftForSnapshot(draft: Partial<PlannerDraft>, snapshot: Snapsho
 /** True when a draft has nothing in it, so there's nothing worth restoring. */
 export function isEmptyDraft(draft: PlannerDraft): boolean {
   return draft.moves.length === 0 && [draft.chips, draft.captains, draft.lineups].every((record) => Object.values(record).every((value) => value === undefined));
+}
+
+/**
+ * The five-week plan as a Planner draft: every move and every chip, Free
+ * Hit and Wildcard included. With it loaded, a Free Hit week shows the
+ * plan's one-week squad and a Wildcard week shows the squad after the
+ * plan's Wildcard transfers. Empty when the snapshot has no plan.
+ */
+export function recommendedDraft(snapshot: Snapshot): PlannerDraft {
+  const weeks = snapshot.solverPlan?.weeks ?? [];
+  const chips: PlannedChips = {};
+  for (const week of weeks) if (week.chip) chips[week.gameweek] = week.chip;
+  return {
+    moves: weeks.flatMap((week) => week.moves.map((move) => ({ week: week.gameweek, outId: move.out, inId: move.in }))),
+    chips,
+    captains: {},
+    lineups: {},
+  };
+}
+
+// The draft without empty entries or the followsPlan mark, written out the
+// same way every time, so two drafts can be compared as text.
+function draftKey(draft: PlannerDraft): string {
+  const filled = <T>(record: Partial<Record<number, T>>) => Object.fromEntries(Object.entries(record).filter(([, value]) => value !== undefined));
+  return JSON.stringify({ moves: draft.moves, chips: filled(draft.chips), captains: filled(draft.captains), lineups: filled(draft.lineups) });
+}
+
+/** True when the draft is exactly the snapshot's five-week plan, with nothing changed. */
+export function followsPlan(draft: PlannerDraft, snapshot: Snapshot): boolean {
+  return snapshot.solverPlan !== null && snapshot.solverPlan !== undefined && draftKey(draft) === draftKey(recommendedDraft(snapshot));
+}
+
+/**
+ * What the Planner opens with. A draft you changed yourself comes back as
+ * you left it (fitted to today's snapshot). Otherwise it opens on the
+ * latest five-week plan: when nothing is saved, when the saved draft is
+ * empty, and when the saved draft was an unchanged copy of an older plan.
+ */
+export function openingDraft(saved: PlannerDraft | null, snapshot: Snapshot): PlannerDraft {
+  const fitted = saved ? draftForSnapshot(saved, snapshot) : null;
+  if (fitted && !saved?.followsPlan && !isEmptyDraft(fitted)) return fitted;
+  return recommendedDraft(snapshot);
+}
+
+/**
+ * The plan's Wildcard transfers for `week`, for when you pick Wildcard in
+ * the chip list, or null when the plan doesn't play its Wildcard that week
+ * (then you choose the players yourself).
+ */
+export function planWildcardMoves(snapshot: Snapshot, week: number): PlannedMove[] | null {
+  const planned = snapshot.solverPlan?.weeks.find((each) => each.gameweek === week && each.chip === "wildcard");
+  return planned ? planned.moves.map((move) => ({ week, outId: move.out, inId: move.in })) : null;
 }
 
 // The drafts kept in this browser, by name. Storage can be blocked

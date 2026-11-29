@@ -21,7 +21,7 @@ import {
   MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
   type FreeHitSquads, type LineupChoice, type PlannedCaptains, type PlannedChips, type PlannedLineups, type PlannedMove, type PlannerChip, type WeekPlan,
 } from "@/lib/planning";
-import type { PlannerDraft } from "@/lib/drafts";
+import { followsPlan, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
 import type { Player, SolverPlan, Snapshot, Suggestion } from "@/lib/types";
 
 // The same width the phone CSS uses, so the scrolling below only happens on phones.
@@ -108,7 +108,12 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   // Saved drafts: your last plan comes back when the Planner opens, and every
   // change is saved. A player-panel link (?captain=...) wins over the saved
   // captain for that week, and moves already made here aren't replaced.
-  const currentDraft = useMemo<PlannerDraft>(() => ({ moves, chips, captains, lineups }), [moves, chips, captains, lineups]);
+  // followsPlan marks an unchanged copy of the five-week plan, so the next
+  // visit opens on the newest plan instead of this one.
+  const currentDraft = useMemo<PlannerDraft>(() => {
+    const draft = { moves, chips, captains, lineups };
+    return { ...draft, followsPlan: followsPlan(draft, snapshot) };
+  }, [moves, chips, captains, lineups, snapshot]);
   const drafts = usePlannerDrafts({
     snapshot,
     current: currentDraft,
@@ -175,6 +180,15 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     setLineups({ ...lineups, [selectedWeek]: result });
     setCaptains({ ...captains, [selectedWeek]: undefined });
     setLineupPick(null);
+  }
+
+  // Sets the chips. Picking Wildcard in the week the plan plays it also
+  // loads the plan's Wildcard transfers for that week, so the pitch shows
+  // the new squad. Your own moves that week are replaced by the plan's.
+  function chooseChips(next: PlannedChips) {
+    setChips(next);
+    const wildcardMoves = next[selectedWeek] === "wildcard" && chips[selectedWeek] !== "wildcard" ? planWildcardMoves(snapshot, selectedWeek) : null;
+    if (wildcardMoves) setMoves([...moves.filter((move) => move.week !== selectedWeek), ...wildcardMoves]);
   }
 
   // Goes back to the model's best eleven and captain for the selected week.
@@ -349,8 +363,11 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
               options={plannerChipsFor(snapshot, selectedWeek, freeHitSquads)}
               chips={chips}
               week={selectedWeek}
-              onChange={setChips}
+              onChange={chooseChips}
             />
+            {weekPlan.chip === "wildcard" && weekMoves.length === 0 && (
+              <span className="chip warn">Wildcard: transfers are free this week. Click a player to replace him.</span>
+            )}
             {selectedWeek === weeks[0] && snapshot.squadSource === "fpl" && weekPlan.problems.length === 0 && (
               <ApplyToFpl
                 plan={{
@@ -416,8 +433,9 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
               plan={snapshot.solverPlan}
               snapshot={snapshot}
               onApply={() => {
-                setMoves(solverMoves(snapshot.solverPlan!));
-                setChips(solverChips(snapshot.solverPlan!));
+                const planDraft = recommendedDraft(snapshot);
+                setMoves(planDraft.moves);
+                setChips(planDraft.chips);
                 setLineups({}); // lineups picked for the old squad wouldn't fit the plan's
                 setSwapOutId(null);
                 setBringInId(null);
@@ -641,18 +659,6 @@ function MakeOrRollCard({ suggestion, weeks }: { suggestion: Suggestion | null; 
       </p>
     </section>
   );
-}
-
-// The solver's moves in the Planner's own format, so they can be loaded in one click.
-function solverMoves(plan: SolverPlan): PlannedMove[] {
-  return plan.weeks.flatMap((week) => week.moves.map((move) => ({ week: week.gameweek, outId: move.out, inId: move.in })));
-}
-
-// The plan's chips in the sandbox's format: gameweek -> chip (Free Hit is never in the plan).
-function solverChips(plan: SolverPlan): PlannedChips {
-  const chips: PlannedChips = {};
-  for (const week of plan.weeks) if (week.chip) chips[week.gameweek] = week.chip;
-  return chips;
 }
 
 interface ChipPickerProps {
