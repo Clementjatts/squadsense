@@ -33,7 +33,8 @@ export interface LiveElement {
 
 export interface PlayerLive {
   points: number; // including provisional bonus
-  provisionalBonus: number;
+  provisionalBonus: number; // worked out from BPS, for matches FPL hasn't confirmed bonus for yet
+  confirmedBonus: number; // bonus FPL has confirmed, already inside FPL's own total
   minutes: number;
   status: "done" | "playing" | "waiting";
 }
@@ -92,6 +93,7 @@ export function playerLivePoints(
     result.set(playerId, {
       points: (live?.stats.total_points ?? 0) + extra,
       provisionalBonus: extra,
+      confirmedBonus: live?.stats.bonus ?? 0,
       minutes: live?.stats.minutes ?? 0,
       status: clubStatus(clubFixtures),
     });

@@ -17,6 +17,7 @@ interface LiveLine {
   subbedOn: boolean;
   points: number;
   provisionalBonus: number;
+  confirmedBonus: number;
   minutes: number;
   status: "done" | "playing" | "waiting";
 }
@@ -116,6 +117,15 @@ export function LiveView({ names }: { names: Record<string, { name: string; team
   );
 }
 
+// The BONUS cell: confirmed bonus as "+3", a guess from BPS as "+3?", both
+// when a double gameweek has one match confirmed and one still going.
+function bonusLabel(line: LiveLine): string {
+  const parts: string[] = [];
+  if (line.confirmedBonus > 0) parts.push(`+${line.confirmedBonus}`);
+  if (line.provisionalBonus > 0) parts.push(`+${line.provisionalBonus}?`);
+  return parts.length > 0 ? parts.join(" ") : "-";
+}
+
 const STATUS_LABELS = { done: "Finished", playing: "Playing", waiting: "Not started" };
 
 // Your counted players, in a fixed-height row each, with subs marked.
@@ -151,7 +161,7 @@ function MyLineup({ mine, names }: { mine: NonNullable<LiveResponse["mine"]>; na
                 </td>
                 <td className={line.status === "playing" ? "bc-accent" : "muted"}>{STATUS_LABELS[line.status]}</td>
                 <td className="right bc-cell-num">{line.minutes}</td>
-                <td className="right bc-cell-num muted">{line.provisionalBonus > 0 ? `+${line.provisionalBonus}?` : "-"}</td>
+                <td className="right bc-cell-num muted">{bonusLabel(line)}</td>
                 <td className="right bc-cell-num bc-cell-strong">{line.points * line.multiplier}</td>
               </tr>
             ))}
