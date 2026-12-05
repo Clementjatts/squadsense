@@ -89,13 +89,8 @@ td { padding: 10px 12px; border-top: 1px solid var(--line); white-space: nowrap;
 .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .summary-grid b { font-size: 20px; display: block; }
 
-.moves { display: flex; flex-direction: column; gap: 8px; }
-.moves:empty { display: none; }
 /* Inner wrapper for a card whose content crossfades; keeps the card's spacing. */
 .card-body { display: flex; flex-direction: column; gap: 14px; }
-.move { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card); font-size: 13px; }
-/* The Planner's "Done on FPL" button takes its own line under the move. */
-.move .made-move { flex-basis: 100%; margin-top: 0; }
 
 /* Fixture Ticker. Colors run from lime (easiest) to dark orange (hardest),
    matching the design. */
@@ -478,7 +473,6 @@ th { font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-sp
 .week-card-meta { font-size: 13px; color: #a7b2c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-grid > div { height: 84px; padding: 12px 14px; background: var(--raised); border-top: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; }
 .summary-grid b, .summary-grid b .num { font-family: var(--condensed); font-weight: 800; font-size: 28px; line-height: 32px; }
-.move { border-radius: 0; background: var(--raised); border-left: 3px solid var(--accent); }
 .bc-lineup-meta { display: flex; align-items: center; gap: 14px; }
 /* A narrow pitch card (phones, or a tight column): the title and formation
    share the first line and the hint becomes a caption under them, so
@@ -1009,7 +1003,6 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .week-card-unit, .week-card-meta { display: none; }
   .planner-pitch-col { display: none; }
   .planner-check > .card-head { order: -2; }
-  .planner-check > .moves, .planner-check > .planner-add-another { order: -1; }
   .planner-add-another { width: 100%; justify-content: center; }
   .planner-table th:nth-child(3), .planner-table td:nth-child(3) { display: none; }
   .planner-table th, .planner-table td { padding-left: 4px; padding-right: 4px; font-size: 13px; }
@@ -1445,4 +1438,51 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .ts-player { gap: 6px; }
   .ts-btn, .ts-owned-tag { width: 68px; padding: 0 4px; font-size: 13px; }
   .ts-more { width: 100%; }
+}
+
+/* The Planner's transfer card (5 December 2026). The week's moves used to sit
+   in the check card beside the pitch, so a 14-move Wildcard stretched that
+   column and the pitch card with it. Now they take the second line of the
+   pitch row at full width, grouped by position, each move a tile of one
+   fixed size: the pitch row keeps its height whatever the week holds. */
+.planner-row > .week-moves { flex: 1 1 100%; }
+.week-moves-summary { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; }
+.week-moves-summary .bc-set-tag { margin-left: 0; color: var(--accent); border-color: rgba(183, 243, 74, 0.4); }
+.week-moves-empty { margin: 0; height: 64px; display: flex; align-items: center; padding: 0 14px; background: var(--raised); border-left: 3px solid var(--panel-line); }
+.week-moves-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.week-moves-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.week-moves-group-head { margin: 0; height: 22px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px; border-bottom: 1px solid var(--panel-line);
+  font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.week-moves-group-head .num { color: var(--ink); font-variant-numeric: tabular-nums; }
+.week-move-tile { height: 64px; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; column-gap: 10px; align-items: center;
+  padding: 8px 12px 8px 10px; background: var(--raised); border-left: 3px solid var(--accent); font-size: 13px; }
+.week-move-none { display: flex; color: var(--muted); border-left-color: var(--panel-line); background: transparent; border: 1px dashed var(--panel-line); border-left-width: 3px; }
+.week-move-kit { grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; }
+.week-move-names { grid-row: 1 / 3; grid-column: 2; display: grid; grid-template-rows: 1fr 1fr; align-items: center; min-width: 0; }
+.week-move-in, .week-move-out { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.week-move-in b { font-size: 14px; }
+.week-move-in .muted, .week-move-out span { font-size: 11px; letter-spacing: 0.04em; }
+.week-move-out { color: var(--muted); }
+.week-move-gain { grid-column: 3; grid-row: 1; justify-self: end; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.week-move-gain b { font-family: var(--condensed); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+.week-move-gain .muted { font-size: 11px; }
+.week-move-actions { grid-column: 3; grid-row: 2; justify-self: end; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.week-move-undo { color: var(--muted); }
+.week-move-undo:hover { color: var(--ink); }
+/* "Done on FPL" inside a tile: one short line, the note in a tooltip. */
+.made-move-compact { margin-top: 0; flex-wrap: nowrap; gap: 6px; max-width: 180px; }
+.made-move-compact .made-move-button { min-height: 24px; padding: 0 8px; font-size: 12px; }
+.made-move-compact b { font-size: 12px; }
+.made-move-compact .made-move-error { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1100px) { .week-moves-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  /* Phones: the check card, then the week's transfers, then everything else. */
+  .planner-row > .col-narrow { display: contents; }
+  .planner-row > * { flex: 1 1 100%; }
+  .planner-row .planner-check { order: 0; }
+  .planner-row > .week-moves { order: 1; }
+  .planner-row > .col-narrow > :not(.planner-check) { order: 2; }
+  .week-moves > .card-head { flex-wrap: nowrap; }
+  .week-moves-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .week-moves-group.is-empty { display: none; }
 }

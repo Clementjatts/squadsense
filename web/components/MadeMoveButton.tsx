@@ -18,7 +18,10 @@ async function send(method: "POST" | "DELETE", body: object): Promise<string | n
   return result.warning ?? null;
 }
 
-export function MadeMoveButton({ gameweek, out, into, marked }: { gameweek: number; out: number; into: number; marked: boolean }) {
+// `compact` keeps it on one line for the Planner's fixed-size move tiles: the
+// "plan updates" note becomes a tooltip, and an error is cut to one line with
+// the full message on hover.
+export function MadeMoveButton({ gameweek, out, into, marked, compact = false }: { gameweek: number; out: number; into: number; marked: boolean; compact?: boolean }) {
   const [status, setStatus] = useState<Status>(marked ? { kind: "done", note: UPDATE_NOTE } : { kind: "idle" });
 
   async function mark() {
@@ -42,19 +45,19 @@ export function MadeMoveButton({ gameweek, out, into, marked }: { gameweek: numb
 
   if (status.kind === "done") {
     return (
-      <span className="made-move made-move-done">
+      <span className={`made-move made-move-done${compact ? " made-move-compact" : ""}`} title={compact ? status.note : undefined}>
         <b>Made on FPL</b>
         <button type="button" className="made-move-undo" onClick={undo}>Undo</button>
-        <span className="muted">{status.note}</span>
+        {!compact && <span className="muted">{status.note}</span>}
       </span>
     );
   }
   return (
-    <span className="made-move">
+    <span className={`made-move${compact ? " made-move-compact" : ""}`}>
       <button type="button" className="btn made-move-button" onClick={mark} disabled={status.kind === "saving"}>
         {status.kind === "saving" ? "Saving..." : "Done on FPL"}
       </button>
-      {status.kind === "error" && <span className="bc-warn">{status.message}</span>}
+      {status.kind === "error" && <span className="bc-warn made-move-error" title={status.message}>{status.message}</span>}
     </span>
   );
 }

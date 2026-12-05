@@ -5,7 +5,6 @@
 // Nothing here talks to FPL: it's a sandbox for testing ideas. Phones hide
 // the pitch and use the "Pick who to sell" list (SellList) instead.
 
-import { MadeMoveButton } from "./MadeMoveButton";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedNumber } from "./AnimatedNumber";
@@ -17,6 +16,7 @@ import { ScenariosCard, usePlannerDrafts } from "./PlannerDrafts";
 import { SegmentedControl } from "./SegmentedControl";
 import { SellList } from "./SellList";
 import { TopScorers } from "./TopScorers";
+import { WeekMovesCard } from "./WeekMovesCard";
 import { formatFreeTransfers, formatGain, formatPrice, formatXp } from "@/lib/format";
 import {
   MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
@@ -336,7 +336,10 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
         ))}
       </section>
 
-      <div className="row">
+      {/* The pitch and the week's check share the first line of this row; the
+          week's transfers take the second at full width, so a long Wildcard
+          list grows downwards instead of stretching the pitch. */}
+      <div className="row planner-row">
         {/* Hidden on phones, where the "Pick who to sell" list replaces the pitch. */}
         <div className="col-wide planner-pitch-col" style={{ flex: "1.25 1 660px" }}>
           <SegmentedControl
@@ -444,37 +447,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                 ))
               )}
             </div>
-            {/* Moves slide in when added and out when undone. The list stays
-                mounted so the last one can animate out; it hides when empty. */}
-            <div className="moves">
-              <AnimatePresence initial={false}>
-                {weekMoves.map((move) => (
-                  <motion.div
-                    className="move"
-                    key={`${move.outId}-${move.inId}`}
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, x: 16 }}
-                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <span className="grow">
-                      {players[move.outId].name} → {players[move.inId].name}
-                    </span>
-                    <button type="button" className="btn" onClick={() => removeMove(move)}>
-                      Undo
-                    </button>
-                    {/* The coming week's moves can be marked as made on the FPL site, whoever suggested them. */}
-                    {selectedWeek === weeks[0] && (
-                      <MadeMoveButton gameweek={weeks[0]} out={move.outId} into={move.inId} marked={markedOuts.includes(move.outId)} />
-                    )}
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-            {/* Phones only: the pitch is hidden there, so this jumps to the sell list. */}
-            <button type="button" className="btn phone-only planner-add-another" onClick={() => scrollIntoViewOnPhone(sellListRef.current)}>
-              Add another transfer
-            </button>
           </section>
           <MakeOrRollCard suggestion={matchingSuggestion(snapshot.suggestions, weekMoves, selectedWeek === weeks[0])} weeks={weeks} />
           {/* The five-week plan fills the column under the week's check, level with the pitch. */}
@@ -500,6 +472,22 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
             />
           )}
         </div>
+
+        <WeekMovesCard
+          week={selectedWeek}
+          windowLength={weeks.length}
+          moves={weekPlan.freeHitSquad ? freeHitMoves(weekPlan.squad, weekPlan.freeHitSquad, players) : weekMoves}
+          players={players}
+          chipLabel={weekPlan.chip ? PLANNER_CHIP_LABELS[weekPlan.chip] : null}
+          readOnly={weekPlan.freeHitSquad !== null}
+          isComingWeek={selectedWeek === weeks[0]}
+          markedOuts={markedOuts}
+          onUndo={(tile) => {
+            const move = weekMoves.find((planned) => planned.outId === tile.outId && planned.inId === tile.inId);
+            if (move) removeMove(move);
+          }}
+          onAddAnother={() => scrollIntoViewOnPhone(sellListRef.current)}
+        />
       </div>
 
       {/* The replacement table can run long, so it gets the full width under the pitch. */}
