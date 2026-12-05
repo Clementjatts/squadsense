@@ -12,6 +12,8 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from .price_forecast import history_days
+
 log = logging.getLogger("squadsense.storage")
 
 # The nightly clean-up (prune_cache) deletes cache rows nothing reads any more.
@@ -83,6 +85,31 @@ def raw_name_from_file(stem):
     "price_predictions" is the one prunable name that has a "_" of its own.
     """
     return stem.removeprefix("raw_").replace("_", "/").replace("price/predictions/", "price_predictions/", 1)
+
+
+def price_snapshot_row(player, taken_at):
+    """One player's price row: price, transfers, ownership and FPL's price predictor figures.
+
+    `projections` is every projection FPL sent as [offset, projected
+    percent, likelihood], sorted by offset; `locked` is True while FPL has
+    frozen his price. Both storages save rows in this shape.
+    """
+    projections = sorted(player.get("price_change_projections") or [], key=lambda projection: projection["offset"])
+    progress = player.get("price_change_percent")
+    return {
+        "taken_at": taken_at,
+        "player_id": player["id"],
+        "now_cost": player["now_cost"],
+        "transfers_in_event": player["transfers_in_event"],
+        "transfers_out_event": player["transfers_out_event"],
+        "selected_by_percent": float(player["selected_by_percent"]),
+        "progress": float(progress) if progress is not None else None,
+        "hourly_rate": player.get("price_change_hourly_rate"),
+        "projections": [
+            [projection["offset"], float(projection["projected_percent"]), projection["likelihood"]] for projection in projections
+        ],
+        "locked": bool(player.get("price_change_locked_until")),
+    }
 
 
 class FileStorage:
@@ -179,18 +206,34 @@ class FileStorage:
         self._write(self.folder / f"predictions_{model_version}.json", expected_points)
 
     def save_price_snapshot(self, players):
-        """Appends tonight's prices and transfer counts, for the price predictor later."""
+        """Appends this run's prices, transfer counts and FPL's progress figures, for price_forecast.py."""
+        taken_at = _now()
         log_path = self.folder / "price_snapshots.jsonl"
         with log_path.open("a") as log_file:
             for player in players:
-                log_file.write(json.dumps({
-                    "taken_at": _now().isoformat(),
-                    "player_id": player["id"],
-                    "now_cost": player["now_cost"],
-                    "transfers_in_event": player["transfers_in_event"],
-                    "transfers_out_event": player["transfers_out_event"],
-                    "selected_by_percent": player["selected_by_percent"],
-                }) + "\n")
+                log_file.write(json.dumps(price_snapshot_row(player, taken_at), default=str) + "\n")
+
+    def load_price_history(self, since):
+        """Price rows taken at or after `since`, oldest first, in price_snapshot_row's shape."""
+        return [row for row in self._price_rows() if row["taken_at"] >= since]
+
+    def price_history_days(self):
+        """UK days with progress figures saved (see price_forecast.history_days)."""
+        return history_days(self._price_rows())
+
+    def _price_rows(self):
+        """Every saved price row, oldest first. Rows from before 5 December 2026 have no progress figures."""
+        log_path = self.folder / "price_snapshots.jsonl"
+        if not log_path.exists():
+            return []
+        rows = []
+        for line in log_path.read_text().splitlines():
+            row = json.loads(line)
+            row["taken_at"] = datetime.fromisoformat(row["taken_at"])
+            for field in ("progress", "hourly_rate", "projections", "locked"):
+                row.setdefault(field, None)
+            rows.append(row)
+        return sorted(rows, key=lambda row: row["taken_at"])
 
     def save_snapshot(self, team_id, gameweek, snapshot):
         self._write(self.folder / f"snapshot_{team_id}.json", snapshot)
@@ -273,21 +316,52 @@ class PostgresStorage:
             )
 
     def save_price_snapshot(self, players):
+        """Saves this run's prices, transfer counts and FPL's progress figures, and deletes rows past PRICE_HISTORY_DAYS."""
+        from psycopg.types.json import Jsonb
+
+        taken_at = _now()
         with self.connection.cursor() as cursor:
             cursor.executemany(
                 """insert into price_snapshots
-                   (player_id, now_cost, transfers_in_event, transfers_out_event, selected_by_percent)
-                   values (%s, %s, %s, %s, %s)""",
+                   (taken_at, player_id, now_cost, transfers_in_event, transfers_out_event, selected_by_percent,
+                    progress, hourly_rate, projections, locked)
+                   values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
                 [
-                    (p["id"], p["now_cost"], p["transfers_in_event"], p["transfers_out_event"],
-                     float(p["selected_by_percent"]))
-                    for p in players
+                    (row["taken_at"], row["player_id"], row["now_cost"], row["transfers_in_event"], row["transfers_out_event"],
+                     row["selected_by_percent"], row["progress"], row["hourly_rate"],
+                     Jsonb(row["projections"]) if row["projections"] is not None else None, row["locked"])
+                    for row in (price_snapshot_row(player, taken_at) for player in players)
                 ],
             )
             cursor.execute(
                 "delete from price_snapshots where taken_at < now() - make_interval(days => %s)",
                 (PRICE_HISTORY_DAYS,),
             )
+
+    def load_price_history(self, since):
+        """Price rows taken at or after `since`, oldest first, in price_snapshot_row's shape."""
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                """select taken_at, player_id, now_cost, transfers_in_event, transfers_out_event, selected_by_percent,
+                          progress, hourly_rate, projections, locked
+                   from price_snapshots where taken_at >= %s order by taken_at""",
+                (since,),
+            )
+            columns = [column.name for column in cursor.description]
+            rows = [dict(zip(columns, values)) for values in cursor.fetchall()]
+        for row in rows:
+            row["selected_by_percent"] = float(row["selected_by_percent"])
+            row["progress"] = float(row["progress"]) if row["progress"] is not None else None
+        return rows
+
+    def price_history_days(self):
+        """UK days with progress figures saved (see price_forecast.history_days)."""
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                """select count(distinct (taken_at at time zone 'Europe/London')::date)
+                   from price_snapshots where progress is not null"""
+            )
+            return cursor.fetchone()[0]
 
     def alert_was_sent(self, key):
         with self.connection.cursor() as cursor:

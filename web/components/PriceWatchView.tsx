@@ -1,22 +1,24 @@
 "use client";
 
 // Price Watch: summary cards, filters and the table of players closest to
-// a price change. Every number is FPL's own predictor, copied into the
-// snapshot by the sync job; this file only filters and draws it.
+// a price change. Most numbers are FPL's own predictor; "Our forecast" is
+// the sync's own estimate (price_forecast.py), shown once a week of
+// history exists. This file only filters and draws them.
 
 import { useState } from "react";
 import { formatCount, formatPrice } from "@/lib/format";
-import { changesTonight } from "@/lib/prices";
+import { changesTonight, forecastText, risingSoon } from "@/lib/prices";
 import type { PriceWatch, PriceWatchRow } from "@/lib/types";
 import { useWatchlist } from "@/lib/watchlist";
 import { PlayerLink } from "./PlayerPanel";
 import { SegmentedControl } from "./SegmentedControl";
 
-type Filter = "all" | "rising" | "falling" | "mine" | "watchlist";
+type Filter = "all" | "rising" | "soon" | "falling" | "mine" | "watchlist";
 
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },
   { key: "rising", label: "Rising" },
+  { key: "soon", label: "Rising soon" },
   { key: "falling", label: "Falling" },
   { key: "mine", label: "My squad" },
   { key: "watchlist", label: "Watchlist" },
@@ -33,6 +35,9 @@ export function PriceWatchView({ watch }: PriceWatchViewProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [page, setPage] = useState(0); // 0 is the first page
   const [watchlist, setWatchlist] = useWatchlist();
+  const showForecast = !!watch.forecast?.ready;
+  // "Rising soon" needs our forecast, so it only appears once the forecast does.
+  const filters = FILTERS.filter(({ key }) => key !== "soon" || showForecast);
 
   const rowsById = new Map(watch.players.map((row) => [row.id, row]));
   const filtered = watch.players.filter((row) => matchesFilter(row, filter, watchlist));
@@ -65,7 +70,7 @@ export function PriceWatchView({ watch }: PriceWatchViewProps) {
         <div className="card-head">
           <SegmentedControl
             label="Show"
-            options={FILTERS.map(({ key, label }) => ({ value: key, label }))}
+            options={filters.map(({ key, label }) => ({ value: key, label }))}
             value={filter}
             onChange={chooseFilter}
             layoutGroup="price-filter"
@@ -75,7 +80,7 @@ export function PriceWatchView({ watch }: PriceWatchViewProps) {
         {/* Phones get two-line cards instead of the wide table; CSS shows one or the other. */}
         <ul className="price-cards phone-only">
           {shown.map((row) => (
-            <PriceCard key={row.id} row={row} watched={watchlist.includes(row.id)} onToggleWatch={toggleWatch} />
+            <PriceCard key={row.id} row={row} watched={watchlist.includes(row.id)} onToggleWatch={toggleWatch} showForecast={showForecast} />
           ))}
         </ul>
         <div className="table-wrap desktop-only">
@@ -89,11 +94,16 @@ export function PriceWatchView({ watch }: PriceWatchViewProps) {
                 <th scope="col" className="right">Net transfers (GW)</th>
                 <th scope="col">Progress to change</th>
                 <th scope="col">Prediction</th>
+                {showForecast && (
+                  <th scope="col">
+                    Our forecast {!watch.forecast?.live && <span className="bc-tag bc-tag-info">TRIAL</span>}
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
               {shown.map((row) => (
-                <PriceRow key={row.id} row={row} watched={watchlist.includes(row.id)} onToggleWatch={toggleWatch} />
+                <PriceRow key={row.id} row={row} watched={watchlist.includes(row.id)} onToggleWatch={toggleWatch} showForecast={showForecast} />
               ))}
             </tbody>
           </table>
@@ -113,6 +123,12 @@ export function PriceWatchView({ watch }: PriceWatchViewProps) {
           Progress over 100% means FPL expects the player to pass its threshold at the next change. These are FPL&apos;s
           own predictor figures. FPL refreshes them every 15 minutes and says they&apos;re a guide, not a guarantee.
         </p>
+        {showForecast && !watch.forecast?.live && (
+          <p className="muted small">
+            Our forecast is on trial: it measures how fast each player&apos;s progress is moving and is being tested
+            against FPL&apos;s bands on nights it hasn&apos;t seen. Alerts don&apos;t use it until it wins.
+          </p>
+        )}
       </section>
     </>
   );
@@ -150,6 +166,8 @@ function matchesFilter(row: PriceWatchRow, filter: Filter, watchlist: number[]):
   switch (filter) {
     case "rising":
       return row.likelihood > 0;
+    case "soon":
+      return risingSoon(row.forecast);
     case "falling":
       return row.likelihood < 0;
     case "mine":
@@ -170,10 +188,11 @@ interface PriceItemProps {
   row: PriceWatchRow;
   watched: boolean;
   onToggleWatch: (id: number) => void;
+  showForecast?: boolean; // adds "Our forecast" once a week of history exists
 }
 
 // One table row: name with a watchlist star, club, numbers, progress bar.
-function PriceRow({ row, watched, onToggleWatch }: PriceItemProps) {
+function PriceRow({ row, watched, onToggleWatch, showForecast }: PriceItemProps) {
   return (
     <tr>
       <td>
@@ -195,14 +214,15 @@ function PriceRow({ row, watched, onToggleWatch }: PriceItemProps) {
       <td className="muted">
         <Prediction row={row} />
       </td>
+      {showForecast && <td className="muted">{forecastText(row.forecast)}</td>}
     </tr>
   );
 }
 
 // The same facts as a table row, stacked into two lines for a phone screen:
 // star, name and club with the progress figure, then the bar, then FPL's
-// prediction and this gameweek's net transfers.
-function PriceCard({ row, watched, onToggleWatch }: PriceItemProps) {
+// prediction and this gameweek's net transfers, then our forecast when shown.
+function PriceCard({ row, watched, onToggleWatch, showForecast }: PriceItemProps) {
   const rising = row.progress >= 0;
   return (
     <li className="price-card">
@@ -225,6 +245,7 @@ function PriceCard({ row, watched, onToggleWatch }: PriceItemProps) {
         <span><Prediction row={row} /></span>
         <span className="num">{formatCount(row.netTransfers)} this GW</span>
       </div>
+      {showForecast && <div className="muted small">Our forecast: {forecastText(row.forecast)}</div>}
     </li>
   );
 }

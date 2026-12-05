@@ -44,7 +44,12 @@ create table if not exists price_snapshots (
   now_cost integer not null,
   transfers_in_event integer not null,
   transfers_out_event integer not null,
-  selected_by_percent numeric(5, 1) not null
+  selected_by_percent numeric(5, 1) not null,
+  -- FPL's price predictor figures, for our own price forecast (db/price-progress.sql adds them to older databases).
+  progress numeric(6, 1),
+  hourly_rate integer,
+  projections jsonb,
+  locked boolean
 );
 create index if not exists price_snapshots_player_time on price_snapshots (player_id, taken_at desc);
 

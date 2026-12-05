@@ -1,6 +1,8 @@
 // The shape of the snapshot the Python job writes. Keep this in sync with
 // jobs/squadsense/snapshot.py. Prices are in tenths of a million (145 = £14.5m).
 
+import type { PriceForecast } from "./prices";
+
 export type Position = "GK" | "DEF" | "MID" | "FWD";
 
 /** What the shared pitch (BroadcastPitch) needs from a player: your own players, or a rival's from FPL's picks. */
@@ -165,10 +167,21 @@ export interface PriceWatchRow {
   lockedUntil: string | null;
   changedThisWeek: number;
   inSquad: boolean;
+  forecast?: PriceForecast | null; // our own forecast (price_forecast.py); missing in older snapshots
+}
+
+// Our own forecast as a whole: shown once a week of history exists, and
+// "live" once the backtest says it beats FPL's bands.
+export interface PriceForecastSummary {
+  ready: boolean;
+  live: boolean;
+  historyDays: number;
+  madeAt: string;
 }
 
 export interface PriceWatch {
   calibrating: boolean;
+  forecast?: PriceForecastSummary | null;
   atRisk: number[];
   rising: number[];
   players: PriceWatchRow[];
