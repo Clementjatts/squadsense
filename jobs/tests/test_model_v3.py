@@ -1,5 +1,7 @@
 """Tests for the model changes of December 2026 (see docs/backtest-results.md)."""
 
+import math
+
 from squadsense import fixtures, model
 from squadsense.fixtures import HOME_BOOST, FixtureModel
 
@@ -102,3 +104,21 @@ def test_own_data_share_grows_with_minutes():
     few = model.player_rates(player, [history_row() for _ in range(2)])
     many = model.player_rates(player, [history_row() for _ in range(15)])
     assert 0 < few.own_data_share < many.own_data_share < 1
+
+
+def test_defensive_actions_turn_into_a_chance_of_reaching_the_target():
+    """A defender averaging 12 actions a game is likelier to reach 10 than one averaging 6."""
+    busy = model.defensive_contribution_rate(2, [history_row(defensive_contribution=12) for _ in range(10)])
+    quiet = model.defensive_contribution_rate(2, [history_row(defensive_contribution=6) for _ in range(10)])
+    assert 0 < quiet < busy < 1
+
+
+def test_no_defensive_contribution_points_before_they_existed():
+    """Rows without the field (seasons before 2025/26) give no chance at all."""
+    rows = [{key: value for key, value in history_row().items() if key != "defensive_contribution"} for _ in range(5)]
+    assert model.defensive_contribution_rate(2, rows) == 0.0
+
+
+def test_poisson_at_least_matches_a_hand_count():
+    """P(count >= 2) for an average of 1 is 1 - e^-1 - e^-1."""
+    assert abs(model.poisson_at_least(1.0, 2) - (1 - 2 * math.exp(-1))) < 1e-12

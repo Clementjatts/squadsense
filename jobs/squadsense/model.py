@@ -41,6 +41,15 @@ POSITION_PRIORS = {
     rules.FORWARD: {"xg": 0.35, "xa": 0.10, "bonus": 0.6, "saves": 0.0},
 }
 
+# How the chance of reaching the defensive contribution target is worked
+# out: "count" (a Poisson count from his actions per 90) or "hit_rate" (share
+# of his last 10 full games that reached it, before December 2026).
+DEFCON_MODEL = "count"
+# Typical defensive actions per 90 by position, 2026-27 GW1-10 (goalkeepers
+# can't earn the points). Each player's own record is pulled towards these.
+DEFCON_PRIORS = {rules.GOALKEEPER: 0.0, rules.DEFENDER: 7.9, rules.MIDFIELDER: 8.4, rules.FORWARD: 4.4}
+DEFCON_PRIOR_MINUTES = 900  # backtest 2026-27: 180, 450 and 900 tried; 900 ranked best
+
 # When True, how much of his club's attack rating a fixture takes out of a
 # player's attacking rates follows how much of those rates are his own
 # matches (PlayerRates.own_data_share), like a share-of-team-goals model:
@@ -190,14 +199,55 @@ def playing_chances(player, history_rows):
     return availability * full, availability * short
 
 
-def defensive_contribution_rate(position, history_rows):
-    """Share of recent full games where he hit the defensive contribution target."""
+def defensive_contribution_rate(position, history_rows, past_seasons=None):
+    """Chance he reaches the defensive contribution target in a full game.
+
+    With DEFCON_MODEL "count", his defensive actions per 90 (recent
+    matches weighted more, pulled towards a starting point) are taken as
+    the average of a Poisson count, and this is the chance that count
+    reaches the target. In this season's data a player's count varies
+    from match to match about as much as a Poisson count does. "hit_rate"
+    is the share of his last 10 full games that reached it (before
+    December 2026). A season without defensive contribution points (no
+    row has the field) gives 0.
+    """
     threshold = rules.DEFENSIVE_CONTRIBUTION_THRESHOLD[position]
-    full_games = [row for row in history_rows[-10:] if row["minutes"] >= 60]
-    if threshold is None or not full_games:
+    if threshold is None or not any("defensive_contribution" in row for row in history_rows):
         return 0.0
-    hits = sum(1 for row in full_games if row.get("defensive_contribution", 0) >= threshold)
-    return hits / len(full_games)
+    if DEFCON_MODEL == "hit_rate":
+        full_games = [row for row in history_rows[-10:] if row["minutes"] >= 60]
+        if not full_games:
+            return 0.0
+        return sum(1 for row in full_games if row.get("defensive_contribution", 0) >= threshold) / len(full_games)
+    per_90 = defensive_actions_per_90(position, history_rows, past_seasons)
+    return poisson_at_least(per_90 * MINUTES_WHEN_STARTING / 90, threshold)
+
+
+def defensive_actions_per_90(position, history_rows, past_seasons=None):
+    """His defensive actions per 90: recency-weighted, pulled towards his position's rate moved towards last season's."""
+    prior = DEFCON_PRIORS[position]
+    last = past_seasons[-1] if past_seasons else {}
+    past_minutes = min(last.get("minutes", 0), PAST_MINUTES_CAP)
+    if "defensive_contribution" in last and last.get("minutes", 0) >= PAST_MINUTES_MINIMUM:
+        past_rate = last["defensive_contribution"] * 90 / last["minutes"]
+        prior = (prior * DEFCON_PRIOR_MINUTES + past_rate * past_minutes) / (DEFCON_PRIOR_MINUTES + past_minutes)
+    appearances = [row for row in history_rows if row["minutes"] > 0]
+    total = minutes = 0.0
+    for matches_ago, row in enumerate(reversed(appearances)):
+        weight = _recency_weight(matches_ago)
+        total += weight * row.get("defensive_contribution", 0)
+        minutes += weight * row["minutes"]
+    return 90 * (total + prior * DEFCON_PRIOR_MINUTES / 90) / (minutes + DEFCON_PRIOR_MINUTES)
+
+
+def poisson_at_least(mean, threshold):
+    """Chance a Poisson count with this average is `threshold` or more."""
+    chance = math.exp(-mean)
+    below = 0.0
+    for count in range(threshold):
+        below += chance
+        chance *= mean / (count + 1)
+    return max(0.0, 1.0 - below)
 
 
 def discipline_points_per_90(position, appearances):
@@ -254,7 +304,7 @@ def player_rates(player, history_rows, past_seasons=None):
         xa_per_90=_blend_with_prior(totals["xa"], weighted_minutes, prior["xa"]),
         bonus_per_90=_blend_with_prior(totals["bonus"], weighted_minutes, prior["bonus"]),
         saves_per_90=_blend_with_prior(totals["saves"], weighted_minutes, prior["saves"]),
-        defensive_contribution_rate=defensive_contribution_rate(position, history_rows),
+        defensive_contribution_rate=defensive_contribution_rate(position, history_rows, past_seasons),
         chance_60_minutes=chance_60,
         chance_under_60=chance_short,
         recent_points_per_match=recent_points,
