@@ -11,7 +11,6 @@ from dataclasses import dataclass, replace
 
 from . import rules
 from .availability import match_availability, next_week_chance
-from .fixtures import LEAGUE_AVERAGE_GOALS
 
 # Weights below were checked with the backtest (python -m squadsense.backtest)
 # on 2022-23 to 2024-25 and on 2026-27 GW4-10. See docs/backtest-results.md.
@@ -220,9 +219,8 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
     expected_minutes_share = (
         rates.chance_60_minutes * MINUTES_WHEN_STARTING + rates.chance_under_60 * MINUTES_WHEN_SUBBED_ON
     ) / 90
-    team_goals = fixture_model.expected_goals(team_id, match["opponent"], match["is_home"])
     goals_against = fixture_model.expected_goals(match["opponent"], team_id, not match["is_home"])
-    attack_multiplier = team_goals / LEAGUE_AVERAGE_GOALS
+    attack_multiplier = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"])
 
     appearance_points = (
         rates.chance_60_minutes * rules.POINTS_FOR_60_MINUTES

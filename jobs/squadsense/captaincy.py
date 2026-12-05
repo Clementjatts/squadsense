@@ -19,7 +19,6 @@ import math
 import random
 
 from . import rules
-from .fixtures import LEAGUE_AVERAGE_GOALS
 from .model import ASSIST_FACTOR, MINUTES_WHEN_STARTING, MINUTES_WHEN_SUBBED_ON
 
 SIMULATIONS = 4000
@@ -65,9 +64,8 @@ def simulate_match(rng, position, team_id, rates, match, fixture_model):
     else:
         return 0
 
-    team_goals = fixture_model.expected_goals(team_id, match["opponent"], match["is_home"])
     goals_against_mean = fixture_model.expected_goals(match["opponent"], team_id, not match["is_home"])
-    attack = team_goals / LEAGUE_AVERAGE_GOALS
+    attack = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"])
     goals = poisson(rng, rates.xg_per_90 * minutes_share * attack)
     assists = poisson(rng, rates.xa_per_90 * ASSIST_FACTOR * minutes_share * attack)
 

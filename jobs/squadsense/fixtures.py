@@ -41,6 +41,11 @@ ELO_SCALE = 0.0015
 # Backtest on 2022-23 to 2024-25: captain pick 7.12 to 7.39 real points,
 # top20 5.07 to 5.10 (see docs/backtest-results.md).
 MARKET_WEIGHT = 0.5
+# How much of his own club's attack rating is taken out when a fixture scales
+# a player's attacking rates. His rates were earned with his own club, so
+# dividing by the league average (0, the model before December 2026) counted
+# his club's strength twice. 1 takes it all out. See docs/backtest-results.md.
+OWN_CLUB_WEIGHT = 0.5  # backtest: 0 to 1 tried; 0.5 evened out weak and strong clubs (docs/backtest-results.md)
 
 
 def _average(values):
@@ -142,6 +147,16 @@ class FixtureModel:
         )
         market = self.market.get((team_id, opponent_id, is_home))
         return ours if market is None else (1 - MARKET_WEIGHT) * ours + MARKET_WEIGHT * market
+
+    def attack_multiplier(self, team_id, opponent_id, is_home):
+        """How much this fixture should scale a `team_id` player's own attacking rates.
+
+        Expected goals over a baseline: the league average times his club's
+        attack rating to the power OWN_CLUB_WEIGHT. At 1, a normal game for
+        his club (average opponent, neutral ground) gives 1.0.
+        """
+        goals = self.expected_goals(team_id, opponent_id, is_home)
+        return goals / (LEAGUE_AVERAGE_GOALS * self.ratings[team_id]["attack"] ** OWN_CLUB_WEIGHT)
 
     def clean_sheet_chance(self, team_id, opponent_id, is_home):
         """Chance `team_id` keeps a clean sheet, using a Poisson model."""
