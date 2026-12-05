@@ -1403,3 +1403,46 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .bc-token .bc-token-xp-waiting { background: #3a4660; color: var(--muted); }
 @keyframes live-beat { 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .bc-token .bc-token-xp-live::after { animation: none; } }
+
+/* Planner: the replacement table's budget line and sort switch share one row. */
+.replace-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* Planner: Season top scorers. Fixed columns (table-layout: fixed) and one
+   line per row, so switching position or sort never moves anything; long
+   names end in an ellipsis. Your own players' rows are dimmed. */
+.top-scorers-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.top-scorers-table { width: 100%; table-layout: fixed; }
+.top-scorers-table th, .top-scorers-table td { height: 48px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.top-scorers-table th { height: 36px; }
+.ts-col-rank { width: 40px; }
+.ts-col-pos { width: 56px; }
+.ts-col-num { width: 72px; }
+.ts-col-action { width: 132px; }
+.ts-rank { font-variant-numeric: tabular-nums; }
+.ts-player { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ts-player svg { flex: none; }
+.ts-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ts-name .player-link { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-club { flex: none; font-size: 12px; }
+.ts-points { font-family: var(--condensed); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.top-scorers-table td.right { font-variant-numeric: tabular-nums; }
+.ts-btn { width: 112px; min-height: 34px; padding: 0 10px; font-size: 14px; }
+.ts-owned-tag { width: 112px; height: 34px; background: transparent; color: var(--muted); border: 1px solid var(--line); font-size: 13px; }
+.ts-owned td { opacity: 0.6; }
+.ts-more { align-self: center; width: 200px; }
+@media (max-width: 560px) {
+  .top-scorers-toolbar .segmented, .replace-toolbar .segmented { width: 100%; }
+  .replace-toolbar .segmented-btn { flex: 1; padding: 0 6px; }
+  .top-scorers-toolbar .segmented-btn { flex: 1; padding: 0 6px; }
+  .ts-pos, .ts-value, .ts-club { display: none; }
+  .ts-col-rank { width: 28px; }
+  .ts-col-pts { width: 30px; }
+  .ts-col-price { width: 58px; }
+  .ts-col-xp { width: 44px; }
+  .ts-col-action { width: 76px; }
+  .top-scorers-table th, .top-scorers-table td { padding: 0 4px; font-size: 13px; }
+  .ts-points { font-size: 16px; }
+  .ts-player { gap: 6px; }
+  .ts-btn, .ts-owned-tag { width: 68px; padding: 0 4px; font-size: 13px; }
+  .ts-more { width: 100%; }
+}

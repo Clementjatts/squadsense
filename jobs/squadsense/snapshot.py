@@ -88,6 +88,8 @@ def describe_player(player, teams_by_id, expected_points, weeks, history_rows, s
     Dashboard's form sparkline. `setPieces` is his place in his club's
     order for each kind of set piece (1 means first choice). `fplXp` is
     FPL's own expected points for next week, shown as a second opinion.
+    `seasonPoints` is his FPL points total so far this season, for the
+    Planner's top scorers list.
     """
     return {
         "id": player["id"],
@@ -111,6 +113,7 @@ def describe_player(player, teams_by_id, expected_points, weeks, history_rows, s
             "freeKicks": player.get("direct_freekicks_order"),
         },
         "fplXp": fpl_expected_points(player),
+        "seasonPoints": player.get("total_points", 0),
     }
 
 

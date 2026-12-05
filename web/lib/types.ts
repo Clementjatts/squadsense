@@ -26,6 +26,7 @@ export interface Player {
   form: number[]; // points in each of his club's last six gameweeks, oldest first
   setPieces: SetPieces;
   fplXp: number | null; // FPL's own expected points for next week (ep_next)
+  seasonPoints?: number; // FPL points so far this season; missing in snapshots saved before 5 December 2026
 }
 
 /** His place in his club's order for each set piece; 1 is first choice, null means not listed. */

@@ -16,12 +16,14 @@ import { LineupEditor } from "./LineupEditor";
 import { ScenariosCard, usePlannerDrafts } from "./PlannerDrafts";
 import { SegmentedControl } from "./SegmentedControl";
 import { SellList } from "./SellList";
+import { TopScorers } from "./TopScorers";
 import { formatFreeTransfers, formatGain, formatPrice, formatXp } from "@/lib/format";
 import {
   MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
   type FreeHitSquads, type LineupChoice, type PlannedCaptains, type PlannedChips, type PlannedLineups, type PlannedMove, type PlannerChip, type WeekPlan,
 } from "@/lib/planning";
 import { freeHitSquadsFrom } from "@/lib/plannedWeek";
+import { rankScorers, seasonPoints } from "@/lib/topScorers";
 import { DRAFT_VERSION, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
 import type { Player, SolverPlan, Snapshot, Suggestion } from "@/lib/types";
 
@@ -74,6 +76,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   const [pitchMode, setPitchMode] = useState<"transfers" | "lineup">("transfers");
   const [lineupPick, setLineupPick] = useState<number | null>(null); // player waiting for a swap or armband
   const [lineupMessage, setLineupMessage] = useState<string | null>(null);
+  const [replaceSort, setReplaceSort] = useState<"xp" | "points">("xp"); // how the replacement table is ordered
   const [planBase, setPlanBase] = useState<string | undefined>(undefined); // planKey of the plan these moves were copied from
   const replaceCardRef = useRef<HTMLElement>(null);
   const sellListRef = useRef<HTMLElement>(null);
@@ -237,6 +240,14 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     replaceCardRef.current?.scrollIntoView({ behavior: "smooth", block: window.matchMedia(PHONE_QUERY).matches ? "start" : "nearest" });
   }
 
+  // "Bring in" from the top scorers list: the same step as the player
+  // panel's "Add to plan", so the card above now asks who he replaces.
+  function pickPlayerToBringIn(id: number) {
+    setSwapOutId(null);
+    setBringInId(id);
+    replaceCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   // Why selling `outId` for `inId` this week isn't allowed, or null if it is.
   function blockedReason(outId: number, inId: number): string | null {
     const incoming = players[inId];
@@ -261,7 +272,13 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   const sellOptions = inPlayer
     ? weekPlan.squad.filter((id) => players[id].position === inPlayer.position).sort((a, b) => players[a].windowXp - players[b].windowXp)
     : [];
-  const options = swapOutId !== null ? replacementOptions(snapshot, weekPlan.squad, swapOutId).slice(0, OPTIONS_SHOWN) : [];
+  // Replacements in his position, best xP first, or most season points first.
+  const options =
+    swapOutId !== null
+      ? rankScorers(replacementOptions(snapshot, weekPlan.squad, swapOutId), "ALL", replaceSort)
+          .slice(0, OPTIONS_SHOWN)
+          .map((row) => row.player)
+      : [];
   const incomingIds = weekMoves.map((move) => move.inId);
 
   const totalHits = plans.reduce((sum, plan) => sum + plan.hitPoints, 0);
@@ -506,9 +523,21 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                     Cancel
                   </button>
                 </div>
-                <p className="muted" style={{ margin: 0 }}>
-                  You can spend up to {formatPrice(bankBeforeWeek + outPlayer.sellingPrice)} on a {outPlayer.position}.
-                </p>
+                <div className="replace-toolbar">
+                  <p className="muted" style={{ margin: 0 }}>
+                    You can spend up to {formatPrice(bankBeforeWeek + outPlayer.sellingPrice)} on a {outPlayer.position}.
+                  </p>
+                  <SegmentedControl
+                    label="Sort replacements by"
+                    layoutGroup="replace-sort"
+                    options={[
+                      { value: "xp", label: `xP next ${weeks.length}` },
+                      { value: "points", label: "Season points" },
+                    ]}
+                    value={replaceSort}
+                    onChange={setReplaceSort}
+                  />
+                </div>
                 <div className="table-wrap">
                   <table className="planner-table">
                     <thead>
@@ -516,6 +545,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                         <th scope="col">Player</th>
                         <th scope="col" className="right">Price</th>
                         <th scope="col" className="right">Owned</th>
+                        <th scope="col" className="right"><span className="desktop-only">Season pts</span><span className="phone-only">Pts</span></th>
                         <th scope="col" className="right">xP next {weeks.length}</th>
                         <th scope="col" className="right">Gain</th>
                         <th scope="col"><span className="visually-hidden">Add</span></th>
@@ -529,6 +559,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                             <td><strong>{option.name}</strong> <span className="muted">{option.team}</span></td>
                             <td className="right">{formatPrice(option.price)}</td>
                             <td className="right muted">{option.ownership.toFixed(1)}%</td>
+                            <td className="right">{seasonPoints(option)}</td>
                             <td className="right"><b>{formatXp(option.windowXp)}</b></td>
                             <td className={gainClass(option.windowXp - outPlayer.windowXp)}>{formatGain(option.windowXp - outPlayer.windowXp)}</td>
                             <td>
@@ -610,6 +641,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
           </motion.div>
         </AnimatePresence>
       </section>
+      <TopScorers players={players} squad={weekPlan.squad} week={selectedWeek} windowLength={weeks.length} onBringIn={pickPlayerToBringIn} />
       <ScenariosCard drafts={drafts} snapshot={snapshot} freeHitSquads={freeHitSquads} currentScore={totalScore} onLoad={loadScenario} />
       <SellList
         ref={sellListRef}

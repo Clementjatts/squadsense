@@ -304,10 +304,11 @@ def build_sample(seed=7):
         fixture_lookup[(fixture["team_h"], fixture["event"])] = (fixture["id"], True)
         fixture_lookup[(fixture["team_a"], fixture["event"])] = (fixture["id"], False)
     for player in players:
-        responses[f"element-summary/{player['id']}/"] = {
-            "history": make_history(player, rng, fixture_lookup),
-            "history_past": make_past_seasons(player),
-        }
+        history = make_history(player, rng, fixture_lookup)
+        responses[f"element-summary/{player['id']}/"] = {"history": history, "history_past": make_past_seasons(player)}
+        # Season totals, as bootstrap-static carries them, added up from the invented matches.
+        player["total_points"] = sum(row["total_points"] for row in history)
+        player["minutes"] = sum(row["minutes"] for row in history)
 
     by_name = {player["web_name"]: player["id"] for player in players}
     squad_ids = [by_name[name] for name in SQUAD_NAMES]
