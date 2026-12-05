@@ -41,6 +41,13 @@ POSITION_PRIORS = {
     rules.FORWARD: {"xg": 0.35, "xa": 0.10, "bonus": 0.6, "saves": 0.0},
 }
 
+# When True, how much of his club's attack rating a fixture takes out of a
+# player's attacking rates follows how much of those rates are his own
+# matches (PlayerRates.own_data_share), like a share-of-team-goals model:
+# his own matches already carry his club's strength, the position starting
+# point doesn't. When False, every player uses fixtures.OWN_CLUB_WEIGHT.
+ATTACK_SHARE_MODEL = False
+
 # Cards, own goals and penalties per 90 minutes played, by position, from the
 # three downloaded seasons (2022-23 to 2024-25). Each player's own record is
 # pulled towards these with DISCIPLINE_PRIOR_MINUTES, since a few bookings
@@ -88,6 +95,9 @@ class PlayerRates:
     chance_60_minutes: float  # for the next gameweek, after FPL's availability flag
     chance_under_60: float
     recent_points_per_match: float
+    # Share of his per-90 rates that came from his own matches rather than
+    # the starting point (0 for a new player, near 1 after many matches).
+    own_data_share: float = 0.0
     # Expected points per 90 from cards, own goals and penalties (usually a
     # little below zero; above it for a keeper who saves penalties).
     discipline_points_per_90: float = 0.0
@@ -249,9 +259,15 @@ def player_rates(player, history_rows, past_seasons=None):
         chance_under_60=chance_short,
         recent_points_per_match=recent_points,
         discipline_points_per_90=discipline_points_per_90(position, appearances),
+        own_data_share=weighted_minutes / (weighted_minutes + PRIOR_MINUTES),
         fit_chance_60=fit_60,
         fit_chance_under_60=fit_short,
     )
+
+
+def own_club_weight(rates):
+    """The share of his club's attack rating to take out of his attacking rates, or None for the default."""
+    return rates.own_data_share if ATTACK_SHARE_MODEL else None
 
 
 def expected_goals_conceded_penalty(goals_against, max_goals=12):
@@ -275,7 +291,7 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
         rates.chance_60_minutes * MINUTES_WHEN_STARTING + rates.chance_under_60 * MINUTES_WHEN_SUBBED_ON
     ) / 90
     goals_against = fixture_model.expected_goals(match["opponent"], team_id, not match["is_home"])
-    attack_multiplier = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"])
+    attack_multiplier = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"], own_club_weight(rates))
 
     appearance_points = (
         rates.chance_60_minutes * rules.POINTS_FOR_60_MINUTES

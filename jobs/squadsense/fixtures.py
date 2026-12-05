@@ -220,15 +220,17 @@ class FixtureModel:
         market = self.market.get((team_id, opponent_id, is_home))
         return ours if market is None else (1 - MARKET_WEIGHT) * ours + MARKET_WEIGHT * market
 
-    def attack_multiplier(self, team_id, opponent_id, is_home):
+    def attack_multiplier(self, team_id, opponent_id, is_home, own_club_weight=None):
         """How much this fixture should scale a `team_id` player's own attacking rates.
 
         Expected goals over a baseline: the league average times his club's
         attack rating to the power OWN_CLUB_WEIGHT. At 1, a normal game for
         his club (average opponent, neutral ground) gives 1.0.
+        `own_club_weight` replaces OWN_CLUB_WEIGHT for one player.
         """
+        weight = OWN_CLUB_WEIGHT if own_club_weight is None else own_club_weight
         goals = self.expected_goals(team_id, opponent_id, is_home)
-        return goals / (LEAGUE_AVERAGE_GOALS * self.ratings[team_id]["attack"] ** OWN_CLUB_WEIGHT)
+        return goals / (LEAGUE_AVERAGE_GOALS * self.ratings[team_id]["attack"] ** weight)
 
     def clean_sheet_chance(self, team_id, opponent_id, is_home):
         """Chance `team_id` keeps a clean sheet, using a Poisson model."""

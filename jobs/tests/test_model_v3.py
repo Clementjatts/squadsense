@@ -94,3 +94,11 @@ def test_plain_ratings_treat_every_opponent_the_same(monkeypatch):
     monkeypatch.setattr(fixtures, "OPPONENT_ADJUSTED", False)
     ratings = fixtures.team_ratings(*club_match_data())
     assert abs(ratings[1]["attack"] - ratings[2]["attack"]) < 1e-9
+
+
+def test_own_data_share_grows_with_minutes():
+    """A player with more of his own minutes leans less on the position starting point."""
+    player = {"id": 1, "element_type": 4, "team": 1, "chance_of_playing_next_round": None}
+    few = model.player_rates(player, [history_row() for _ in range(2)])
+    many = model.player_rates(player, [history_row() for _ in range(15)])
+    assert 0 < few.own_data_share < many.own_data_share < 1

@@ -279,7 +279,7 @@ def model_settings(**settings):
     """
     saved = {name: getattr(model, name) for name in ("PRIOR_MINUTES", "HALF_LIFE_MATCHES", "RECENT_POINTS_WEIGHT", "ASSIST_FACTOR", "PAST_MINUTES_CAP",
                                           "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES",
-                                          "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR")}
+                                          "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR", "ATTACK_SHARE_MODEL")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
     saved_priors = deepcopy(model.POSITION_PRIORS)
     try:
@@ -364,8 +364,10 @@ def format_results(title, results):
 
 
 def parse_setting(text):
-    """Turns "NAME=VALUE" into (name, value), reading VALUE as a number when it is one."""
+    """Turns "NAME=VALUE" into (name, value), reading VALUE as True, False or a number when it is one."""
     name, _, value = text.partition("=")
+    if value in ("True", "False"):
+        return name, value == "True"
     try:
         return name, float(value)
     except ValueError:

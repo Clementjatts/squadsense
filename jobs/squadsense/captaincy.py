@@ -19,7 +19,7 @@ import math
 import random
 
 from . import rules
-from .model import ASSIST_FACTOR, MINUTES_WHEN_STARTING, MINUTES_WHEN_SUBBED_ON
+from .model import ASSIST_FACTOR, MINUTES_WHEN_STARTING, MINUTES_WHEN_SUBBED_ON, own_club_weight
 
 SIMULATIONS = 4000
 HAUL_POINTS = 10  # his own points, before the captain doubles them
@@ -65,7 +65,7 @@ def simulate_match(rng, position, team_id, rates, match, fixture_model):
         return 0
 
     goals_against_mean = fixture_model.expected_goals(match["opponent"], team_id, not match["is_home"])
-    attack = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"])
+    attack = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"], own_club_weight(rates))
     goals = poisson(rng, rates.xg_per_90 * minutes_share * attack)
     assists = poisson(rng, rates.xa_per_90 * ASSIST_FACTOR * minutes_share * attack)
 
