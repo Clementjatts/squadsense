@@ -446,6 +446,22 @@ def test_chip_cards_carry_a_decision_risk_and_week_values(tmp_path, fake_client,
     assert "fixtureWarnings" in snapshot["chipPlan"]
 
 
+def test_roadmap_runs_to_gw38_and_only_pencils_chips_in_after_the_plan(tmp_path, fake_client, monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    snapshot = run(TEAM_ID, False, tmp_path, None, client=fake_client)
+    roadmap = snapshot["roadmap"]
+    plan_end = snapshot["solverPlan"]["weeks"][-1]["gameweek"]
+    assert [week["gameweek"] for week in roadmap["weeks"]] == list(range(CURRENT_WEEK + 1, 39))
+    pencilled = [(chip["chip"], week["gameweek"]) for week in roadmap["weeks"] for chip in week["chips"] if chip["source"] == "roadmap"]
+    assert pencilled and all(week > plan_end for _, week in pencilled)
+    # The Wildcard was played in GW7, so only the second half can pencil one in.
+    assert all(week >= 20 for chip, week in pencilled if chip == "wildcard")
+    halves = {half["stop"]: half for half in roadmap["halves"]}
+    assert halves[19]["chipsLeft"] == 3 and halves[38]["chipsLeft"] == 4
+    assert roadmap["windows"][0]["weeks"] == [CURRENT_WEEK + 1, CURRENT_WEEK + 5]
+    assert all(len(window["target"]) == 15 for window in roadmap["windows"])
+
+
 def test_play_now_when_this_week_is_close_to_the_best():
     close = {"3xc": {13: ChipValue(9.5, ""), 16: ChipValue(10.0, "")}}
     assert best_chip_weeks(close, this_week=13) == {"3xc": 13}
@@ -473,6 +489,9 @@ def test_chip_planner_and_transfer_plan_always_agree(tmp_path, fake_client, samp
     played_on_cards = {chip: card["decision"]["week"] for chip, card in cards.items() if card["decision"]["action"] == "play"}
     assert played_on_cards == plan["chips"]
     assert snapshot["chipPlan"]["source"] == "plan"
+    # The roadmap shows the plan's own chips for the weeks inside the plan.
+    roadmap_plan_chips = {chip["chip"]: week["gameweek"] for week in snapshot["roadmap"]["weeks"] for chip in week["chips"] if chip["source"] == "plan"}
+    assert roadmap_plan_chips == plan["chips"]
     # Every week Free Hit could be played has a legal one-week squad the Planner can try.
     players = {player["id"]: player for player in sample["bootstrap-static/"]["elements"]}
     planned_weeks = {str(week["gameweek"]) for week in plan["weeks"]}

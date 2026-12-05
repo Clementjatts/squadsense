@@ -153,6 +153,15 @@ def lineup_points_over(squad_ids, players_by_id, expected_points, weeks):
     )
 
 
+def window_squad(context, weeks):
+    """The best 15 within your budget for `weeks`, scored on their discounted summed xP."""
+    combined = {
+        player_id: {"window": sum(WEEKLY_DISCOUNT ** offset * by_week[later] for offset, later in enumerate(weeks))}
+        for player_id, by_week in context.expected_points.items()
+    }
+    return pick_best_squad(context.players, combined, "window", budget=context.budget)
+
+
 def wildcard_value(context, week):
     """Wildcard in `week`: the best squad for the next WILDCARD_WEEKS, minus keeping yours.
 
@@ -160,11 +169,7 @@ def wildcard_value(context, week):
     the gain a little: your normal free transfers would win some of it back.
     """
     weeks = [later for later in context.horizon if week <= later < week + WILDCARD_WEEKS]
-    combined = {
-        player_id: {"window": sum(WEEKLY_DISCOUNT ** offset * by_week[later] for offset, later in enumerate(weeks))}
-        for player_id, by_week in context.expected_points.items()
-    }
-    new_squad = pick_best_squad(context.players, combined, "window", budget=context.budget)
+    new_squad = window_squad(context, weeks)
     gain = (
         lineup_points_over(new_squad, context.players_by_id, context.expected_points, weeks)
         - lineup_points_over(context.squad_ids, context.players_by_id, context.expected_points, weeks)
@@ -190,7 +195,7 @@ class ChipContext:
     rates_by_player: dict
     fixture_model: object
     budget: int
-    horizon: list  # every week with xP, which runs past the half for the Wildcard
+    horizon: list  # every week with xP, from the coming week to the last gameweek
 
 
 CHIP_VALUERS = {"bboost": bench_boost_value, "3xc": triple_captain_value, "freehit": free_hit_value, "wildcard": wildcard_value}
@@ -333,11 +338,11 @@ def season_timeline(chips_used, decisions, first_week):
     ]
 
 
-def chip_context(bootstrap, fixtures, model_results, squad_state, stop):
-    """Builds the shared ChipContext, with xP running WILDCARD_WEEKS past the half."""
+def chip_context(bootstrap, fixtures, model_results, squad_state):
+    """Builds the shared ChipContext, with xP running to the last gameweek so the season roadmap can use it too."""
     first_week = squad_state.gameweek
     last_week = max(event["id"] for event in bootstrap["events"])
-    horizon = list(range(first_week, min(stop + WILDCARD_WEEKS - 1, last_week) + 1))
+    horizon = list(range(first_week, last_week + 1))
     expected_points, schedule = horizon_expected_points(bootstrap, fixtures, model_results, horizon)
     return ChipContext(
         squad_ids=squad_state.player_ids,

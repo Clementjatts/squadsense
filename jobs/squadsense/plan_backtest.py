@@ -152,7 +152,7 @@ def strategy_decision(forecaster, week, last_week, manager):
     rates = {p: player_rates(players[p], context.past_histories.get(p, [])) for p in players}
     schedule = fixtures_by_team_and_week(forecaster.season.fixtures, window[0], window[-1])
     results = ModelResults(forecast, schedule, rates, context.fixture_model, {})
-    plan, _, _, _ = strategy.plan_and_chips(bootstrap, forecaster.season.fixtures, results, state, window)
+    plan, _, _, _, _ = strategy.plan_and_chips(bootstrap, forecaster.season.fixtures, results, state, window)
     first = plan["weeks"][0] if plan else {"moves": [], "chip": None, "freeHitSquad": None}
     return first["moves"], first["chip"], first["freeHitSquad"], players, forecast
 
