@@ -140,6 +140,11 @@ def test_full_sync_builds_a_legal_lineup(tmp_path, fake_client, monkeypatch):
     positions = [player["position"] for player in starters]
     assert len(starters) == 11 and positions.count("GK") == 1 and positions.count("DEF") >= 3
     assert (tmp_path / "snapshot.json").exists()
+    # The captain every page names is the plan's (the Planner's), not one worked out apart from it.
+    planned = snapshot["plannedLineup"]
+    assert snapshot["captainOptions"][0]["playerId"] == planned["captain"]
+    if snapshot["solverPlan"]:
+        assert snapshot["solverPlan"]["weeks"][0]["captain"] == planned["captain"]
 
 
 def test_suggestions_respect_budget(tmp_path, fake_client, monkeypatch):

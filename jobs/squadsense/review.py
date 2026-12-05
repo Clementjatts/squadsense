@@ -59,6 +59,13 @@ def planned_week(snapshot, gameweek):
     }
 
 
+def plan_captain(forecast):
+    """The captain SquadSense told you to pick: the plan's, or the forecast's own for weeks saved without a plan."""
+    if not forecast:
+        return None
+    return (forecast.get("plan") or {}).get("captain") or forecast.get("captain")
+
+
 def last_finished_week(bootstrap):
     """The latest gameweek whose points are final, or None before the season's first."""
     finished = [event for event in bootstrap["events"] if event["finished"] and event["data_checked"]]
@@ -134,7 +141,7 @@ def team_week(picks, history_row, previous_row, points, forecast, minutes=None):
     captain, best_captain, _ = captain_choice(picks, points)
     predicted = (forecast or {}).get("xp", {})
     vice = next((pick["element"] for pick in picks["picks"] if pick["is_vice_captain"]), None)
-    model_captain = (forecast or {}).get("captain")
+    model_captain = plan_captain(forecast)
 
     def line(player_id):
         xp = predicted.get(str(player_id))

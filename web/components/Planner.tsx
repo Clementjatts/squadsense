@@ -21,6 +21,7 @@ import {
   MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
   type FreeHitSquads, type LineupChoice, type PlannedCaptains, type PlannedChips, type PlannedLineups, type PlannedMove, type PlannerChip, type WeekPlan,
 } from "@/lib/planning";
+import { freeHitSquadsFrom } from "@/lib/plannedWeek";
 import { DRAFT_VERSION, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
 import type { Player, SolverPlan, Snapshot, Suggestion } from "@/lib/types";
 
@@ -34,15 +35,6 @@ function scrollIntoViewOnPhone(element: HTMLElement | null) {
 }
 
 const PLANNER_CHIP_LABELS: Record<PlannerChip, string> = { bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit", wildcard: "Wildcard" };
-
-// The best one-week squad for every week Free Hit could be played, by gameweek.
-// Plans saved before these were stored only have the one in the plan's own Free Hit week.
-function freeHitSquadsFrom(snapshot: Snapshot): FreeHitSquads {
-  const squads: FreeHitSquads = {};
-  for (const [week, squad] of Object.entries(snapshot.solverPlan?.freeHitSquads ?? {})) squads[Number(week)] = squad;
-  for (const week of snapshot.solverPlan?.weeks ?? []) if (week.freeHitSquad) squads[week.gameweek] = week.freeHitSquad;
-  return squads;
-}
 
 // Chips you can still try in the sandbox: available this half, in weeks up to the half's last one.
 // Free Hit needs a one-week squad, so it's only offered in weeks the plan built one for.

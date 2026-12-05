@@ -367,7 +367,11 @@ export interface Snapshot {
   // "model" when the real squad isn't public yet and the model picked one.
   squadSource: "fpl" | "model";
   players: Record<string, Player>;
-  lineups: Record<string, Lineup>;
+  lineups: Record<string, Lineup>; // your own squad's best eleven per week, before any planned moves
+  // The coming week's eleven as the plan plays it (Free Hit squad or squad after its moves).
+  // The alerts, the review and the Leagues exposure card use it. Missing before 5 December 2026.
+  plannedLineup?: Lineup;
+  // From the plan's eleven, best first.
   // haulChance: chance of 10+ points of his own; blankChance: 2 or fewer. Both from a simulation.
   captainOptions: { playerId: number; xp: number; safety: string; chance60: number; haulChance: number; blankChance: number }[];
   suggestions: Suggestion[];
