@@ -1,136 +1,157 @@
 "use client";
 
-// The Planner's transfer card for the chosen gameweek. It sits under the
-// pitch row at full width, so a long Wildcard or Free Hit list grows
-// downwards and never stretches the pitch or the week's check card beside
-// it. Moves are grouped by position like a team sheet, and every move is a
-// tile of one fixed size, so one move and fourteen share the same layout.
+// The Planner's squad sheet for the chosen gameweek, beside the pitch. It
+// lists the whole 15-man squad: the week's transfers first, then the players
+// kept. Every row is one fixed size, so a 14-move Wildcard and a single
+// transfer fill the same panel. The panel is as tall as the pitch column and
+// scrolls inside, so the pitch and the transfers are always on screen together.
 
 import { AnimatePresence, motion } from "motion/react";
 import { ClubKit } from "./ClubKit";
 import { MadeMoveButton } from "./MadeMoveButton";
-import { formatGain } from "@/lib/format";
-import { groupMovesByPosition, type MoveTile } from "@/lib/weekMoves";
+import { formatGain, formatXp } from "@/lib/format";
+import { squadSheet, type MoveRow } from "@/lib/weekMoves";
 import type { Player } from "@/lib/types";
 
 type Props = {
   week: number;
-  windowLength: number; // number of weeks in the plan, for the gain's label
+  windowLength: number; // number of weeks in the plan, for the xP labels
+  playingSquad: number[]; // the squad that plays the week, after its moves
   moves: { outId: number; inId: number }[];
   players: Record<string, Player>;
   chipLabel: string | null; // the week's chip, shown in the header
-  readOnly: boolean; // Free Hit swaps come from the plan's one-week squad and can't be undone one by one
+  readOnly: boolean; // Free Hit swaps come from the plan's one-week squad and can't be removed one by one
   isComingWeek: boolean; // only the coming week's moves can be marked as made on FPL
   markedOuts: number[];
-  onUndo: (move: { outId: number; inId: number }) => void;
-  onAddAnother: () => void; // phones: jumps to the "Pick who to sell" list
+  selectedId: number | null; // the player picked for replacing, lit up like on the pitch
+  onRemove: (move: { outId: number; inId: number }) => void;
+  onReplace: (playerId: number) => void; // same as clicking him on the pitch
 };
 
-// Shows the week's moves grouped by position, with the chip and the count in the header.
-// There's no total gain: each tile's gain ignores who starts, so a sum would
-// disagree with the plan's own figure at the top of the page.
-export function WeekMovesCard({ week, windowLength, moves, players, chipLabel, readOnly, isComingWeek, markedOuts, onUndo, onAddAnother }: Props) {
-  const groups = groupMovesByPosition(moves, players);
-  const count = groups.reduce((sum, group) => sum + group.moves.length, 0);
+// Shows the week's transfers, then the kept players, under one header with the chip and the count.
+export function WeekMovesCard(props: Props) {
+  const { week, windowLength, playingSquad, moves, players, chipLabel, readOnly, isComingWeek, markedOuts, selectedId, onRemove, onReplace } = props;
+  const sheet = squadSheet(playingSquad, moves, players);
+  const count = sheet.changes.length;
 
   return (
-    <section className="card week-moves" aria-label={`GW${week} transfers`}>
+    <section className="card squad-sheet" aria-label={`GW${week} squad and transfers`}>
       <div className="card-head">
         <h2>GW{week} transfers</h2>
-        <span className="week-moves-summary nowrap">
+        <span className="squad-sheet-summary nowrap">
           {chipLabel && <span className="bc-set-tag">{chipLabel}</span>}
-          <span className="muted">{count === 0 ? "None planned" : `${count} transfer${count > 1 ? "s" : ""}`}</span>
+          <span className="muted">{count === 0 ? "None planned" : `${count} of 15 changed`}</span>
         </span>
       </div>
-
-      {count === 0 ? (
-        <p className="muted week-moves-empty">
-          <span className="desktop-only">No transfers this week. Click a player on the pitch to replace him.</span>
-          <span className="phone-only">No transfers this week. Choose Sell on a player below to replace him.</span>
-        </p>
-      ) : (
-        <div className="week-moves-grid">
-          {groups.map((group) => (
-            <div key={group.position} className={`week-moves-group${group.moves.length === 0 ? " is-empty" : ""}`}>
-              <h3 className="week-moves-group-head">
-                <span>{group.label}</span>
-                <span className="num">{group.moves.length}</span>
-              </h3>
-              {group.moves.length === 0 && <div className="week-move-tile week-move-none">No change</div>}
-              <AnimatePresence initial={false}>
-                {group.moves.map((move) => (
-                  <MoveTileView
-                    key={`${move.outId}-${move.inId}`}
-                    move={move}
-                    players={players}
-                    windowLength={windowLength}
-                    readOnly={readOnly}
-                    markable={isComingWeek && !readOnly}
-                    week={week}
-                    marked={markedOuts.includes(move.outId)}
-                    onUndo={() => onUndo(move)}
-                  />
-                ))}
-              </AnimatePresence>
-            </div>
+      <div className="squad-sheet-scroll">
+        <h3 className="squad-sheet-label">
+          <span>Transfers</span>
+          <span className="num">{count}</span>
+        </h3>
+        {count === 0 && <div className="squad-sheet-row squad-sheet-none">No transfers yet. Pick Replace on a player below or click him on the pitch.</div>}
+        <AnimatePresence initial={false}>
+          {sheet.changes.map((change) => (
+            <ChangeRow
+              key={`${change.outId}-${change.inId}`}
+              change={change}
+              players={players}
+              windowLength={windowLength}
+              readOnly={readOnly}
+              markable={isComingWeek && !readOnly}
+              week={week}
+              marked={markedOuts.includes(change.outId)}
+              onRemove={() => onRemove(change)}
+            />
           ))}
-        </div>
-      )}
-
-      <button type="button" className="btn phone-only planner-add-another" onClick={onAddAnother}>
-        Add another transfer
-      </button>
+        </AnimatePresence>
+        <h3 className="squad-sheet-label squad-sheet-kept-label">
+          <span>Kept</span>
+          <span className="num">{sheet.kept.length}</span>
+        </h3>
+        {sheet.kept.map((id) => (
+          <KeptRow key={id} player={players[String(id)]} windowLength={windowLength} selected={selectedId === id} readOnly={readOnly} onReplace={() => onReplace(id)} />
+        ))}
+      </div>
     </section>
   );
 }
 
-type TileProps = {
-  move: MoveTile;
+type ChangeProps = {
+  change: MoveRow;
   players: Record<string, Player>;
   windowLength: number;
   readOnly: boolean;
   markable: boolean;
   week: number;
   marked: boolean;
-  onUndo: () => void;
+  onRemove: () => void;
 };
 
-// One move: the player coming in on top, the player going out under him,
-// the xP the swap adds on the right, and the move's buttons on the bottom line.
-function MoveTileView({ move, players, windowLength, readOnly, markable, week, marked, onUndo }: TileProps) {
-  const into = players[String(move.inId)];
-  const out = players[String(move.outId)];
+// One transfer: position tag, the incoming player's shirt and name with the
+// player going out under him, the xP the swap adds, and the move's buttons.
+function ChangeRow({ change, players, windowLength, readOnly, markable, week, marked, onRemove }: ChangeProps) {
+  const into = players[String(change.inId)];
+  const out = players[String(change.outId)];
   return (
     <motion.div
-      className="week-move-tile"
+      className="squad-sheet-row squad-sheet-change"
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: 12 }}
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
     >
-      <span className="week-move-kit" aria-hidden="true">
-        <ClubKit clubCode={into.team} isGoalkeeper={into.position === "GK"} width={30} />
+      <span className="squad-sheet-pos">{change.position}</span>
+      <span className="squad-sheet-kit" aria-hidden="true">
+        <ClubKit clubCode={into.team} isGoalkeeper={into.position === "GK"} width={26} />
       </span>
-      <span className="week-move-names">
-        <span className="week-move-in">
+      <span className="squad-sheet-names">
+        <span className="squad-sheet-name">
           <b>{into.name}</b> <span className="muted">{into.team}</span>
         </span>
-        <span className="week-move-out">
-          for {out.name} <span>{out.team}</span>
-        </span>
+        <span className="squad-sheet-sub">for {out.name} {out.team}</span>
       </span>
-      <span className="week-move-gain" title={`xP gained over the next ${windowLength} weeks`}>
-        <b className={move.gain >= 0 ? "bc-accent" : "bc-warn"}>{formatGain(move.gain)}</b>
+      <span className="squad-sheet-xp" title={`xP gained over the next ${windowLength} weeks`}>
+        <b className={change.gain >= 0 ? "bc-accent" : "bc-warn"}>{formatGain(change.gain)}</b>
         <span className="muted">xP</span>
       </span>
-      {!readOnly && (
-        <span className="week-move-actions">
-          {markable && <MadeMoveButton gameweek={week} out={move.outId} into={move.inId} marked={marked} compact />}
-          <button type="button" className="made-move-undo week-move-undo" onClick={onUndo} aria-label={`Remove ${out.name} to ${into.name} from the plan`}>
+      <span className="squad-sheet-actions">
+        {markable && <MadeMoveButton gameweek={week} out={change.outId} into={change.inId} marked={marked} compact />}
+        {!readOnly && (
+          <button type="button" className="squad-sheet-link" onClick={onRemove} aria-label={`Remove ${out.name} to ${into.name} from the plan`}>
             Remove
           </button>
-        </span>
-      )}
+        )}
+      </span>
     </motion.div>
+  );
+}
+
+type KeptProps = { player: Player; windowLength: number; selected: boolean; readOnly: boolean; onReplace: () => void };
+
+// One kept player: position tag, shirt, name and club, his xP over the plan's weeks, and Replace.
+function KeptRow({ player, windowLength, selected, readOnly, onReplace }: KeptProps) {
+  return (
+    <div className={`squad-sheet-row squad-sheet-kept${selected ? " is-selected" : ""}`}>
+      <span className="squad-sheet-pos">{player.position}</span>
+      <span className="squad-sheet-kit" aria-hidden="true">
+        <ClubKit clubCode={player.team} isGoalkeeper={player.position === "GK"} width={26} />
+      </span>
+      <span className="squad-sheet-names">
+        <span className="squad-sheet-name">
+          {player.name} <span className="muted">{player.team}</span>
+        </span>
+      </span>
+      <span className="squad-sheet-xp" title={`xP over the next ${windowLength} weeks`}>
+        <b>{formatXp(player.windowXp)}</b>
+        <span className="muted">xP</span>
+      </span>
+      <span className="squad-sheet-actions">
+        {!readOnly && (
+          <button type="button" className="squad-sheet-link" onClick={onReplace} aria-pressed={selected}>
+            Replace
+          </button>
+        )}
+      </span>
+    </div>
   );
 }

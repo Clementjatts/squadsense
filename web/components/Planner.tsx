@@ -336,9 +336,9 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
         ))}
       </section>
 
-      {/* The pitch and the week's check share the first line of this row; the
-          week's transfers take the second at full width, so a long Wildcard
-          list grows downwards instead of stretching the pitch. */}
+      {/* Pitch and five-week plan on the left, the week's check and squad
+          sheet on the right. The left column sets the row's height; the
+          squad sheet fills the right column to match and scrolls inside. */}
       <div className="row planner-row">
         {/* Hidden on phones, where the "Pick who to sell" list replaces the pitch. */}
         <div className="col-wide planner-pitch-col" style={{ flex: "1.25 1 660px" }}>
@@ -367,6 +367,14 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
             captainMultiplier={weekPlan.chip === "3xc" ? 3 : 2}
             onPlayerClick={pitchMode === "transfers" ? pickPlayerToReplace : pickForLineup}
           />
+          {/* The five-week plan sits under the pitch at its own height; the squad sheet beside them takes up the rest. */}
+          {snapshot.solverPlan && (
+            <SolverPlanCard
+              plan={snapshot.solverPlan}
+              snapshot={snapshot}
+              onApply={loadPlan}
+            />
+          )}
 
         </div>
 
@@ -449,14 +457,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
             </div>
           </section>
           <MakeOrRollCard suggestion={matchingSuggestion(snapshot.suggestions, weekMoves, selectedWeek === weeks[0])} weeks={weeks} />
-          {/* The five-week plan fills the column under the week's check, level with the pitch. */}
-          {snapshot.solverPlan && (
-            <SolverPlanCard
-              plan={snapshot.solverPlan}
-              snapshot={snapshot}
-              onApply={loadPlan}
-            />
-          )}
           {/* Lineup mode on a Mac: the editor sits beside the pitch. */}
           {pitchMode === "lineup" && (
             <LineupEditor
@@ -471,23 +471,30 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
               onReset={resetLineup}
             />
           )}
+          {/* Last in the column, so it stretches down to the end of the pitch column and scrolls inside. */}
+          <WeekMovesCard
+            week={selectedWeek}
+            windowLength={weeks.length}
+            playingSquad={weekPlan.freeHitSquad ?? weekPlan.squad}
+            moves={weekPlan.freeHitSquad ? freeHitMoves(weekPlan.squad, weekPlan.freeHitSquad, players) : weekMoves}
+            players={players}
+            chipLabel={weekPlan.chip ? PLANNER_CHIP_LABELS[weekPlan.chip] : null}
+            readOnly={weekPlan.freeHitSquad !== null}
+            isComingWeek={selectedWeek === weeks[0]}
+            markedOuts={markedOuts}
+            selectedId={swapOutId}
+            onRemove={(row) => {
+              const move = weekMoves.find((planned) => planned.outId === row.outId && planned.inId === row.inId);
+              if (move) removeMove(move);
+            }}
+            onReplace={pickPlayerToReplace}
+          />
+          {/* Phones only: the pitch is hidden there, so this jumps to the sell list. */}
+          <button type="button" className="btn phone-only planner-add-another" onClick={() => scrollIntoViewOnPhone(sellListRef.current)}>
+            Add another transfer
+          </button>
         </div>
 
-        <WeekMovesCard
-          week={selectedWeek}
-          windowLength={weeks.length}
-          moves={weekPlan.freeHitSquad ? freeHitMoves(weekPlan.squad, weekPlan.freeHitSquad, players) : weekMoves}
-          players={players}
-          chipLabel={weekPlan.chip ? PLANNER_CHIP_LABELS[weekPlan.chip] : null}
-          readOnly={weekPlan.freeHitSquad !== null}
-          isComingWeek={selectedWeek === weeks[0]}
-          markedOuts={markedOuts}
-          onUndo={(tile) => {
-            const move = weekMoves.find((planned) => planned.outId === tile.outId && planned.inId === tile.inId);
-            if (move) removeMove(move);
-          }}
-          onAddAnother={() => scrollIntoViewOnPhone(sellListRef.current)}
-        />
       </div>
 
       {/* The replacement table can run long, so it gets the full width under the pitch. */}
@@ -585,7 +592,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
               <>
                 <div className="card-head">
                   <h2>Single moves to try</h2>
-                  <span className="muted">One transfer at a time, no chips. Your recommended plan is below.</span>
+                  <span className="muted">One transfer at a time, no chips. Your recommended plan is under the pitch.</span>
                 </div>
                 {snapshot.suggestions.length === 0 && (
                   <p className="muted">

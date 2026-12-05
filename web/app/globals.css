@@ -1001,7 +1001,9 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .week-card-top .chip { height: 16px; padding: 0 4px; font-size: 10px; }
   .week-card-xp { font-size: 22px; line-height: 24px; }
   .week-card-unit, .week-card-meta { display: none; }
-  .planner-pitch-col { display: none; }
+  /* Phones hide the pitch; the five-week plan under it moves below the week's check and transfers. */
+  .planner-pitch-col { order: 1; }
+  .planner-pitch-col > :not(.solver-card) { display: none; }
   .planner-check > .card-head { order: -2; }
   .planner-add-another { width: 100%; justify-content: center; }
   .planner-table th:nth-child(3), .planner-table td:nth-child(3) { display: none; }
@@ -1440,49 +1442,61 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .ts-more { width: 100%; }
 }
 
-/* The Planner's transfer card (5 December 2026). The week's moves used to sit
-   in the check card beside the pitch, so a 14-move Wildcard stretched that
-   column and the pitch card with it. Now they take the second line of the
-   pitch row at full width, grouped by position, each move a tile of one
-   fixed size: the pitch row keeps its height whatever the week holds. */
-.planner-row > .week-moves { flex: 1 1 100%; }
-.week-moves-summary { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; }
-.week-moves-summary .bc-set-tag { margin-left: 0; color: var(--accent); border-color: rgba(183, 243, 74, 0.4); }
-.week-moves-empty { margin: 0; height: 64px; display: flex; align-items: center; padding: 0 14px; background: var(--raised); border-left: 3px solid var(--panel-line); }
-.week-moves-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.week-moves-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.week-moves-group-head { margin: 0; height: 22px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px; border-bottom: 1px solid var(--panel-line);
-  font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.week-moves-group-head .num { color: var(--ink); font-variant-numeric: tabular-nums; }
-.week-move-tile { height: 64px; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; column-gap: 10px; align-items: center;
-  padding: 8px 12px 8px 10px; background: var(--raised); border-left: 3px solid var(--accent); font-size: 13px; }
-.week-move-none { display: flex; color: var(--muted); border-left-color: var(--panel-line); background: transparent; border: 1px dashed var(--panel-line); border-left-width: 3px; }
-.week-move-kit { grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; }
-.week-move-names { grid-row: 1 / 3; grid-column: 2; display: grid; grid-template-rows: 1fr 1fr; align-items: center; min-width: 0; }
-.week-move-in, .week-move-out { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.week-move-in b { font-size: 14px; }
-.week-move-in .muted, .week-move-out span { font-size: 11px; letter-spacing: 0.04em; }
-.week-move-out { color: var(--muted); }
-.week-move-gain { grid-column: 3; grid-row: 1; justify-self: end; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-.week-move-gain b { font-family: var(--condensed); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
-.week-move-gain .muted { font-size: 11px; }
-.week-move-actions { grid-column: 3; grid-row: 2; justify-self: end; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-.week-move-undo { color: var(--muted); }
-.week-move-undo:hover { color: var(--ink); }
-/* "Done on FPL" inside a tile: one short line, the note in a tooltip. */
-.made-move-compact { margin-top: 0; flex-wrap: nowrap; gap: 6px; max-width: 180px; }
+/* The Planner's squad sheet (5 December 2026). A week's transfers used to
+   sit in the check card, so a 14-move Wildcard stretched the right column
+   and the pitch card with it. Now the left column (pitch, then the five-week
+   plan) sets the row's height, and the right column is held to it with
+   `contain: size`: the check card keeps its size and the squad sheet takes
+   what's left, scrolling inside. The sheet always lists all 15 players,
+   transfers first, every row one fixed size. */
+@media (min-width: 1200px) {
+  .planner-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .planner-row > .col-narrow { contain: size; }
+  .planner-row .squad-sheet { flex: 1 1 0; min-height: 0; }
+  .planner-row .squad-sheet-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+}
+.squad-sheet-summary { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; }
+.squad-sheet-summary .bc-set-tag { margin-left: 0; color: var(--accent); border-color: rgba(183, 243, 74, 0.4); }
+.squad-sheet-scroll { display: flex; flex-direction: column; gap: 6px; margin-right: -8px; padding-right: 8px; scrollbar-width: thin; scrollbar-color: var(--panel-line) transparent; }
+.squad-sheet-label { position: sticky; top: 0; z-index: 1; flex: none; margin: 0; height: 28px; display: flex; justify-content: space-between; align-items: center; background: #0f1830;
+  padding: 0 10px; font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.squad-sheet-label .num { color: var(--ink); font-variant-numeric: tabular-nums; }
+.squad-sheet-kept-label { margin-top: 6px; }
+.squad-sheet-row { flex: none; height: 52px; display: grid; grid-template-columns: 34px 28px minmax(0, 1fr) 64px 164px; column-gap: 10px; align-items: center;
+  padding: 0 10px 0 8px; background: var(--raised); border-left: 3px solid transparent; font-size: 13px; }
+.squad-sheet-change { border-left-color: var(--accent); }
+.squad-sheet-kept { background: rgba(18, 28, 51, 0.55); }
+.squad-sheet-kept.is-selected { border-left-color: var(--warn); background: rgba(255, 162, 76, 0.08); }
+.squad-sheet-none { display: flex; color: var(--muted); background: transparent; border: 1px dashed var(--panel-line); }
+.squad-sheet-pos { height: 20px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--panel-line); color: var(--muted);
+  font-family: var(--condensed); font-weight: 700; font-size: 12px; letter-spacing: 0.04em; }
+.squad-sheet-change .squad-sheet-pos { color: var(--accent); border-color: rgba(183, 243, 74, 0.4); }
+.squad-sheet-kit { display: flex; align-items: center; justify-content: center; }
+.squad-sheet-names { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.squad-sheet-name, .squad-sheet-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.squad-sheet-name b { font-size: 14px; }
+.squad-sheet-name .muted { font-size: 11px; letter-spacing: 0.04em; }
+.squad-sheet-sub { font-size: 12px; color: var(--muted); }
+.squad-sheet-xp { justify-self: end; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.squad-sheet-xp b { font-family: var(--condensed); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+.squad-sheet-xp .muted { font-size: 11px; }
+.squad-sheet-actions { justify-self: end; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.squad-sheet-link { border: 0; background: none; padding: 0; color: var(--muted); text-decoration: underline; font-size: 12px; cursor: pointer; }
+.squad-sheet-link:hover, .squad-sheet-link[aria-pressed="true"] { color: var(--ink); }
+/* "Done on FPL" inside a row: one short line, the note in a tooltip. */
+.made-move-compact { margin-top: 0; flex-wrap: nowrap; gap: 6px; max-width: 164px; }
 .made-move-compact .made-move-button { min-height: 24px; padding: 0 8px; font-size: 12px; }
 .made-move-compact b { font-size: 12px; }
-.made-move-compact .made-move-error { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 1100px) { .week-moves-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.made-move-compact .made-move-error { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 560px) {
-  /* Phones: the check card, then the week's transfers, then everything else. */
-  .planner-row > .col-narrow { display: contents; }
-  .planner-row > * { flex: 1 1 100%; }
-  .planner-row .planner-check { order: 0; }
-  .planner-row > .week-moves { order: 1; }
-  .planner-row > .col-narrow > :not(.planner-check) { order: 2; }
-  .week-moves > .card-head { flex-wrap: nowrap; }
-  .week-moves-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .week-moves-group.is-empty { display: none; }
+  /* Phones: no pitch, and "Pick who to sell" lists the squad, so the sheet shows only the transfers. */
+  .squad-sheet-kept-label, .squad-sheet-kept { display: none; }
+  .squad-sheet-row { grid-template-columns: 34px 26px minmax(0, 1fr) 56px; grid-template-rows: 1fr; height: auto; min-height: 52px; padding-top: 6px; padding-bottom: 6px; row-gap: 6px; }
+  .squad-sheet-actions { grid-column: 3 / 5; justify-self: end; }
+  .squad-sheet-change { grid-template-rows: auto auto; height: 84px; }
+  .squad-sheet-change .squad-sheet-pos, .squad-sheet-change .squad-sheet-kit { grid-row: 1; }
+}
+/* A soft fade at the bottom edge says the squad sheet scrolls. */
+@media (min-width: 1200px) {
+  .planner-row .squad-sheet-scroll { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); padding-bottom: 20px; }
 }
