@@ -122,3 +122,19 @@ def test_no_defensive_contribution_points_before_they_existed():
 def test_poisson_at_least_matches_a_hand_count():
     """P(count >= 2) for an average of 1 is 1 - e^-1 - e^-1."""
     assert abs(model.poisson_at_least(1.0, 2) - (1 - 2 * math.exp(-1))) < 1e-12
+
+
+def test_bonus_grows_with_a_kinder_fixture(monkeypatch):
+    """A forward's bonus follows how many goals his club should score in this match."""
+    monkeypatch.setattr(model, "BONUS_FIXTURE_POWER", 1.0)
+    fixture_model = FixtureModel({1: AVERAGE, 2: {"attack": 1.0, "concede": 1.5}, 3: {"attack": 1.0, "concede": 0.7}})
+    easy = model.bonus_fixture_factor(4, 1, {"opponent": 2}, fixture_model, fixture_model.attack_multiplier(1, 2, True), 1.4)
+    hard = model.bonus_fixture_factor(4, 1, {"opponent": 3}, fixture_model, fixture_model.attack_multiplier(1, 3, True), 1.4)
+    assert easy > 1 > hard
+
+
+def test_a_defenders_bonus_follows_the_clean_sheet_chance(monkeypatch):
+    """Facing fewer expected goals than usual raises a defender's bonus."""
+    monkeypatch.setattr(model, "BONUS_FIXTURE_POWER", 1.0)
+    fixture_model = FixtureModel({1: AVERAGE, 2: AVERAGE})
+    assert model.bonus_fixture_factor(2, 1, {"opponent": 2}, fixture_model, 1.0, 0.8) > 1

@@ -11,6 +11,7 @@ from dataclasses import dataclass, replace
 
 from . import rules
 from .availability import match_availability, next_week_chance
+from .fixtures import LEAGUE_AVERAGE_GOALS
 
 # Weights below were checked with the backtest (python -m squadsense.backtest)
 # on 2022-23 to 2024-25 and on 2026-27 GW4-10. See docs/backtest-results.md.
@@ -56,6 +57,10 @@ DEFCON_PRIOR_MINUTES = 900  # backtest 2026-27: 180, 450 and 900 tried; 900 rank
 # his own matches already carry his club's strength, the position starting
 # point doesn't. When False, every player uses fixtures.OWN_CLUB_WEIGHT.
 ATTACK_SHARE_MODEL = False
+
+# How strongly the fixture moves a player's usual bonus (see
+# bonus_fixture_factor). 0 ignores the fixture.
+BONUS_FIXTURE_POWER = 0.5  # backtest: 0, 0.5 and 1 within noise; 0.5 nudged MAE and the captain pick up on past seasons
 
 # Cards, own goals and penalties per 90 minutes played, by position, from the
 # three downloaded seasons (2022-23 to 2024-25). Each player's own record is
@@ -315,6 +320,23 @@ def player_rates(player, history_rows, past_seasons=None):
     )
 
 
+def bonus_fixture_factor(position, team_id, match, fixture_model, attack_multiplier, goals_against):
+    """How much this fixture should scale his usual bonus.
+
+    Bonus follows goals, assists and clean sheets. For midfielders and
+    forwards that's the attack multiplier; for defenders and keepers it's
+    this match's clean-sheet chance over his club's usual one (average
+    opponent, neutral ground). Raised to BONUS_FIXTURE_POWER: 0 ignores
+    the fixture, as before December 2026.
+    """
+    if position in (rules.MIDFIELDER, rules.FORWARD):
+        ratio = attack_multiplier
+    else:
+        usual_against = LEAGUE_AVERAGE_GOALS * fixture_model.ratings[team_id]["concede"]
+        ratio = math.exp(usual_against - goals_against)
+    return ratio ** BONUS_FIXTURE_POWER
+
+
 def own_club_weight(rates):
     """The share of his club's attack rating to take out of his attacking rates, or None for the default."""
     return rates.own_data_share if ATTACK_SHARE_MODEL else None
@@ -359,7 +381,8 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
     defensive_points = (
         rates.chance_60_minutes * rates.defensive_contribution_rate * rules.POINTS_FOR_DEFENSIVE_CONTRIBUTION[position]
     )
-    bonus_points = expected_minutes_share * rates.bonus_per_90
+    bonus_points = expected_minutes_share * rates.bonus_per_90 * bonus_fixture_factor(
+        position, team_id, match, fixture_model, attack_multiplier, goals_against)
     discipline_points = expected_minutes_share * rates.discipline_points_per_90 * DISCIPLINE_WEIGHT
 
     return (
