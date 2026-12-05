@@ -62,6 +62,11 @@ ATTACK_SHARE_MODEL = False
 # bonus_fixture_factor). 0 ignores the fixture.
 BONUS_FIXTURE_POWER = 0.5  # backtest: 0, 0.5 and 1 within noise; 0.5 nudged MAE and the captain pick up on past seasons
 
+# How strongly the opponent moves a keeper's saves (see saves_fixture_factor).
+SAVES_FIXTURE_POWER = 1.0  # backtest: 0, 0.5 and 1 close; 1 a little ahead on past seasons
+# Count save points as FPL does, 1 per 3 saves rounded down (see save_points_for).
+SAVES_ROUNDED_DOWN = True  # backtest: keeper bias on past seasons +0.27 to about 0
+
 # Cards, own goals and penalties per 90 minutes played, by position, from the
 # three downloaded seasons (2022-23 to 2024-25). Each player's own record is
 # pulled towards these with DISCIPLINE_PRIOR_MINUTES, since a few bookings
@@ -337,6 +342,31 @@ def bonus_fixture_factor(position, team_id, match, fixture_model, attack_multipl
     return ratio ** BONUS_FIXTURE_POWER
 
 
+def saves_fixture_factor(team_id, fixture_model, goals_against):
+    """How much busier than usual his keeper should be: this match's expected goals against over his club's usual.
+
+    Raised to SAVES_FIXTURE_POWER; 0 ignores the fixture, as before December 2026.
+    """
+    usual_against = LEAGUE_AVERAGE_GOALS * fixture_model.ratings[team_id]["concede"]
+    return (goals_against / usual_against) ** SAVES_FIXTURE_POWER if usual_against else 1.0
+
+
+def save_points_for(expected_saves, max_saves=30):
+    """Expected save points: 1 for every 3 saves, rounded down, over a Poisson spread of saves.
+
+    expected_saves / 3 overstates it, because 1 or 2 saves earn nothing.
+    With SAVES_ROUNDED_DOWN False it is expected_saves / 3, as before December 2026.
+    """
+    if not SAVES_ROUNDED_DOWN:
+        return expected_saves / 3
+    chance = math.exp(-expected_saves)
+    expected = 0.0
+    for saves in range(1, max_saves + 1):
+        chance *= expected_saves / saves
+        expected += (saves // 3) * chance
+    return expected
+
+
 def own_club_weight(rates):
     """The share of his club's attack rating to take out of his attacking rates, or None for the default."""
     return rates.own_data_share if ATTACK_SHARE_MODEL else None
@@ -377,7 +407,7 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
     conceded_penalty = 0.0
     if position in (rules.GOALKEEPER, rules.DEFENDER):
         conceded_penalty = rates.chance_60_minutes * expected_goals_conceded_penalty(goals_against)
-    save_points = expected_minutes_share * rates.saves_per_90 / 3
+    save_points = save_points_for(expected_minutes_share * rates.saves_per_90 * saves_fixture_factor(team_id, fixture_model, goals_against))
     defensive_points = (
         rates.chance_60_minutes * rates.defensive_contribution_rate * rules.POINTS_FOR_DEFENSIVE_CONTRIBUTION[position]
     )

@@ -138,3 +138,15 @@ def test_a_defenders_bonus_follows_the_clean_sheet_chance(monkeypatch):
     monkeypatch.setattr(model, "BONUS_FIXTURE_POWER", 1.0)
     fixture_model = FixtureModel({1: AVERAGE, 2: AVERAGE})
     assert model.bonus_fixture_factor(2, 1, {"opponent": 2}, fixture_model, 1.0, 0.8) > 1
+
+
+def test_save_points_round_down_per_three_saves():
+    """Two saves on average earn well under 2/3 of a point, because 1 or 2 saves earn nothing."""
+    assert model.save_points_for(2.0) < 2.0 / 3
+    assert model.save_points_for(0.0) == 0.0
+
+
+def test_a_keeper_expects_more_saves_against_a_stronger_attack():
+    """Facing more expected goals than usual makes a keeper busier."""
+    fixture_model = FixtureModel({1: AVERAGE, 2: AVERAGE})
+    assert model.saves_fixture_factor(1, fixture_model, 2.0) > 1 > model.saves_fixture_factor(1, fixture_model, 1.0)
