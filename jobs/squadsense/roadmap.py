@@ -15,7 +15,7 @@ squad you won't have, and chips got spent early. The roadmap fixes that:
    projected squad, and each half gets a week per chip.
 
 strategy.py can use these values for its keep values (ROADMAP_KEEP_VALUES),
-and the Roadmap page shows them.
+and the Chips page shows them.
 """
 
 from collections import Counter
@@ -369,7 +369,7 @@ def half_entry(start, stop, decisions, season_roadmap, picks_by_half, chips_used
 
 
 def roadmap_page(season_roadmap, decisions, squad_state, bootstrap, context):
-    """Everything the Roadmap page needs, ready for the snapshot.
+    """Everything the Chips page needs from the roadmap, ready for the snapshot.
 
     Inside the five-week plan the chips come from `decisions` (strategy.py),
     so the two never disagree; after it they come from the roadmap.

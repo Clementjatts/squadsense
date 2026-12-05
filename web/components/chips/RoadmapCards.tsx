@@ -1,5 +1,7 @@
-// The Roadmap page's cards: one per chip half (each chip's week and why)
-// and one per window (the squad to aim for, against today's squad).
+// The Chips page's roadmap cards: one for each later chip half (each
+// chip's week and why) and one per block of five weeks (the squad to aim
+// for, against today's squad). Lists have a fixed number of slots, so
+// every card in a row is the same height whatever it holds.
 
 import { formatGain, formatPrice } from "@/lib/format";
 import type { RoadmapHalf, RoadmapPick, RoadmapPlayer, RoadmapWindow } from "@/lib/types";
@@ -25,7 +27,7 @@ export function HalfCard({ half }: { half: RoadmapHalf }) {
         {half.picks.map((pick) => (
           <li key={pick.chip}>
             <div className="roadmap-pick-head">
-              <b>{pick.label}</b>
+              <b className="roadmap-pick-name">{pick.label}</b>
               <span className={pick.source === "plan" ? "chip good" : "chip"}>GW{pick.week}{pick.source === "plan" ? ", in the plan" : ""}</span>
               <b className="num">{pick.gain === null ? "n/a" : `${formatGain(pick.gain)} xP`}</b>
             </div>
@@ -41,7 +43,7 @@ export function HalfCard({ half }: { half: RoadmapHalf }) {
 function PlayerLine({ player }: { player: RoadmapPlayer }) {
   return (
     <li className="roadmap-player">
-      <span>{player.name}</span>
+      <span className="roadmap-name" title={player.name}>{player.name}</span>
       <span className="muted">{player.club} {POSITION_SHORT[player.position]}</span>
       <span className="num">{formatPrice(player.price)}</span>
       <span className="num">{player.xp.toFixed(1)}</span>
@@ -51,13 +53,16 @@ function PlayerLine({ player }: { player: RoadmapPlayer }) {
 
 const PLAYERS_SHOWN = 6; // per side, so every window card stays a similar height
 
-// Up to PLAYERS_SHOWN players, with a line for the rest.
+// Up to PLAYERS_SHOWN players and a line for the rest, padded with empty
+// slots so both sides, and every card, keep the same height.
 function PlayerList({ players }: { players: RoadmapPlayer[] }) {
   const hidden = players.length - PLAYERS_SHOWN;
+  const empty = Math.max(0, PLAYERS_SHOWN - players.length);
   return (
-    <ul className="share-list">
+    <ul className="share-list roadmap-list">
       {players.slice(0, PLAYERS_SHOWN).map((player) => <PlayerLine key={player.id} player={player} />)}
-      {hidden > 0 && <li className="muted">and {hidden} more</li>}
+      {Array.from({ length: empty }, (_, index) => <li key={`empty-${index}`} className="roadmap-player empty" aria-hidden="true" />)}
+      <li className="roadmap-more muted">{hidden > 0 ? `and ${hidden} more` : ""}</li>
     </ul>
   );
 }
@@ -71,7 +76,7 @@ export function WindowCard({ window }: { window: RoadmapWindow }) {
     <section className="card roadmap-window">
       <div className="card-head">
         <h2>GW{first}-{last}</h2>
-        <span className="muted">Aim for: {window.topClubs.join(", ")}</span>
+        <span className="muted roadmap-clubs" title={`Clubs to aim for: ${window.topClubs.join(", ")}`}>Aim for: {window.topClubs.join(", ")}</span>
       </div>
       <div className="roadmap-xp">
         <span><span className="muted">Today&apos;s squad</span><b className="num">{window.todayXp.toFixed(1)}</b></span>

@@ -95,7 +95,7 @@ export function PriceWatchView({ watch }: PriceWatchViewProps) {
                 <th scope="col">Progress to change</th>
                 <th scope="col">Prediction</th>
                 {showForecast && (
-                  <th scope="col">
+                  <th scope="col" className="nowrap">
                     Our forecast {!watch.forecast?.live && <span className="bc-tag bc-tag-info">TRIAL</span>}
                   </th>
                 )}
@@ -150,7 +150,7 @@ function Pager({ page, pageCount, first, last, total, onChange }: PagerProps) {
       <button type="button" className="btn" disabled={page === 0} onClick={() => onChange(page - 1)}>
         Previous
       </button>
-      <span className="muted num">
+      <span className="muted num nowrap">
         {first}-{last} of {total} · page {page + 1} of {pageCount}
       </span>
       <button type="button" className="btn" disabled={page === pageCount - 1} onClick={() => onChange(page + 1)}>
@@ -284,12 +284,12 @@ function ProgressBar({ row }: { row: PriceWatchRow }) {
 // FPL gives a projection and the price isn't locked.
 function Prediction({ row }: { row: PriceWatchRow }) {
   return (
-    <>
+    <span className="pw-prediction">
       {row.prediction}
       {row.projected !== null && !row.lockedUntil && (
         <span className="small"> · {Math.abs(row.projected).toFixed(0)}% by 00:00</span>
       )}
-    </>
+    </span>
   );
 }
 

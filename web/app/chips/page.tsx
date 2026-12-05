@@ -1,52 +1,94 @@
-// Chip Planner: a season strip and one card per chip. Every decision here
-// comes from the one chip strategy (jobs/squadsense/strategy.py), the same
-// one the five-week plan on the Planner and the Dashboard use, so the pages
-// always agree. Nothing here is interactive, so it renders on the server.
+// Chip Planner: every chip from now to GW38 on one page. The strip and the
+// cards for this half come from the one chip strategy
+// (jobs/squadsense/strategy.py), the same one the five-week plan on the
+// Planner and the Dashboard use, so the pages always agree. After the
+// five-week plan, chips are pencilled in by the season roadmap
+// (jobs/squadsense/roadmap.py), which also sets the squad to aim for in
+// each block of five weeks. Nothing here is interactive, so it renders on
+// the server.
 
 import { PageHero } from "@/components/PageHero";
 import { RivalChipsCard } from "@/components/RivalChipsCard";
+import { HalfCard, WindowCard } from "@/components/chips/RoadmapCards";
+import { SeasonStrip } from "@/components/chips/SeasonStrip";
+import { seasonStrip } from "@/lib/chipStrip";
 import { formatGain } from "@/lib/format";
 import { getSnapshot } from "@/lib/snapshot";
-import type { ChipCard, ChipPlan, FixtureWarnings, Snapshot } from "@/lib/types";
+import type { ChipCard, ChipPlan, FixtureWarnings, Roadmap, Snapshot } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function ChipsPage() {
   const { snapshot } = await getSnapshot();
   const plan = snapshot.chipPlan;
+  const roadmap = snapshot.roadmap ?? null;
   const half = plan.halfStart === 1 ? "first-half" : "second-half";
+  // The week where the second set of chips starts, from FPL's chip windows.
+  const gapWeek = plan.halfStart === 1 ? plan.halfStop + 1 : plan.halfStart;
+  const laterHalves = (roadmap?.halves ?? []).filter((entry) => entry.start > plan.halfStop);
   return (
     <div className="bc-page">
       <PageHero
         eyebrow={`${half.toUpperCase()} CHIPS EXPIRE ${formatWindowDeadline(plan.halfDeadline).toUpperCase()}`}
         title="CHIP PLANNER"
         subtitle={plan.source === "plan"
-          ? "Decided together with your five-week transfer plan: a chip is played now only if it beats saving it for later in the half."
+          ? "Decided together with your five-week transfer plan: a chip is played now only if it beats saving it for later. Later weeks are valued on the squad you're likely to have by then."
           : "Estimate only: there's no transfer plan for this squad yet, so each chip's best week is judged on its own."}
-        figures={[
-          { label: "Chips left", value: plan.chipsLeft, accent: true },
-          { label: "Gameweeks left", value: plan.weeksLeft },
-        ]}
+        figures={heroFigures(plan, roadmap)}
       />
-      <SeasonTimeline plan={plan} />
+      <SeasonStrip weeks={seasonStrip(plan.timeline, roadmap?.weeks ?? null, plan.currentWeek, gapWeek)} currentWeek={plan.currentWeek} gapWeek={gapWeek} />
       <div className="chip-cards">
         {plan.cards.map((card) => (
           <ChipCardView key={card.chip} card={card} snapshot={snapshot} />
         ))}
       </div>
-      {/* The rivals' table is much longer than the blanks and doubles, so each gets its own row. */}
-      <FixtureWarningsCard warnings={plan.fixtureWarnings} />
+      <div className="bc-row bc-row-2">
+        <FixtureWarningsCard warnings={plan.fixtureWarnings} />
+        {laterHalves.map((entry) => <HalfCard key={entry.stop} half={entry} />)}
+      </div>
+      {roadmap && roadmap.windows.length > 0 && (
+        <>
+          <div className="bc-section-head" id="roadmap">
+            <span className="bc-section-slash" aria-hidden="true" />
+            <div>
+              <h2 className="bc-section-title">ROAD TO GW38</h2>
+              <p className="bc-note">The squad to aim for in each block of five weeks, against the squad you have and the one you&apos;re likely to have</p>
+            </div>
+          </div>
+          <section className="roadmap-windows" aria-label="Squad targets by block of five weeks">
+            {roadmap.windows.map((window) => (
+              <WindowCard key={window.weeks[0]} window={window} />
+            ))}
+          </section>
+        </>
+      )}
       {plan.rivals.length > 0 && <RivalChipsCard rivals={plan.rivals} />}
       <p className="bc-note">
         How the strategy decides: chips are planned with your transfers over the next five gameweeks, and every value is measured against
         the free transfers you&apos;d make anyway. A chip is played inside those five weeks only if it beats 90% of its best week later in
-        the half; a Wildcard must also clear a 5-point safety margin, since it can&apos;t be undone. Bars show each week&apos;s value. In the
-        chip backtest, Bench Boost still did better on the first double gameweek, so give a known double extra weight.
+        the half; a Wildcard must also clear a 5-point safety margin, since it can&apos;t be undone. After the five weeks, chips are valued
+        on the squad you&apos;re likely to have, moving one transfer a week toward each block&apos;s target, and a Bench Boost right after a
+        Wildcard is valued on the Wildcard&apos;s squad. Bars show each week&apos;s value. Doubles only show once FPL schedules them.
         {snapshot.solverPlan && <> <a href="/plan">See the full plan and how it was reached.</a></>}
-        {snapshot.roadmap && <> <a href="/roadmap">See the season roadmap to GW38.</a></>}
       </p>
     </div>
   );
+}
+
+// The hero's figures: chips left in each half, and the next chip to play.
+function heroFigures(plan: ChipPlan, roadmap: Roadmap | null) {
+  const halves = roadmap?.halves ?? [];
+  if (halves.length === 0) {
+    return [
+      { label: "Chips left", value: plan.chipsLeft, accent: true },
+      { label: "Gameweeks left", value: plan.weeksLeft },
+    ];
+  }
+  const nextPick = halves.flatMap((entry) => entry.picks).sort((a, b) => a.week - b.week)[0];
+  return [
+    ...halves.map((entry) => ({ label: `Chips left GW${entry.start}-${entry.stop}`, value: entry.chipsLeft })),
+    { label: nextPick ? `Next chip: ${nextPick.label}` : "Next chip", value: nextPick ? `GW${nextPick.week}` : "None", accent: true },
+  ];
 }
 
 // "Sat 2 Jan, 13:30" in UK time, for the end of the chip window.
@@ -54,54 +96,6 @@ function formatWindowDeadline(isoTime: string): string {
   return new Intl.DateTimeFormat("en-GB", {
     weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London",
   }).format(new Date(isoTime));
-}
-
-// The 38-week strip. Played chips are grey, recommended weeks lime, this
-// week is outlined and a gap marks the end of the first half.
-function SeasonTimeline({ plan }: { plan: ChipPlan }) {
-  const isFirstHalf = plan.halfStart === 1;
-  // The week where the second set of chips starts, from FPL's chip windows.
-  const gapWeek = isFirstHalf ? plan.halfStop + 1 : plan.halfStart;
-  return (
-    <section className="card">
-      <div className="card-head">
-        <h2>Season timeline</h2>
-      </div>
-      <div className="chip-timeline">
-        {plan.timeline.map((week) => {
-          const classes = ["chip-week"];
-          if (week.recommended.length > 0) classes.push("recommended");
-          else if (week.saved.length > 0) classes.push("saved");
-          else if (week.used.length > 0) classes.push("used");
-          if (week.gameweek < plan.currentWeek) classes.push("past");
-          if (week.gameweek === plan.currentWeek) classes.push("current");
-          if (week.gameweek === gapWeek) classes.push("half-gap");
-          if (week.quality === "far") classes.push("far");
-          return (
-            <div key={week.gameweek} className={classes.join(" ")}>
-              <div className="chip-week-box">{[...week.used, ...week.recommended, ...week.saved].join(" ")}</div>
-              <span>{week.gameweek}</span>
-            </div>
-          );
-        })}
-      </div>
-      <div className="ticker-key">
-        <span>
-          <i className="swatch recommended" aria-hidden="true" /> Played by the plan
-        </span>
-        <span>
-          <i className="swatch saved" aria-hidden="true" /> Saved for later
-        </span>
-        <span>
-          <i className="swatch used" aria-hidden="true" /> Played
-        </span>
-        <span>
-          <i className="swatch far" aria-hidden="true" /> Rougher estimate (beyond the next five gameweeks)
-        </span>
-        <span className="muted">Outlined = this week (GW{plan.currentWeek}) · gap after GW{gapWeek - 1} = end of the first half</span>
-      </div>
-    </section>
-  );
 }
 
 // The badge in each card's corner: what the strategy does with this chip.

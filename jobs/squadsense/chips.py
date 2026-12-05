@@ -270,8 +270,8 @@ def card_reason(chip, decision, values, source):
                 f"{later} {decision['planReason']}")
     if decision["action"] == "save":
         closeness = "only just " if decision["closeCall"] else ""
-        return (f"Saved for GW{decision['week']} ({decision['gain']:+.1f} xP), {closeness}worth more than any week in the next five. "
-                f"{values[chip][decision['week']].reason}")
+        why = decision.get("savedReason") or values[chip][decision["week"]].reason
+        return f"Saved for GW{decision['week']} ({decision['gain']:+.1f} xP), {closeness}worth more than any week in the next five. {why}"
     return "No week left in this half where it adds points to your squad."
 
 
@@ -290,7 +290,8 @@ def chip_card(chip, used_week, decision, values, half_stop, first_week, source):
     card["decision"] = decision
     card["reason"] = card_reason(chip, decision, values, source)
     if decision["week"] is not None and decision["week"] in chip_weeks:
-        # A played chip's risk is for the plan's squad that week; a saved one's for today's squad.
+        # A played chip's risk is for the plan's squad that week; a saved one's for
+        # the squad you're likely to have by then (the roadmap's projection).
         risk = decision.get("planRisk", chip_weeks[decision["week"]].risk)
         card.update(risk=risk, quality=estimate_quality(decision["week"], first_week))
     return card

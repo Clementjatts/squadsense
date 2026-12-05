@@ -221,11 +221,18 @@ def make_past_seasons(player):
     }]
 
 
+def made_up_deadline(week):
+    """A made-up deadline about four weeks to a month from August 2026, rolling into 2027 after December."""
+    months_from_january = 7 + (week + 2) // 4
+    year, month = 2026 + months_from_january // 12, months_from_january % 12 + 1
+    return f"{year}-{month:02d}-{(week * 7) % 27 + 1:02d}T10:00:00Z"
+
+
 def make_events():
     events = []
     for week in range(1, 39):
         events.append({
-            "id": week, "deadline_time": f"2026-{8 + (week + 2) // 4:02d}-{(week * 7) % 27 + 1:02d}T10:00:00Z",
+            "id": week, "deadline_time": made_up_deadline(week),
             "is_current": week == CURRENT_WEEK, "is_next": week == CURRENT_WEEK + 1, "finished": week <= CURRENT_WEEK,
             "data_checked": week <= CURRENT_WEEK, "average_entry_score": 50 + week % 7, "highest_score": 110 + week,
             "most_captained": 1 if week <= CURRENT_WEEK else None,

@@ -73,7 +73,7 @@ DOUBLE_NOTICE_WEEKS = None
 # It stays off unless plan_backtest shows it winning; see docs/backtest-results.md.
 ROADMAP_KEEP_VALUES = False
 # Bump this whenever the strategy's rules change, so a saved plan made under old rules isn't reused.
-STRATEGY_VERSION = 12  # 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
+STRATEGY_VERSION = 13  # 13: saved chips take the roadmap's week; 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
 
 
 def scaled(value, keep_share, note):
@@ -334,6 +334,35 @@ def decide(chip, played_week, values, keep, marginal, first_week, saved_for, win
     return decision
 
 
+def align_saves_with_roadmap(values, decisions, season_roadmap, stop, plan_end):
+    """Chip values and decisions for the Chips page, with every saved chip at the roadmap's week.
+
+    Inside the five-week plan the values stay on today's squad, since the
+    plan decides those weeks. After it they come from the roadmap's
+    projected squad, and a chip the strategy saves takes the week the
+    roadmap pencils it in, so the cards, the strip and the alerts all name
+    the same week. A saved chip the roadmap doesn't pick keeps its week.
+    Returns (page values, decisions).
+    """
+    later = season_roadmap.values.get(stop, {})
+    page_values = {
+        chip: {week: value for week, value in by_week.items() if week <= plan_end} | later.get(chip, {})
+        for chip, by_week in values.items()
+    }
+    picks = roadmap.picks_after_plan(season_roadmap, decisions, [(0, stop)])[stop]
+    aligned = {}
+    for chip, decision in decisions.items():
+        pick = picks.get(chip)
+        if decision["action"] != "save" or pick is None:
+            aligned[chip] = decision
+            continue
+        gain = round(pick["gain"], 1)
+        best_now = max([value.gain for week, value in values.get(chip, {}).items() if week <= plan_end] or [0.0])
+        aligned[chip] = {**decision, "week": pick["week"], "gain": gain, "laterWeek": pick["week"], "laterGain": gain,
+                         "closeCall": best_now >= gain - CLOSE_CALL, "savedReason": pick["reason"]}
+    return page_values, aligned
+
+
 def estimate_only(values, first_week):
     """The fallback when there's no transfer plan: the simple best-week pick for each chip."""
     picks = chips.best_chip_weeks(values, this_week=first_week)
@@ -362,7 +391,7 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
     season_roadmap = roadmap.build_roadmap(bootstrap, squad_state, context, weeks[-1])
 
     def with_roadmap(plan, values, decisions, source):
-        """The four results plus the Roadmap page, which shows these same decisions inside the plan."""
+        """The four results plus the roadmap for the Chips page, which shows these same decisions inside the plan."""
         return plan, values, decisions, source, roadmap.roadmap_page(season_roadmap, decisions, squad_state, bootstrap, context)
 
     if squad_state.squad_source == "model":
@@ -409,6 +438,7 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
     for chip, week in plan["chips"].items():
         reason, risk = played_chip_details(chip, weeks_by_number[week], context, marginals[chip])
         decisions[chip].update(planReason=reason, planRisk=risk)
+    values, decisions = align_saves_with_roadmap(values, decisions, season_roadmap, stop, weeks[-1])
     plan.update(
         normalTransfers={"weeks": normal["weeks"], "gain": normal["gain"], "totalHits": normal["totalHits"]},
         gapToBest=round(gap, 1),

@@ -101,3 +101,40 @@ def test_roadmap_keep_values_are_play_share_of_the_roadmap_pick_plus_the_margin(
     keep = strategy.roadmap_keep_values(season, 19, ["bboost", "wildcard"])
     assert keep["bboost"] == pytest.approx(18.0)  # 0.9 of 20
     assert keep["wildcard"] == strategy.CHIP_MARGINS["wildcard"]  # no later week, so only its margin
+
+
+def saved_decision(week, gain):
+    """A strategy "save" decision for today's squad, as strategy.decide() makes it."""
+    return {"action": "save", "week": week, "gain": gain, "closeCall": False, "playNow": False,
+            "keepValue": 4.0, "laterWeek": week, "laterGain": gain}
+
+
+def two_week_roadmap(bboost_gains):
+    """A roadmap for the half ending GW19 with Bench Boost valued in GW18 and GW19 on the projected squad."""
+    values = {19: {"bboost": {week: ChipValue(gain, f"Bench Boost in GW{week}") for week, gain in bboost_gains.items()}}}
+    return roadmap.Roadmap(windows=[], targets={}, projected={}, values=values, picks={}, paired={19: {}})
+
+
+def test_a_saved_chip_takes_the_roadmaps_week_so_the_pages_agree():
+    values = {"bboost": {week: ChipValue(gain, "today's squad") for week, gain in {13: 2.0, 18: 6.0, 19: 3.0}.items()}}
+    decisions = {"bboost": saved_decision(18, 6.0)}
+    page_values, aligned = strategy.align_saves_with_roadmap(values, decisions, two_week_roadmap({18: 4.0, 19: 7.0}), 19, 17)
+    assert aligned["bboost"]["week"] == 19
+    assert aligned["bboost"]["gain"] == 7.0
+    assert aligned["bboost"]["laterWeek"] == 19
+    assert page_values["bboost"][13].gain == 2.0  # inside the plan: today's squad
+    assert page_values["bboost"][19].reason == "Bench Boost in GW19"  # after it: the roadmap's
+
+
+def test_a_save_within_two_points_of_a_week_in_the_plan_is_a_close_call():
+    values = {"bboost": {week: ChipValue(gain, "today's squad") for week, gain in {13: 6.0, 18: 6.0}.items()}}
+    decisions = {"bboost": saved_decision(18, 6.0)}
+    _, aligned = strategy.align_saves_with_roadmap(values, decisions, two_week_roadmap({18: 4.0, 19: 7.0}), 19, 17)
+    assert aligned["bboost"]["closeCall"] is True
+
+
+def test_a_played_chip_keeps_the_plans_week():
+    values = {"bboost": {13: ChipValue(5.0, "today's squad")}}
+    decisions = {"bboost": {**saved_decision(13, 5.0), "action": "play"}}
+    _, aligned = strategy.align_saves_with_roadmap(values, decisions, two_week_roadmap({19: 9.0}), 19, 17)
+    assert aligned["bboost"]["week"] == 13

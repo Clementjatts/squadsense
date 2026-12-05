@@ -262,7 +262,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
             fixtures_by_team_and_week(fixtures, first_week, current_half(bootstrap, first_week)[1]),
             rival_chips=leagues.rival_chip_summary(league_summaries),
         ),
-        # Chip weeks and squad targets to GW38 (roadmap.py), for the Roadmap page.
+        # Chip weeks and squad targets to GW38 (roadmap.py), for the Chips page.
         "roadmap": roadmap_page,
         "fixtureTicker": ticker,
         "predictedLineups": build_lineups(bootstrap, rates_by_player, squad_ids),
