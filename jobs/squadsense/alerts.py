@@ -45,7 +45,7 @@ import httpx
 
 from . import briefs
 from .email_template import render_email
-from .price_watch import price_day, rises_tonight
+from .price_watch import forecast_is_live, price_day, rises_soon, rises_tonight
 
 log = logging.getLogger("squadsense.alerts")
 
@@ -197,6 +197,32 @@ def watch_rise_alert(snapshot, now, watched_ids):
     )]
 
 
+def watch_alerts(snapshot, now, watched_ids):
+    """Both watchlist price alerts: FPL's tonight and our forecast's within 2 nights."""
+    return watch_rise_alert(snapshot, now, watched_ids) + watch_soon_alert(snapshot, watched_ids)
+
+
+def watch_soon_alert(snapshot, watched_ids):
+    """Watched players you don't own that our forecast expects to rise within 2 nights, once per player per price.
+
+    Only while the forecast is live (price_watch.forecast_is_live). Players
+    FPL already expects tonight are left to watch_rise_alert. Keying on
+    the price means a player who rises and climbs again gets a new alert.
+    """
+    watched = set(watched_ids) - set(snapshot["squad"])
+    if not watched or not forecast_is_live(snapshot["priceWatch"]):
+        return []
+    rising = [row for row in snapshot["priceWatch"]["players"] if row["id"] in watched and rises_soon(row)]
+    if not rising:
+        return []
+    names = ", ".join(f'{row["name"]} ({round(row["forecast"]["rise"][1] * 100)}%)' for row in rising)
+    return [Alert(
+        [f'watch-soon-{row["id"]}-{row["price"]}' for row in rising], "Watched player likely to rise within 2 nights",
+        f"Our forecast expects {names} from your watchlist to rise £0.1m within 2 nights. Buying before then avoids the rise.",
+        "/prices",
+    )]
+
+
 def injury_alerts(snapshot):
     """One alert per new piece of injury or availability news on your players."""
     alerts = []
@@ -251,7 +277,7 @@ def collect(snapshot, now, storage, is_owner):
     """
     return (
         plan_brief_alert(snapshot, now, storage) + final_call_alert(snapshot, now, storage)
-        + price_drop_alert(snapshot, now) + watch_rise_alert(snapshot, now, storage.load_watchlist(team_id(snapshot)))
+        + price_drop_alert(snapshot, now) + watch_alerts(snapshot, now, storage.load_watchlist(team_id(snapshot)))
         + injury_alerts(snapshot) + ban_alerts(snapshot)
         + (rule_change_alert(snapshot) if is_owner else []) + made_move_mismatch_alert(snapshot)
     )

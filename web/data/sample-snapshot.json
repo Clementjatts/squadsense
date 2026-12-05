@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T11:51:34.984609+00:00",
+ "generatedAt": "2026-12-05T12:13:49.290744+00:00",
  "modelVersion": "v4",
  "team": {
   "id": 11304359,
@@ -5389,6 +5389,12 @@
  },
  "priceWatch": {
   "calibrating": false,
+  "forecast": {
+   "ready": true,
+   "live": false,
+   "historyDays": 9,
+   "madeAt": "2026-12-05T12:08:06.620876+00:00"
+  },
   "atRisk": [
    46
   ],
@@ -5411,7 +5417,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 90,
@@ -5427,7 +5447,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 227,
@@ -5443,7 +5477,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 195,
@@ -5459,7 +5507,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 5,
@@ -5475,7 +5537,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 8,
@@ -5491,7 +5567,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 55,
@@ -5507,7 +5597,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 91,
@@ -5523,7 +5627,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 89,
@@ -5539,7 +5657,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 108,
@@ -5555,7 +5687,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 176,
@@ -5571,7 +5717,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 187,
@@ -5587,7 +5747,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 285,
@@ -5603,7 +5777,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 22,
@@ -5619,7 +5807,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 109,
@@ -5635,7 +5837,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 93,
@@ -5651,7 +5867,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.977,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 239,
@@ -5667,7 +5897,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 126,
@@ -5683,7 +5927,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 98,
@@ -5699,7 +5957,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 143,
@@ -5715,7 +5987,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.0,
+     "direction": 1,
+     "rise": [
+      0.977,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 46,
@@ -5731,7 +6017,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 0.07,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.972,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 203,
@@ -5747,7 +6047,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.07,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.972,
+      0.998,
+      1.0
+     ]
+    }
    },
    {
     "id": 148,
@@ -5763,7 +6077,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.08,
+     "direction": 1,
+     "rise": [
+      0.972,
+      0.998,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 17,
@@ -5779,7 +6107,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.17,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.965,
+      0.997,
+      1.0
+     ]
+    }
    },
    {
     "id": 291,
@@ -5795,7 +6137,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.18,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.964,
+      0.997,
+      1.0
+     ]
+    }
    },
    {
     "id": 18,
@@ -5811,7 +6167,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 0.21,
+     "direction": 1,
+     "rise": [
+      0.961,
+      0.997,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 102,
@@ -5827,7 +6197,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.22,
+     "direction": 1,
+     "rise": [
+      0.961,
+      0.997,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 52,
@@ -5843,7 +6227,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.31,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.952,
+      0.996,
+      1.0
+     ]
+    }
    },
    {
     "id": 147,
@@ -5859,7 +6257,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.33,
+     "direction": 1,
+     "rise": [
+      0.949,
+      0.996,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 66,
@@ -5875,7 +6287,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.34,
+     "direction": 1,
+     "rise": [
+      0.948,
+      0.996,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 168,
@@ -5891,7 +6317,21 @@
     "prediction": "Changes tonight",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.39,
+     "direction": 1,
+     "rise": [
+      0.941,
+      0.995,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 28,
@@ -5907,7 +6347,21 @@
     "prediction": "Next 2 or 3 nights",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 0.41,
+     "direction": 1,
+     "rise": [
+      0.938,
+      0.995,
+      1.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 174,
@@ -5923,7 +6377,21 @@
     "prediction": "Next 2 or 3 nights",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.46,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.931,
+      0.994,
+      1.0
+     ]
+    }
    },
    {
     "id": 118,
@@ -5939,7 +6407,21 @@
     "prediction": "Next 2 or 3 nights",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.6,
+     "direction": 1,
+     "rise": [
+      0.905,
+      0.991,
+      0.999
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 183,
@@ -5955,7 +6437,21 @@
     "prediction": "Next 2 or 3 nights",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.6,
+     "direction": 1,
+     "rise": [
+      0.904,
+      0.991,
+      0.999
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 33,
@@ -5971,7 +6467,21 @@
     "prediction": "Next 2 or 3 nights",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.63,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.899,
+      0.991,
+      0.999
+     ]
+    }
    },
    {
     "id": 236,
@@ -5987,7 +6497,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.66,
+     "direction": 1,
+     "rise": [
+      0.891,
+      0.99,
+      0.999
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 127,
@@ -6003,7 +6527,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.67,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.888,
+      0.99,
+      0.999
+     ]
+    }
    },
    {
     "id": 24,
@@ -6019,7 +6557,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.7,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.88,
+      0.989,
+      0.999
+     ]
+    }
    },
    {
     "id": 156,
@@ -6035,7 +6587,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.82,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.845,
+      0.985,
+      0.999
+     ]
+    }
    },
    {
     "id": 129,
@@ -6051,7 +6617,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.86,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.833,
+      0.984,
+      0.999
+     ]
+    }
    },
    {
     "id": 138,
@@ -6067,7 +6647,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.86,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.833,
+      0.984,
+      0.999
+     ]
+    }
    },
    {
     "id": 134,
@@ -6083,7 +6677,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.93,
+     "direction": 1,
+     "rise": [
+      0.806,
+      0.981,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 228,
@@ -6099,7 +6707,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.93,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.806,
+      0.981,
+      0.998
+     ]
+    }
    },
    {
     "id": 51,
@@ -6115,7 +6737,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 0.95,
+     "direction": 1,
+     "rise": [
+      0.798,
+      0.98,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 182,
@@ -6131,7 +6767,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.0,
+     "direction": 1,
+     "rise": [
+      0.776,
+      0.977,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 149,
@@ -6147,7 +6797,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.02,
+     "direction": 1,
+     "rise": [
+      0.767,
+      0.976,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 172,
@@ -6163,7 +6827,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.02,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.767,
+      0.976,
+      0.998
+     ]
+    }
    },
    {
     "id": 4,
@@ -6179,7 +6857,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.05,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.755,
+      0.974,
+      0.998
+     ]
+    }
    },
    {
     "id": 287,
@@ -6195,7 +6887,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.06,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.749,
+      0.973,
+      0.998
+     ]
+    }
    },
    {
     "id": 85,
@@ -6211,7 +6917,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.07,
+     "direction": 1,
+     "rise": [
+      0.744,
+      0.973,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 61,
@@ -6227,7 +6947,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.08,
+     "direction": 1,
+     "rise": [
+      0.739,
+      0.972,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 225,
@@ -6243,7 +6977,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.09,
+     "direction": 1,
+     "rise": [
+      0.735,
+      0.971,
+      0.998
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 105,
@@ -6259,7 +7007,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.12,
+     "direction": 1,
+     "rise": [
+      0.719,
+      0.969,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 3,
@@ -6275,7 +7037,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 1.13,
+     "direction": 1,
+     "rise": [
+      0.714,
+      0.968,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 257,
@@ -6291,7 +7067,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.13,
+     "direction": 1,
+     "rise": [
+      0.714,
+      0.968,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 193,
@@ -6307,7 +7097,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.14,
+     "direction": 1,
+     "rise": [
+      0.711,
+      0.968,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 1,
@@ -6323,7 +7127,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 1.15,
+     "direction": 1,
+     "rise": [
+      0.707,
+      0.967,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 276,
@@ -6339,7 +7157,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.17,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.695,
+      0.965,
+      0.997
+     ]
+    }
    },
    {
     "id": 157,
@@ -6355,7 +7187,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.19,
+     "direction": 1,
+     "rise": [
+      0.683,
+      0.963,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 135,
@@ -6371,7 +7217,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.22,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.666,
+      0.961,
+      0.997
+     ]
+    }
    },
    {
     "id": 270,
@@ -6387,7 +7247,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.24,
+     "direction": 1,
+     "rise": [
+      0.658,
+      0.959,
+      0.997
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 226,
@@ -6403,7 +7277,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.24,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.654,
+      0.958,
+      0.996
+     ]
+    }
    },
    {
     "id": 254,
@@ -6419,7 +7307,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.24,
+     "direction": 1,
+     "rise": [
+      0.654,
+      0.958,
+      0.996
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 73,
@@ -6435,7 +7337,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.26,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.643,
+      0.956,
+      0.996
+     ]
+    }
    },
    {
     "id": 124,
@@ -6451,7 +7367,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.27,
+     "direction": 1,
+     "rise": [
+      0.637,
+      0.955,
+      0.996
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 77,
@@ -6467,7 +7397,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.29,
+     "direction": 1,
+     "rise": [
+      0.627,
+      0.953,
+      0.996
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 37,
@@ -6483,7 +7427,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.31,
+     "direction": 1,
+     "rise": [
+      0.616,
+      0.951,
+      0.996
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 76,
@@ -6499,7 +7457,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.32,
+     "direction": 1,
+     "rise": [
+      0.609,
+      0.95,
+      0.996
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 258,
@@ -6515,7 +7487,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.4,
+     "direction": 1,
+     "rise": [
+      0.562,
+      0.94,
+      0.995
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 178,
@@ -6531,7 +7517,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.4,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.559,
+      0.939,
+      0.995
+     ]
+    }
    },
    {
     "id": 185,
@@ -6547,7 +7547,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.46,
+     "direction": 1,
+     "rise": [
+      0.528,
+      0.932,
+      0.994
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 180,
@@ -6563,7 +7577,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.49,
+     "direction": 1,
+     "rise": [
+      0.505,
+      0.925,
+      0.993
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 63,
@@ -6579,7 +7607,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.52,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.489,
+      0.921,
+      0.993
+     ]
+    }
    },
    {
     "id": 140,
@@ -6595,7 +7637,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.56,
+     "direction": 1,
+     "rise": [
+      0.463,
+      0.913,
+      0.992
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 275,
@@ -6611,7 +7667,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.57,
+     "direction": 1,
+     "rise": [
+      0.457,
+      0.911,
+      0.992
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 88,
@@ -6627,7 +7697,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.58,
+     "direction": 1,
+     "rise": [
+      0.45,
+      0.909,
+      0.992
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 290,
@@ -6643,7 +7727,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.59,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.445,
+      0.907,
+      0.992
+     ]
+    }
    },
    {
     "id": 153,
@@ -6659,7 +7757,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.59,
+     "direction": 1,
+     "rise": [
+      0.443,
+      0.906,
+      0.992
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 20,
@@ -6675,7 +7787,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.63,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.422,
+      0.899,
+      0.991
+     ]
+    }
    },
    {
     "id": 200,
@@ -6691,7 +7817,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.63,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.422,
+      0.899,
+      0.991
+     ]
+    }
    },
    {
     "id": 2,
@@ -6707,7 +7847,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.63,
+     "direction": 1,
+     "rise": [
+      0.419,
+      0.898,
+      0.991
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 69,
@@ -6723,7 +7877,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.64,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.416,
+      0.897,
+      0.991
+     ]
+    }
    },
    {
     "id": 145,
@@ -6739,7 +7907,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.65,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.405,
+      0.892,
+      0.99
+     ]
+    }
    },
    {
     "id": 131,
@@ -6755,7 +7937,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.66,
+     "direction": 1,
+     "rise": [
+      0.402,
+      0.891,
+      0.99
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 125,
@@ -6771,7 +7967,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.69,
+     "direction": 1,
+     "rise": [
+      0.386,
+      0.885,
+      0.989
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 246,
@@ -6787,7 +7997,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.69,
+     "direction": 1,
+     "rise": [
+      0.384,
+      0.884,
+      0.989
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 39,
@@ -6803,7 +8027,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.73,
+     "direction": 1,
+     "rise": [
+      0.363,
+      0.874,
+      0.988
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 211,
@@ -6819,7 +8057,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.73,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.358,
+      0.872,
+      0.988
+     ]
+    }
    },
    {
     "id": 60,
@@ -6835,7 +8087,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.78,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.334,
+      0.859,
+      0.987
+     ]
+    }
    },
    {
     "id": 151,
@@ -6851,7 +8117,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.78,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.334,
+      0.859,
+      0.987
+     ]
+    }
    },
    {
     "id": 40,
@@ -6867,7 +8147,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.79,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.324,
+      0.854,
+      0.986
+     ]
+    }
    },
    {
     "id": 264,
@@ -6883,7 +8177,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.8,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.321,
+      0.852,
+      0.986
+     ]
+    }
    },
    {
     "id": 284,
@@ -6899,7 +8207,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.81,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.315,
+      0.848,
+      0.986
+     ]
+    }
    },
    {
     "id": 136,
@@ -6915,7 +8237,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.82,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.312,
+      0.847,
+      0.985
+     ]
+    }
    },
    {
     "id": 279,
@@ -6931,7 +8267,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.82,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.308,
+      0.844,
+      0.985
+     ]
+    }
    },
    {
     "id": 7,
@@ -6947,7 +8297,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.84,
+     "direction": 1,
+     "rise": [
+      0.302,
+      0.84,
+      0.985
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 189,
@@ -6963,7 +8327,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.84,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.302,
+      0.84,
+      0.985
+     ]
+    }
    },
    {
     "id": 201,
@@ -6979,7 +8357,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.85,
+     "direction": 1,
+     "rise": [
+      0.293,
+      0.834,
+      0.984
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 152,
@@ -6995,7 +8387,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.85,
+     "direction": 1,
+     "rise": [
+      0.292,
+      0.834,
+      0.984
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 233,
@@ -7011,7 +8417,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.86,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.288,
+      0.831,
+      0.984
+     ]
+    }
    },
    {
     "id": 196,
@@ -7027,7 +8447,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.87,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.282,
+      0.827,
+      0.983
+     ]
+    }
    },
    {
     "id": 64,
@@ -7043,7 +8477,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.9,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.27,
+      0.819,
+      0.982
+     ]
+    }
    },
    {
     "id": 110,
@@ -7059,7 +8507,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.94,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.25,
+      0.803,
+      0.98
+     ]
+    }
    },
    {
     "id": 165,
@@ -7075,7 +8537,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.95,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.246,
+      0.799,
+      0.98
+     ]
+    }
    },
    {
     "id": 59,
@@ -7091,7 +8567,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.98,
+     "direction": 1,
+     "rise": [
+      0.232,
+      0.787,
+      0.978
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 235,
@@ -7107,7 +8597,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 1.99,
+     "direction": 1,
+     "rise": [
+      0.226,
+      0.78,
+      0.977
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 6,
@@ -7123,7 +8627,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.0,
+     "direction": 1,
+     "rise": [
+      0.225,
+      0.779,
+      0.977
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 171,
@@ -7139,7 +8657,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.01,
+     "direction": 1,
+     "rise": [
+      0.219,
+      0.774,
+      0.977
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 38,
@@ -7155,7 +8687,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.02,
+     "direction": 1,
+     "rise": [
+      0.216,
+      0.771,
+      0.976
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 27,
@@ -7171,7 +8717,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.02,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.214,
+      0.768,
+      0.976
+     ]
+    }
    },
    {
     "id": 49,
@@ -7187,7 +8747,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.02,
+     "direction": 1,
+     "rise": [
+      0.214,
+      0.768,
+      0.976
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 34,
@@ -7203,7 +8777,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.06,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.197,
+      0.749,
+      0.973
+     ]
+    }
    },
    {
     "id": 244,
@@ -7219,7 +8807,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.07,
+     "direction": 1,
+     "rise": [
+      0.194,
+      0.746,
+      0.973
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 207,
@@ -7235,7 +8837,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.2,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.149,
+      0.68,
+      0.963
+     ]
+    }
    },
    {
     "id": 293,
@@ -7251,7 +8867,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.24,
+     "direction": 1,
+     "rise": [
+      0.135,
+      0.655,
+      0.959
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 146,
@@ -7267,7 +8897,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.26,
+     "direction": 1,
+     "rise": [
+      0.13,
+      0.645,
+      0.957
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 48,
@@ -7283,7 +8927,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.34,
+     "direction": 1,
+     "rise": [
+      0.11,
+      0.602,
+      0.948
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 30,
@@ -7299,7 +8957,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.35,
+     "direction": 1,
+     "rise": [
+      0.106,
+      0.591,
+      0.946
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 297,
@@ -7315,7 +8987,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.38,
+     "direction": 1,
+     "rise": [
+      0.1,
+      0.576,
+      0.943
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 194,
@@ -7331,7 +9017,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.38,
+     "direction": 1,
+     "rise": [
+      0.1,
+      0.574,
+      0.943
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 243,
@@ -7347,7 +9047,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.41,
+     "direction": 1,
+     "rise": [
+      0.093,
+      0.556,
+      0.938
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 163,
@@ -7363,7 +9077,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.42,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.091,
+      0.55,
+      0.937
+     ]
+    }
    },
    {
     "id": 181,
@@ -7379,7 +9107,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.42,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.091,
+      0.55,
+      0.937
+     ]
+    }
    },
    {
     "id": 255,
@@ -7395,7 +9137,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.43,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.088,
+      0.541,
+      0.935
+     ]
+    }
    },
    {
     "id": 116,
@@ -7411,7 +9167,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.44,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.086,
+      0.536,
+      0.934
+     ]
+    }
    },
    {
     "id": 256,
@@ -7427,7 +9197,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.48,
+     "direction": 1,
+     "rise": [
+      0.08,
+      0.514,
+      0.928
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 137,
@@ -7443,7 +9227,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.49,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.077,
+      0.503,
+      0.925
+     ]
+    }
    },
    {
     "id": 199,
@@ -7459,7 +9257,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.49,
+     "direction": 1,
+     "rise": [
+      0.077,
+      0.503,
+      0.925
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 65,
@@ -7475,7 +9287,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.56,
+     "direction": 1,
+     "rise": [
+      0.066,
+      0.464,
+      0.914
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 97,
@@ -7491,7 +9317,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.57,
+     "direction": 1,
+     "rise": [
+      0.065,
+      0.458,
+      0.912
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 104,
@@ -7507,7 +9347,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.57,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.065,
+      0.458,
+      0.912
+     ]
+    }
    },
    {
     "id": 62,
@@ -7523,7 +9377,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.6,
+     "direction": 1,
+     "rise": [
+      0.06,
+      0.436,
+      0.904
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 191,
@@ -7539,7 +9407,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.67,
+     "direction": 1,
+     "rise": [
+      0.051,
+      0.394,
+      0.888
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 214,
@@ -7555,7 +9437,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.67,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.051,
+      0.394,
+      0.888
+     ]
+    }
    },
    {
     "id": 103,
@@ -7571,7 +9467,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 2.73,
+     "direction": 1,
+     "rise": [
+      0.045,
+      0.362,
+      0.874
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 32,
@@ -7587,7 +9497,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.78,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.039,
+      0.33,
+      0.857
+     ]
+    }
    },
    {
     "id": 230,
@@ -7603,7 +9527,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.79,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.038,
+      0.324,
+      0.854
+     ]
+    }
    },
    {
     "id": 75,
@@ -7619,7 +9557,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.83,
+     "direction": 1,
+     "rise": [
+      0.035,
+      0.305,
+      0.843
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 87,
@@ -7635,7 +9587,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.86,
+     "direction": 1,
+     "rise": [
+      0.032,
+      0.287,
+      0.83
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 160,
@@ -7651,7 +9617,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.87,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.032,
+      0.286,
+      0.83
+     ]
+    }
    },
    {
     "id": 15,
@@ -7667,7 +9647,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 2.99,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.023,
+      0.225,
+      0.78
+     ]
+    }
    },
    {
     "id": 237,
@@ -7683,7 +9677,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.02,
+     "direction": 1,
+     "rise": [
+      0.022,
+      0.216,
+      0.77
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 188,
@@ -7699,7 +9707,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.04,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.021,
+      0.206,
+      0.76
+     ]
+    }
    },
    {
     "id": 133,
@@ -7715,7 +9737,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.07,
+     "direction": 1,
+     "rise": [
+      0.019,
+      0.194,
+      0.746
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 120,
@@ -7731,7 +9767,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.09,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.018,
+      0.186,
+      0.736
+     ]
+    }
    },
    {
     "id": 115,
@@ -7747,7 +9797,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.11,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.018,
+      0.18,
+      0.728
+     ]
+    }
    },
    {
     "id": 265,
@@ -7763,7 +9827,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.11,
+     "direction": 1,
+     "rise": [
+      0.018,
+      0.18,
+      0.728
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 177,
@@ -7779,7 +9857,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.11,
+     "direction": 1,
+     "rise": [
+      0.018,
+      0.18,
+      0.728
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 112,
@@ -7795,7 +9887,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.2,
+     "direction": 1,
+     "rise": [
+      0.014,
+      0.147,
+      0.678
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 54,
@@ -7811,7 +9917,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.27,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.012,
+      0.127,
+      0.64
+     ]
+    }
    },
    {
     "id": 144,
@@ -7827,7 +9947,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.29,
+     "direction": 1,
+     "rise": [
+      0.011,
+      0.123,
+      0.631
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 241,
@@ -7843,7 +9977,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.33,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.01,
+      0.113,
+      0.608
+     ]
+    }
    },
    {
     "id": 42,
@@ -7859,7 +10007,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.35,
+     "direction": 1,
+     "rise": [
+      0.01,
+      0.107,
+      0.594
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 114,
@@ -7875,7 +10037,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 3.48,
+     "direction": 1,
+     "rise": [
+      0.007,
+      0.08,
+      0.515
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 192,
@@ -7891,7 +10067,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.52,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.006,
+      0.072,
+      0.487
+     ]
+    }
    },
    {
     "id": 68,
@@ -7907,7 +10097,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.56,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.006,
+      0.066,
+      0.463
+     ]
+    }
    },
    {
     "id": 296,
@@ -7923,7 +10127,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.59,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.005,
+      0.061,
+      0.443
+     ]
+    }
    },
    {
     "id": 298,
@@ -7939,7 +10157,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.61,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.005,
+      0.059,
+      0.435
+     ]
+    }
    },
    {
     "id": 161,
@@ -7955,7 +10187,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.62,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.005,
+      0.057,
+      0.425
+     ]
+    }
    },
    {
     "id": 130,
@@ -7971,7 +10217,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.62,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.005,
+      0.057,
+      0.423
+     ]
+    }
    },
    {
     "id": 12,
@@ -7987,7 +10247,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.67,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.004,
+      0.051,
+      0.393
+     ]
+    }
    },
    {
     "id": 268,
@@ -8003,7 +10277,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.67,
+     "direction": 1,
+     "rise": [
+      0.004,
+      0.051,
+      0.393
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 86,
@@ -8019,7 +10307,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.68,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.004,
+      0.05,
+      0.391
+     ]
+    }
    },
    {
     "id": 142,
@@ -8035,7 +10337,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.71,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.004,
+      0.046,
+      0.372
+     ]
+    }
    },
    {
     "id": 58,
@@ -8051,7 +10367,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.72,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.004,
+      0.045,
+      0.366
+     ]
+    }
    },
    {
     "id": 190,
@@ -8067,7 +10397,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.75,
+     "direction": 1,
+     "rise": [
+      0.004,
+      0.042,
+      0.347
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 269,
@@ -8083,7 +10427,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.78,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.003,
+      0.039,
+      0.33
+     ]
+    }
    },
    {
     "id": 282,
@@ -8099,7 +10457,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.81,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.003,
+      0.036,
+      0.315
+     ]
+    }
    },
    {
     "id": 72,
@@ -8115,7 +10487,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.83,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.003,
+      0.035,
+      0.306
+     ]
+    }
    },
    {
     "id": 272,
@@ -8131,7 +10517,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.86,
+     "direction": 1,
+     "rise": [
+      0.003,
+      0.032,
+      0.289
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 106,
@@ -8147,7 +10547,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.9,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.002,
+      0.029,
+      0.267
+     ]
+    }
    },
    {
     "id": 92,
@@ -8163,7 +10577,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.96,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.002,
+      0.026,
+      0.243
+     ]
+    }
    },
    {
     "id": 122,
@@ -8179,7 +10607,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.97,
+     "direction": 1,
+     "rise": [
+      0.002,
+      0.025,
+      0.237
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 25,
@@ -8195,7 +10637,21 @@
     "prediction": "Building",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 3.98,
+     "direction": 1,
+     "rise": [
+      0.002,
+      0.024,
+      0.229
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 218,
@@ -8211,7 +10667,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.02,
+     "direction": 1,
+     "rise": [
+      0.002,
+      0.022,
+      0.215
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 252,
@@ -8227,7 +10697,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.02,
+     "direction": 1,
+     "rise": [
+      0.002,
+      0.022,
+      0.215
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 206,
@@ -8243,7 +10727,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.06,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.002,
+      0.02,
+      0.2
+     ]
+    }
    },
    {
     "id": 219,
@@ -8259,7 +10757,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.16,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.001,
+      0.016,
+      0.162
+     ]
+    }
    },
    {
     "id": 36,
@@ -8275,7 +10787,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.19,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.001,
+      0.014,
+      0.151
+     ]
+    }
    },
    {
     "id": 11,
@@ -8291,7 +10817,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.2,
+     "direction": 1,
+     "rise": [
+      0.001,
+      0.014,
+      0.147
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 164,
@@ -8307,7 +10847,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.23,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.001,
+      0.013,
+      0.14
+     ]
+    }
    },
    {
     "id": 294,
@@ -8323,7 +10877,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.23,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.001,
+      0.013,
+      0.14
+     ]
+    }
    },
    {
     "id": 175,
@@ -8339,7 +10907,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.46,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.001,
+      0.007,
+      0.084
+     ]
+    }
    },
    {
     "id": 162,
@@ -8355,7 +10937,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.54,
+     "direction": 1,
+     "rise": [
+      0.001,
+      0.006,
+      0.07
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 9,
@@ -8371,7 +10967,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.55,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.006,
+      0.068
+     ]
+    }
    },
    {
     "id": 300,
@@ -8387,7 +10997,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.57,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.006,
+      0.064
+     ]
+    }
    },
    {
     "id": 21,
@@ -8403,7 +11027,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 4.62,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.005,
+      0.057
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 29,
@@ -8419,7 +11057,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.17,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.001,
+      0.015
+     ]
+    }
    },
    {
     "id": 221,
@@ -8435,7 +11087,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.17,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.001,
+      0.015
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 262,
@@ -8451,7 +11117,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.18,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.001,
+      0.015
+     ]
+    }
    },
    {
     "id": 41,
@@ -8467,7 +11147,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.26,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.001,
+      0.012
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 16,
@@ -8483,7 +11177,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.44,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.001,
+      0.008
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 158,
@@ -8499,7 +11207,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.44,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.001,
+      0.008
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 26,
@@ -8515,7 +11237,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.65,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.005
+     ]
+    }
    },
    {
     "id": 71,
@@ -8531,7 +11267,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.76,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.004
+     ]
+    }
    },
    {
     "id": 179,
@@ -8547,7 +11297,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.79,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.003
+     ]
+    }
    },
    {
     "id": 154,
@@ -8563,7 +11327,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 5.89,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.003
+     ]
+    }
    },
    {
     "id": 245,
@@ -8579,7 +11357,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.0,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.002
+     ]
+    }
    },
    {
     "id": 101,
@@ -8595,7 +11387,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.08,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.002
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 169,
@@ -8611,7 +11417,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.2,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.001
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 107,
@@ -8627,7 +11447,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.26,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.001
+     ]
+    }
    },
    {
     "id": 57,
@@ -8643,7 +11477,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.29,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.001
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 67,
@@ -8659,7 +11507,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.43,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.001
+     ]
+    }
    },
    {
     "id": 277,
@@ -8675,7 +11537,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.47,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.001
+     ]
+    }
    },
    {
     "id": 281,
@@ -8691,7 +11567,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.49,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.001
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 81,
@@ -8707,7 +11597,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.6,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 283,
@@ -8723,7 +11627,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.6,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 166,
@@ -8739,7 +11657,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.69,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 197,
@@ -8755,7 +11687,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.69,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 100,
@@ -8771,7 +11717,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.75,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 212,
@@ -8787,7 +11747,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 6.74,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 288,
@@ -8803,7 +11777,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.16,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 50,
@@ -8819,7 +11807,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.27,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 43,
@@ -8835,7 +11837,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.5,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 45,
@@ -8851,7 +11867,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.76,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 248,
@@ -8867,7 +11897,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.9,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 14,
@@ -8883,7 +11927,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.88,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 132,
@@ -8899,7 +11957,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 7.88,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 155,
@@ -8915,7 +11987,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.13,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 216,
@@ -8931,7 +12017,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.13,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 220,
@@ -8947,7 +12047,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.24,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 210,
@@ -8963,7 +12077,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.33,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 260,
@@ -8979,7 +12107,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.44,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 259,
@@ -8995,7 +12137,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.49,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 295,
@@ -9011,7 +12167,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.59,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 202,
@@ -9027,7 +12197,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 8.66,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 74,
@@ -9043,7 +12227,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 9.2,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 229,
@@ -9059,7 +12257,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 9.39,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 223,
@@ -9075,7 +12287,21 @@
     "prediction": "Possible",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 9.53,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 231,
@@ -9091,7 +12317,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 10.14,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 96,
@@ -9107,7 +12347,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 10.78,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 173,
@@ -9123,7 +12377,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 10.78,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 263,
@@ -9139,7 +12407,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 10.87,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 250,
@@ -9155,7 +12437,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 11.34,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 278,
@@ -9171,7 +12467,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 11.55,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 249,
@@ -9187,7 +12497,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 11.75,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 271,
@@ -9203,7 +12527,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 11.93,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 128,
@@ -9219,7 +12557,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 11.92,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 10,
@@ -9235,7 +12587,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 12.66,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 261,
@@ -9251,7 +12617,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 12.95,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 44,
@@ -9267,7 +12647,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 13.36,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 167,
@@ -9283,7 +12677,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 13.64,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 280,
@@ -9299,7 +12707,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 13.67,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 234,
@@ -9315,7 +12737,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 14.1,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 82,
@@ -9331,7 +12767,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 14.5,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 121,
@@ -9347,7 +12797,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 14.5,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 267,
@@ -9363,7 +12827,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 14.5,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 198,
@@ -9379,7 +12857,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 14.64,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 83,
@@ -9395,7 +12887,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 14.76,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 205,
@@ -9411,7 +12917,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 14.75,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 56,
@@ -9427,7 +12947,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 15.16,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 159,
@@ -9443,7 +12977,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 15.19,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 95,
@@ -9459,7 +13007,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 15.62,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 208,
@@ -9475,7 +13037,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 15.74,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 224,
@@ -9491,7 +13067,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 16.09,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 80,
@@ -9507,7 +13097,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 16.58,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 247,
@@ -9523,7 +13127,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 16.99,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 209,
@@ -9539,7 +13157,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 17.04,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 274,
@@ -9555,7 +13187,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 18.06,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 111,
@@ -9571,7 +13217,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 18.78,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 253,
@@ -9587,7 +13247,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 19.34,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 204,
@@ -9603,7 +13277,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 20.05,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 240,
@@ -9619,7 +13307,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 20.97,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 79,
@@ -9635,7 +13337,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 21.93,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 139,
@@ -9651,7 +13367,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 22.71,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 273,
@@ -9667,7 +13397,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 23.42,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 150,
@@ -9683,7 +13427,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 25.11,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 141,
@@ -9699,7 +13457,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 26.26,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 232,
@@ -9715,7 +13487,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 26.26,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 186,
@@ -9731,7 +13517,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 26.31,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 215,
@@ -9747,7 +13547,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 27.57,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 119,
@@ -9763,7 +13577,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 27.89,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 53,
@@ -9779,7 +13607,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 28.36,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 99,
@@ -9795,7 +13637,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 28.36,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 84,
@@ -9811,7 +13667,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 29.89,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 213,
@@ -9827,7 +13697,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 29.89,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 242,
@@ -9843,7 +13727,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 34.78,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 299,
@@ -9859,7 +13757,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 34.78,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 217,
@@ -9875,7 +13787,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 38.0,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 70,
@@ -9891,7 +13817,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 40.17,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 238,
@@ -9907,7 +13847,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 43.16,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 292,
@@ -9923,7 +13877,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 45.04,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 23,
@@ -9939,7 +13907,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 45.54,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 94,
@@ -9955,7 +13937,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 45.54,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 117,
@@ -9971,7 +13967,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 53.74,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 222,
@@ -9987,7 +13997,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 54.12,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 13,
@@ -10003,7 +14027,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 58.44,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 184,
@@ -10019,7 +14057,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 63.06,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 113,
@@ -10035,7 +14087,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 62.69,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 266,
@@ -10051,7 +14117,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 67.43,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 170,
@@ -10067,7 +14147,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 92.08,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 35,
@@ -10083,7 +14177,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 98.15,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 47,
@@ -10099,7 +14207,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 125.78,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 19,
@@ -10115,7 +14237,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 135.27,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 251,
@@ -10131,7 +14267,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 135.27,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 123,
@@ -10147,7 +14297,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 181.64,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 31,
@@ -10163,7 +14327,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 239.8,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 78,
@@ -10179,7 +14357,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": true
+    "inSquad": true,
+    "forecast": {
+     "nights": 284.96,
+     "direction": -1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    },
    {
     "id": 289,
@@ -10195,7 +14387,21 @@
     "prediction": "Unlikely",
     "lockedUntil": null,
     "changedThisWeek": 0,
-    "inSquad": false
+    "inSquad": false,
+    "forecast": {
+     "nights": 762.1,
+     "direction": 1,
+     "rise": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fall": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
    }
   ]
  },
