@@ -41,6 +41,23 @@ POSITION_PRIORS = {
     rules.FORWARD: {"xg": 0.35, "xa": 0.10, "bonus": 0.6, "saves": 0.0},
 }
 
+# Cards, own goals and penalties per 90 minutes played, by position, from the
+# three downloaded seasons (2022-23 to 2024-25). Each player's own record is
+# pulled towards these with DISCIPLINE_PRIOR_MINUTES, since a few bookings
+# say little on their own.
+DISCIPLINE_PRIORS = {
+    rules.GOALKEEPER: {"yellow": 0.075, "red": 0.001, "own_goal": 0.006, "penalty_miss": 0.0, "penalty_save": 0.017},
+    rules.DEFENDER: {"yellow": 0.185, "red": 0.007, "own_goal": 0.010, "penalty_miss": 0.0, "penalty_save": 0.0},
+    rules.MIDFIELDER: {"yellow": 0.205, "red": 0.006, "own_goal": 0.002, "penalty_miss": 0.0025, "penalty_save": 0.0},
+    rules.FORWARD: {"yellow": 0.168, "red": 0.005, "own_goal": 0.001, "penalty_miss": 0.009, "penalty_save": 0.0},
+}
+DISCIPLINE_PRIOR_MINUTES = 900
+# The FPL match field behind each discipline stat.
+DISCIPLINE_FIELDS = {"yellow": "yellow_cards", "red": "red_cards", "own_goal": "own_goals",
+                     "penalty_miss": "penalties_missed", "penalty_save": "penalties_saved"}
+# 1 counts cards, own goals and penalties; 0 leaves them out (the model before December 2026).
+DISCIPLINE_WEIGHT = 1.0
+
 # FPL awards more assists than xA predicts (deflections, rebounds, penalties
 # won). Measured: 1.41 FPL assists per xA in 2023-24, 1.38 in 2024-25 and
 # 1.39 in 2026-27 so far. (2022-23 was 2.12, the xA provider's first FPL
@@ -63,6 +80,9 @@ class PlayerRates:
     chance_60_minutes: float  # for the next gameweek, after FPL's availability flag
     chance_under_60: float
     recent_points_per_match: float
+    # Expected points per 90 from cards, own goals and penalties (usually a
+    # little below zero; above it for a keeper who saves penalties).
+    discipline_points_per_90: float = 0.0
     # The same two chances for a fit player, before the flag. Later weeks
     # scale these by availability.match_availability. None means use the above.
     fit_chance_60: float | None = None
@@ -155,6 +175,25 @@ def defensive_contribution_rate(position, history_rows):
     return hits / len(full_games)
 
 
+def discipline_points_per_90(position, appearances):
+    """Expected points per 90 from cards, own goals and penalties.
+
+    Each stat is his own count per 90, pulled towards his position's
+    typical rate, then priced with FPL's scoring.
+    """
+    minutes = sum(row["minutes"] for row in appearances)
+    points = {
+        "yellow": rules.POINTS_FOR_YELLOW_CARD, "red": rules.POINTS_FOR_RED_CARD, "own_goal": rules.POINTS_FOR_OWN_GOAL,
+        "penalty_miss": rules.POINTS_FOR_PENALTY_MISS, "penalty_save": rules.POINTS_FOR_PENALTY_SAVE,
+    }
+    total = 0.0
+    for stat, prior in DISCIPLINE_PRIORS[position].items():
+        count = sum(row.get(DISCIPLINE_FIELDS[stat], 0) for row in appearances)
+        rate = 90 * (count + prior * DISCIPLINE_PRIOR_MINUTES / 90) / (minutes + DISCIPLINE_PRIOR_MINUTES)
+        total += rate * points[stat]
+    return total
+
+
 def player_rates(player, history_rows, past_seasons=None):
     """Builds PlayerRates from bootstrap data plus element-summary history.
 
@@ -194,6 +233,7 @@ def player_rates(player, history_rows, past_seasons=None):
         chance_60_minutes=chance_60,
         chance_under_60=chance_short,
         recent_points_per_match=recent_points,
+        discipline_points_per_90=discipline_points_per_90(position, appearances),
         fit_chance_60=fit_60,
         fit_chance_under_60=fit_short,
     )
@@ -239,6 +279,7 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
         rates.chance_60_minutes * rates.defensive_contribution_rate * rules.POINTS_FOR_DEFENSIVE_CONTRIBUTION[position]
     )
     bonus_points = expected_minutes_share * rates.bonus_per_90
+    discipline_points = expected_minutes_share * rates.discipline_points_per_90 * DISCIPLINE_WEIGHT
 
     return (
         appearance_points
@@ -248,6 +289,7 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
         + save_points
         + defensive_points
         + bonus_points
+        + discipline_points
     )
 
 

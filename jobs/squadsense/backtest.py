@@ -237,7 +237,8 @@ def model_settings(**settings):
     Settings are model.py's module-level names, e.g. PRIOR_MINUTES=180.
     Bonus priors go in as bonus_GK, bonus_DEF, bonus_MID or bonus_FWD.
     """
-    saved = {name: getattr(model, name) for name in ("PRIOR_MINUTES", "HALF_LIFE_MATCHES", "RECENT_POINTS_WEIGHT", "ASSIST_FACTOR", "PAST_MINUTES_CAP")}
+    saved = {name: getattr(model, name) for name in ("PRIOR_MINUTES", "HALF_LIFE_MATCHES", "RECENT_POINTS_WEIGHT", "ASSIST_FACTOR", "PAST_MINUTES_CAP",
+                                          "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
     saved_priors = deepcopy(model.POSITION_PRIORS)
     try:

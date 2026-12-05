@@ -34,6 +34,12 @@ POINTS_FOR_ASSIST = 3
 POINTS_FOR_60_MINUTES = 2
 POINTS_FOR_UNDER_60_MINUTES = 1
 POINTS_FOR_DEFENSIVE_CONTRIBUTION = {GOALKEEPER: 0, DEFENDER: 2, MIDFIELDER: 2, FORWARD: 2}
+# Points for cards, own goals and penalties. FPL publishes these too.
+POINTS_FOR_YELLOW_CARD = -1
+POINTS_FOR_RED_CARD = -3
+POINTS_FOR_OWN_GOAL = -2
+POINTS_FOR_PENALTY_MISS = -2
+POINTS_FOR_PENALTY_SAVE = 5
 # Defensive actions needed in one match to earn the 2 points.
 DEFENSIVE_CONTRIBUTION_THRESHOLD = {GOALKEEPER: None, DEFENDER: 10, MIDFIELDER: 12, FORWARD: 12}
 
@@ -44,7 +50,8 @@ FPL_POSITION_KEYS = {GOALKEEPER: "GKP", DEFENDER: "DEF", MIDFIELDER: "MID", FORW
 FPL_SETTING_NAMES = (
     "STARTING_BUDGET", "SQUAD_SHAPE", "MAX_PER_CLUB", "MAX_BANKED_FREE_TRANSFERS", "MIN_STARTERS", "MAX_STARTERS",
     "POINTS_FOR_GOAL", "POINTS_FOR_CLEAN_SHEET", "POINTS_FOR_ASSIST", "POINTS_FOR_60_MINUTES",
-    "POINTS_FOR_UNDER_60_MINUTES", "POINTS_FOR_DEFENSIVE_CONTRIBUTION",
+    "POINTS_FOR_UNDER_60_MINUTES", "POINTS_FOR_DEFENSIVE_CONTRIBUTION", "POINTS_FOR_YELLOW_CARD",
+    "POINTS_FOR_RED_CARD", "POINTS_FOR_OWN_GOAL", "POINTS_FOR_PENALTY_MISS", "POINTS_FOR_PENALTY_SAVE",
 )
 DEFAULTS = {name: copy.deepcopy(globals()[name]) for name in FPL_SETTING_NAMES}
 
@@ -61,6 +68,11 @@ def scoring_values(scoring):
         ("Points for 60+ minutes", "POINTS_FOR_60_MINUTES", None, scoring.get("long_play")),
         ("Points for under 60 minutes", "POINTS_FOR_UNDER_60_MINUTES", None, scoring.get("short_play")),
         ("Points for an assist", "POINTS_FOR_ASSIST", None, scoring.get("assists")),
+        ("Points for a yellow card", "POINTS_FOR_YELLOW_CARD", None, scoring.get("yellow_cards")),
+        ("Points for a red card", "POINTS_FOR_RED_CARD", None, scoring.get("red_cards")),
+        ("Points for an own goal", "POINTS_FOR_OWN_GOAL", None, scoring.get("own_goals")),
+        ("Points for a missed penalty", "POINTS_FOR_PENALTY_MISS", None, scoring.get("penalties_missed")),
+        ("Points for a saved penalty", "POINTS_FOR_PENALTY_SAVE", None, scoring.get("penalties_saved")),
     ]
     by_position = (
         ("goal", "POINTS_FOR_GOAL", "goals_scored"),

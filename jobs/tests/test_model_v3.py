@@ -25,3 +25,27 @@ def test_weight_zero_keeps_the_old_behavior(monkeypatch):
     monkeypatch.setattr(fixtures, "OWN_CLUB_WEIGHT", 0.0)
     fixture_model = FixtureModel({1: {"attack": 1.3, "concede": 1.0}, 2: AVERAGE})
     assert abs(fixture_model.attack_multiplier(1, 2, True) - 1.3 * HOME_BOOST) < 1e-9
+
+
+def history_row(minutes=90, **stats):
+    """One match row in FPL's element-summary shape, with zeros for anything not given."""
+    row = {"round": 1, "minutes": minutes, "total_points": 2, "expected_goals": "0", "expected_assists": "0",
+           "bonus": 0, "saves": 0, "yellow_cards": 0, "red_cards": 0, "own_goals": 0,
+           "penalties_missed": 0, "penalties_saved": 0, "defensive_contribution": 0}
+    row.update(stats)
+    return row
+
+
+def test_a_card_magnet_expects_fewer_points_than_a_clean_player():
+    """Yellow cards cost points, so a player booked every week is worth less."""
+    player = {"id": 1, "element_type": 3, "team": 1, "chance_of_playing_next_round": None}
+    clean = model.player_rates(player, [history_row() for _ in range(10)])
+    booked = model.player_rates(player, [history_row(yellow_cards=1) for _ in range(10)])
+    assert booked.discipline_points_per_90 < clean.discipline_points_per_90 < 0
+
+
+def test_discipline_points_follow_fpl_scoring():
+    """FPL's own card and own goal values replace the typed-in ones."""
+    from squadsense import rules
+    rules.apply_fpl_settings({"game_config": {"scoring": {"yellow_cards": -2}}})
+    assert rules.POINTS_FOR_YELLOW_CARD == -2
