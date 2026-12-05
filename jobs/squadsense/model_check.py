@@ -21,12 +21,20 @@ def model_forecast_name(gameweek):
     return f"model_forecast/{gameweek}"
 
 
-def save_model_forecast(storage, gameweek, expected_points):
-    """Stores every player's xP for `gameweek`, overwriting earlier runs until the deadline."""
-    storage.save_raw(model_forecast_name(gameweek), {
+def save_model_forecast(storage, gameweek, expected_points, fpl_xp=None):
+    """Stores every player's xP for `gameweek`, overwriting earlier runs until the deadline.
+
+    `fpl_xp` is FPL's own expected points for the same week ({player_id:
+    ep_next}), kept beside ours so the two can be compared once the
+    week's points are in.
+    """
+    saved = {
         "gameweek": gameweek,
         "xp": {str(player_id): round(weeks[gameweek], 2) for player_id, weeks in expected_points.items() if gameweek in weeks},
-    })
+    }
+    if fpl_xp:
+        saved["fplXp"] = {str(player_id): float(xp) for player_id, xp in fpl_xp.items() if xp not in (None, "")}
+    storage.save_raw(model_forecast_name(gameweek), saved)
 
 
 def load_model_forecasts(storage):
@@ -35,23 +43,52 @@ def load_model_forecasts(storage):
             for saved in storage.load_raws("model_forecast/")}
 
 
-def calibration(forecasts, stats_by_week, element_types):
+def load_fpl_forecasts(storage):
+    """{gameweek: {player_id: FPL's xP}} for every saved week that kept it."""
+    return {saved["gameweek"]: {int(player_id): xp for player_id, xp in saved["fplXp"].items()}
+            for saved in storage.load_raws("model_forecast/") if saved.get("fplXp")}
+
+
+def versus_fpl(pairs, fpl_forecasts, week_of):
+    """Average miss per player-week for our xP, FPL's and a half-and-half blend, or None without FPL's.
+
+    `pairs` is (player_id, our xp, points); `week_of` maps each pair's
+    index to its gameweek. Only player-weeks with both forecasts count.
+    """
+    rows = [(xp, fpl_forecasts[week_of[index]][player_id], points)
+            for index, (player_id, xp, points) in enumerate(pairs)
+            if player_id in fpl_forecasts.get(week_of[index], {})]
+    if not rows:
+        return None
+    count = len(rows)
+    return {
+        "count": count,
+        "ours": round(sum(abs(ours - points) for ours, _, points in rows) / count, 2),
+        "fpl": round(sum(abs(fpl - points) for _, fpl, points in rows) / count, 2),
+        "blend": round(sum(abs((ours + fpl) / 2 - points) for ours, fpl, points in rows) / count, 2),
+    }
+
+
+def calibration(forecasts, stats_by_week, element_types, fpl_forecasts=None):
     """Average xP against average points by xP band and by position, or None without data.
 
     `forecasts` is {gameweek: {player_id: xp}}, `stats_by_week` is
     {gameweek: {player_id: week stats}} and `element_types` is
     {player_id: position number}. Only weeks with both are used.
     """
-    pairs = [(player_id, xp, stats_by_week[week][player_id]["points"])
+    found = [(week, player_id, xp, stats_by_week[week][player_id]["points"])
              for week, xps in forecasts.items() if week in stats_by_week
              for player_id, xp in xps.items() if player_id in stats_by_week[week]]
-    if not pairs:
+    if not found:
         return None
+    pairs = [(player_id, xp, points) for _, player_id, xp, points in found]
+    week_of = [week for week, _, _, _ in found]
     return {
         "weeks": sorted(week for week in forecasts if week in stats_by_week),
         "playerWeeks": len(pairs),
         "bands": [band_row(label, [(xp, points) for _, xp, points in pairs if low <= xp < high]) for label, low, high in XP_BANDS],
         "positions": position_rows(pairs, element_types),
+        "versusFpl": versus_fpl(pairs, fpl_forecasts or {}, week_of),
     }
 
 

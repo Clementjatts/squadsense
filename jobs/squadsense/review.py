@@ -160,7 +160,7 @@ def team_week(picks, history_row, previous_row, points, forecast, minutes=None):
 
 
 def build_review(bootstrap, histories, entry_history, picks, forecast, picks_by_week=None, forecasts_by_week=None,
-                 stats_by_week=None, transfers=None, model_forecasts=None):
+                 stats_by_week=None, transfers=None, model_forecasts=None, fpl_forecasts=None):
     """The review for the last finished gameweek, or None before any has finished.
 
     `picks` is your team's picks for that week (None if the team hadn't
@@ -170,7 +170,8 @@ def build_review(bootstrap, histories, entry_history, picks, forecast, picks_by_
     your team started, for the season view. `stats_by_week` is FPL's final
     stats per finished week (week_stats.py); a week without them falls back
     to the saved histories' points. `transfers` is entry/{id}/transfers/ and
-    `model_forecasts` every player's saved xP per week (model_check.py).
+    `model_forecasts` every player's saved xP per week (model_check.py),
+    and `fpl_forecasts` FPL's own xP saved beside it.
     """
     event = last_finished_week(bootstrap)
     if event is None:
@@ -180,7 +181,7 @@ def build_review(bootstrap, histories, entry_history, picks, forecast, picks_by_
     points = points_for_week(stats_by_week, histories, gameweek)
     element_types = {player["id"]: player["element_type"] for player in bootstrap.get("elements", [])}
     review = {"gameweek": gameweek, **league_wide(event, points), "team": None, "season": None,
-              "modelCheck": model_check.calibration(model_forecasts or {}, stats_by_week, element_types)}
+              "modelCheck": model_check.calibration(model_forecasts or {}, stats_by_week, element_types, fpl_forecasts)}
 
     rows = {row["event"]: row for row in (entry_history or {}).get("current", [])}
     chips = {week: week_picks.get("active_chip") for week, week_picks in (picks_by_week or {}).items()}

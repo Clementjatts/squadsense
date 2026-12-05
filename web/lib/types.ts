@@ -414,6 +414,10 @@ export interface ModelCheck {
   playerWeeks: number;
   bands: ModelBand[];
   positions: (Omit<ModelBand, "label"> & { position: string })[];
+  // Average miss per player-week for our xP, FPL's own xP and a half-and-half
+  // blend, over the player-weeks that have both. Missing before 5 December 2026,
+  // null until a week saved with FPL's xP has finished.
+  versusFpl?: { count: number; ours: number; fpl: number; blend: number } | null;
 }
 
 // The review of the last finished gameweek. `team` is null if your team hadn't started yet.
