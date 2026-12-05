@@ -97,10 +97,16 @@ function planMovesAndChips(snapshot: Snapshot): PlannerDraft {
 
 // The draft's moves, chips, captains and lineups, without empty entries or
 // any plan marks, written out the same way every time so two drafts can be
-// compared as text.
+// compared as text. Each move and lineup is rebuilt with its fields in a
+// fixed order, because Supabase hands saved drafts back with the fields of
+// each object reordered.
 function draftKey(draft: PlannerDraft): string {
   const filled = <T>(record: Partial<Record<number, T>>) => Object.fromEntries(Object.entries(record).filter(([, value]) => value !== undefined));
-  return JSON.stringify({ moves: draft.moves, chips: filled(draft.chips), captains: filled(draft.captains), lineups: filled(draft.lineups) });
+  const moves = draft.moves.map((move) => ({ week: move.week, outId: move.outId, inId: move.inId }));
+  const lineups = Object.fromEntries(Object.entries(filled<LineupChoice>(draft.lineups) as Record<string, LineupChoice>).map(([week, choice]) => [
+    week, { starters: choice.starters, bench: choice.bench, captain: choice.captain, viceCaptain: choice.viceCaptain },
+  ]));
+  return JSON.stringify({ moves, chips: filled(draft.chips), captains: filled(draft.captains), lineups });
 }
 
 /** A fingerprint of the snapshot's five-week plan, or undefined when there is no plan. */
@@ -124,10 +130,13 @@ export function recommendedDraft(snapshot: Snapshot): PlannerDraft {
  * True when the draft is still exactly the plan it was copied from, so
  * nothing in it is yours. It is judged against that plan, not today's: a
  * copy of an older plan is still a copy, and moves on to the newest one.
+ * Both are first fitted to the snapshot's weeks, because the Planner drops
+ * a finished week from its copy once the deadline passes.
  */
-export function isPlanCopy(draft: PlannerDraft): boolean {
-  if (draft.planKey !== undefined) return draftKey(draft) === draft.planKey;
-  return draft.followsPlan === true;
+export function isPlanCopy(draft: PlannerDraft, snapshot: Snapshot): boolean {
+  if (draft.planKey === undefined) return draft.followsPlan === true;
+  const copiedPlan = JSON.parse(draft.planKey) as PlannerDraft;
+  return draftKey(draftForSnapshot(draft, snapshot)) === draftKey(draftForSnapshot(copiedPlan, snapshot));
 }
 
 /**
@@ -139,7 +148,7 @@ export function isPlanCopy(draft: PlannerDraft): boolean {
  */
 export function openingDraft(saved: PlannerDraft | null, snapshot: Snapshot): PlannerDraft {
   const fitted = saved ? draftForSnapshot(saved, snapshot) : null;
-  const yours = saved !== null && (saved.version === DRAFT_VERSION || saved.followsPlan !== undefined) && !isPlanCopy(saved);
+  const yours = saved !== null && (saved.version === DRAFT_VERSION || saved.followsPlan !== undefined) && !isPlanCopy(saved, snapshot);
   if (yours && fitted && !isEmptyDraft(fitted)) return fitted;
   return recommendedDraft(snapshot);
 }
@@ -159,14 +168,14 @@ export function draftSaveProblem(draft: Partial<PlannerDraft>): string | null {
  * there's nothing to switch to. Your own changes are never replaced.
  */
 export function newerPlan(current: PlannerDraft, snapshot: Snapshot): PlannerDraft | null {
-  if (!isPlanCopy(current) || current.planKey === planKey(snapshot)) return null;
+  if (!isPlanCopy(current, snapshot) || current.planKey === planKey(snapshot)) return null;
   return recommendedDraft(snapshot);
 }
 
 /** True when your own changes were made on a plan that has since changed, so the Planner can offer the new one. */
 export function planChangedSince(draft: PlannerDraft, snapshot: Snapshot): boolean {
   const today = planKey(snapshot);
-  return draft.planKey !== undefined && today !== undefined && draft.planKey !== today && !isPlanCopy(draft);
+  return draft.planKey !== undefined && today !== undefined && draft.planKey !== today && !isPlanCopy(draft, snapshot);
 }
 
 /**

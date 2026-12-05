@@ -36,7 +36,7 @@ export function PlanVsYou({ check, captainId, gameweek, snapshot }: { check: Pla
     <section className="card">
       <div className="card-head">
         <h2>The plan against you</h2>
-        <span className="muted">What the five-week plan said for GW{gameweek}</span>
+        <span className="muted">What the Planner showed at the GW{gameweek} deadline</span>
       </div>
       <div className="review-plan-verdict">
         <b className={`review-decision-verdict review-tone-${check.pointsGap === 0 ? "plain" : planGain ? "short" : "good"}`}>{signed(-check.pointsGap)}</b>

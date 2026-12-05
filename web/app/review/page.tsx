@@ -133,13 +133,16 @@ function Decisions({ review, team, snapshot }: { review: GameweekReview; team: R
 }
 
 // Your captain against the most-captained player, which is what moves your
-// rank, with the model's pick named. Hindsight's best scorer stays in the
+// rank, with the Planner's pick named (the plan's captain in the last sync
+// before the deadline, from review.plan_captain). Hindsight's best scorer stays in the
 // season table's "Captain lost" column.
 function CaptainDecision({ review, team, snapshot }: { review: GameweekReview; team: ReviewTeam; snapshot: Snapshot }) {
   const name = (id: number) => snapshot.players[String(id)]?.name ?? `#${id}`;
   const multiplier = team.chip === "3xc" ? 3 : 2;
   const { gap, sameAsField, modelPick } = captainVerdict(team, review.mostCaptained);
-  const model = modelPick && modelPick.playerId !== team.captain.playerId ? ` The model's pick, ${name(modelPick.playerId)}, scored ${modelPick.points}.` : "";
+  const model = !modelPick ? "" : modelPick.playerId === team.captain.playerId
+    ? " The Planner's pick too."
+    : ` The Planner's pick at the deadline was ${name(modelPick.playerId)}, who scored ${modelPick.points}.`;
   const field = review.mostCaptained && !sameAsField
     ? `Most captained: ${name(review.mostCaptained.playerId)}, ${review.mostCaptained.points}.`
     : "You captained the most popular pick.";

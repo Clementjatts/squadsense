@@ -148,6 +148,34 @@ def transfer_suggestions(squad_state, players_by_id, expected_points, weeks):
     return planner.suggest_transfers(squad_state, players_by_id, expected_points, weeks)
 
 
+def playing_squad(plan_week):
+    """The 15 who play in one week of the plan: the Free Hit squad in a Free Hit week, your squad after its moves otherwise."""
+    return plan_week["freeHitSquad"] or plan_week["squad"]
+
+
+def align_plan_captains(solver_plan, players_by_id, expected_points):
+    """Sets each plan week's captain to the highest-xP starter of the squad that plays, in place.
+
+    That is the Planner's rule (bestLineup in web/lib/planning.ts). The
+    solver can pick a different captain when two eleven-man choices score
+    the same, so this keeps the plan, the Planner and the alerts on one name.
+    """
+    if not solver_plan:
+        return
+    for week in solver_plan["weeks"]:
+        week["captain"] = planner.best_lineup(playing_squad(week), players_by_id, expected_points, week["gameweek"])["captain"]
+
+
+def planned_lineup(solver_plan, squad_ids, players_by_id, expected_points, first_week):
+    """The coming week's best eleven, bench, captain and vice from the plan's first week.
+
+    Without a plan for that week (a model-picked squad), it's your own squad's best eleven.
+    """
+    first = solver_plan["weeks"][0] if solver_plan and solver_plan["weeks"] else None
+    squad = playing_squad(first) if first and first["gameweek"] == first_week else squad_ids
+    return planner.best_lineup(squad, players_by_id, expected_points, first_week)
+
+
 def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, team_entry, extras=None):
     """Builds the full snapshot the website reads.
 
@@ -188,8 +216,10 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
     for squad in (solver_plan or {}).get("freeHitSquads", {}).values():
         included_ids.update(squad)
     half = current_half(bootstrap, first_week)
-    # Your planned team for the coming week, which the Leagues page's exposure card compares with rivals.
-    planned = planner.best_lineup(squad_ids, players_by_id, expected_points, first_week)
+    align_plan_captains(solver_plan, players_by_id, expected_points)
+    # The coming week's eleven as the plan plays it. Every page, the alerts
+    # and the review use this one, so they all name the Planner's captain.
+    planned = planned_lineup(solver_plan, squad_ids, players_by_id, expected_points, first_week)
     my_multipliers = {player_id: 2 if player_id == planned["captain"] else 1 for player_id in planned["starters"]}
     league_summaries = leagues.build_leagues(extras.league_data, squad_state.team_id, squad_ids, my_multipliers, expected_points, first_week, half)
     included_ids.update(leagues.players_mentioned(league_summaries))
@@ -204,8 +234,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
     }
 
     lineups = {str(week): planner.best_lineup(squad_ids, players_by_id, expected_points, week) for week in weeks}
-    this_week = lineups[str(first_week)]
-    captain_options = sorted(this_week["starters"], key=lambda pid: expected_points[pid][first_week], reverse=True)[:5]
+    captain_options = sorted(planned["starters"], key=lambda pid: expected_points[pid][first_week], reverse=True)[:5]
 
     next_event = next(event for event in bootstrap["events"] if event["id"] == first_week)
     price_forecast = extras.storage.load_raw("price_forecast") if extras.storage else None
@@ -231,6 +260,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
         "squad": squad_ids,
         "players": players,
         "lineups": lineups,
+        "plannedLineup": planned,
         "captainOptions": [
             {
                 "playerId": player_id,
