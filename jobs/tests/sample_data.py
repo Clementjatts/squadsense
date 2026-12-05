@@ -11,7 +11,7 @@ import random
 TEAM_CODES = ["ARS", "MCI", "NEW", "CHE", "BHA", "AVL", "LIV", "MUN", "CRY", "BOU",
               "TOT", "FUL", "NFO", "BRE", "EVE", "WHU", "LEE", "WOL", "SUN", "BUR"]
 CURRENT_WEEK = 12
-LAST_SCHEDULED_WEEK = 19
+LAST_SCHEDULED_WEEK = 38
 TEAM_ID = 11304359
 LEAGUE_ID = 555
 RIVALS = [(1001, "Rival United"), (1002, "Bench Boosters"), (1003, "Late Risers")]
@@ -88,7 +88,7 @@ def round_robin(team_ids):
 
 
 def make_fixtures():
-    """Fixtures for GW1-19, with a few GW16 doubles and a LIV blank."""
+    """Fixtures for the whole season, with a few GW16 doubles and a LIV blank."""
     fixtures = []
     fixture_id = 1
     schedule = round_robin(range(1, 21))

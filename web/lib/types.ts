@@ -240,6 +240,67 @@ export interface ChipPlan {
   rivals: RivalChips[];
 }
 
+// The season roadmap (jobs/squadsense/roadmap.py): chip weeks and squad
+// targets from the coming week to GW38. Inside the five-week plan its chips
+// are the plan's own; after it they are pencilled in by the roadmap.
+export interface RoadmapChipMark {
+  chip: ChipCode;
+  source: "played" | "plan" | "roadmap";
+  gain: number | null;
+}
+
+export interface RoadmapWeek {
+  gameweek: number;
+  half: 1 | 2;
+  quality: "near" | "far";
+  blanks: string[];
+  doubles: string[];
+  chips: RoadmapChipMark[];
+}
+
+export interface RoadmapPick {
+  chip: ChipCode;
+  label: string;
+  week: number;
+  gain: number | null;
+  reason: string;
+  source: "plan" | "roadmap";
+  nextBest: { week: number; gain: number } | null; // the chip's best other week in the half
+}
+
+export interface RoadmapHalf {
+  start: number;
+  stop: number;
+  chipsLeft: number;
+  picks: RoadmapPick[];
+}
+
+export interface RoadmapPlayer {
+  id: number;
+  name: string;
+  club: string;
+  position: number;
+  price: number;
+  xp: number; // summed over the window
+}
+
+export interface RoadmapWindow {
+  weeks: [number, number];
+  target: number[];
+  out: RoadmapPlayer[]; // in today's squad, not in the target
+  in: RoadmapPlayer[]; // in the target, not in today's squad
+  targetXp: number;
+  projectedXp: number; // the squad you're likely to have, one transfer a week toward the target
+  todayXp: number;
+  topClubs: string[];
+}
+
+export interface Roadmap {
+  weeks: RoadmapWeek[];
+  halves: RoadmapHalf[];
+  windows: RoadmapWindow[];
+}
+
 export interface Snapshot {
   generatedAt: string;
   modelVersion: string;
@@ -275,6 +336,7 @@ export interface Snapshot {
   fixtureTicker: FixtureTicker;
   priceWatch: PriceWatch;
   chipPlan: ChipPlan;
+  roadmap?: Roadmap | null; // missing in snapshots made before the roadmap existed
   chipsUsed: { name: string; gameweek: number }[];
 }
 

@@ -46,6 +46,7 @@ class Roadmap:
     projected: dict
     values: dict
     picks: dict
+    paired: dict  # {half stop: {wildcard week: {bench boost week: gain}}}
 
 
 def windows(first_week, last_week, half_stops):
@@ -250,14 +251,14 @@ def build_roadmap(bootstrap, squad_state, context, plan_end):
     prices = {player["id"]: player["now_cost"] for player in context.players} | squad_state.selling_prices
     projected = project_squads(context, prices, first_week, target_by_week)
 
-    values, picks = {}, {}
+    values, picks, paired_by_half = {}, {}, {}
     for start, stop in halves:
         weeks = [week for week in context.horizon if max(start, plan_end + 1) <= week <= stop]
         if not weeks:
             continue
-        values[stop], paired = half_values(pool_context, projected, weeks, open_chips(squad_state.chips_used, start, stop))
-        picks[stop] = pick_half_weeks(values[stop], paired)
-    return Roadmap(windows=blocks, targets=targets, projected=projected, values=values, picks=picks)
+        values[stop], paired_by_half[stop] = half_values(pool_context, projected, weeks, open_chips(squad_state.chips_used, start, stop))
+        picks[stop] = pick_half_weeks(values[stop], paired_by_half[stop])
+    return Roadmap(windows=blocks, targets=targets, projected=projected, values=values, picks=picks, paired=paired_by_half)
 
 
 def player_summary(player_id, context, weeks):
@@ -302,19 +303,32 @@ def window_entry(block, season_roadmap, context):
     }
 
 
-def chips_in_week(week, decisions, season_roadmap, chips_used):
+def picks_after_plan(season_roadmap, decisions, halves):
+    """The roadmap's picks for the page, leaving out chips the five-week plan already plays in that half.
+
+    The remaining chips are picked again, since freeing a week can move them.
+    """
+    final = {}
+    for start, stop in halves:
+        planned = {chip for chip, decision in decisions.items() if decision.get("action") == "play" and start <= decision.get("week", 0) <= stop}
+        left = {chip: by_week for chip, by_week in season_roadmap.values.get(stop, {}).items() if chip not in planned}
+        final[stop] = pick_half_weeks(left, season_roadmap.paired.get(stop, {}))
+    return final
+
+
+def chips_in_week(week, decisions, picks_by_half, chips_used):
     """The chips on the strip for one week: played, played by the five-week plan, or pencilled in by the roadmap."""
     marks = [{"chip": played["name"], "source": "played", "gain": None} for played in chips_used if played["event"] == week]
     marks += [
         {"chip": chip, "source": "plan", "gain": decision.get("gain")}
         for chip, decision in decisions.items() if decision.get("action") == "play" and decision.get("week") == week
     ]
-    for picks in season_roadmap.picks.values():
+    for picks in picks_by_half.values():
         marks += [{"chip": chip, "source": "roadmap", "gain": round(pick["gain"], 1)} for chip, pick in picks.items() if pick["week"] == week]
     return marks
 
 
-def week_entry(week, first_week, context, decisions, season_roadmap, chips_used, half_stops):
+def week_entry(week, first_week, context, decisions, picks_by_half, chips_used, half_stops):
     """One week of the strip: its half, how rough the estimate is, blanks, doubles and chips."""
     clubs = context.teams_by_id
     return {
@@ -323,7 +337,7 @@ def week_entry(week, first_week, context, decisions, season_roadmap, chips_used,
         "quality": chips.estimate_quality(week, first_week),
         "blanks": sorted(clubs[club]["short_name"] for club in clubs if not context.schedule.get(club, {}).get(week)),
         "doubles": sorted(clubs[club]["short_name"] for club in clubs if len(context.schedule.get(club, {}).get(week, [])) > 1),
-        "chips": chips_in_week(week, decisions, season_roadmap, chips_used),
+        "chips": chips_in_week(week, decisions, picks_by_half, chips_used),
     }
 
 
@@ -336,7 +350,7 @@ def next_best(chip, pick_week, values):
     return {"week": week, "gain": round(gain, 1)}
 
 
-def half_entry(start, stop, decisions, season_roadmap, chips_used):
+def half_entry(start, stop, decisions, season_roadmap, picks_by_half, chips_used):
     """One half for the page: chips left, and each chip's week from the plan or the roadmap."""
     open_now = open_chips(chips_used, start, stop)
     rows = []
@@ -346,7 +360,7 @@ def half_entry(start, stop, decisions, season_roadmap, chips_used):
             rows.append({"chip": chip, "label": chips.CHIP_LABELS[chip], "week": decision["week"], "gain": decision.get("gain"),
                          "reason": decision.get("planReason", "Played by the five-week plan."), "source": "plan", "nextBest": None})
             continue
-        pick = season_roadmap.picks.get(stop, {}).get(chip)
+        pick = picks_by_half.get(stop, {}).get(chip)
         if pick is not None:
             rows.append({"chip": chip, "label": chips.CHIP_LABELS[chip], "week": pick["week"], "gain": round(pick["gain"], 1),
                          "reason": pick["reason"], "source": "roadmap",
@@ -363,11 +377,15 @@ def roadmap_page(season_roadmap, decisions, squad_state, bootstrap, context):
     first_week = squad_state.gameweek
     halves = sorted({(chip["start_event"], chip["stop_event"]) for chip in bootstrap["chips"]})
     stops = [stop for _, stop in halves]
+    picks_by_half = picks_after_plan(season_roadmap, decisions, halves)
     return {
         "weeks": [
-            week_entry(week, first_week, context, decisions, season_roadmap, squad_state.chips_used, stops)
+            week_entry(week, first_week, context, decisions, picks_by_half, squad_state.chips_used, stops)
             for week in context.horizon
         ],
-        "halves": [half_entry(start, stop, decisions, season_roadmap, squad_state.chips_used) for start, stop in halves if stop >= first_week],
+        "halves": [
+            half_entry(start, stop, decisions, season_roadmap, picks_by_half, squad_state.chips_used)
+            for start, stop in halves if stop >= first_week
+        ],
         "windows": [window_entry(block, season_roadmap, context) for block in season_roadmap.windows],
     }

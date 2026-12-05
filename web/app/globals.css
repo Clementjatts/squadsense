@@ -1225,3 +1225,29 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .pull-refresh:has(.pull-refresh-ready) { border-color: var(--edge-lime); }
 @media (prefers-reduced-motion: no-preference) { .pull-refresh-ready { animation: pull-refresh-turn 0.8s linear infinite; } }
 @keyframes pull-refresh-turn { to { transform: rotate(360deg); } }
+
+/* Season roadmap (/roadmap). The strip reuses the Chip Planner's week boxes;
+   on narrow screens it scrolls sideways instead of squashing 24 weeks. */
+.roadmap-strip { overflow-x: auto; padding-bottom: 4px; }
+.roadmap-strip .chip-timeline { min-width: 760px; }
+.roadmap-fixture-note { font-family: var(--condensed); font-size: 11px; color: var(--accent); white-space: nowrap; }
+.roadmap-fixture-note.empty { visibility: hidden; }
+.roadmap-picks li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.roadmap-picks li:first-child { border-top: 0; padding-top: 0; }
+.roadmap-pick-head { display: grid; grid-template-columns: 1fr auto 84px; align-items: center; gap: 10px; }
+.roadmap-pick-head .num { text-align: right; }
+.roadmap-windows { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; align-items: stretch; }
+.roadmap-window { display: flex; flex-direction: column; gap: 12px; }
+.roadmap-xp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.roadmap-xp > span { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.roadmap-xp b { font-family: var(--condensed); font-size: 24px; }
+.roadmap-moves { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 13px; }
+.roadmap-player { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; padding: 4px 0; }
+.roadmap-player > :nth-child(2) { grid-column: 1; font-size: 11px; }
+.roadmap-player > .num:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; }
+.roadmap-player > .num:nth-child(4) { grid-row: 2; grid-column: 2; text-align: right; color: var(--muted); font-size: 11px; }
+@media (max-width: 560px) {
+  .roadmap-windows { grid-template-columns: 1fr; }
+  .roadmap-pick-head { grid-template-columns: 1fr auto; }
+  .roadmap-pick-head .num { grid-column: 1 / -1; text-align: left; }
+}

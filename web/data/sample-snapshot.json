@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T09:33:41.863170+00:00",
+ "generatedAt": "2026-12-05T11:51:34.984609+00:00",
  "modelVersion": "v4",
  "team": {
   "id": 11304359,
@@ -10734,6 +10734,1579 @@
    }
   ]
  },
+ "roadmap": {
+  "weeks": [
+   {
+    "gameweek": 13,
+    "half": 1,
+    "quality": "near",
+    "blanks": [],
+    "doubles": [],
+    "chips": [
+     {
+      "chip": "3xc",
+      "source": "plan",
+      "gain": 6.0
+     }
+    ]
+   },
+   {
+    "gameweek": 14,
+    "half": 1,
+    "quality": "near",
+    "blanks": [],
+    "doubles": [],
+    "chips": [
+     {
+      "chip": "bboost",
+      "source": "plan",
+      "gain": 14.1
+     }
+    ]
+   },
+   {
+    "gameweek": 15,
+    "half": 1,
+    "quality": "near",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 16,
+    "half": 1,
+    "quality": "near",
+    "blanks": [
+     "LIV",
+     "NEW"
+    ],
+    "doubles": [
+     "ARS",
+     "AVL",
+     "BHA",
+     "MCI"
+    ],
+    "chips": [
+     {
+      "chip": "freehit",
+      "source": "plan",
+      "gain": 13.0
+     }
+    ]
+   },
+   {
+    "gameweek": 17,
+    "half": 1,
+    "quality": "near",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 18,
+    "half": 1,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 19,
+    "half": 1,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 20,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": [
+     {
+      "chip": "wildcard",
+      "source": "roadmap",
+      "gain": 1.9
+     }
+    ]
+   },
+   {
+    "gameweek": 21,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": [
+     {
+      "chip": "bboost",
+      "source": "roadmap",
+      "gain": 15.8
+     }
+    ]
+   },
+   {
+    "gameweek": 22,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 23,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 24,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": [
+     {
+      "chip": "3xc",
+      "source": "roadmap",
+      "gain": 6.2
+     }
+    ]
+   },
+   {
+    "gameweek": 25,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": [
+     {
+      "chip": "freehit",
+      "source": "roadmap",
+      "gain": 1.2
+     }
+    ]
+   },
+   {
+    "gameweek": 26,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 27,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 28,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 29,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 30,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 31,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 32,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 33,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 34,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 35,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 36,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 37,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   },
+   {
+    "gameweek": 38,
+    "half": 2,
+    "quality": "far",
+    "blanks": [],
+    "doubles": [],
+    "chips": []
+   }
+  ],
+  "halves": [
+   {
+    "start": 1,
+    "stop": 19,
+    "chipsLeft": 3,
+    "picks": [
+     {
+      "chip": "bboost",
+      "label": "Bench Boost",
+      "week": 14,
+      "gain": 14.1,
+      "reason": "The plan's bench that week (S\u00e1nchez, ARS DEF 5, Mykolenko, Isak) is expected to add 14.1 xP.",
+      "source": "plan",
+      "nextBest": null
+     },
+     {
+      "chip": "3xc",
+      "label": "Triple Captain",
+      "week": 13,
+      "gain": 6.0,
+      "reason": "Semenyo is the plan's captain that week, so his 6.0 xP counts a third time.",
+      "source": "plan",
+      "nextBest": null
+     },
+     {
+      "chip": "freehit",
+      "label": "Free Hit",
+      "week": 16,
+      "gain": 13.0,
+      "reason": "A one-week squad scores 13.0 xP more than your own squad would that week; yours comes back the week after.",
+      "source": "plan",
+      "nextBest": null
+     }
+    ]
+   },
+   {
+    "start": 20,
+    "stop": 38,
+    "chipsLeft": 4,
+    "picks": [
+     {
+      "chip": "bboost",
+      "label": "Bench Boost",
+      "week": 21,
+      "gain": 15.8,
+      "reason": "Played after the GW20 Wildcard, whose bench is expected to add 15.8.",
+      "source": "roadmap",
+      "nextBest": {
+       "week": 36,
+       "gain": 15.4
+      }
+     },
+     {
+      "chip": "3xc",
+      "label": "Triple Captain",
+      "week": 24,
+      "gain": 6.2,
+      "reason": "Semenyo plays TOT (H).",
+      "source": "roadmap",
+      "nextBest": {
+       "week": 20,
+       "gain": 6.4
+      }
+     },
+     {
+      "chip": "freehit",
+      "label": "Free Hit",
+      "week": 25,
+      "gain": 1.2,
+      "reason": "A one-week squad built for this week scores 1.2 more.",
+      "source": "roadmap",
+      "nextBest": {
+       "week": 38,
+       "gain": 1.0
+      }
+     },
+     {
+      "chip": "wildcard",
+      "label": "Wildcard",
+      "week": 20,
+      "gain": 1.9,
+      "reason": "A squad rebuilt for GW20-24 (7 changes) scores 1.9 more than the squad you're likely to have by then.",
+      "source": "roadmap",
+      "nextBest": {
+       "week": 21,
+       "gain": 1.9
+      }
+     }
+    ]
+   }
+  ],
+  "windows": [
+   {
+    "weeks": [
+     13,
+     17
+    ],
+    "target": [
+     3,
+     7,
+     10,
+     18,
+     23,
+     28,
+     53,
+     62,
+     72,
+     75,
+     76,
+     142,
+     169,
+     180,
+     192
+    ],
+    "out": [
+     {
+      "id": 1,
+      "name": "Raya",
+      "club": "ARS",
+      "position": 1,
+      "price": 55,
+      "xp": 10.9
+     },
+     {
+      "id": 46,
+      "name": "S\u00e1nchez",
+      "club": "CHE",
+      "position": 1,
+      "price": 45,
+      "xp": 12.4
+     },
+     {
+      "id": 78,
+      "name": "Cash",
+      "club": "AVL",
+      "position": 2,
+      "price": 49,
+      "xp": 15.6
+     },
+     {
+      "id": 79,
+      "name": "Mings",
+      "club": "AVL",
+      "position": 2,
+      "price": 44,
+      "xp": 1.3
+     },
+     {
+      "id": 213,
+      "name": "Mykolenko",
+      "club": "EVE",
+      "position": 2,
+      "price": 44,
+      "xp": 17.2
+     },
+     {
+      "id": 8,
+      "name": "Saka",
+      "club": "ARS",
+      "position": 3,
+      "price": 102,
+      "xp": 23.8
+     },
+     {
+      "id": 113,
+      "name": "Fernandes",
+      "club": "MUN",
+      "position": 3,
+      "price": 90,
+      "xp": 22.0
+     },
+     {
+      "id": 83,
+      "name": "McGinn",
+      "club": "AVL",
+      "position": 3,
+      "price": 55,
+      "xp": 20.2
+     },
+     {
+      "id": 114,
+      "name": "Mbeumo",
+      "club": "MUN",
+      "position": 3,
+      "price": 80,
+      "xp": 13.4
+     },
+     {
+      "id": 103,
+      "name": "Isak",
+      "club": "LIV",
+      "position": 4,
+      "price": 98,
+      "xp": 15.9
+     },
+     {
+      "id": 253,
+      "name": "Calvert-Lewin",
+      "club": "LEE",
+      "position": 4,
+      "price": 59,
+      "xp": 13.3
+     }
+    ],
+    "in": [
+     {
+      "id": 7,
+      "name": "ARS DEF 5",
+      "club": "ARS",
+      "position": 2,
+      "price": 59,
+      "xp": 23.1
+     },
+     {
+      "id": 10,
+      "name": "ARS MID 3",
+      "club": "ARS",
+      "position": 3,
+      "price": 66,
+      "xp": 26.4
+     },
+     {
+      "id": 23,
+      "name": "Semenyo",
+      "club": "MCI",
+      "position": 3,
+      "price": 81,
+      "xp": 33.4
+     },
+     {
+      "id": 62,
+      "name": "BHA GK 2",
+      "club": "BHA",
+      "position": 1,
+      "price": 48,
+      "xp": 19.4
+     },
+     {
+      "id": 72,
+      "name": "BHA MID 5",
+      "club": "BHA",
+      "position": 3,
+      "price": 61,
+      "xp": 24.7
+     },
+     {
+      "id": 75,
+      "name": "BHA FWD 3",
+      "club": "BHA",
+      "position": 4,
+      "price": 68,
+      "xp": 23.4
+     },
+     {
+      "id": 76,
+      "name": "AVL GK 1",
+      "club": "AVL",
+      "position": 1,
+      "price": 47,
+      "xp": 19.1
+     },
+     {
+      "id": 142,
+      "name": "BOU DEF 5",
+      "club": "BOU",
+      "position": 2,
+      "price": 48,
+      "xp": 19.2
+     },
+     {
+      "id": 169,
+      "name": "FUL DEF 2",
+      "club": "FUL",
+      "position": 2,
+      "price": 66,
+      "xp": 19.4
+     },
+     {
+      "id": 180,
+      "name": "FUL FWD 3",
+      "club": "FUL",
+      "position": 4,
+      "price": 53,
+      "xp": 21.4
+     },
+     {
+      "id": 192,
+      "name": "NFO MID 5",
+      "club": "NFO",
+      "position": 3,
+      "price": 50,
+      "xp": 23.6
+     }
+    ],
+    "targetXp": 316.7,
+    "projectedXp": 294.2,
+    "todayXp": 268.5,
+    "topClubs": [
+     "MCI",
+     "ARS",
+     "BHA"
+    ]
+   },
+   {
+    "weeks": [
+     18,
+     19
+    ],
+    "target": [
+     3,
+     23,
+     28,
+     53,
+     60,
+     68,
+     72,
+     76,
+     95,
+     103,
+     109,
+     110,
+     113,
+     142,
+     151
+    ],
+    "out": [
+     {
+      "id": 1,
+      "name": "Raya",
+      "club": "ARS",
+      "position": 1,
+      "price": 55,
+      "xp": 3.4
+     },
+     {
+      "id": 46,
+      "name": "S\u00e1nchez",
+      "club": "CHE",
+      "position": 1,
+      "price": 45,
+      "xp": 5.1
+     },
+     {
+      "id": 18,
+      "name": "Gvardiol",
+      "club": "MCI",
+      "position": 2,
+      "price": 60,
+      "xp": 7.1
+     },
+     {
+      "id": 78,
+      "name": "Cash",
+      "club": "AVL",
+      "position": 2,
+      "price": 49,
+      "xp": 6.7
+     },
+     {
+      "id": 79,
+      "name": "Mings",
+      "club": "AVL",
+      "position": 2,
+      "price": 44,
+      "xp": 0.5
+     },
+     {
+      "id": 213,
+      "name": "Mykolenko",
+      "club": "EVE",
+      "position": 2,
+      "price": 44,
+      "xp": 6.3
+     },
+     {
+      "id": 8,
+      "name": "Saka",
+      "club": "ARS",
+      "position": 3,
+      "price": 102,
+      "xp": 7.7
+     },
+     {
+      "id": 83,
+      "name": "McGinn",
+      "club": "AVL",
+      "position": 3,
+      "price": 55,
+      "xp": 7.5
+     },
+     {
+      "id": 114,
+      "name": "Mbeumo",
+      "club": "MUN",
+      "position": 3,
+      "price": 80,
+      "xp": 5.7
+     },
+     {
+      "id": 253,
+      "name": "Calvert-Lewin",
+      "club": "LEE",
+      "position": 4,
+      "price": 59,
+      "xp": 5.0
+     }
+    ],
+    "in": [
+     {
+      "id": 23,
+      "name": "Semenyo",
+      "club": "MCI",
+      "position": 3,
+      "price": 81,
+      "xp": 10.2
+     },
+     {
+      "id": 60,
+      "name": "CHE FWD 3",
+      "club": "CHE",
+      "position": 4,
+      "price": 69,
+      "xp": 9.3
+     },
+     {
+      "id": 68,
+      "name": "Mitoma",
+      "club": "BHA",
+      "position": 3,
+      "price": 66,
+      "xp": 9.1
+     },
+     {
+      "id": 72,
+      "name": "BHA MID 5",
+      "club": "BHA",
+      "position": 3,
+      "price": 61,
+      "xp": 9.3
+     },
+     {
+      "id": 76,
+      "name": "AVL GK 1",
+      "club": "AVL",
+      "position": 1,
+      "price": 47,
+      "xp": 7.0
+     },
+     {
+      "id": 95,
+      "name": "LIV DEF 3",
+      "club": "LIV",
+      "position": 2,
+      "price": 60,
+      "xp": 8.1
+     },
+     {
+      "id": 109,
+      "name": "MUN DEF 2",
+      "club": "MUN",
+      "position": 2,
+      "price": 46,
+      "xp": 8.0
+     },
+     {
+      "id": 110,
+      "name": "MUN DEF 3",
+      "club": "MUN",
+      "position": 2,
+      "price": 62,
+      "xp": 8.1
+     },
+     {
+      "id": 142,
+      "name": "BOU DEF 5",
+      "club": "BOU",
+      "position": 2,
+      "price": 48,
+      "xp": 8.5
+     },
+     {
+      "id": 151,
+      "name": "TOT GK 1",
+      "club": "TOT",
+      "position": 1,
+      "price": 47,
+      "xp": 7.0
+     }
+    ],
+    "targetXp": 110.6,
+    "projectedXp": 107.6,
+    "todayXp": 97.7,
+    "topClubs": [
+     "MUN",
+     "CHE",
+     "MCI"
+    ]
+   },
+   {
+    "weeks": [
+     20,
+     24
+    ],
+    "target": [
+     3,
+     10,
+     12,
+     18,
+     23,
+     28,
+     33,
+     35,
+     51,
+     53,
+     60,
+     72,
+     75,
+     76,
+     77
+    ],
+    "out": [
+     {
+      "id": 1,
+      "name": "Raya",
+      "club": "ARS",
+      "position": 1,
+      "price": 55,
+      "xp": 9.5
+     },
+     {
+      "id": 46,
+      "name": "S\u00e1nchez",
+      "club": "CHE",
+      "position": 1,
+      "price": 45,
+      "xp": 14.3
+     },
+     {
+      "id": 78,
+      "name": "Cash",
+      "club": "AVL",
+      "position": 2,
+      "price": 49,
+      "xp": 17.1
+     },
+     {
+      "id": 79,
+      "name": "Mings",
+      "club": "AVL",
+      "position": 2,
+      "price": 44,
+      "xp": 1.2
+     },
+     {
+      "id": 213,
+      "name": "Mykolenko",
+      "club": "EVE",
+      "position": 2,
+      "price": 44,
+      "xp": 14.5
+     },
+     {
+      "id": 8,
+      "name": "Saka",
+      "club": "ARS",
+      "position": 3,
+      "price": 102,
+      "xp": 21.6
+     },
+     {
+      "id": 113,
+      "name": "Fernandes",
+      "club": "MUN",
+      "position": 3,
+      "price": 90,
+      "xp": 21.8
+     },
+     {
+      "id": 83,
+      "name": "McGinn",
+      "club": "AVL",
+      "position": 3,
+      "price": 55,
+      "xp": 18.3
+     },
+     {
+      "id": 114,
+      "name": "Mbeumo",
+      "club": "MUN",
+      "position": 3,
+      "price": 80,
+      "xp": 13.3
+     },
+     {
+      "id": 103,
+      "name": "Isak",
+      "club": "LIV",
+      "position": 4,
+      "price": 98,
+      "xp": 20.7
+     },
+     {
+      "id": 253,
+      "name": "Calvert-Lewin",
+      "club": "LEE",
+      "position": 4,
+      "price": 59,
+      "xp": 12.6
+     }
+    ],
+    "in": [
+     {
+      "id": 10,
+      "name": "ARS MID 3",
+      "club": "ARS",
+      "position": 3,
+      "price": 66,
+      "xp": 23.6
+     },
+     {
+      "id": 12,
+      "name": "ARS MID 5",
+      "club": "ARS",
+      "position": 3,
+      "price": 67,
+      "xp": 23.5
+     },
+     {
+      "id": 23,
+      "name": "Semenyo",
+      "club": "MCI",
+      "position": 3,
+      "price": 81,
+      "xp": 30.9
+     },
+     {
+      "id": 33,
+      "name": "NEW DEF 1",
+      "club": "NEW",
+      "position": 2,
+      "price": 64,
+      "xp": 20.2
+     },
+     {
+      "id": 35,
+      "name": "NEW DEF 3",
+      "club": "NEW",
+      "position": 2,
+      "price": 53,
+      "xp": 19.8
+     },
+     {
+      "id": 51,
+      "name": "CHE DEF 4",
+      "club": "CHE",
+      "position": 2,
+      "price": 63,
+      "xp": 20.3
+     },
+     {
+      "id": 60,
+      "name": "CHE FWD 3",
+      "club": "CHE",
+      "position": 4,
+      "price": 69,
+      "xp": 23.3
+     },
+     {
+      "id": 72,
+      "name": "BHA MID 5",
+      "club": "BHA",
+      "position": 3,
+      "price": 61,
+      "xp": 22.8
+     },
+     {
+      "id": 75,
+      "name": "BHA FWD 3",
+      "club": "BHA",
+      "position": 4,
+      "price": 68,
+      "xp": 21.5
+     },
+     {
+      "id": 76,
+      "name": "AVL GK 1",
+      "club": "AVL",
+      "position": 1,
+      "price": 47,
+      "xp": 18.2
+     },
+     {
+      "id": 77,
+      "name": "AVL GK 2",
+      "club": "AVL",
+      "position": 1,
+      "price": 51,
+      "xp": 17.8
+     }
+    ],
+    "targetXp": 297.7,
+    "projectedXp": 295.5,
+    "todayXp": 260.8,
+    "topClubs": [
+     "MCI",
+     "CHE",
+     "ARS"
+    ]
+   },
+   {
+    "weeks": [
+     25,
+     29
+    ],
+    "target": [
+     3,
+     10,
+     12,
+     18,
+     23,
+     28,
+     53,
+     60,
+     169,
+     181,
+     226,
+     244,
+     281,
+     285,
+     292
+    ],
+    "out": [
+     {
+      "id": 1,
+      "name": "Raya",
+      "club": "ARS",
+      "position": 1,
+      "price": 55,
+      "xp": 9.6
+     },
+     {
+      "id": 46,
+      "name": "S\u00e1nchez",
+      "club": "CHE",
+      "position": 1,
+      "price": 45,
+      "xp": 12.7
+     },
+     {
+      "id": 78,
+      "name": "Cash",
+      "club": "AVL",
+      "position": 2,
+      "price": 49,
+      "xp": 14.1
+     },
+     {
+      "id": 79,
+      "name": "Mings",
+      "club": "AVL",
+      "position": 2,
+      "price": 44,
+      "xp": 1.1
+     },
+     {
+      "id": 213,
+      "name": "Mykolenko",
+      "club": "EVE",
+      "position": 2,
+      "price": 44,
+      "xp": 16.9
+     },
+     {
+      "id": 8,
+      "name": "Saka",
+      "club": "ARS",
+      "position": 3,
+      "price": 102,
+      "xp": 20.8
+     },
+     {
+      "id": 113,
+      "name": "Fernandes",
+      "club": "MUN",
+      "position": 3,
+      "price": 90,
+      "xp": 21.3
+     },
+     {
+      "id": 83,
+      "name": "McGinn",
+      "club": "AVL",
+      "position": 3,
+      "price": 55,
+      "xp": 16.9
+     },
+     {
+      "id": 114,
+      "name": "Mbeumo",
+      "club": "MUN",
+      "position": 3,
+      "price": 80,
+      "xp": 12.9
+     },
+     {
+      "id": 103,
+      "name": "Isak",
+      "club": "LIV",
+      "position": 4,
+      "price": 98,
+      "xp": 18.9
+     },
+     {
+      "id": 253,
+      "name": "Calvert-Lewin",
+      "club": "LEE",
+      "position": 4,
+      "price": 59,
+      "xp": 13.4
+     }
+    ],
+    "in": [
+     {
+      "id": 10,
+      "name": "ARS MID 3",
+      "club": "ARS",
+      "position": 3,
+      "price": 66,
+      "xp": 22.9
+     },
+     {
+      "id": 12,
+      "name": "ARS MID 5",
+      "club": "ARS",
+      "position": 3,
+      "price": 67,
+      "xp": 22.8
+     },
+     {
+      "id": 23,
+      "name": "Semenyo",
+      "club": "MCI",
+      "position": 3,
+      "price": 81,
+      "xp": 28.8
+     },
+     {
+      "id": 60,
+      "name": "CHE FWD 3",
+      "club": "CHE",
+      "position": 4,
+      "price": 69,
+      "xp": 21.9
+     },
+     {
+      "id": 169,
+      "name": "FUL DEF 2",
+      "club": "FUL",
+      "position": 2,
+      "price": 66,
+      "xp": 17.9
+     },
+     {
+      "id": 181,
+      "name": "NFO GK 1",
+      "club": "NFO",
+      "position": 1,
+      "price": 67,
+      "xp": 17.0
+     },
+     {
+      "id": 226,
+      "name": "WHU GK 1",
+      "club": "WHU",
+      "position": 1,
+      "price": 46,
+      "xp": 16.4
+     },
+     {
+      "id": 244,
+      "name": "LEE DEF 2",
+      "club": "LEE",
+      "position": 2,
+      "price": 64,
+      "xp": 20.0
+     },
+     {
+      "id": 281,
+      "name": "SUN MID 4",
+      "club": "SUN",
+      "position": 3,
+      "price": 62,
+      "xp": 22.3
+     },
+     {
+      "id": 285,
+      "name": "SUN FWD 3",
+      "club": "SUN",
+      "position": 4,
+      "price": 56,
+      "xp": 20.7
+     },
+     {
+      "id": 292,
+      "name": "BUR DEF 5",
+      "club": "BUR",
+      "position": 2,
+      "price": 45,
+      "xp": 17.9
+     }
+    ],
+    "targetXp": 283.7,
+    "projectedXp": 282.2,
+    "todayXp": 245.9,
+    "topClubs": [
+     "MCI",
+     "ARS",
+     "CHE"
+    ]
+   },
+   {
+    "weeks": [
+     30,
+     34
+    ],
+    "target": [
+     3,
+     7,
+     10,
+     18,
+     23,
+     28,
+     53,
+     60,
+     62,
+     151,
+     169,
+     180,
+     192,
+     244,
+     281
+    ],
+    "out": [
+     {
+      "id": 1,
+      "name": "Raya",
+      "club": "ARS",
+      "position": 1,
+      "price": 55,
+      "xp": 9.5
+     },
+     {
+      "id": 46,
+      "name": "S\u00e1nchez",
+      "club": "CHE",
+      "position": 1,
+      "price": 45,
+      "xp": 12.7
+     },
+     {
+      "id": 78,
+      "name": "Cash",
+      "club": "AVL",
+      "position": 2,
+      "price": 49,
+      "xp": 14.0
+     },
+     {
+      "id": 79,
+      "name": "Mings",
+      "club": "AVL",
+      "position": 2,
+      "price": 44,
+      "xp": 1.1
+     },
+     {
+      "id": 213,
+      "name": "Mykolenko",
+      "club": "EVE",
+      "position": 2,
+      "price": 44,
+      "xp": 17.0
+     },
+     {
+      "id": 8,
+      "name": "Saka",
+      "club": "ARS",
+      "position": 3,
+      "price": 102,
+      "xp": 20.4
+     },
+     {
+      "id": 113,
+      "name": "Fernandes",
+      "club": "MUN",
+      "position": 3,
+      "price": 90,
+      "xp": 21.1
+     },
+     {
+      "id": 83,
+      "name": "McGinn",
+      "club": "AVL",
+      "position": 3,
+      "price": 55,
+      "xp": 16.8
+     },
+     {
+      "id": 114,
+      "name": "Mbeumo",
+      "club": "MUN",
+      "position": 3,
+      "price": 80,
+      "xp": 12.8
+     },
+     {
+      "id": 103,
+      "name": "Isak",
+      "club": "LIV",
+      "position": 4,
+      "price": 98,
+      "xp": 19.1
+     },
+     {
+      "id": 253,
+      "name": "Calvert-Lewin",
+      "club": "LEE",
+      "position": 4,
+      "price": 59,
+      "xp": 13.4
+     }
+    ],
+    "in": [
+     {
+      "id": 7,
+      "name": "ARS DEF 5",
+      "club": "ARS",
+      "position": 2,
+      "price": 59,
+      "xp": 20.6
+     },
+     {
+      "id": 10,
+      "name": "ARS MID 3",
+      "club": "ARS",
+      "position": 3,
+      "price": 66,
+      "xp": 22.5
+     },
+     {
+      "id": 23,
+      "name": "Semenyo",
+      "club": "MCI",
+      "position": 3,
+      "price": 81,
+      "xp": 28.1
+     },
+     {
+      "id": 60,
+      "name": "CHE FWD 3",
+      "club": "CHE",
+      "position": 4,
+      "price": 69,
+      "xp": 21.6
+     },
+     {
+      "id": 62,
+      "name": "BHA GK 2",
+      "club": "BHA",
+      "position": 1,
+      "price": 48,
+      "xp": 16.8
+     },
+     {
+      "id": 151,
+      "name": "TOT GK 1",
+      "club": "TOT",
+      "position": 1,
+      "price": 47,
+      "xp": 17.2
+     },
+     {
+      "id": 169,
+      "name": "FUL DEF 2",
+      "club": "FUL",
+      "position": 2,
+      "price": 66,
+      "xp": 18.4
+     },
+     {
+      "id": 180,
+      "name": "FUL FWD 3",
+      "club": "FUL",
+      "position": 4,
+      "price": 53,
+      "xp": 21.0
+     },
+     {
+      "id": 192,
+      "name": "NFO MID 5",
+      "club": "NFO",
+      "position": 3,
+      "price": 50,
+      "xp": 22.7
+     },
+     {
+      "id": 244,
+      "name": "LEE DEF 2",
+      "club": "LEE",
+      "position": 2,
+      "price": 64,
+      "xp": 18.8
+     },
+     {
+      "id": 281,
+      "name": "SUN MID 4",
+      "club": "SUN",
+      "position": 3,
+      "price": 62,
+      "xp": 21.8
+     }
+    ],
+    "targetXp": 279.3,
+    "projectedXp": 278.4,
+    "todayXp": 242.6,
+    "topClubs": [
+     "MCI",
+     "ARS",
+     "CHE"
+    ]
+   },
+   {
+    "weeks": [
+     35,
+     38
+    ],
+    "target": [
+     3,
+     18,
+     23,
+     28,
+     53,
+     60,
+     72,
+     103,
+     113,
+     127,
+     142,
+     151,
+     169,
+     181,
+     192
+    ],
+    "out": [
+     {
+      "id": 1,
+      "name": "Raya",
+      "club": "ARS",
+      "position": 1,
+      "price": 55,
+      "xp": 6.9
+     },
+     {
+      "id": 46,
+      "name": "S\u00e1nchez",
+      "club": "CHE",
+      "position": 1,
+      "price": 45,
+      "xp": 9.8
+     },
+     {
+      "id": 78,
+      "name": "Cash",
+      "club": "AVL",
+      "position": 2,
+      "price": 49,
+      "xp": 12.4
+     },
+     {
+      "id": 79,
+      "name": "Mings",
+      "club": "AVL",
+      "position": 2,
+      "price": 44,
+      "xp": 0.9
+     },
+     {
+      "id": 213,
+      "name": "Mykolenko",
+      "club": "EVE",
+      "position": 2,
+      "price": 44,
+      "xp": 12.4
+     },
+     {
+      "id": 8,
+      "name": "Saka",
+      "club": "ARS",
+      "position": 3,
+      "price": 102,
+      "xp": 15.3
+     },
+     {
+      "id": 83,
+      "name": "McGinn",
+      "club": "AVL",
+      "position": 3,
+      "price": 55,
+      "xp": 14.4
+     },
+     {
+      "id": 114,
+      "name": "Mbeumo",
+      "club": "MUN",
+      "position": 3,
+      "price": 80,
+      "xp": 11.1
+     },
+     {
+      "id": 253,
+      "name": "Calvert-Lewin",
+      "club": "LEE",
+      "position": 4,
+      "price": 59,
+      "xp": 10.0
+     }
+    ],
+    "in": [
+     {
+      "id": 23,
+      "name": "Semenyo",
+      "club": "MCI",
+      "position": 3,
+      "price": 81,
+      "xp": 20.8
+     },
+     {
+      "id": 60,
+      "name": "CHE FWD 3",
+      "club": "CHE",
+      "position": 4,
+      "price": 69,
+      "xp": 17.6
+     },
+     {
+      "id": 72,
+      "name": "BHA MID 5",
+      "club": "BHA",
+      "position": 3,
+      "price": 61,
+      "xp": 17.5
+     },
+     {
+      "id": 127,
+      "name": "CRY DEF 5",
+      "club": "CRY",
+      "position": 2,
+      "price": 52,
+      "xp": 15.6
+     },
+     {
+      "id": 142,
+      "name": "BOU DEF 5",
+      "club": "BOU",
+      "position": 2,
+      "price": 48,
+      "xp": 16.6
+     },
+     {
+      "id": 151,
+      "name": "TOT GK 1",
+      "club": "TOT",
+      "position": 1,
+      "price": 47,
+      "xp": 14.4
+     },
+     {
+      "id": 169,
+      "name": "FUL DEF 2",
+      "club": "FUL",
+      "position": 2,
+      "price": 66,
+      "xp": 16.1
+     },
+     {
+      "id": 181,
+      "name": "NFO GK 1",
+      "club": "NFO",
+      "position": 1,
+      "price": 67,
+      "xp": 13.6
+     },
+     {
+      "id": 192,
+      "name": "NFO MID 5",
+      "club": "NFO",
+      "position": 3,
+      "price": 50,
+      "xp": 18.0
+     }
+    ],
+    "targetXp": 217.6,
+    "projectedXp": 217.3,
+    "todayXp": 191.7,
+    "topClubs": [
+     "MCI",
+     "CHE",
+     "NFO"
+    ]
+   }
+  ]
+ },
  "fixtureTicker": {
   "weeks": [
    13,
@@ -10817,18 +12390,25 @@
        "defenceDifficulty": 4
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "BUR",
+       "isHome": true,
+       "attackDifficulty": 1,
+       "defenceDifficulty": 2
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 5.57,
       "5": 9.5,
-      "8": 11.63
+      "8": 12.69
      },
      "defence": {
       "3": 0.83,
       "5": 1.38,
-      "8": 1.63
+      "8": 1.78
      }
     }
    },
@@ -10841,14 +12421,14 @@
        "opponent": "BRE",
        "isHome": false,
        "attackDifficulty": 1,
-       "defenceDifficulty": 2
+       "defenceDifficulty": 3
       }
      ],
      "14": [
       {
        "opponent": "FUL",
        "isHome": false,
-       "attackDifficulty": 1,
+       "attackDifficulty": 2,
        "defenceDifficulty": 3
       }
      ],
@@ -10878,7 +12458,7 @@
       {
        "opponent": "AVL",
        "isHome": false,
-       "attackDifficulty": 1,
+       "attackDifficulty": 2,
        "defenceDifficulty": 3
       }
      ],
@@ -10898,18 +12478,25 @@
        "defenceDifficulty": 5
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "SUN",
+       "isHome": true,
+       "attackDifficulty": 1,
+       "defenceDifficulty": 1
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 4.61,
       "5": 8.22,
-      "8": 9.88
+      "8": 10.93
      },
      "defence": {
       "3": 0.76,
       "5": 1.37,
-      "8": 1.57
+      "8": 1.73
      }
     }
    },
@@ -10963,21 +12550,28 @@
        "opponent": "BUR",
        "isHome": true,
        "attackDifficulty": 1,
-       "defenceDifficulty": 1
+       "defenceDifficulty": 2
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "WOL",
+       "isHome": true,
+       "attackDifficulty": 1,
+       "defenceDifficulty": 1
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 4.33,
       "5": 5.26,
-      "8": 7.23
+      "8": 8.29
      },
      "defence": {
       "3": 0.79,
       "5": 0.92,
-      "8": 1.18
+      "8": 1.36
      }
     }
    },
@@ -11041,18 +12635,25 @@
        "defenceDifficulty": 1
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "LEE",
+       "isHome": true,
+       "attackDifficulty": 1,
+       "defenceDifficulty": 1
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.94,
       "5": 5.88,
-      "8": 7.86
+      "8": 8.77
      },
      "defence": {
       "3": 0.75,
       "5": 1.05,
-      "8": 1.37
+      "8": 1.55
      }
     }
    },
@@ -11065,7 +12666,7 @@
        "opponent": "TOT",
        "isHome": false,
        "attackDifficulty": 2,
-       "defenceDifficulty": 1
+       "defenceDifficulty": 2
       }
      ],
      "14": [
@@ -11122,18 +12723,25 @@
        "defenceDifficulty": 1
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "WHU",
+       "isHome": true,
+       "attackDifficulty": 1,
+       "defenceDifficulty": 1
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.83,
       "5": 6.79,
-      "8": 8.89
+      "8": 9.81
      },
      "defence": {
       "3": 0.83,
       "5": 1.22,
-      "8": 1.62
+      "8": 1.8
      }
     }
    },
@@ -11203,18 +12811,25 @@
        "defenceDifficulty": 1
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "EVE",
+       "isHome": true,
+       "attackDifficulty": 2,
+       "defenceDifficulty": 1
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.21,
       "5": 5.78,
-      "8": 7.58
+      "8": 8.27
      },
      "defence": {
       "3": 0.58,
       "5": 1.0,
-      "8": 1.34
+      "8": 1.54
      }
     }
    },
@@ -11271,18 +12886,25 @@
        "defenceDifficulty": 1
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "BRE",
+       "isHome": true,
+       "attackDifficulty": 1,
+       "defenceDifficulty": 2
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.39,
       "5": 4.45,
-      "8": 6.4
+      "8": 7.21
      },
      "defence": {
       "3": 0.61,
       "5": 0.81,
-      "8": 1.18
+      "8": 1.34
      }
     }
    },
@@ -11346,18 +12968,25 @@
        "defenceDifficulty": 1
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "NFO",
+       "isHome": true,
+       "attackDifficulty": 2,
+       "defenceDifficulty": 2
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.79,
       "5": 6.0,
-      "8": 7.86
+      "8": 8.62
      },
      "defence": {
       "3": 0.61,
       "5": 0.95,
-      "8": 1.36
+      "8": 1.5
      }
     }
    },
@@ -11421,18 +13050,25 @@
        "defenceDifficulty": 1
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "FUL",
+       "isHome": true,
+       "attackDifficulty": 4,
+       "defenceDifficulty": 2
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.09,
       "5": 4.93,
-      "8": 6.45
+      "8": 7.02
      },
      "defence": {
       "3": 0.7,
       "5": 1.15,
-      "8": 1.52
+      "8": 1.66
      }
     }
    },
@@ -11496,18 +13132,25 @@
        "defenceDifficulty": 2
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "TOT",
+       "isHome": true,
+       "attackDifficulty": 3,
+       "defenceDifficulty": 1
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.15,
       "5": 5.07,
-      "8": 6.48
+      "8": 7.12
      },
      "defence": {
       "3": 0.64,
       "5": 1.04,
-      "8": 1.41
+      "8": 1.58
      }
     }
    },
@@ -11519,7 +13162,7 @@
       {
        "opponent": "BHA",
        "isHome": true,
-       "attackDifficulty": 5,
+       "attackDifficulty": 4,
        "defenceDifficulty": 4
       }
      ],
@@ -11571,18 +13214,25 @@
        "defenceDifficulty": 3
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "BOU",
+       "isHome": false,
+       "attackDifficulty": 5,
+       "defenceDifficulty": 3
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.31,
       "5": 5.33,
-      "8": 6.84
+      "8": 7.36
      },
      "defence": {
       "3": 0.62,
       "5": 1.05,
-      "8": 1.36
+      "8": 1.49
      }
     }
    },
@@ -11603,7 +13253,7 @@
        "opponent": "MCI",
        "isHome": true,
        "attackDifficulty": 3,
-       "defenceDifficulty": 5
+       "defenceDifficulty": 4
       }
      ],
      "15": [
@@ -11643,21 +13293,28 @@
        "opponent": "TOT",
        "isHome": false,
        "attackDifficulty": 3,
-       "defenceDifficulty": 2
+       "defenceDifficulty": 3
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "CRY",
+       "isHome": false,
+       "attackDifficulty": 4,
+       "defenceDifficulty": 2
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 4.07,
       "5": 6.32,
-      "8": 7.97
+      "8": 8.56
      },
      "defence": {
       "3": 0.65,
       "5": 1.14,
-      "8": 1.47
+      "8": 1.61
      }
     }
    },
@@ -11717,22 +13374,29 @@
       {
        "opponent": "BOU",
        "isHome": false,
-       "attackDifficulty": 4,
+       "attackDifficulty": 3,
        "defenceDifficulty": 2
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "MUN",
+       "isHome": false,
+       "attackDifficulty": 4,
+       "defenceDifficulty": 4
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 4.18,
       "5": 6.48,
-      "8": 7.87
+      "8": 8.43
      },
      "defence": {
       "3": 0.75,
       "5": 1.19,
-      "8": 1.47
+      "8": 1.56
      }
     }
    },
@@ -11744,7 +13408,7 @@
       {
        "opponent": "MCI",
        "isHome": true,
-       "attackDifficulty": 4,
+       "attackDifficulty": 3,
        "defenceDifficulty": 5
       }
      ],
@@ -11796,18 +13460,25 @@
        "defenceDifficulty": 3
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "LIV",
+       "isHome": false,
+       "attackDifficulty": 4,
+       "defenceDifficulty": 5
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.92,
       "5": 5.7,
-      "8": 7.02
+      "8": 7.57
      },
      "defence": {
       "3": 0.63,
       "5": 1.01,
-      "8": 1.29
+      "8": 1.38
      }
     }
    },
@@ -11871,18 +13542,25 @@
        "defenceDifficulty": 4
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "AVL",
+       "isHome": false,
+       "attackDifficulty": 5,
+       "defenceDifficulty": 4
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.44,
       "5": 4.81,
-      "8": 5.87
+      "8": 6.31
      },
      "defence": {
       "3": 0.87,
       "5": 1.19,
-      "8": 1.47
+      "8": 1.58
      }
     }
    },
@@ -11903,7 +13581,7 @@
        "opponent": "LEE",
        "isHome": true,
        "attackDifficulty": 2,
-       "defenceDifficulty": 2
+       "defenceDifficulty": 3
       }
      ],
      "15": [
@@ -11946,18 +13624,25 @@
        "defenceDifficulty": 5
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "BHA",
+       "isHome": false,
+       "attackDifficulty": 5,
+       "defenceDifficulty": 5
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.8,
       "5": 5.41,
-      "8": 6.66
+      "8": 7.15
      },
      "defence": {
       "3": 0.72,
       "5": 1.01,
-      "8": 1.26
+      "8": 1.33
      }
     }
    },
@@ -11977,7 +13662,7 @@
       {
        "opponent": "WHU",
        "isHome": false,
-       "attackDifficulty": 4,
+       "attackDifficulty": 3,
        "defenceDifficulty": 4
       }
      ],
@@ -12021,18 +13706,25 @@
        "defenceDifficulty": 4
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "CHE",
+       "isHome": false,
+       "attackDifficulty": 5,
+       "defenceDifficulty": 5
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.72,
       "5": 5.3,
-      "8": 6.54
+      "8": 7.01
      },
      "defence": {
       "3": 0.7,
       "5": 1.0,
-      "8": 1.22
+      "8": 1.29
      }
     }
    },
@@ -12044,7 +13736,7 @@
       {
        "opponent": "LEE",
        "isHome": false,
-       "attackDifficulty": 5,
+       "attackDifficulty": 4,
        "defenceDifficulty": 4
       }
      ],
@@ -12096,18 +13788,25 @@
        "defenceDifficulty": 5
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "NEW",
+       "isHome": false,
+       "attackDifficulty": 5,
+       "defenceDifficulty": 5
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 2.93,
       "5": 4.41,
-      "8": 5.53
+      "8": 6.0
      },
      "defence": {
       "3": 0.6,
       "5": 0.93,
-      "8": 1.1
+      "8": 1.16
      }
     }
    },
@@ -12171,18 +13870,25 @@
        "defenceDifficulty": 5
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "MCI",
+       "isHome": false,
+       "attackDifficulty": 5,
+       "defenceDifficulty": 5
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.67,
       "5": 5.42,
-      "8": 6.73
+      "8": 7.26
      },
      "defence": {
       "3": 0.54,
       "5": 0.83,
-      "8": 1.02
+      "8": 1.07
      }
     }
    },
@@ -12227,7 +13933,7 @@
        "opponent": "LIV",
        "isHome": false,
        "attackDifficulty": 4,
-       "defenceDifficulty": 5
+       "defenceDifficulty": 4
       }
      ],
      "18": [
@@ -12246,18 +13952,25 @@
        "defenceDifficulty": 5
       }
      ],
-     "20": []
+     "20": [
+      {
+       "opponent": "ARS",
+       "isHome": false,
+       "attackDifficulty": 4,
+       "defenceDifficulty": 5
+      }
+     ]
     },
     "scores": {
      "attack": {
       "3": 3.4,
       "5": 5.09,
-      "8": 6.35
+      "8": 6.91
      },
      "defence": {
       "3": 0.7,
       "5": 1.03,
-      "8": 1.2
+      "8": 1.25
      }
     }
    }
@@ -14236,7 +15949,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -14364,7 +16077,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -14492,7 +16205,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -14612,7 +16325,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -14732,7 +16445,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -14852,7 +16565,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -14972,7 +16685,7 @@
      "gameweek": 13,
      "opponent": "BRE",
      "isHome": false,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -15106,7 +16819,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15130,7 +16843,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -4.2,
@@ -15226,7 +16939,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15250,7 +16963,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -85.2,
@@ -15354,7 +17067,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15378,7 +17091,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": 36.5,
@@ -15482,7 +17195,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15506,7 +17219,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -28.0,
@@ -15610,7 +17323,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15634,7 +17347,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -56.9,
@@ -15738,7 +17451,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15762,7 +17475,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": 90.8,
@@ -15858,7 +17571,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -15882,7 +17595,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -30.1,
@@ -15986,7 +17699,7 @@
      "gameweek": 14,
      "opponent": "FUL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 15,
@@ -16010,7 +17723,7 @@
      "gameweek": 17,
      "opponent": "AVL",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": 52.0,
@@ -16138,7 +17851,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -0.8,
@@ -16266,7 +17979,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -46.7,
@@ -16386,7 +18099,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -86.6,
@@ -16506,7 +18219,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -56.2,
@@ -16626,7 +18339,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -2.0,
@@ -16746,7 +18459,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": -35.2,
@@ -16866,7 +18579,7 @@
      "gameweek": 19,
      "opponent": "BUR",
      "isHome": true,
-     "difficulty": 1
+     "difficulty": 2
     }
    ],
    "priceProgress": 71.3,
@@ -19844,7 +21557,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -19972,7 +21685,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -20092,7 +21805,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -20212,7 +21925,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -20332,7 +22045,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -20452,7 +22165,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -20572,7 +22285,7 @@
      "gameweek": 13,
      "opponent": "TOT",
      "isHome": false,
-     "difficulty": 1
+     "difficulty": 2
     },
     {
      "gameweek": 14,
@@ -31828,7 +33541,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -31948,7 +33661,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32068,7 +33781,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32196,7 +33909,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32316,7 +34029,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32444,7 +34157,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32572,7 +34285,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32700,7 +34413,7 @@
      "gameweek": 13,
      "opponent": "BHA",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -32834,7 +34547,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -32962,7 +34675,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -33082,7 +34795,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -33202,7 +34915,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -33322,7 +35035,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -33442,7 +35155,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -33562,7 +35275,7 @@
      "gameweek": 14,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 15,
@@ -37420,7 +39133,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -37548,7 +39261,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -37668,7 +39381,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -37796,7 +39509,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -37916,7 +39629,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -38044,7 +39757,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -38172,7 +39885,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -38300,7 +40013,7 @@
      "gameweek": 13,
      "opponent": "MCI",
      "isHome": true,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 14,
@@ -40266,7 +41979,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -40394,7 +42107,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -40514,7 +42227,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -40634,7 +42347,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -40754,7 +42467,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -40874,7 +42587,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -40994,7 +42707,7 @@
      "gameweek": 14,
      "opponent": "LEE",
      "isHome": true,
-     "difficulty": 2
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -42962,7 +44675,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43090,7 +44803,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43210,7 +44923,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43330,7 +45043,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43450,7 +45163,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43578,7 +45291,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43706,7 +45419,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -43834,7 +45547,7 @@
      "gameweek": 14,
      "opponent": "WHU",
      "isHome": false,
-     "difficulty": 4
+     "difficulty": 3
     },
     {
      "gameweek": 15,
@@ -44804,7 +46517,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -44932,7 +46645,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -45052,7 +46765,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -45180,7 +46893,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -45308,7 +47021,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -45436,7 +47149,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -45564,7 +47277,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -45692,7 +47405,7 @@
      "gameweek": 13,
      "opponent": "LEE",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 14,
@@ -47716,7 +49429,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,
@@ -47844,7 +49557,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,
@@ -47964,7 +49677,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,
@@ -48084,7 +49797,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,
@@ -48204,7 +49917,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,
@@ -48324,7 +50037,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,
@@ -48444,7 +50157,7 @@
      "gameweek": 17,
      "opponent": "LIV",
      "isHome": false,
-     "difficulty": 5
+     "difficulty": 4
     },
     {
      "gameweek": 18,

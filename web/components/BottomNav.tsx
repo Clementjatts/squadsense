@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 // Pages reached from the More menu, in the order the menu lists them.
 const MORE_PAGES = [
   { label: "Chips", href: "/chips", note: "When to play each chip" },
+  { label: "Roadmap", href: "/roadmap", note: "Chip weeks and squad targets to GW38" },
   { label: "Leagues", href: "/leagues", note: "Mini-leagues, exposure and captains" },
   { label: "Review", href: "/review", note: "Last week against the forecast" },
   { label: "Live", href: "/live", note: "Points during the gameweek" },

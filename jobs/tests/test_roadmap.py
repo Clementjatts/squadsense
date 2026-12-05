@@ -97,7 +97,7 @@ def test_chips_used_in_the_first_half_are_open_again_from_gw20():
 
 def test_roadmap_keep_values_are_play_share_of_the_roadmap_pick_plus_the_margin():
     picks = {19: {"bboost": {"week": 18, "gain": 20.0, "reason": "test", "pairedWith": None}}}
-    season = roadmap.Roadmap(windows=[], targets={}, projected={}, values={}, picks=picks)
+    season = roadmap.Roadmap(windows=[], targets={}, projected={}, values={}, picks=picks, paired={})
     keep = strategy.roadmap_keep_values(season, 19, ["bboost", "wildcard"])
     assert keep["bboost"] == pytest.approx(18.0)  # 0.9 of 20
     assert keep["wildcard"] == strategy.CHIP_MARGINS["wildcard"]  # no later week, so only its margin

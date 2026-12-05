@@ -492,6 +492,9 @@ def test_chip_planner_and_transfer_plan_always_agree(tmp_path, fake_client, samp
     # The roadmap shows the plan's own chips for the weeks inside the plan.
     roadmap_plan_chips = {chip["chip"]: week["gameweek"] for week in snapshot["roadmap"]["weeks"] for chip in week["chips"] if chip["source"] == "plan"}
     assert roadmap_plan_chips == plan["chips"]
+    # A chip the plan plays this half isn't pencilled in again later in the same half.
+    pencilled_this_half = {chip["chip"] for week in snapshot["roadmap"]["weeks"] if week["half"] == 1 for chip in week["chips"] if chip["source"] == "roadmap"}
+    assert not pencilled_this_half & set(plan["chips"])
     # Every week Free Hit could be played has a legal one-week squad the Planner can try.
     players = {player["id"]: player for player in sample["bootstrap-static/"]["elements"]}
     planned_weeks = {str(week["gameweek"]) for week in plan["weeks"]}
