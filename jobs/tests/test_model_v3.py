@@ -63,3 +63,34 @@ def test_later_weeks_allow_for_news_not_known_yet():
     rates = model.player_rates(player, [history_row() for _ in range(5)])
     later = model.rates_for_match(player, rates, {"opponent": 2, "is_home": True, "kickoff_time": "2026-12-20T15:00:00Z"}, True)
     assert abs(later.chance_60_minutes - rates.chance_60_minutes * model.LATER_WEEK_PLAY_FACTOR) < 1e-9
+
+
+def club_match_data():
+    """Club 1 made 1.5 xG against strong club 3; club 2 made 1.5 xG against weak club 4."""
+    teams = [{"id": team_id, "strength_overall_home": 3, "strength_overall_away": 3} for team_id in range(1, 5)]
+    fixtures_list = [
+        {"id": 1, "team_h": 1, "team_a": 3, "finished": True},
+        {"id": 2, "team_h": 2, "team_a": 4, "finished": True},
+        {"id": 3, "team_h": 3, "team_a": 4, "finished": True},
+    ]
+    histories = {
+        10: [{"fixture": 1, "was_home": True, "expected_goals": "1.5"}],
+        30: [{"fixture": 1, "was_home": False, "expected_goals": "1.0"}, {"fixture": 3, "was_home": True, "expected_goals": "3.0"}],
+        20: [{"fixture": 2, "was_home": True, "expected_goals": "1.5"}],
+        40: [{"fixture": 2, "was_home": False, "expected_goals": "1.0"}, {"fixture": 3, "was_home": False, "expected_goals": "0.2"}],
+    }
+    return teams, fixtures_list, histories
+
+
+def test_opponent_adjusted_ratings_reward_xg_against_strong_defences(monkeypatch):
+    """With OPPONENT_ADJUSTED, the same xG against a tighter defence earns a higher attack rating."""
+    monkeypatch.setattr(fixtures, "OPPONENT_ADJUSTED", True)
+    ratings = fixtures.team_ratings(*club_match_data())
+    assert ratings[1]["attack"] > ratings[2]["attack"]
+
+
+def test_plain_ratings_treat_every_opponent_the_same(monkeypatch):
+    """Without OPPONENT_ADJUSTED, the same xG gives the same attack rating."""
+    monkeypatch.setattr(fixtures, "OPPONENT_ADJUSTED", False)
+    ratings = fixtures.team_ratings(*club_match_data())
+    assert abs(ratings[1]["attack"] - ratings[2]["attack"]) < 1e-9
