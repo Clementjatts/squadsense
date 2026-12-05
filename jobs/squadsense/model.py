@@ -58,7 +58,7 @@ DISCIPLINE_PRIORS = {
     rules.MIDFIELDER: {"yellow": 0.205, "red": 0.006, "own_goal": 0.002, "penalty_miss": 0.0025, "penalty_save": 0.0},
     rules.FORWARD: {"yellow": 0.168, "red": 0.005, "own_goal": 0.001, "penalty_miss": 0.009, "penalty_save": 0.0},
 }
-DISCIPLINE_PRIOR_MINUTES = 900
+DISCIPLINE_PRIOR_MINUTES = 2700  # backtest: 900, 2700 and position-only scored the same; MAE fell with each
 # The FPL match field behind each discipline stat.
 DISCIPLINE_FIELDS = {"yellow": "yellow_cards", "red": "red_cards", "own_goal": "own_goals",
                      "penalty_miss": "penalties_missed", "penalty_save": "penalties_saved"}
