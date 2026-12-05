@@ -18,7 +18,6 @@ const PAGES = [
   { label: "Dashboard", href: "/" },
   { label: "Planner", href: "/planner" },
   { label: "Fixtures", href: "/fixtures" },
-  { label: "Lineups", href: "/lineups" },
   { label: "Prices", href: "/prices" },
   { label: "Chips", href: "/chips" },
   { label: "Leagues", href: "/leagues" },

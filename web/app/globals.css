@@ -1269,52 +1269,123 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .roadmap-pick-head .num { grid-column: 1 / -1; text-align: left; }
 }
 
-/* Lineups page (December 2026): one card per club with its predicted
-   eleven as a small team sheet. A chip fills from the left by the
-   player's start chance (--fill), so certainty reads at a glance. */
-.lu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 20px; margin-top: 20px; }
-.lu-card { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 14px; }
-.lu-empty { padding: 24px; }
-.lu-head { display: flex; align-items: center; gap: 12px; height: 56px; }
-.lu-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.lu-title h2, .lu-title .bc-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lu-title h2 { margin: 0; font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 26px; line-height: 28px; }
-.lu-shape { flex: none; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
-.lu-shape b { font-family: var(--condensed); font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
-/* The team sheet: four rows of fixed height, each never wrapping. Every
-   chip is one fifth of the row (the most a line can hold), so a 5-4-1 and
-   a 4-5-1 take the same space and chips line up across cards. */
-.lu-sheet { --chip-gap: 6px; display: grid; grid-template-rows: repeat(4, 44px); gap: 8px; padding: 12px 8px; border-radius: 12px;
-  background: repeating-linear-gradient(180deg, var(--pitch-a) 0 26px, var(--pitch-b) 26px 52px); }
-.lu-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: var(--chip-gap); min-width: 0; }
-.lu-chip { position: relative; flex: 0 0 calc((100% - 4 * var(--chip-gap)) / 5); min-width: 0; height: 44px; box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 6px; border-radius: 8px;
-  font-size: 13px; line-height: 16px; color: var(--ink); background: rgba(11, 18, 32, 0.78); border: 1px solid var(--line); overflow: hidden; }
-.lu-chip::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill); background: rgba(232, 237, 247, 0.1); pointer-events: none; }
-.lu-chip .player-link { position: relative; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lu-chance { position: relative; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; line-height: 14px; }
-.lu-sure { border-color: rgba(232, 237, 247, 0.28); }
-.lu-likely { border-color: var(--blue); }
-.lu-guess { border-style: dashed; border-color: var(--warn); }
-.lu-mine { box-shadow: inset 0 0 0 1px var(--accent), 0 0 14px var(--accent-glow); }
-.lu-mine .lu-chance, .lu-mine-text, .lu-mine-text .lu-slot-chance { color: var(--accent); }
-/* Closest to starting: a label and three equal slots on one line. */
-.lu-list { margin: 0; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 12px; height: 20px; align-items: center; font-size: 13px; }
-.lu-list-label { color: var(--muted); white-space: nowrap; }
-.lu-slot { display: flex; gap: 4px; min-width: 0; white-space: nowrap; }
-.lu-slot .player-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.lu-slot-chance { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
-/* Doubts: always DOUBT_LINES (2) one-line rows, so every card ends level. */
-.lu-doubts { margin: 0; padding: 10px 0 0; list-style: none; border-top: 1px solid var(--line); font-size: 13px;
-  display: grid; grid-template-rows: repeat(2, 18px); gap: 4px; }
-.lu-doubts li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 18px; }
-.lu-doubt::before { content: "Doubt: "; color: var(--warn); }
-.lu-doubt-more, .lu-doubt-none { color: var(--muted); }
+/* Likely lineups on the Fixtures page (December 2026). Match tiles in a
+   fixed grid, then the open match: a scoreboard strip, both elevens on one
+   pitch and each side's notes beside it. Every slot has a fixed size and
+   long names are cut short, so no match card is ever taller than another. */
+.mc { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.mc .ticker-toolbar .bc-note { margin: 0; }
+.mc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mc-tile { height: 52px; padding: 0 16px; display: grid; grid-template-columns: 26px minmax(0, 1fr) 24px minmax(0, 1fr) 26px 8px; align-items: center; gap: 12px;
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; color: var(--ink); font: inherit; cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease; }
+.mc-tile:hover { border-color: #3a4a6d; background: var(--raised); }
+.mc-tile.is-open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent-glow); }
+.mc-tile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right;
+  font-family: var(--condensed); font-weight: 700; font-size: 19px; letter-spacing: 0.02em; text-transform: uppercase; }
+.mc-tile-away { text-align: left; }
+.mc-tile-v { text-align: center; font-family: var(--condensed); font-style: italic; font-weight: 800; color: var(--muted); }
+.mc-tile-mine { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+.mc-tile-mine.is-empty { background: none; box-shadow: none; }
+
+.mc-card { padding: 0; scroll-margin-top: 96px; }
+/* Scoreboard strip: home left, away right, gameweek in the middle. */
+.mc-board { height: 76px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center;
+  background: linear-gradient(90deg, rgba(183, 243, 74, 0.08), transparent 30%, transparent 70%, rgba(108, 180, 255, 0.08)); border-bottom: 1px solid var(--panel-line); }
+.mc-board-side { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mc-board-side.is-away { flex-direction: row-reverse; text-align: right; }
+.mc-board-text { min-width: 0; display: flex; flex-direction: column; }
+.mc-board-text h3 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 30px; line-height: 32px; text-transform: uppercase; }
+.mc-board-text .bc-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.mc-board-mid { display: flex; flex-direction: column; align-items: center; }
+.mc-board-gw { font-family: var(--condensed); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); }
+.mc-board-v { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 30px; line-height: 30px; color: var(--accent); }
+
+/* Pitch in the middle, each side's notes in a fixed column beside it. */
+.mc-body { display: grid; grid-template-columns: 200px minmax(0, 1fr) 200px; gap: 20px; padding: 20px; align-items: start; }
+.mc-pitch { position: relative; display: flex; aspect-ratio: 105 / 68; overflow: hidden; border-radius: 10px;
+  color: rgba(232, 245, 236, 0.5);
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(4, 10, 8, 0.55) 100%),
+    radial-gradient(30% 45% at 50% 50%, rgba(183, 243, 74, 0.08), transparent 70%),
+    repeating-linear-gradient(90deg, var(--pitch-b) 0 8.3333%, var(--pitch-a) 8.3333% 16.6667%);
+  box-shadow: inset 0 0 0 1px rgba(207, 232, 214, 0.08), 0 18px 40px -20px rgba(0, 0, 0, 0.8); }
+.mc-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke-width: 1.5px; }
+.mc-lines-tall { display: none; }
+/* Each half holds four lines of players; the away half runs from its own goal on the right. */
+.mc-half { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
+.mc-away { flex-direction: row-reverse; }
+.mc-line { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 8px 2px; }
+/* A player: shirt, name plate, chance. The same size for everyone. */
+.mc-token { width: 100%; max-width: 104px; height: 74px; display: grid; grid-template-rows: 30px 22px 16px; justify-items: center; align-items: center; gap: 2px; }
+.mc-plate { max-width: 100%; height: 22px; padding: 0 8px; overflow: hidden; display: flex; align-items: center;
+  background: #f3f6fb; color: var(--bg); transform: skewX(-12deg); }
+.mc-plate .player-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit;
+  font-family: var(--condensed); font-weight: 700; font-size: 15px; line-height: 20px; letter-spacing: 0.03em; text-transform: uppercase; }
+.mc-chance { height: 16px; padding: 0 6px; font-family: var(--condensed); font-weight: 700; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums;
+  background: rgba(11, 18, 32, 0.78); color: var(--ink); }
+.mc-likely .mc-chance { color: var(--blue); }
+.mc-guess .mc-chance { color: var(--warn); outline: 1px dashed var(--warn); outline-offset: -1px; }
+.mc-token.is-mine .mc-plate { background: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
+.mc-token.is-mine .mc-chance { color: var(--accent); }
+
+/* Side notes: two short lists, each line one fixed row. */
+.mc-notes { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mc-notes h4 { margin: 0; height: 20px; font-family: var(--condensed); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: var(--muted); }
+.mc-notes h4 + .mc-note-list + h4 { margin-top: 10px; }
+.mc-note-list { margin: 0; padding: 0; list-style: none; display: grid; grid-auto-rows: 26px; gap: 2px; }
+.mc-note-list li { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-left: 2px solid var(--panel-line); font-size: 13px; white-space: nowrap; }
+.mc-note-list li[aria-hidden] { border-left-color: transparent; }
+.mc-note-list .player-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mc-note-chance { margin-left: auto; flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
+.mc-doubt-chance { color: var(--warn); }
+.mc-note-list li.is-mine { border-left-color: var(--accent); }
+.mc-note-list li.is-mine .player-link, .mc-note-list li.is-mine .mc-note-chance { color: var(--accent); }
+.mc-note-muted { color: var(--muted); }
+/* Key under the pitch: one line, never wrapping. */
+.mc-legend { height: 44px; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 24px; overflow: hidden; white-space: nowrap;
+  border-top: 1px solid var(--panel-line); font-size: 12px; color: var(--muted); }
+.mc-legend span { display: flex; align-items: center; gap: 8px; }
+.mc-key { width: 22px; height: 12px; background: rgba(11, 18, 32, 0.78); border: 1px solid rgba(232, 237, 247, 0.5); }
+.mc-key-likely { border-color: var(--blue); }
+.mc-key-guess { border: 1px dashed var(--warn); }
+.mc-key-mine { background: var(--accent); border-color: var(--accent); }
+
+/* Narrower screens: notes go under the pitch, one column per side. */
+@media (max-width: 1100px) {
+  .mc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-pitch { grid-column: 1 / -1; order: -1; }
+}
+/* Phones: the pitch stands upright, home goal at the bottom, away at the top. */
 @media (max-width: 560px) {
-  .lu-grid { grid-template-columns: 1fr; }
-  .lu-sheet { --chip-gap: 4px; padding: 10px 4px; }
-  .lu-chip { padding: 0 3px; font-size: 12px; }
-  .lu-list { gap: 8px; font-size: 12px; }
+  .mc-tiles { grid-template-columns: minmax(0, 1fr); }
+  .mc-tile { padding: 0 12px; gap: 8px; }
+  .mc-tile-name { font-size: 17px; }
+  .mc-board { height: 64px; padding: 0 14px; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); }
+  .mc-board-side { gap: 8px; }
+  .mc-board-side :first-child { flex: none; }
+  .mc-board-text h3 { font-size: 20px; line-height: 22px; }
+  .mc-board-v { font-size: 24px; }
+  .mc-settled { display: none; }
+  .mc-body { padding: 12px; gap: 12px; }
+  .mc-pitch { flex-direction: column-reverse; aspect-ratio: 68 / 105;
+    background:
+      radial-gradient(90% 120% at 50% 50%, transparent 55%, rgba(4, 10, 8, 0.55) 100%),
+      radial-gradient(45% 30% at 50% 50%, rgba(183, 243, 74, 0.08), transparent 70%),
+      repeating-linear-gradient(180deg, var(--pitch-b) 0 8.3333%, var(--pitch-a) 8.3333% 16.6667%); }
+  .mc-lines-wide { display: none; }
+  .mc-lines-tall { display: block; }
+  .mc-half { flex-direction: column-reverse; }
+  .mc-away { flex-direction: column; }
+  .mc-line { flex-direction: row; justify-content: space-evenly; padding: 2px 4px; }
+  .mc-token { flex: none; width: min(64px, 20%); height: 58px; grid-template-rows: 24px 18px 14px; gap: 1px; }
+  .mc-token svg { width: 24px; height: 23px; }
+  .mc-plate { height: 18px; padding: 0 5px; }
+  .mc-plate .player-link { font-size: 12px; line-height: 16px; }
+  .mc-chance { height: 14px; font-size: 11px; line-height: 14px; padding: 0 4px; }
+  .mc-note-list li { padding: 0 6px; font-size: 12px; }
+  .mc-legend { height: 56px; padding: 0 12px; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 4px 18px; font-size: 11px; }
 }
 
 /* Fixed-layout pass (5 December 2026): short labels never wrap, so a longer
