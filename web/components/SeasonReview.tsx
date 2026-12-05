@@ -56,6 +56,8 @@ function SeasonTotals({ season }: { season: SeasonData }) {
           <> ({rankMove >= 0 ? "up" : "down"} {Math.abs(rankMove).toLocaleString("en-GB")} since GW{first.gameweek})</>
         )}
         . Hits cost {totals.transferCost}. A different captain in your eleven would have added {totals.captainLost} points.
+        {totals.transferNet !== undefined && <> In their own weeks, your transfers scored {totals.transferNet >= 0 ? `${totals.transferNet} more` : `${-totals.transferNet} fewer`} than the players sold.</>}
+        {totals.planWeeks ? <> You made the plan&apos;s moves in {totals.planFollowed} of {totals.planWeeks} week{totals.planWeeks === 1 ? "" : "s"}.</> : null}
         {totals.forecastWeeks > 0 && (
           <> In the {totals.forecastWeeks} week{totals.forecastWeeks === 1 ? "" : "s"} with a saved forecast, the model expected{" "}
             {formatXp(totals.forecastPredicted)} and you scored {totals.forecastActual}.</>
@@ -101,7 +103,8 @@ function PointsChart({ weeks }: { weeks: SeasonWeek[] }) {
   );
 }
 
-// Every week in a row: points against average and forecast, rank, bench and captain.
+// Every week in a row: points against average and forecast, rank, bench,
+// captain, what that week's transfers gained, and whether you made the plan's moves.
 function SeasonTable({ weeks }: { weeks: SeasonWeek[] }) {
   return (
     <section className="bc-card bc-table-card">
@@ -116,6 +119,8 @@ function SeasonTable({ weeks }: { weeks: SeasonWeek[] }) {
               <th scope="col" className="right">RANK</th>
               <th scope="col" className="right">BENCH</th>
               <th scope="col" className="right">CAPTAIN LOST</th>
+              <th scope="col" className="right">TRANSFERS</th>
+              <th scope="col" className="right">PLAN</th>
             </tr>
           </thead>
           <tbody>
@@ -133,6 +138,10 @@ function SeasonTable({ weeks }: { weeks: SeasonWeek[] }) {
                 <td className={`right bc-cell-num ${week.captainLost ? "bc-warn" : "muted"}`}>
                   {week.captainLost === null ? "-" : week.captainLost === 0 ? "0" : `-${week.captainLost}`}
                 </td>
+                <td className={`right bc-cell-num ${!week.transferNet ? "muted" : week.transferNet > 0 ? "bc-accent" : "bc-warn"}`}>
+                  {week.transferNet === undefined ? "-" : week.transferNet > 0 ? `+${week.transferNet}` : week.transferNet}
+                </td>
+                <td className="right muted">{week.followedPlan == null ? "-" : week.followedPlan ? "Followed" : "Changed"}</td>
               </tr>
             ))}
           </tbody>

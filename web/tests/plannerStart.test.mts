@@ -26,7 +26,7 @@ const emptyDraft: PlannerDraft = { moves: [], chips: {}, captains: {}, lineups: 
 // The same snapshot with its plan's weeks replaced, as after a sync that changed the plan.
 const withPlanWeeks = (weeks: SolverWeek[]): Snapshot => ({ ...snapshot, solverPlan: { ...plan, weeks } });
 
-// The sample plan plays Free Hit in GW16 and makes moves in GW13 and GW14.
+// The sample plan plays Free Hit in one week and makes moves in others.
 const freeHitWeek = plan.weeks.find((week) => week.chip === "freehit")!;
 const planMoves = plan.weeks.flatMap((week) => week.moves.map((move) => ({ week: week.gameweek, outId: move.out, inId: move.in })));
 const recommended = recommendedDraft(snapshot);
@@ -38,7 +38,9 @@ const olderSnapshot = withPlanWeeks(
 const olderCopy = recommendedDraft(olderSnapshot);
 
 check("the recommended draft has every move in the plan", same(recommended.moves, planMoves));
-check("the recommended draft has the plan's chips, Free Hit included", recommended.chips[freeHitWeek.gameweek] === "freehit" && recommended.chips[13] === "3xc");
+const planChips = plan.weeks.filter((week) => week.chip).map((week) => [week.gameweek, week.chip]);
+check("the recommended draft has the plan's chips, Free Hit included",
+  recommended.chips[freeHitWeek.gameweek] === "freehit" && planChips.every(([gameweek, chip]) => recommended.chips[gameweek as number] === chip));
 check("the recommended draft records which plan it came from", recommended.planKey === planKey(snapshot));
 check("a snapshot with no plan gives an empty draft", same(recommendedDraft({ ...snapshot, solverPlan: null }), emptyDraft));
 check("the older plan really is different", planKey(olderSnapshot) !== planKey(snapshot));

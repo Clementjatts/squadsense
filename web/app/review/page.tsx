@@ -6,8 +6,10 @@
 import { PageHero, type HeroFigure } from "@/components/PageHero";
 import { PlayerLink } from "@/components/PlayerPanel";
 import { SeasonReview } from "@/components/SeasonReview";
+import { ModelCheckCard, PlanVsYou, SeasonTransfers, signed } from "@/components/review/ReviewChecks";
 import { ReviewPitch } from "@/components/review/ReviewPitch";
 import { formatXp } from "@/lib/format";
+import { captainVerdict, transferVerdict } from "@/lib/reviewChecks";
 import { getSnapshot } from "@/lib/snapshot";
 import type { GameweekReview, Snapshot } from "@/lib/types";
 
@@ -39,11 +41,15 @@ export default async function ReviewPage() {
         <>
           <div className="bc-row bc-row-wide">
             <ReviewPitch review={review} players={snapshot.players} />
-            <Decisions team={review.team} snapshot={snapshot} />
+            <Decisions review={review} team={review.team} snapshot={snapshot} />
           </div>
           <div className="bc-row bc-row-2">
             <ExpectedVsScored team={review.team} snapshot={snapshot} />
             <AcrossFpl review={review} snapshot={snapshot} />
+          </div>
+          <div className="bc-row bc-row-2">
+            <PlanVsYou check={review.team.planCheck} captainId={review.team.captain.playerId} gameweek={review.gameweek} snapshot={snapshot} />
+            <SeasonTransfers transfers={review.team.transfers} snapshot={snapshot} />
           </div>
         </>
       ) : (
@@ -52,6 +58,7 @@ export default async function ReviewPage() {
           <AcrossFpl review={review} snapshot={snapshot} />
         </div>
       )}
+      <ModelCheckCard check={review.modelCheck} />
       {review.season && <SeasonReview season={review.season} />}
     </div>
   );
@@ -109,42 +116,84 @@ function Decision({ label, verdict, tone, headline, detail }: DecisionProps) {
   );
 }
 
-// Captain, chip, transfers and the model's forecast: four tiles that fill the height of the pitch beside them.
-function Decisions({ team, snapshot }: { team: ReviewTeam; snapshot: Snapshot }) {
+// Captain, transfers, chip, bench and the model's forecast: tiles that fill the height of the pitch beside them.
+function Decisions({ review, team, snapshot }: { review: GameweekReview; team: ReviewTeam; snapshot: Snapshot }) {
   return (
     <section className="card review-decisions">
       <div className="card-head"><h2>Your decisions</h2></div>
       <div className="review-decision-list">
-        <CaptainDecision team={team} snapshot={snapshot} />
+        <CaptainDecision review={review} team={team} snapshot={snapshot} />
+        <TransferDecision gameweek={review.gameweek} team={team} snapshot={snapshot} />
         <ChipDecision team={team} snapshot={snapshot} />
-        <Decision
-          label="Transfers"
-          verdict={team.transferCost === 0 ? "0" : `−${team.transferCost}`}
-          tone={team.transferCost === 0 ? "plain" : "short"}
-          headline={team.transferCost === 0 ? "No hits taken" : `${team.transferCost / 4} extra transfer${team.transferCost === 4 ? "" : "s"}`}
-          detail={team.transferCost === 0 ? "Every transfer this week was free." : `The hits cost ${team.transferCost} points.`}
-        />
+        <BenchDecision team={team} snapshot={snapshot} />
         <ForecastDecision team={team} />
       </div>
     </section>
   );
 }
 
-// Your captain against the best captain your starting eleven offered.
-function CaptainDecision({ team, snapshot }: { team: ReviewTeam; snapshot: Snapshot }) {
+// Your captain against the most-captained player, which is what moves your
+// rank, with the model's pick named. Hindsight's best scorer stays in the
+// season table's "Captain lost" column.
+function CaptainDecision({ review, team, snapshot }: { review: GameweekReview; team: ReviewTeam; snapshot: Snapshot }) {
   const name = (id: number) => snapshot.players[String(id)]?.name ?? `#${id}`;
   const multiplier = team.chip === "3xc" ? 3 : 2;
-  const lost = (team.bestCaptain.points - team.captain.points) * (multiplier - 1);
-  const captainEarned = team.captain.points * multiplier;
+  const { gap, sameAsField, modelPick } = captainVerdict(team, review.mostCaptained);
+  const model = modelPick && modelPick.playerId !== team.captain.playerId ? ` The model's pick, ${name(modelPick.playerId)}, scored ${modelPick.points}.` : "";
+  const field = review.mostCaptained && !sameAsField
+    ? `Most captained: ${name(review.mostCaptained.playerId)}, ${review.mostCaptained.points}.`
+    : "You captained the most popular pick.";
   return (
     <Decision
       label="Captain"
-      verdict={lost > 0 ? `−${lost}` : "Best pick"}
-      tone={lost > 0 ? "short" : "good"}
-      headline={`${name(team.captain.playerId)} · ${captainEarned} pts`}
-      detail={lost > 0
-        ? `${name(team.bestCaptain.playerId)} was your best option with ${team.bestCaptain.points}. Captaining him would have added ${lost}.`
-        : "No one in your starting eleven scored more."}
+      verdict={gap === null ? "-" : signed(gap)}
+      tone={gap === null || gap === 0 ? "plain" : gap > 0 ? "good" : "short"}
+      headline={`${name(team.captain.playerId)}, ${team.captain.points * multiplier} pts`}
+      detail={`${field}${model}`}
+    />
+  );
+}
+
+// This week's transfers: what the players bought scored against the players sold, after hits.
+function TransferDecision({ gameweek, team, snapshot }: { gameweek: number; team: ReviewTeam; snapshot: Snapshot }) {
+  const name = (id: number) => snapshot.players[String(id)]?.name ?? `#${id}`;
+  if (team.transfers === undefined) {
+    return (
+      <Decision label="Transfers" verdict={team.transferCost === 0 ? "0" : `−${team.transferCost}`} tone={team.transferCost === 0 ? "plain" : "short"}
+        headline={team.transferCost === 0 ? "No hits taken" : `Hits cost ${team.transferCost}`} detail="Transfer scores appear from the next sync." />
+    );
+  }
+  const { moves, net } = transferVerdict(team, gameweek);
+  const hits = team.transferCost > 0 ? ` Hits cost ${team.transferCost}.` : "";
+  return (
+    <Decision
+      label="Transfers"
+      verdict={signed(net)}
+      tone={net === 0 ? "plain" : net > 0 ? "good" : "short"}
+      headline={moves.length === 0 ? "No transfers" : `${moves.length} transfer${moves.length === 1 ? "" : "s"}`}
+      detail={moves.length === 0
+        ? `You rolled the transfer.${hits}`
+        : moves.map((move) => `${name(move.in)} ${signed(move.weekNet ?? 0)} on ${name(move.out)}`).join(", ") + "." + hits}
+    />
+  );
+}
+
+// The automatic subs FPL made, and what a different order of the three outfield bench players would have added.
+function BenchDecision({ team, snapshot }: { team: ReviewTeam; snapshot: Snapshot }) {
+  const name = (id: number) => snapshot.players[String(id)]?.name ?? `#${id}`;
+  const check = team.benchCheck;
+  if (!check) return null;
+  const subs = check.autoSubs.length === 0
+    ? "No automatic subs."
+    : `${check.autoSubs.map((sub) => `${name(sub.in)} came on for ${name(sub.out)} (${sub.points})`).join(", ")}.`;
+  const order = check.lostToOrder > 0 ? ` Putting ${name(check.bestOrder[0])} first would have added ${check.lostToOrder}.` : "";
+  return (
+    <Decision
+      label="Bench order"
+      verdict={check.lostToOrder > 0 ? `−${check.lostToOrder}` : "Right"}
+      tone={check.lostToOrder > 0 ? "short" : "good"}
+      headline={check.lostToOrder > 0 ? "A better order existed" : "No better order"}
+      detail={`${subs}${order}`}
     />
   );
 }
@@ -201,7 +250,7 @@ function ExpectedVsScored({ team, snapshot }: { team: ReviewTeam; snapshot: Snap
   const benchCounted = team.chip === "bboost";
   const lines = [...team.starters, ...(benchCounted ? team.bench ?? [] : [])]
     .filter((line) => line.xp !== null)
-    .map((line) => ({ id: line.playerId, gap: line.points - (line.xp ?? 0) }))
+    .map((line) => ({ id: line.playerId, gap: line.points - (line.xp ?? 0), reason: line.reason ?? null }))
     .sort((a, b) => b.gap - a.gap);
   const widest = Math.max(6, ...lines.map((line) => Math.abs(line.gap)));
   return (
@@ -224,6 +273,7 @@ function ExpectedVsScored({ team, snapshot }: { team: ReviewTeam; snapshot: Snap
                   <span className={`review-gap-bar review-tone-bg-${good ? "good" : "short"}`} style={{ left: good ? "50%" : `${50 - half}%`, width: `${half}%` }} />
                 </span>
                 <b className={`num review-tone-${good ? "good" : "short"}`}>{good ? "+" : "−"}{Math.abs(line.gap).toFixed(1)}</b>
+                <span className="review-gap-reason muted">{line.reason === "didn't play" || line.reason === "under 60 minutes" ? line.reason : ""}</span>
               </li>
             );
           })}

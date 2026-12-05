@@ -849,6 +849,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 /* Widths that used to be inline styles, so phones can change them. */
 .compare-stat-col { width: 280px; }
 .review-table { min-width: 520px; }
+.season-table { min-width: 680px; }
 .live-table { min-width: 560px; }
 .solver-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -1138,7 +1139,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .review-tone-bg-good { background: var(--accent); }
 .review-tone-bg-short { background: var(--warn); }
 
-/* Review: "Your decisions", four tiles sharing the height of the pitch beside them. */
+/* Review: "Your decisions", five tiles sharing the height of the pitch beside them. */
 .review-decision-list { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .review-decision { flex: 1; min-height: 112px; padding: 14px 16px; background: var(--raised); border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
 .review-decision-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; }
@@ -1148,12 +1149,39 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 
 /* Review: expected against scored, a bar either side of a zero line per player. */
 .review-gaps { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.review-gap-row { height: 30px; display: grid; grid-template-columns: 120px minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
+.review-gap-row { height: 30px; display: grid; grid-template-columns: 120px minmax(0, 1fr) 52px 112px; align-items: center; gap: 12px; }
+.review-gap-reason { font-size: 13px; white-space: nowrap; }
 .review-gap-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .review-gap-track { position: relative; height: 14px; }
 .review-gap-track::before { content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1px; background: #3a4a6b; }
 .review-gap-bar { position: absolute; top: 0; bottom: 0; transform: skewX(-12deg); }
 .review-gap-row b { text-align: right; font-family: var(--condensed); font-weight: 800; font-size: 17px; }
+
+/* Review: the plan against you, a verdict then one line each for transfers, captain and chip. */
+.review-plan-verdict { display: flex; align-items: baseline; gap: 14px; font-size: 15px; }
+.review-plan-list { margin: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.review-plan-list > div { padding: 12px 14px; background: var(--raised); border-radius: 12px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.45; }
+.review-plan-list dd { margin: 0; }
+
+/* Review: every transfer this season, one fixed-height row each. */
+.review-transfer-list { list-style: none; margin: 0; padding: 0; flex: 1; }
+.review-transfer-row { height: 40px; display: grid; grid-template-columns: 48px minmax(0, 1fr) 96px 44px; align-items: center; gap: 10px; border-top: 1px solid var(--panel-line); font-size: 14px; }
+.review-transfer-row:first-child { border-top: 0; }
+.review-transfer-row b { text-align: right; font-family: var(--condensed); font-weight: 800; font-size: 17px; }
+
+/* Review: the model check, xP above points for each band and position. */
+.model-check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.model-check-legend { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
+.model-check-legend > span { white-space: nowrap; }
+.model-check-key { display: inline-block; width: 18px; height: 8px; margin-right: 4px; }
+.model-check-rows { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.model-check-row { height: 34px; display: grid; grid-template-columns: 96px minmax(0, 1fr) 48px; align-items: center; gap: 12px; }
+.model-check-label { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.model-check-bars { display: flex; flex-direction: column; gap: 4px; }
+.model-check-bar { display: block; height: 10px; min-width: 2px; transform: skewX(-12deg); transform-origin: left; }
+.model-check-xp { background: var(--blue); }
+.model-check-points { background: var(--accent); }
+.model-check-row b { text-align: right; font-family: var(--condensed); font-weight: 800; font-size: 17px; }
 
 /* Review: Across FPL's top scorers spread to the bottom of their card. */
 .review-top-title { font-size: 13px; }
@@ -1165,7 +1193,11 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .season-chart-empty .season-chart-track { background: linear-gradient(to top, #16213a 4px, transparent 4px); }
 
 @media (max-width: 560px) {
-  .review-gap-row { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 8px; }
+  .review-gap-row { grid-template-columns: 96px minmax(0, 1fr) 44px 92px; gap: 8px; }
+  .review-gap-reason { font-size: 12px; }
+  .review-transfer-row { grid-template-columns: 44px minmax(0, 1fr) 40px; }
+  .review-transfer-row .small { display: none; }
+  .model-check-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .review-decision-headline { font-size: 22px; }
 }
 

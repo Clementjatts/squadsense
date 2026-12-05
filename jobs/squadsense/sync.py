@@ -23,7 +23,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import alerts, changes, leagues, odds, review, rules
+from . import alerts, changes, leagues, model_check, odds, review, rules, week_stats
 from .fpl_client import FplApiError, FplClient
 from .planner import best_lineup
 from .price_watch import predictions_record
@@ -109,13 +109,13 @@ def squad_picks(client, team_id, current_week, started_event):
     return client.entry_picks(team_id, previous_week)
 
 
-def read_real_squad(client, team_id, next_week, picks, team_entry, entry_history, players_by_id, histories):
+def read_real_squad(team_id, next_week, picks, team_entry, entry_history, transfers, players_by_id, histories):
     """Rebuilds the team's actual squad, bank and transfers from public data."""
     started_event = team_entry["started_event"]
     return build_squad_state(
         team_id, next_week, started_event, picks,
         entry_history,
-        client.entry_transfers(team_id),
+        transfers,
         players_by_id,
         starting_price_lookup_from(histories, started_event),
     )
@@ -193,26 +193,15 @@ def review_inputs(client, storage, team_id, team_entry, bootstrap, is_public):
             {week: found for week, found in forecasts.items() if found})
 
 
-def reviewed_week_points(client, storage, bootstrap):
-    """FPL's final points for every player in the reviewed week, fetched once and then read from the cache.
+def finished_week_stats(client, storage, bootstrap, weeks):
+    """{gameweek: week stats} for the finished weeks among `weeks`, each fetched from FPL once (week_stats.py).
 
-    None (with a warning) if no week has finished or FPL can't be reached;
-    the review then falls back to the saved player histories.
+    A week FPL can't send right now is left out, with a warning; the review
+    then uses the saved histories' points for it.
     """
-    event = review.last_finished_week(bootstrap)
-    if event is None:
-        return None
-    name = f"final_points/{event['id']}"
-    saved = storage.load_raw(name)
-    if saved is None:
-        try:
-            saved = review.live_week_points(client.event_live(event["id"]))
-        except FplApiError as error:
-            log.warning("Couldn't read FPL's final points for GW%d, so the review uses saved histories: %s", event["id"], error)
-            return None
-        storage.save_raw(name, saved)
-    # Saved as JSON, so the player ids come back as text.
-    return {int(player_id): points for player_id, points in saved.items()}
+    finished = {event["id"] for event in bootstrap["events"] if event["finished"] and event["data_checked"]}
+    loaded = {week: week_stats.load_week_stats(client, storage, week) for week in sorted(set(weeks) & finished)}
+    return {week: stats for week, stats in loaded.items() if stats is not None}
 
 
 def live_picks(storage, client, team_id, current_week, is_public, league_data, bootstrap):
@@ -357,12 +346,12 @@ def read_team_start(client, team_id, current_week):
     return TeamStart(team_entry, is_public, picks)
 
 
-def team_squad(client, storage, shared, team_id, start, entry_history):
+def team_squad(storage, shared, team_id, start, entry_history, transfers):
     """(squad state, moves marked done that were applied, marks missing from the real squad) for one team."""
     players_by_id = shared.players_by_id
     if not start.is_public:
         return pick_model_squad(team_id, shared.next_week, shared.bootstrap, shared.model_results.expected_points, players_by_id), [], []
-    squad_state = read_real_squad(client, team_id, shared.next_week, start.picks, start.team_entry, entry_history, players_by_id, shared.histories)
+    squad_state = read_real_squad(team_id, shared.next_week, start.picks, start.team_entry, entry_history, transfers, players_by_id, shared.histories)
     squad_state, made_moves = apply_marked_moves(storage, squad_state, players_by_id)
     mismatches = marked_move_mismatches(storage.load_made_moves(team_id, shared.current_week), start.squad_ids)
     return squad_state, made_moves, mismatches
@@ -380,20 +369,24 @@ def run_team(client, storage, shared, member, start=None, web_snapshot_path=None
     start = start or read_team_start(client, team_id, shared.current_week)
     team_entry, is_public = start.team_entry, start.is_public
     entry_history = client.entry_history(team_id) if is_public else None
-    squad_state, made_moves, mismatches = team_squad(client, storage, shared, team_id, start, entry_history)
+    transfers = client.entry_transfers(team_id) if is_public else []
+    squad_state, made_moves, mismatches = team_squad(storage, shared, team_id, start, entry_history, transfers)
 
     chosen_leagues = leagues.league_ids_from_env() if member["role"] == "owner" else None
     league_data = leagues.fetch_leagues(client, storage, team_entry, shared.current_week, chosen_leagues)
     picks_by_week, forecasts_by_week = review_inputs(client, storage, team_id, team_entry, shared.bootstrap, is_public)
     reviewed = review.last_finished_week(shared.bootstrap)
     reviewed_week = reviewed["id"] if reviewed else None
+    model_forecasts = model_check.load_model_forecasts(storage)
+    team_weeks = range(team_entry["started_event"], reviewed_week + 1) if reviewed_week else []
+    stats_by_week = finished_week_stats(client, storage, shared.bootstrap, [*team_weeks, *model_forecasts])
     snapshot = build_snapshot(
         shared.bootstrap, shared.fixtures, shared.histories, shared.model_results, squad_state, team_entry,
         extras=SnapshotExtras(
             league_data=league_data,
             review=review.build_review(
                 shared.bootstrap, shared.histories, entry_history, picks_by_week.get(reviewed_week), forecasts_by_week.get(reviewed_week),
-                picks_by_week, forecasts_by_week, live_points=reviewed_week_points(client, storage, shared.bootstrap),
+                picks_by_week, forecasts_by_week, stats_by_week=stats_by_week, transfers=transfers, model_forecasts=model_forecasts,
             ),
             live_picks=live_picks(storage, client, team_id, shared.current_week, is_public, league_data, shared.bootstrap),
             storage=storage,
@@ -405,7 +398,8 @@ def run_team(client, storage, shared, member, start=None, web_snapshot_path=None
     snapshot["madeMoveMismatches"] = mismatches
     snapshot["changes"] = changes.update_feed(storage, team_id, snapshot)
     lineup = snapshot["lineups"][str(shared.next_week)]
-    review.save_forecast(storage, team_id, shared.next_week, lineup, squad_state.player_ids, shared.model_results.expected_points)
+    review.save_forecast(storage, team_id, shared.next_week, lineup, squad_state.player_ids, shared.model_results.expected_points,
+                         plan=review.planned_week(snapshot, shared.next_week))
     storage.save_snapshot(team_id, shared.next_week, snapshot)
     alerts.run_alerts(storage, snapshot, member)
     if web_snapshot_path:
@@ -461,6 +455,7 @@ def run(team_id, full_refresh, local_folder, web_snapshot_path, client=None, odd
     refresh_shared_histories(client, storage, bootstrap, fixtures, start.squad_ids if start else [], full_refresh)
     shared = build_shared(storage, bootstrap, fixtures, rule_changes, odds_client)
     storage.save_predictions(shared.model_results.expected_points, MODEL_VERSION)
+    model_check.save_model_forecast(storage, shared.next_week, shared.model_results.expected_points)
 
     snapshot = attempt(owner["teamId"], "the sync", failed, lambda: run_team(client, storage, shared, owner, start, web_snapshot_path)) if start else None
     for member in others:

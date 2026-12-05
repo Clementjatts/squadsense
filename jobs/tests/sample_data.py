@@ -267,6 +267,20 @@ def add_league(responses, players, squad_ids):
     responses[f"leagues-classic/{LEAGUE_ID}/standings/"] = {"standings": {"has_next": False, "page": 1, "results": rows}}
 
 
+def make_live(responses, players, week):
+    """FPL's event/{gw}/live/ answer for one finished week, read from each player's invented history."""
+    elements = []
+    for player in players:
+        for row in responses[f"element-summary/{player['id']}/"]["history"]:
+            if row["round"] == week:
+                elements.append({"id": player["id"], "stats": {
+                    "total_points": row["total_points"], "minutes": row["minutes"], "goals_scored": row.get("goals_scored", 0),
+                    "assists": row.get("assists", 0), "clean_sheets": row.get("clean_sheets", 0), "bonus": row["bonus"],
+                    "expected_goals": row["expected_goals"], "expected_assists": row["expected_assists"],
+                }})
+    return {"elements": elements}
+
+
 def build_sample(seed=7):
     """Returns every fake API response, keyed by path."""
     rng = random.Random(seed)
@@ -316,6 +330,7 @@ def build_sample(seed=7):
         "picks": make_picks(squad_ids, by_name["Haaland"], by_name["Saka"]),
     }
     add_league(responses, players, squad_ids)
+    responses[f"event/{CURRENT_WEEK}/live/"] = make_live(responses, players, CURRENT_WEEK)
     # Strip the helper field so responses look like the real API.
     for player in players:
         player.pop("_attack")

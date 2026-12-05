@@ -353,6 +353,69 @@ export interface LeagueStanding {
   below: { teamName: string; gap: number } | null;
 }
 
+// One player in your reviewed week. `minutes` and `reason` are missing in
+// snapshots saved before 5 December 2026, and null when the week's stats
+// weren't saved; `reason` is also null without an xP to compare with.
+export interface ReviewLine {
+  playerId: number;
+  points: number;
+  xp: number | null;
+  minutes?: number | null;
+  reason?: "didn't play" | "under 60 minutes" | "below xP" | "at or above xP" | null;
+}
+
+// One transfer scored on real points: the player bought against the player
+// sold in its week (`weekNet`) and over every week he was kept (`sinceNet`).
+export interface TransferLine {
+  gameweek: number;
+  in: number;
+  out: number;
+  weekNet: number | null;
+  sinceNet: number;
+  weeks: number;
+  freeHit: boolean;
+}
+
+// The plan's first week against what you did. `pointsGap` is what following
+// the plan's moves, hits and captain would have added (negative when your
+// own choices did better). Chips are named, not scored.
+export interface PlanCheck {
+  planMoves: { out: number; in: number }[];
+  followedMoves: boolean;
+  planMovesNet: number;
+  yourMovesNet: number;
+  planCaptain: { playerId: number; points: number } | null;
+  captainGap: number;
+  planChip: string | null;
+  chip: string | null;
+  pointsGap: number;
+}
+
+// The automatic subs FPL made, and the points the best order of the three
+// outfield bench players would have added. Null in a Bench Boost week.
+export interface BenchCheck {
+  autoSubs: { in: number; out: number; points: number }[];
+  yourOrder: number[];
+  bestOrder: number[];
+  lostToOrder: number;
+}
+
+// The model's xP against real points across every player: by xP band, and
+// by position for players it gave 2 xP or more.
+export interface ModelBand {
+  label: string;
+  count: number;
+  xp: number;
+  points: number;
+}
+
+export interface ModelCheck {
+  weeks: number[];
+  playerWeeks: number;
+  bands: ModelBand[];
+  positions: (Omit<ModelBand, "label"> & { position: string })[];
+}
+
 // The review of the last finished gameweek. `team` is null if your team hadn't started yet.
 export interface GameweekReview {
   gameweek: number;
@@ -370,12 +433,18 @@ export interface GameweekReview {
     captain: { playerId: number; points: number };
     bestCaptain: { playerId: number; points: number };
     predictedTotal: number | null;
-    starters: { playerId: number; points: number; xp: number | null }[];
+    starters: ReviewLine[];
     // Missing in snapshots saved before 25 November 2026.
     viceCaptain?: number | null;
-    bench?: { playerId: number; points: number; xp: number | null }[];
+    bench?: ReviewLine[];
+    // Missing in snapshots saved before 5 December 2026.
+    modelCaptain?: { playerId: number; points: number } | null;
+    transfers?: TransferLine[];
+    planCheck?: PlanCheck | null;
+    benchCheck?: BenchCheck | null;
   } | null;
   season?: SeasonReview | null; // missing in snapshots saved before 22 November 2026
+  modelCheck?: ModelCheck | null; // missing in snapshots saved before 5 December 2026
 }
 
 // One finished week of your season. `points` are after hits. `captainLost`
@@ -390,6 +459,11 @@ export interface SeasonWeek {
   transferCost: number;
   predicted: number | null; // the forecast total saved before the deadline
   captainLost: number | null;
+  // Missing in snapshots saved before 5 December 2026. `transferNet` is the
+  // points that week's transfers gained against the players sold;
+  // `followedPlan` is null when no plan was saved for the week.
+  transferNet?: number;
+  followedPlan?: boolean | null;
 }
 
 export interface SeasonReview {
@@ -406,6 +480,9 @@ export interface SeasonReview {
     forecastWeeks: number;
     forecastPredicted: number;
     forecastActual: number;
+    transferNet?: number; // missing in snapshots saved before 5 December 2026
+    planWeeks?: number;
+    planFollowed?: number;
   };
 }
 
