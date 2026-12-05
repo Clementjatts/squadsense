@@ -32,11 +32,15 @@ interface BroadcastPitchProps {
   captainMultiplier?: number; // 2 normally, 3 in a Triple Captain week (Planner)
 }
 
-/** What a player's tag says, and its color: lime when he beat his forecast, orange when he fell short. */
+/**
+ * What a player's tag says, and its color: lime when he beat his forecast,
+ * orange when he fell short. The Live page uses "live" for a match being
+ * played and "waiting" for one not started yet.
+ */
 export interface PlayerTag {
   text: string;
   label: string; // the same for screen readers, e.g. "10 points"
-  tone: "good" | "short" | "plain"; // plain: no forecast to compare with
+  tone: "good" | "short" | "plain" | "live" | "waiting"; // plain: no forecast to compare with
 }
 
 export function BroadcastPitch(props: BroadcastPitchProps) {

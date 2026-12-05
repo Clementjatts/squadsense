@@ -1,13 +1,16 @@
 "use client";
 
 // The Live page body. Asks /api/live for fresh numbers every minute while
-// the tab is open, and shows your eleven, the fixtures and live league tables.
+// the tab is open, and shows your team on the pitch (or as a list), the
+// fixtures and live league tables.
 
 import { SegmentedControl } from "./SegmentedControl";
 import { useEffect, useState } from "react";
 import type { OwnershipLine } from "@/lib/live";
+import { liveTag, type LivePitch } from "@/lib/livePitch";
+import { BroadcastPitch } from "./BroadcastPitch";
 import { PageHero } from "./PageHero";
-import { PlayerLink } from "./PlayerPanel";
+import { PlayerLink, useOpenPlayer } from "./PlayerPanel";
 
 const REFRESH_MS = 60_000;
 
@@ -25,7 +28,7 @@ interface LiveLine {
 interface LiveResponse {
   gameweek: number;
   fetchedAt: string;
-  mine: { points: number; hits: number; lineup: LiveLine[]; subs: { out: number; in: number }[]; playersLeft: number } | null;
+  mine: { points: number; hits: number; lineup: LiveLine[]; subs: { out: number; in: number }[]; playersLeft: number; pitch: LivePitch } | null;
   leagues: {
     id: number;
     name: string;
@@ -100,8 +103,8 @@ export function LiveView({ names }: { names: Record<string, { name: string; team
       />
       <div className="row">
         {/* Your players beside the league tables: about the same length, so both end together. */}
-        <div className="col-wide" style={{ flex: "1.3 1 600px" }}>
-          {data.mine ? <MyLineup mine={data.mine} names={names} /> : (
+        <div className="col-wide live-team-col" style={{ flex: "1.3 1 600px" }}>
+          {data.mine ? <MyTeam mine={data.mine} gameweek={data.gameweek} names={names} /> : (
             <section className="card"><p className="muted" style={{ margin: 0 }}>Your team has no picks for this gameweek yet.</p></section>
           )}
         </div>
@@ -127,6 +130,59 @@ function bonusLabel(line: LiveLine): string {
 }
 
 const STATUS_LABELS = { done: "Finished", playing: "Playing", waiting: "Not started" };
+
+type TeamView = "pitch" | "list";
+
+// Your team, on the pitch by default, or as the list with minutes and bonus.
+function MyTeam({ mine, gameweek, names }: { mine: NonNullable<LiveResponse["mine"]>; gameweek: number; names: Record<string, { name: string; team: string }> }) {
+  const [view, setView] = useState<TeamView>("pitch");
+  return (
+    <>
+      <SegmentedControl
+        label="How to show your team"
+        layoutGroup="live-team-view"
+        options={[{ value: "pitch", label: "Pitch" }, { value: "list", label: "List" }]}
+        value={view}
+        onChange={setView}
+      />
+      {/* Older API answers (a page left open over a deploy) have no pitch, so they keep the list. */}
+      {view === "pitch" && mine.pitch ? <LivePitchCard pitch={mine.pitch} gameweek={gameweek} /> : <MyLineup mine={mine} names={names} />}
+    </>
+  );
+}
+
+// The note beside "Substitutes": what the bench is doing this week.
+function benchNote(pitch: LivePitch): string {
+  if (pitch.benchCounts) return "Bench Boost: these points count";
+  const made = Object.values(pitch.lines).filter((line) => line.subbedOn).length;
+  if (made === 1) return "1 automatic sub made";
+  if (made > 1) return `${made} automatic subs made`;
+  return "Come on if a starter gets no minutes";
+}
+
+// Your live team on the shared pitch. Each tag is what the player has earned
+// you so far: lime while his match is on, a dash before kick-off. A sub who
+// came on glows lime in the slot of the starter he replaced.
+function LivePitchCard({ pitch, gameweek }: { pitch: LivePitch; gameweek: number }) {
+  const openPlayer = useOpenPlayer();
+  const subbedOn = Object.entries(pitch.lines).filter(([, line]) => line.subbedOn).map(([id]) => Number(id));
+  return (
+    <BroadcastPitch
+      title={`YOUR TEAM IN GW${gameweek}`}
+      hint="Lime tags are playing now"
+      starters={pitch.starters}
+      bench={pitch.bench}
+      captain={pitch.captain}
+      viceCaptain={pitch.viceCaptain}
+      players={pitch.players}
+      week={gameweek}
+      incomingIds={subbedOn}
+      tagFor={(id) => liveTag(pitch.lines[String(id)])}
+      benchNote={benchNote(pitch)}
+      onPlayerClick={openPlayer}
+    />
+  );
+}
 
 // Your counted players, in a fixed-height row each, with subs marked.
 function MyLineup({ mine, names }: { mine: NonNullable<LiveResponse["mine"]>; names: Record<string, { name: string; team: string }> }) {

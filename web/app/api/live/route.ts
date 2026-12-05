@@ -7,6 +7,7 @@
 
 import { NextResponse } from "next/server";
 import { leagueGroups, leagueOwnership, playerLivePoints, teamLivePoints, type LiveElement, type LiveFixture } from "@/lib/live";
+import { livePitch } from "@/lib/livePitch";
 import { getLivePicks, getSnapshot } from "@/lib/snapshot";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,11 @@ async function fetchFpl<T>(path: string): Promise<T> {
   const response = await fetch(`${FPL_API}/${path}`, { next: { revalidate: CACHE_SECONDS } });
   if (!response.ok) throw new Error(`FPL ${path} returned HTTP ${response.status}`);
   return (await response.json()) as T;
+}
+
+// Short names from the snapshot, for older live picks tables that have none.
+function playerNames(players: Record<string, { name: string }>): Record<string, string> {
+  return Object.fromEntries(Object.entries(players).map(([id, player]) => [id, player.name]));
 }
 
 export async function GET() {
@@ -51,6 +57,8 @@ export async function GET() {
       ...mine,
       hits: livePicks.mine?.hits ?? 0,
       lineup: mine.lineup.map((line) => ({ ...line, ...players.get(line.element) })),
+      // All 15 players for the pitch, with the automatic subs already swapped in.
+      pitch: livePitch(livePicks.mine!, mine, players, livePicks.elements, clubNames, playerNames(snapshot.players)),
     },
     leagues: livePicks.leagues.map((league) => ({
       id: league.id,
