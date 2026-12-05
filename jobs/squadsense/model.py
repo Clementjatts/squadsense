@@ -9,7 +9,7 @@ what the backtest (squadsense/backtest.py) found about it.
 import math
 from dataclasses import dataclass, replace
 
-from . import rules
+from . import minutes, rules
 from .availability import match_availability, next_week_chance
 from .fixtures import LEAGUE_AVERAGE_GOALS
 
@@ -90,7 +90,13 @@ DISCIPLINE_WEIGHT = 1.0
 # season, so it's left out of the estimate.)
 ASSIST_FACTOR = 1.4
 
-# Factor on every fit player's playing chances: even a regular starter
+# How a fit player's playing chances are guessed: "fitted" (minutes.py,
+# December 2026) or "flat" (share of his last five times FIT_PLAY_FACTOR).
+MINUTES_MODEL = "fitted"
+# A player with no matches yet: assumed a squad player.
+NEW_SIGNING_CHANCES = (0.5, 0.2)
+
+# With MINUTES_MODEL "flat": factor on every fit player's playing chances: even a regular starter
 # misses games to late knocks, rotation and red cards that his last five
 # matches don't show. 1.0 means none (before December 2026).
 FIT_PLAY_FACTOR = 0.95  # all-players backtest: 0.85 to 1.0 tried; 0.95 brought the bias to about 0
@@ -191,13 +197,22 @@ def appearance_shares(rows):
 def fit_playing_chances(history_rows):
     """Chance of playing 60+ minutes and of a shorter appearance when fit.
 
-    His share of the last five matches, scaled by FIT_PLAY_FACTOR so five
-    starts don't make him certain. No history means a new signing, so we
-    assume he's a squad player until he proves otherwise.
+    MINUTES_MODEL picks how: "fitted" uses minutes.py, "flat" the old
+    share of the last five. No history means a new signing, so either way
+    we assume he's a squad player until he proves otherwise.
     """
+    if not history_rows:
+        return NEW_SIGNING_CHANCES
+    if MINUTES_MODEL == "fitted":
+        return minutes.fitted_playing_chances(history_rows)
+    return flat_playing_chances(history_rows)
+
+
+def flat_playing_chances(history_rows):
+    """His share of the last five matches, scaled by FIT_PLAY_FACTOR so five starts don't make him certain."""
     recent = history_rows[-RECENT_MATCHES:]
     if not recent:
-        return 0.5, 0.2
+        return NEW_SIGNING_CHANCES
     full, short = appearance_shares(recent)
     return full * FIT_PLAY_FACTOR, short * FIT_PLAY_FACTOR
 

@@ -1029,3 +1029,14 @@ def test_alert_email_sends_html_text_and_reply_to(tmp_path):
     email = resend.sent[0]
     assert email["html"].startswith("<!doctype html>") and "Alerts are working" in email["text"]
     assert email["reply_to"] == "me@example.com"
+
+
+def test_snapshot_carries_a_predicted_lineup_for_every_club(tmp_path, fake_client, sample, monkeypatch):
+    """One predicted lineup per club, each with a keeper and ten outfield players when the club has them."""
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    snapshot = run(TEAM_ID, False, tmp_path, None, client=fake_client)
+    lineups = snapshot["predictedLineups"]
+    assert [club["teamId"] for club in lineups] == [team["id"] for team in sample["bootstrap-static/"]["teams"]]
+    full_clubs = [club for club in lineups if len(club["starters"]) == 11]
+    assert full_clubs and all(club["starters"][0]["position"] == "GK" for club in full_clubs)
+    assert any(item["mine"] for club in lineups for item in club["starters"] + club["bench"])

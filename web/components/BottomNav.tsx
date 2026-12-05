@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Pages reached from the More menu, in the order the menu lists them.
 const MORE_PAGES = [
+  { label: "Lineups", href: "/lineups", note: "Every club's predicted eleven" },
   { label: "Chips", href: "/chips", note: "When to play each chip" },
   { label: "Leagues", href: "/leagues", note: "Mini-leagues, exposure and captains" },
   { label: "Review", href: "/review", note: "Last week against the forecast" },

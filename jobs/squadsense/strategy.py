@@ -69,7 +69,7 @@ DOUBLE_CHIPS = ("bboost", "3xc")
 # backtests set it, since past fixture files already hold every double.
 DOUBLE_NOTICE_WEEKS = None
 # Bump this whenever the strategy's rules change, so a saved plan made under old rules isn't reused.
-STRATEGY_VERSION = 10  # 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
+STRATEGY_VERSION = 11  # 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
 
 
 def scaled(value, keep_share, note):

@@ -113,6 +113,43 @@ export interface FixtureTicker {
   teams: TickerTeam[];
 }
 
+// One player on the Lineups page. `start` is his chance of 60+ minutes in
+// the coming gameweek after FPL's injury flag; `sub` his chance of a
+// shorter appearance. Both come from the minutes predictor (minutes.py).
+export interface LineupPlayer {
+  id: number;
+  name: string;
+  position: Position;
+  start: number;
+  sub: number;
+  news: string;
+  mine: boolean;
+}
+
+// A usual starter with an FPL flag: `fitStart` is his chance if fit.
+export interface LineupDoubt {
+  id: number;
+  name: string;
+  position: Position;
+  start: number;
+  fitStart: number;
+  news: string;
+  mine: boolean;
+}
+
+// One club's predicted eleven (keeper first), the likeliest outfield
+// replacements and its doubts. `settled` is the eleven's average start chance.
+export interface ClubLineup {
+  teamId: number;
+  name: string;
+  shortName: string;
+  formation: string;
+  settled: number;
+  starters: LineupPlayer[];
+  bench: LineupPlayer[];
+  doubts: LineupDoubt[];
+}
+
 // One row of Price Watch, from FPL's own predictor. Progress past +100 or
 // -100 means a rise or fall is expected at the next change (00:00 UK).
 export interface PriceWatchRow {
@@ -286,6 +323,8 @@ export interface Snapshot {
   flags: { playerId: number; kind: "injury" | "suspension" | "rotation"; message: string }[];
   doubles: Record<string, string[]>;
   fixtureTicker: FixtureTicker;
+  // Missing from snapshots made before December 2026's minutes predictor.
+  predictedLineups?: ClubLineup[];
   priceWatch: PriceWatch;
   chipPlan: ChipPlan;
   chipsUsed: { name: string; gameweek: number }[];
