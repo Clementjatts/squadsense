@@ -27,7 +27,7 @@ export function SquadTable({ snapshot }: { snapshot: Snapshot }) {
             <col style={{ width: 72 }} />
             <col style={{ width: 90 }} />
             <col style={{ width: 176 }} />
-            <col style={{ width: 124 }} />
+            <col style={{ width: 164 }} />
           </colgroup>
           <thead>
             <tr>

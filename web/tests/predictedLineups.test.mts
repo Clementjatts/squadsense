@@ -3,7 +3,7 @@
 // filtering and sorting clubs, and the label for the next match.
 // Run with: npm test
 
-import { certainty, clubsToShow, nextMatchLabel, positionRows } from "../lib/predictedLineups.ts";
+import { certainty, clubsToShow, doubtSlots, nextMatchLabel, positionRows } from "../lib/predictedLineups.ts";
 import type { ClubLineup, FixtureTicker } from "../lib/types.ts";
 
 // Prints PASS or FAIL for one check, and makes the run fail if any check fails.
@@ -47,3 +47,10 @@ const ticker: FixtureTicker = {
 check("one match reads opponent and venue", nextMatchLabel(ticker, 1) === "CHE (H)");
 check("a double lists both", nextMatchLabel(ticker, 2) === "MCI (A), LIV (H)");
 check("a blank says so", nextMatchLabel(ticker, 3) === "No match");
+
+const doubt = (id: number) => ({ id, name: `D${id}`, position: "MID" as const, start: 0.4, fitStart: 0.9, news: "Knock", mine: false });
+const two = doubtSlots([doubt(1), doubt(2)]);
+check("two doubts fill both lines", two.shown.length === 2 && two.more === 0);
+const four = doubtSlots([doubt(1), doubt(2), doubt(3), doubt(4)]);
+check("more doubts than lines keep one line for the count", four.shown.length === 1 && four.more === 3);
+check("no doubts leaves both lines empty", doubtSlots([]).shown.length === 0);

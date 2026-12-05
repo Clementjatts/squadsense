@@ -7,6 +7,7 @@ GW13 is next. GW16 has doubles for a few clubs and a blank for LIV.
 """
 
 import random
+from datetime import datetime, timedelta, timezone
 
 TEAM_CODES = ["ARS", "MCI", "NEW", "CHE", "BHA", "AVL", "LIV", "MUN", "CRY", "BOU",
               "TOT", "FUL", "NFO", "BRE", "EVE", "WHU", "LEE", "WOL", "SUN", "BUR"]
@@ -225,13 +226,18 @@ def make_events():
     events = []
     for week in range(1, 39):
         events.append({
-            "id": week, "deadline_time": f"2026-{8 + (week + 2) // 4:02d}-{(week * 7) % 27 + 1:02d}T10:00:00Z",
+            "id": week, "deadline_time": sample_deadline(week),
             "is_current": week == CURRENT_WEEK, "is_next": week == CURRENT_WEEK + 1, "finished": week <= CURRENT_WEEK,
             "data_checked": week <= CURRENT_WEEK, "average_entry_score": 50 + week % 7, "highest_score": 110 + week,
             "most_captained": 1 if week <= CURRENT_WEEK else None,
         })
-    events[CURRENT_WEEK]["deadline_time"] = "2026-11-21T11:00:00Z"
     return events
+
+
+def sample_deadline(week):
+    """A real date for every gameweek, one week apart, with the coming gameweek's on 21 November 2026 at 11:00."""
+    next_deadline = datetime(2026, 11, 21, 11, tzinfo=timezone.utc)
+    return (next_deadline + timedelta(weeks=week - (CURRENT_WEEK + 1))).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def make_picks(squad_ids, captain_id, vice_id):
