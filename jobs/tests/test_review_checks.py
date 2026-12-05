@@ -286,3 +286,19 @@ def test_final_picks_keep_the_saved_copy_when_fpl_fails(tmp_path):
     storage = FileStorage(tmp_path)
     storage.save_raw("picks/1001/13", {"picks": [], "automatic_subs": []})
     assert leagues.final_picks(FailingClient(), storage, 1001, 13) == {"picks": [], "automatic_subs": []}
+
+
+def test_model_forecast_keeps_fpls_own_xp_beside_ours(tmp_path):
+    from squadsense.storage import FileStorage
+
+    storage = FileStorage(tmp_path)
+    model_check.save_model_forecast(storage, 15, {1: {15: 3.0}}, fpl_xp={1: "2.5", 2: "1.0"})
+    assert model_check.load_fpl_forecasts(storage) == {15: {1: 2.5, 2: 1.0}}
+
+
+def test_model_check_scores_fpls_xp_and_a_half_and_half_blend():
+    forecasts = {12: {1: 4.0, 2: 2.0}}
+    fpl = {12: {1: 2.0, 2: 2.0}}
+    weeks = {12: stats({1: 3, 2: 2})}
+    check = model_check.calibration(forecasts, weeks, {1: 3, 2: 3}, fpl)
+    assert check["versusFpl"] == {"count": 2, "ours": 0.5, "fpl": 0.5, "blend": 0.0}

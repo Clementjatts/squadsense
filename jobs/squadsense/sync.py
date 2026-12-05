@@ -389,6 +389,7 @@ def run_team(client, storage, shared, member, start=None, web_snapshot_path=None
             review=review.build_review(
                 shared.bootstrap, shared.histories, entry_history, picks_by_week.get(reviewed_week), forecasts_by_week.get(reviewed_week),
                 picks_by_week, forecasts_by_week, stats_by_week=stats_by_week, transfers=transfers, model_forecasts=model_forecasts,
+                fpl_forecasts=model_check.load_fpl_forecasts(storage),
             ),
             live_picks=live_picks(storage, client, team_id, shared.current_week, is_public, league_data, shared.bootstrap),
             storage=storage,
@@ -457,7 +458,8 @@ def run(team_id, full_refresh, local_folder, web_snapshot_path, client=None, odd
     refresh_shared_histories(client, storage, bootstrap, fixtures, start.squad_ids if start else [], full_refresh)
     shared = build_shared(storage, bootstrap, fixtures, rule_changes, odds_client)
     storage.save_predictions(shared.model_results.expected_points, MODEL_VERSION)
-    model_check.save_model_forecast(storage, shared.next_week, shared.model_results.expected_points)
+    fpl_xp = {player["id"]: player.get("ep_next") for player in bootstrap.get("elements", [])}
+    model_check.save_model_forecast(storage, shared.next_week, shared.model_results.expected_points, fpl_xp)
 
     snapshot = attempt(owner["teamId"], "the sync", failed, lambda: run_team(client, storage, shared, owner, start, web_snapshot_path)) if start else None
     for member in others:

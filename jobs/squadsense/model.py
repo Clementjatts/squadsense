@@ -42,11 +42,61 @@ POSITION_PRIORS = {
     rules.FORWARD: {"xg": 0.35, "xa": 0.10, "bonus": 0.6, "saves": 0.0},
 }
 
+# How the chance of reaching the defensive contribution target is worked
+# out: "count" (a Poisson count from his actions per 90) or "hit_rate" (share
+# of his last 10 full games that reached it, before December 2026).
+DEFCON_MODEL = "count"
+# Typical defensive actions per 90 by position, 2026-27 GW1-10 (goalkeepers
+# can't earn the points). Each player's own record is pulled towards these.
+DEFCON_PRIORS = {rules.GOALKEEPER: 0.0, rules.DEFENDER: 7.9, rules.MIDFIELDER: 8.4, rules.FORWARD: 4.4}
+DEFCON_PRIOR_MINUTES = 900  # backtest 2026-27: 180, 450 and 900 tried; 900 ranked best
+
+# When True, how much of his club's attack rating a fixture takes out of a
+# player's attacking rates follows how much of those rates are his own
+# matches (PlayerRates.own_data_share), like a share-of-team-goals model:
+# his own matches already carry his club's strength, the position starting
+# point doesn't. When False, every player uses fixtures.OWN_CLUB_WEIGHT.
+ATTACK_SHARE_MODEL = False
+
+# How strongly the fixture moves a player's usual bonus (see
+# bonus_fixture_factor). 0 ignores the fixture.
+BONUS_FIXTURE_POWER = 0.5  # backtest: 0, 0.5 and 1 within noise; 0.5 nudged MAE and the captain pick up on past seasons
+
+# How strongly the opponent moves a keeper's saves (see saves_fixture_factor).
+SAVES_FIXTURE_POWER = 1.0  # backtest: 0, 0.5 and 1 close; 1 a little ahead on past seasons
+# Count save points as FPL does, 1 per 3 saves rounded down (see save_points_for).
+SAVES_ROUNDED_DOWN = True  # backtest: keeper bias on past seasons +0.27 to about 0
+
+# Cards, own goals and penalties per 90 minutes played, by position, from the
+# three downloaded seasons (2022-23 to 2024-25). Each player's own record is
+# pulled towards these with DISCIPLINE_PRIOR_MINUTES, since a few bookings
+# say little on their own.
+DISCIPLINE_PRIORS = {
+    rules.GOALKEEPER: {"yellow": 0.075, "red": 0.001, "own_goal": 0.006, "penalty_miss": 0.0, "penalty_save": 0.017},
+    rules.DEFENDER: {"yellow": 0.185, "red": 0.007, "own_goal": 0.010, "penalty_miss": 0.0, "penalty_save": 0.0},
+    rules.MIDFIELDER: {"yellow": 0.205, "red": 0.006, "own_goal": 0.002, "penalty_miss": 0.0025, "penalty_save": 0.0},
+    rules.FORWARD: {"yellow": 0.168, "red": 0.005, "own_goal": 0.001, "penalty_miss": 0.009, "penalty_save": 0.0},
+}
+DISCIPLINE_PRIOR_MINUTES = 2700  # backtest: 900, 2700 and position-only scored the same; MAE fell with each
+# The FPL match field behind each discipline stat.
+DISCIPLINE_FIELDS = {"yellow": "yellow_cards", "red": "red_cards", "own_goal": "own_goals",
+                     "penalty_miss": "penalties_missed", "penalty_save": "penalties_saved"}
+# 1 counts cards, own goals and penalties; 0 leaves them out (the model before December 2026).
+DISCIPLINE_WEIGHT = 1.0
+
 # FPL awards more assists than xA predicts (deflections, rebounds, penalties
 # won). Measured: 1.41 FPL assists per xA in 2023-24, 1.38 in 2024-25 and
 # 1.39 in 2026-27 so far. (2022-23 was 2.12, the xA provider's first FPL
 # season, so it's left out of the estimate.)
 ASSIST_FACTOR = 1.4
+
+# Factor on every fit player's playing chances: even a regular starter
+# misses games to late knocks, rotation and red cards that his last five
+# matches don't show. 1.0 means none (before December 2026).
+FIT_PLAY_FACTOR = 0.95  # all-players backtest: 0.85 to 1.0 tried; 0.95 brought the bias to about 0
+# Extra factor on the playing chances for any gameweek after the next one:
+# injuries and rotation that aren't known yet. 1.0 means none.
+LATER_WEEK_PLAY_FACTOR = 0.95  # all-players backtest, 3 weeks ahead: 0.92 to 1.0 tried
 
 MINUTES_WHEN_STARTING = 85
 MINUTES_WHEN_SUBBED_ON = 25
@@ -64,6 +114,12 @@ class PlayerRates:
     chance_60_minutes: float  # for the next gameweek, after FPL's availability flag
     chance_under_60: float
     recent_points_per_match: float
+    # Share of his per-90 rates that came from his own matches rather than
+    # the starting point (0 for a new player, near 1 after many matches).
+    own_data_share: float = 0.0
+    # Expected points per 90 from cards, own goals and penalties (usually a
+    # little below zero; above it for a keeper who saves penalties).
+    discipline_points_per_90: float = 0.0
     # The same two chances for a fit player, before the flag. Later weeks
     # scale these by availability.match_availability. None means use the above.
     fit_chance_60: float | None = None
@@ -125,18 +181,25 @@ def starting_rates(position, past_seasons):
     }
 
 
+def appearance_shares(rows):
+    """Share of these club matches where he played 60+ minutes, and share where he played less."""
+    full_games = sum(1 for row in rows if row["minutes"] >= 60)
+    short_games = sum(1 for row in rows if 0 < row["minutes"] < 60)
+    return full_games / len(rows), short_games / len(rows)
+
+
 def fit_playing_chances(history_rows):
     """Chance of playing 60+ minutes and of a shorter appearance when fit.
 
-    His share of the last five matches. No history means a new signing,
-    so we assume he's a squad player until he proves otherwise.
+    His share of the last five matches, scaled by FIT_PLAY_FACTOR so five
+    starts don't make him certain. No history means a new signing, so we
+    assume he's a squad player until he proves otherwise.
     """
     recent = history_rows[-RECENT_MATCHES:]
     if not recent:
         return 0.5, 0.2
-    full_games = sum(1 for row in recent if row["minutes"] >= 60)
-    short_games = sum(1 for row in recent if 0 < row["minutes"] < 60)
-    return full_games / len(recent), short_games / len(recent)
+    full, short = appearance_shares(recent)
+    return full * FIT_PLAY_FACTOR, short * FIT_PLAY_FACTOR
 
 
 def playing_chances(player, history_rows):
@@ -146,14 +209,74 @@ def playing_chances(player, history_rows):
     return availability * full, availability * short
 
 
-def defensive_contribution_rate(position, history_rows):
-    """Share of recent full games where he hit the defensive contribution target."""
+def defensive_contribution_rate(position, history_rows, past_seasons=None):
+    """Chance he reaches the defensive contribution target in a full game.
+
+    With DEFCON_MODEL "count", his defensive actions per 90 (recent
+    matches weighted more, pulled towards a starting point) are taken as
+    the average of a Poisson count, and this is the chance that count
+    reaches the target. In this season's data a player's count varies
+    from match to match about as much as a Poisson count does. "hit_rate"
+    is the share of his last 10 full games that reached it (before
+    December 2026). A season without defensive contribution points (no
+    row has the field) gives 0.
+    """
     threshold = rules.DEFENSIVE_CONTRIBUTION_THRESHOLD[position]
-    full_games = [row for row in history_rows[-10:] if row["minutes"] >= 60]
-    if threshold is None or not full_games:
+    if threshold is None or not any("defensive_contribution" in row for row in history_rows):
         return 0.0
-    hits = sum(1 for row in full_games if row.get("defensive_contribution", 0) >= threshold)
-    return hits / len(full_games)
+    if DEFCON_MODEL == "hit_rate":
+        full_games = [row for row in history_rows[-10:] if row["minutes"] >= 60]
+        if not full_games:
+            return 0.0
+        return sum(1 for row in full_games if row.get("defensive_contribution", 0) >= threshold) / len(full_games)
+    per_90 = defensive_actions_per_90(position, history_rows, past_seasons)
+    return poisson_at_least(per_90 * MINUTES_WHEN_STARTING / 90, threshold)
+
+
+def defensive_actions_per_90(position, history_rows, past_seasons=None):
+    """His defensive actions per 90: recency-weighted, pulled towards his position's rate moved towards last season's."""
+    prior = DEFCON_PRIORS[position]
+    last = past_seasons[-1] if past_seasons else {}
+    past_minutes = min(last.get("minutes", 0), PAST_MINUTES_CAP)
+    if "defensive_contribution" in last and last.get("minutes", 0) >= PAST_MINUTES_MINIMUM:
+        past_rate = last["defensive_contribution"] * 90 / last["minutes"]
+        prior = (prior * DEFCON_PRIOR_MINUTES + past_rate * past_minutes) / (DEFCON_PRIOR_MINUTES + past_minutes)
+    appearances = [row for row in history_rows if row["minutes"] > 0]
+    total = minutes = 0.0
+    for matches_ago, row in enumerate(reversed(appearances)):
+        weight = _recency_weight(matches_ago)
+        total += weight * row.get("defensive_contribution", 0)
+        minutes += weight * row["minutes"]
+    return 90 * (total + prior * DEFCON_PRIOR_MINUTES / 90) / (minutes + DEFCON_PRIOR_MINUTES)
+
+
+def poisson_at_least(mean, threshold):
+    """Chance a Poisson count with this average is `threshold` or more."""
+    chance = math.exp(-mean)
+    below = 0.0
+    for count in range(threshold):
+        below += chance
+        chance *= mean / (count + 1)
+    return max(0.0, 1.0 - below)
+
+
+def discipline_points_per_90(position, appearances):
+    """Expected points per 90 from cards, own goals and penalties.
+
+    Each stat is his own count per 90, pulled towards his position's
+    typical rate, then priced with FPL's scoring.
+    """
+    minutes = sum(row["minutes"] for row in appearances)
+    points = {
+        "yellow": rules.POINTS_FOR_YELLOW_CARD, "red": rules.POINTS_FOR_RED_CARD, "own_goal": rules.POINTS_FOR_OWN_GOAL,
+        "penalty_miss": rules.POINTS_FOR_PENALTY_MISS, "penalty_save": rules.POINTS_FOR_PENALTY_SAVE,
+    }
+    total = 0.0
+    for stat, prior in DISCIPLINE_PRIORS[position].items():
+        count = sum(row.get(DISCIPLINE_FIELDS[stat], 0) for row in appearances)
+        rate = 90 * (count + prior * DISCIPLINE_PRIOR_MINUTES / 90) / (minutes + DISCIPLINE_PRIOR_MINUTES)
+        total += rate * points[stat]
+    return total
 
 
 def player_rates(player, history_rows, past_seasons=None):
@@ -191,13 +314,62 @@ def player_rates(player, history_rows, past_seasons=None):
         xa_per_90=_blend_with_prior(totals["xa"], weighted_minutes, prior["xa"]),
         bonus_per_90=_blend_with_prior(totals["bonus"], weighted_minutes, prior["bonus"]),
         saves_per_90=_blend_with_prior(totals["saves"], weighted_minutes, prior["saves"]),
-        defensive_contribution_rate=defensive_contribution_rate(position, history_rows),
+        defensive_contribution_rate=defensive_contribution_rate(position, history_rows, past_seasons),
         chance_60_minutes=chance_60,
         chance_under_60=chance_short,
         recent_points_per_match=recent_points,
+        discipline_points_per_90=discipline_points_per_90(position, appearances),
+        own_data_share=weighted_minutes / (weighted_minutes + PRIOR_MINUTES),
         fit_chance_60=fit_60,
         fit_chance_under_60=fit_short,
     )
+
+
+def bonus_fixture_factor(position, team_id, match, fixture_model, attack_multiplier, goals_against):
+    """How much this fixture should scale his usual bonus.
+
+    Bonus follows goals, assists and clean sheets. For midfielders and
+    forwards that's the attack multiplier; for defenders and keepers it's
+    this match's clean-sheet chance over his club's usual one (average
+    opponent, neutral ground). Raised to BONUS_FIXTURE_POWER: 0 ignores
+    the fixture, as before December 2026.
+    """
+    if position in (rules.MIDFIELDER, rules.FORWARD):
+        ratio = attack_multiplier
+    else:
+        usual_against = LEAGUE_AVERAGE_GOALS * fixture_model.ratings[team_id]["concede"]
+        ratio = math.exp(usual_against - goals_against)
+    return ratio ** BONUS_FIXTURE_POWER
+
+
+def saves_fixture_factor(team_id, fixture_model, goals_against):
+    """How much busier than usual his keeper should be: this match's expected goals against over his club's usual.
+
+    Raised to SAVES_FIXTURE_POWER; 0 ignores the fixture, as before December 2026.
+    """
+    usual_against = LEAGUE_AVERAGE_GOALS * fixture_model.ratings[team_id]["concede"]
+    return (goals_against / usual_against) ** SAVES_FIXTURE_POWER if usual_against else 1.0
+
+
+def save_points_for(expected_saves, max_saves=30):
+    """Expected save points: 1 for every 3 saves, rounded down, over a Poisson spread of saves.
+
+    expected_saves / 3 overstates it, because 1 or 2 saves earn nothing.
+    With SAVES_ROUNDED_DOWN False it is expected_saves / 3, as before December 2026.
+    """
+    if not SAVES_ROUNDED_DOWN:
+        return expected_saves / 3
+    chance = math.exp(-expected_saves)
+    expected = 0.0
+    for saves in range(1, max_saves + 1):
+        chance *= expected_saves / saves
+        expected += (saves // 3) * chance
+    return expected
+
+
+def own_club_weight(rates):
+    """The share of his club's attack rating to take out of his attacking rates, or None for the default."""
+    return rates.own_data_share if ATTACK_SHARE_MODEL else None
 
 
 def expected_goals_conceded_penalty(goals_against, max_goals=12):
@@ -220,9 +392,8 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
     expected_minutes_share = (
         rates.chance_60_minutes * MINUTES_WHEN_STARTING + rates.chance_under_60 * MINUTES_WHEN_SUBBED_ON
     ) / 90
-    team_goals = fixture_model.expected_goals(team_id, match["opponent"], match["is_home"])
     goals_against = fixture_model.expected_goals(match["opponent"], team_id, not match["is_home"])
-    attack_multiplier = team_goals / LEAGUE_AVERAGE_GOALS
+    attack_multiplier = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"], own_club_weight(rates))
 
     appearance_points = (
         rates.chance_60_minutes * rules.POINTS_FOR_60_MINUTES
@@ -236,11 +407,13 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
     conceded_penalty = 0.0
     if position in (rules.GOALKEEPER, rules.DEFENDER):
         conceded_penalty = rates.chance_60_minutes * expected_goals_conceded_penalty(goals_against)
-    save_points = expected_minutes_share * rates.saves_per_90 / 3
+    save_points = save_points_for(expected_minutes_share * rates.saves_per_90 * saves_fixture_factor(team_id, fixture_model, goals_against))
     defensive_points = (
         rates.chance_60_minutes * rates.defensive_contribution_rate * rules.POINTS_FOR_DEFENSIVE_CONTRIBUTION[position]
     )
-    bonus_points = expected_minutes_share * rates.bonus_per_90
+    bonus_points = expected_minutes_share * rates.bonus_per_90 * bonus_fixture_factor(
+        position, team_id, match, fixture_model, attack_multiplier, goals_against)
+    discipline_points = expected_minutes_share * rates.discipline_points_per_90 * DISCIPLINE_WEIGHT
 
     return (
         appearance_points
@@ -250,6 +423,7 @@ def expected_points_for_match(position, team_id, rates, match, fixture_model):
         + save_points
         + defensive_points
         + bonus_points
+        + discipline_points
     )
 
 
@@ -257,7 +431,7 @@ def rates_for_match(player, rates, match, later_week):
     """The rates for one match: the next gameweek's as they are, later ones scaled by that match's availability."""
     if not later_week or rates.fit_chance_60 is None:
         return rates
-    availability = match_availability(player, match, later_week=True)
+    availability = match_availability(player, match, later_week=True) * LATER_WEEK_PLAY_FACTOR
     return replace(rates, chance_60_minutes=rates.fit_chance_60 * availability,
                    chance_under_60=rates.fit_chance_under_60 * availability)
 

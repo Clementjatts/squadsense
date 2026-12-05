@@ -19,7 +19,7 @@ from .price_watch import add_price_timing, build_price_watch
 from .strategy import cached_plan_and_chips
 from .ticker import build_ticker
 
-MODEL_VERSION = "v3"  # v3: availability by match for weeks after the next; v2: assist factor and forward bonus
+MODEL_VERSION = "v4"  # v4: club strength counted once, cards, minutes factors, defensive contribution counts, fixture bonus and saves; v3: availability by match for weeks after the next; v2: assist factor and forward bonus
 PLANNING_WINDOW = 5
 CANDIDATES_IN_SNAPSHOT = 30  # per position, for the planner's search table
 

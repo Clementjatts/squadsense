@@ -340,3 +340,82 @@ All (weighted)   560  0.1768    0.1710   0.1738                        0.2130   
 - The corrected blank chance beats both the raw chance and the flat guess in every season.
 - Live numbers: `HAUL_CALIBRATION = (-0.808, 0.358)` and `BLANK_CALIBRATION = (-0.014, 0.576)` in `captaincy.py`. b below 1 means the raw chances were too spread out. Refit after more of this season is played (`--reuse` rescores the saved calls without simulating).
 - The haul chance is a weak signal: read it as "steadier" or "more boom-or-bust", not a promise. The causes in the simulation (bonus guess, linked goals and minutes) are still untested.
+
+## December 2026 model changes (model v4, 5 December 2026)
+
+These came from the research into other FPL models (FPL Review, OpenFPL, AIrsenal, FPL-Core-Insights and others). Each change was scored with the backtest before it went in. Past seasons are 2022-23, 2023-24 and 2024-25; "2026-27" is GW4-10 of this season, which is all the local copy has. Noise is about 0.1 on top20 and 0.4 on captain, so single small moves mean little; read the changes together.
+
+### What went in, and what stayed off
+
+| Change | Setting | Live? | Why |
+| --- | --- | --- | --- |
+| Stop counting a club's attack twice | `OWN_CLUB_WEIGHT` 0.5 | Yes | A player's per-90 xG and xA already carry his club's strength. Dividing a fixture's expected goals by the league average alone counted it twice. 1.0 over-corrected (slope 1.05, strong clubs' players under-rated); 0.5 was best of 0, 0.25, 0.5, 0.75 and 1 |
+| Cards, own goals and penalties | `DISCIPLINE_PRIORS`, `DISCIPLINE_PRIOR_MINUTES` 2700 | Yes | About -0.15 to -0.2 points per appearance that xP left out. Lower MAE everywhere; captain within noise |
+| Regular starters aren't certain | `FIT_PLAY_FACTOR` 0.95, `LATER_WEEK_PLAY_FACTOR` 0.95 | Yes | The old backtest set every starter's chance of 60 minutes to 100%, so minutes were never tested. A cap on the chance hurt the ranking; a flat factor didn't |
+| Defensive contributions as a count | `DEFCON_MODEL` "count" | Yes | The chance a Poisson count of his tackles, blocks and recoveries reaches the target, instead of his past hit rate. This season's all-players top20 4.71 to 5.08 |
+| Bonus tied to the fixture | `BONUS_FIXTURE_POWER` 0.5 | Yes | Bonus follows goals and clean sheets, so an easy fixture should lift it |
+| Saves as FPL counts them | `SAVES_ROUNDED_DOWN`, `SAVES_FIXTURE_POWER` 1.0 | Yes | 1 point per 3 saves, rounded down, over a Poisson spread, and more saves against strong attacks. Keeper bias +0.27 to about 0 |
+| FPL's own xP beside ours | `model_check.versus_fpl` | Tracking only | Can't be backtested (below), so it is measured going forward |
+| Opponent-adjusted club ratings | `OPPONENT_ADJUSTED` False | Off | Fitted ratings (Dixon-Coles style) didn't beat the plain ratings by more than noise |
+| Recency weights on club ratings | `RATING_HALF_LIFE_MATCHES` None | Off | Same: no gain beyond noise |
+| Share of team goals | `ATTACK_SHARE_MODEL` False | Off | AIrsenal's idea, as a per-player club weight. Scored the same as the fixed 0.5 |
+
+### Expected points: old model against model v4
+
+One week ahead, starters only (the old test):
+
+```
+                      top20         captain        MAE           slope
+Past seasons          5.11 → 5.14   7.39 → 7.64    2.35 → 2.28   0.94 → 0.99
+2026-27 (GW4-10)      4.98 → 5.12   (noise)        2.39 → 2.33   0.66 → 0.79
+```
+
+One week ahead, every player who played in one of his last five matches, zeros included (`--all-players`, the new test):
+
+```
+                      top20         captain        MAE
+Past seasons          5.05 → 5.08   8.26 → 8.43    1.83 → 1.74
+2026-27 (GW4-10)      4.76 → 5.04   (noise)        1.88 → 1.80
+```
+
+Position bias in past seasons (all players) went from +0.37, +0.23, +0.15 and +0.08 (keepers, defenders, midfielders, forwards) to about 0 for each.
+
+Three weeks ahead (`--horizon 3`, all players): past-season MAE 1.90 → 1.76, 2026-27 top20 4.21 → 4.31.
+
+Every number that matters moved the right way, in both the past seasons and this one. The biggest single gains were the club-strength fix (slope) and the defensive contribution count (this season's ranking).
+
+### FPL's own xP can't be backtested
+
+The plan was to blend our xP with FPL's (`ep_next`). The vaastav seasons have an `xP` column, but it was saved after each week was played: it correlates 0.66 with that week's points, far above what any forecast manages. So it already knows the result and can't be used. Each sync now saves FPL's figure beside ours in `model_forecast/{gw}`, and the Review page's "How the model did" shows both misses and a half-and-half blend. Blend in the model only if the blend wins over six weeks or more.
+
+### The five-week plan with model v4
+
+`plan_backtest` over the six past halves (real points per half, average):
+
+```
+                          old model   model v4
+plan (no chips)           1061.0      1050.5
+strategy (with chips)     1098.0      1100.2
+```
+
+Both moves are inside the plan backtest's noise (about 30 points per half). The better xP didn't turn into more plan points here, but it didn't cost any either.
+
+### FPL Review's solver settings
+
+FPL Review's planner defaults: later weeks worth 0.85 each (ours: `planner.WEEKLY_DISCOUNT`), a banked free transfer at the end worth 1.75 points (ours: `transfer_solver.END_FREE_TRANSFER_VALUE` 1.0), and bench weights 0.30, 0.10 and 0.03 (tried as 0.12 overall). New managers in `plan_backtest` try each one, on model v4:
+
+```
+                    2022-23        2023-24        2024-25        average
+                    1st    2nd     1st    2nd     1st    2nd
+plan                923   1182     928   1282     936   1052     1050.5
+plan+decay          908   1194     932   1341     948   1039     1060.3
+plan+ftvalue        920   1195     904   1283    1035   1046     1063.8
+plan+bench          923   1182     900   1279     967   1032     1047.2
+plan+fplreview      920   1195     945   1338     999   1035     1072.0
+strategy            940   1240     992   1335     977   1117     1100.2
+strategy+fplreview  852   1195     945   1358    1005   1148     1083.8
+```
+
+- Without chips, FPL Review's settings together scored 21.5 points a half more than ours and won 4 of 6 halves. That is under the noise level but steady.
+- With chips, which is what the site runs, they scored 16.3 points a half less and won 3 of 6. With them the solver also ran out of time in 14 weeks (none with ours) and fell back to the simple estimate, which is likely part of the loss.
+- So the live settings stay: `planner.WEEKLY_DISCOUNT` and `transfer_solver.END_FREE_TRANSFER_VALUE` are unchanged. Rerun `plan_backtest --managers strategy,strategy+fplreview` if the solver gets more time or the chip strategy changes.

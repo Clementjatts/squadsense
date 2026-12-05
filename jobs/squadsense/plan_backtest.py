@@ -50,29 +50,54 @@ POOL_PER_POSITION = 50  # players per position the strategy may consider; keeps 
 # Settings the variants try. The live app's own values are in strategy.CHIP_MARGINS and transfer_solver.HIT_PENALTY.
 TIGHTER_MARGINS = {"wildcard": 5.0, "freehit": 3.0, "bboost": 3.0, "3xc": 3.0}
 EXTRA_HIT_PENALTY = 2.0
+# FPL Review's solver defaults: later weeks count 0.85 as much each week, and a
+# banked free transfer is worth 1.75 points. Its bench weights (0.30, 0.10 and
+# 0.03 by bench order, 0.03 for the keeper) add up to about 0.12 per bench player.
+FPL_REVIEW_DISCOUNT = 0.85
+FPL_REVIEW_FREE_TRANSFER_VALUE = 1.75
+FPL_REVIEW_BENCH_WEIGHT = 0.12
 CHIP_WINDOWS = [{"start_event": 1, "stop_event": 19}, {"start_event": 20, "stop_event": 38}]
 
 
 @dataclass
 class Settings:
-    """A variant's chip margins and hit penalty. None keeps the live app's value."""
+    """A variant's settings. None keeps the live app's value.
+
+    `discount`, `end_free_transfer_value` and `bench_weight` replace the
+    transfer solver's WEEKLY_DISCOUNT, END_FREE_TRANSFER_VALUE and
+    BENCH_WEIGHT (FPL Review's defaults are tried as FPL_REVIEW_*).
+    """
 
     margins: dict | None = None
     hit_penalty: float | None = None
+    discount: float | None = None
+    end_free_transfer_value: float | None = None
+    bench_weight: float | None = None
+
+
+# Settings names in strategy.py and transfer_solver.py, by Settings field.
+SETTING_TARGETS = {
+    "margins": (strategy, "CHIP_MARGINS"),
+    "hit_penalty": (transfer_solver, "HIT_PENALTY"),
+    "discount": (transfer_solver, "WEEKLY_DISCOUNT"),
+    "end_free_transfer_value": (transfer_solver, "END_FREE_TRANSFER_VALUE"),
+    "bench_weight": (transfer_solver, "BENCH_WEIGHT"),
+}
 
 
 @contextmanager
 def using(settings):
     """Swaps in a variant's settings for one decision, then puts the live values back."""
-    saved = strategy.CHIP_MARGINS, transfer_solver.HIT_PENALTY
-    if settings.margins is not None:
-        strategy.CHIP_MARGINS = settings.margins
-    if settings.hit_penalty is not None:
-        transfer_solver.HIT_PENALTY = settings.hit_penalty
+    saved = {name: getattr(module, attribute) for name, (module, attribute) in SETTING_TARGETS.items()}
+    for name, (module, attribute) in SETTING_TARGETS.items():
+        value = getattr(settings, name)
+        if value is not None:
+            setattr(module, attribute, value)
     try:
         yield
     finally:
-        strategy.CHIP_MARGINS, transfer_solver.HIT_PENALTY = saved
+        for name, (module, attribute) in SETTING_TARGETS.items():
+            setattr(module, attribute, saved[name])
 
 
 @dataclass
@@ -159,6 +184,11 @@ MANAGERS = {
     "margins+hits": (strategy_decision, Settings(margins=TIGHTER_MARGINS, hit_penalty=EXTRA_HIT_PENALTY)),
     "plan": (plan_decision, Settings()),
     "plan+hits": (plan_decision, Settings(hit_penalty=EXTRA_HIT_PENALTY)),
+    "plan+decay": (plan_decision, Settings(discount=FPL_REVIEW_DISCOUNT)),
+    "plan+ftvalue": (plan_decision, Settings(end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
+    "plan+bench": (plan_decision, Settings(bench_weight=FPL_REVIEW_BENCH_WEIGHT)),
+    "plan+fplreview": (plan_decision, Settings(discount=FPL_REVIEW_DISCOUNT, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
+    "strategy+fplreview": (strategy_decision, Settings(discount=FPL_REVIEW_DISCOUNT, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
     "single": (single_decision, Settings()),
     "hold": (hold_decision, Settings()),
 }

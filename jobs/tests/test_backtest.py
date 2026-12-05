@@ -54,7 +54,7 @@ def test_past_season_converts_to_api_shapes(tmp_path):
     rows = season.histories[20]
     assert [row["round"] for row in rows] == list(range(1, 7))
     assert rows[0]["team"] == 2 and rows[0]["was_home"] is False
-    assert rows[0]["defensive_contribution"] == 0
+    assert "defensive_contribution" not in rows[0]  # seasons before 2025/26 had no defensive contribution points
 
 
 def test_backtest_never_sees_the_week_it_predicts(tmp_path):

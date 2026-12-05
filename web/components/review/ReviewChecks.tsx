@@ -139,6 +139,13 @@ export function ModelCheckCard({ check }: { check: ModelCheck | null | undefined
         <ModelRows title="By expected points" rows={check.bands.map((band) => ({ ...band, key: band.label, label: `${band.label} xP` }))} widest={widest} />
         <ModelRows title="By position, 2+ xP" rows={check.positions.map((row) => ({ ...row, key: row.position, label: row.position }))} widest={widest} />
       </div>
+      {check.versusFpl && (
+        <p className="muted" style={{ margin: 0 }}>
+          Average miss per player, {check.versusFpl.count.toLocaleString("en-GB")} player-weeks: ours{" "}
+          <b className="num">{check.versusFpl.ours.toFixed(2)}</b>, FPL&apos;s own xP <b className="num">{check.versusFpl.fpl.toFixed(2)}</b>,
+          half and half <b className="num">{check.versusFpl.blend.toFixed(2)}</b>. Lower is better.
+        </p>
+      )}
       <p className="muted" style={{ margin: 0 }}>
         {check.weeks.length < 6
           ? `${check.weeks.length} week${check.weeks.length === 1 ? "" : "s"} is too few to act on. A gap that holds for six weeks or more is worth fixing in the model.`

@@ -93,8 +93,9 @@ def history_row(row, fixtures_by_id):
         "expected_goals": row["expected_goals"], "expected_assists": row["expected_assists"],
         "goals_scored": int(row["goals_scored"]), "assists": int(row["assists"]),
         "bonus": int(row["bonus"]), "saves": int(row["saves"]), "value": int(row["value"]),
-        # Defensive contribution points started in 2025/26, so older rows have none.
-        "defensive_contribution": int(row.get("defensive_contribution") or 0),
+        **{field: int(row.get(field) or 0) for field in ("yellow_cards", "red_cards", "own_goals", "penalties_missed", "penalties_saved")},
+        # Defensive contribution points started in 2025/26, so older rows leave the field out.
+        **({"defensive_contribution": int(row["defensive_contribution"] or 0)} if "defensive_contribution" in row else {}),
     }
 
 
