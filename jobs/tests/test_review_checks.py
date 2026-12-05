@@ -83,7 +83,7 @@ PLANNED = {"moves": [{"out": 1, "in": 2}], "captain": 5, "chip": None}
 def test_plan_check_scores_the_plans_moves_and_captain_against_yours():
     points = {1: 2, 2: 9, 3: 4, 4: 1, 5: 12, 6: 3}
     yours = [{"event": 13, "element_in": 4, "element_out": 3}]
-    check = review.plan_check(PLANNED, yours, captain=6, multiplier=2, chip=None, points=points)
+    check = review.plan_check(PLANNED, yours, captain=6, chip=None, points=points)
     assert check["followedMoves"] is False
     assert check["planMovesNet"] == 7 and check["yourMovesNet"] == -3
     assert check["planCaptain"] == {"playerId": 5, "points": 12}
@@ -91,15 +91,24 @@ def test_plan_check_scores_the_plans_moves_and_captain_against_yours():
     assert check["pointsGap"] == 19  # what following the plan's moves and captain would have added
 
 
+def test_plan_check_scores_captains_without_a_triple_captain_chip():
+    # The plan said Triple Captain on player 5. Chips are named, not scored,
+    # so the captain gap is still 12 extra against 3 extra, not 24 against 3.
+    points = {5: 12, 6: 3}
+    check = review.plan_check({**PLANNED, "moves": [], "chip": "3xc"}, [], captain=6, chip=None, points=points)
+    assert check["captainGap"] == 9 and check["pointsGap"] == 9
+    assert check["planChip"] == "3xc"
+
+
 def test_plan_check_knows_when_you_followed_the_plan():
     points = {1: 2, 2: 9, 5: 12}
     yours = [{"event": 13, "element_in": 2, "element_out": 1}]
-    check = review.plan_check(PLANNED, yours, captain=5, multiplier=2, chip=None, points=points)
+    check = review.plan_check(PLANNED, yours, captain=5, chip=None, points=points)
     assert check["followedMoves"] is True and check["pointsGap"] == 0
 
 
 def test_plan_check_is_empty_without_a_saved_plan():
-    assert review.plan_check(None, [], captain=5, multiplier=2, chip=None, points={}) is None
+    assert review.plan_check(None, [], captain=5, chip=None, points={}) is None
 
 
 # Captain ------------------------------------------------------------------------------
@@ -236,3 +245,44 @@ def test_model_forecast_saves_every_players_xp_for_one_week(tmp_path):
     storage = FileStorage(tmp_path)
     model_check.save_model_forecast(storage, 15, {1: {15: 3.456, 16: 2.0}, 2: {16: 1.0}})
     assert model_check.load_model_forecasts(storage) == {15: {1: 3.46}}
+
+
+# Picks for a finished week -------------------------------------------------------------
+
+class PicksClient:
+    """Answers entry/{id}/event/{gw}/picks/ with FPL's automatic subs filled in, and counts the calls."""
+
+    calls = 0
+
+    def entry_picks(self, team_id, gameweek):
+        PicksClient.calls += 1
+        return {"picks": [], "automatic_subs": [{"element_in": 183, "element_out": 31}]}
+
+
+def test_final_picks_replace_a_copy_saved_at_the_deadline(tmp_path):
+    from squadsense import leagues
+    from squadsense.storage import FileStorage
+
+    storage = FileStorage(tmp_path)
+    # Saved straight after the deadline, before FPL made the automatic subs.
+    storage.save_raw("picks/1001/13", {"picks": [], "automatic_subs": []})
+    PicksClient.calls = 0
+    first = leagues.final_picks(PicksClient(), storage, 1001, 13)
+    second = leagues.final_picks(PicksClient(), storage, 1001, 13)
+    assert first["automatic_subs"] == [{"element_in": 183, "element_out": 31}]
+    assert second == first
+    assert PicksClient.calls == 1
+
+
+def test_final_picks_keep_the_saved_copy_when_fpl_fails(tmp_path):
+    from squadsense import leagues
+    from squadsense.fpl_client import FplApiError
+    from squadsense.storage import FileStorage
+
+    class FailingClient:
+        def entry_picks(self, team_id, gameweek):
+            raise FplApiError("503 from FPL")
+
+    storage = FileStorage(tmp_path)
+    storage.save_raw("picks/1001/13", {"picks": [], "automatic_subs": []})
+    assert leagues.final_picks(FailingClient(), storage, 1001, 13) == {"picks": [], "automatic_subs": []}

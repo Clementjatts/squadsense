@@ -180,14 +180,16 @@ def review_inputs(client, storage, team_id, team_entry, bootstrap, is_public):
 
     Returns ({gameweek: picks}, {gameweek: forecast}); both are empty if no
     week has finished or the squad isn't public yet. Picks for a finished
-    week never change, so each one is fetched once and then read from the
-    cache. A missing forecast (from before the sync ran) is simply left out.
+    week only change once, when FPL makes the automatic subs, so each one is
+    fetched again once the week is checked (leagues.final_picks) and then
+    read from the cache. A missing forecast (from before the sync ran) is
+    simply left out.
     """
     event = review.last_finished_week(bootstrap)
     if event is None or not is_public:
         return {}, {}
     weeks = range(team_entry["started_event"], event["id"] + 1)
-    picks = {week: leagues.cached_picks(client, storage, team_id, week) for week in weeks}
+    picks = {week: leagues.final_picks(client, storage, team_id, week) for week in weeks}
     forecasts = {week: storage.load_raw(review.forecast_name(team_id, week)) for week in weeks}
     return ({week: found for week, found in picks.items() if found},
             {week: found for week, found in forecasts.items() if found})

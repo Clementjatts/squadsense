@@ -122,6 +122,29 @@ def cached_picks(client, storage, entry_id, gameweek):
     return picks
 
 
+def final_picks(client, storage, entry_id, gameweek):
+    """One team's picks for a finished, checked week, with FPL's automatic subs.
+
+    The copy cached at the deadline has no automatic subs yet, since FPL
+    makes them after the matches. So the first call after the week is
+    checked fetches the picks again and saves them marked "final"; later
+    calls read that copy. If FPL fails, the deadline copy is used, with a
+    logged warning, and the next sync tries again.
+    """
+    name = f"picks/{entry_id}/{gameweek}"
+    saved = storage.load_raw(name)
+    if saved is not None and saved.get("final"):
+        return saved
+    try:
+        picks = client.entry_picks(entry_id, gameweek)
+    except FplApiError as error:
+        log.warning("Couldn't refetch final GW%d picks for team %d, using the deadline copy: %s", gameweek, entry_id, error)
+        return saved
+    picks["final"] = True
+    storage.save_raw(name, picks)
+    return picks
+
+
 def cached_history(client, storage, entry_id, gameweek):
     """One team's entry history, fetched once per gameweek. None, with a warning, if it fails."""
     name = f"history/{entry_id}/{gameweek}"

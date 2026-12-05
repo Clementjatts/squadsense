@@ -204,9 +204,9 @@ def team_with_checks(picks, rows, gameweek, points, forecast, stats, transfers, 
     """Your week (team_week) plus the plan check and the bench check."""
     minutes = {player_id: row["minutes"] for player_id, row in stats.items()} if stats else None
     team = team_week(picks, rows[gameweek], rows.get(gameweek - 1), points, forecast, minutes)
-    captain, _, multiplier = captain_choice(picks, points)
+    captain = captain_choice(picks, points)[0]
     this_week = [transfer for transfer in transfers if transfer["event"] == gameweek]
-    team["planCheck"] = plan_check((forecast or {}).get("plan"), this_week, captain, multiplier, team["chip"], points, team["transferCost"])
+    team["planCheck"] = plan_check((forecast or {}).get("plan"), this_week, captain, team["chip"], points, team["transferCost"])
     team["benchCheck"] = bench_check(picks, stats, element_types) if stats else None
     return team
 
@@ -338,23 +338,24 @@ def moves_net(moves, points):
     return sum(points.get(bought, 0) - points.get(sold, 0) for sold, bought in moves)
 
 
-def plan_check(planned, your_transfers, captain, multiplier, chip, points, your_hits=0):
+def plan_check(planned, your_transfers, captain, chip, points, your_hits=0):
     """The plan's first week against what you did, scored on real points. None without a saved plan.
 
     `planned` is the forecast's plan ({"moves", "captain", "chip", "hits"}),
-    `your_transfers` are your transfers that week and `captain` and
-    `multiplier` your captain and his multiplier. `pointsGap` is what
-    following the plan's moves, hits and captain would have added (negative
-    when your choices did better). Chips are named, not scored: there is no
-    fair single number for a Wildcard or Free Hit the week it's played.
+    `your_transfers` are your transfers that week and `captain` your
+    captain. `pointsGap` is what following the plan's moves, hits and
+    captain would have added (negative when your choices did better).
+    Chips are named, not scored: there is no fair single number for a
+    Wildcard or Free Hit the week it's played. So the captains are compared
+    as normal captains, even when the plan or you chose Triple Captain.
     """
     if not planned:
         return None
     plan_moves = [(move["out"], move["in"]) for move in planned["moves"]]
     your_moves = [(transfer["element_out"], transfer["element_in"]) for transfer in your_transfers]
-    plan_multiplier = 3 if planned.get("chip") == "3xc" else 2
     plan_captain = planned.get("captain")
-    captain_gap = points.get(plan_captain, 0) * (plan_multiplier - 1) - points.get(captain, 0) * (multiplier - 1)
+    # A captain's armband adds his points once more, so the gap is the difference in points.
+    captain_gap = points.get(plan_captain, 0) - points.get(captain, 0)
     hits_gap = your_hits - planned.get("hits", 0)
     plan_net, your_net = moves_net(plan_moves, points), moves_net(your_moves, points)
     return {
