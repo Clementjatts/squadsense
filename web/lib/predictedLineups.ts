@@ -41,3 +41,14 @@ export function nextMatchLabel(ticker: FixtureTicker, teamId: number): string {
   if (matches.length === 0) return "No match";
   return matches.map((match) => `${match.opponent} (${match.isHome ? "H" : "A"})`).join(", ");
 }
+
+// Lines the doubts area always takes on a card, so every card's layout matches.
+export const DOUBT_LINES = 2;
+
+// The doubts to list by name and how many more to count, fitting DOUBT_LINES.
+// With more doubts than lines, the last line becomes "and N more".
+export function doubtSlots<T>(doubts: T[]): { shown: T[]; more: number } {
+  if (doubts.length <= DOUBT_LINES) return { shown: doubts, more: 0 };
+  const shown = doubts.slice(0, DOUBT_LINES - 1);
+  return { shown, more: doubts.length - shown.length };
+}
