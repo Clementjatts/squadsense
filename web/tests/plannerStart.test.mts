@@ -26,7 +26,7 @@ const emptyDraft: PlannerDraft = { moves: [], chips: {}, captains: {}, lineups: 
 // The same snapshot with its plan's weeks replaced, as after a sync that changed the plan.
 const withPlanWeeks = (weeks: SolverWeek[]): Snapshot => ({ ...snapshot, solverPlan: { ...plan, weeks } });
 
-// The sample plan plays Free Hit in GW16 and makes moves in GW13 and GW14.
+// The sample plan plays Free Hit in one week and makes moves in others.
 const freeHitWeek = plan.weeks.find((week) => week.chip === "freehit")!;
 const planMoves = plan.weeks.flatMap((week) => week.moves.map((move) => ({ week: week.gameweek, outId: move.out, inId: move.in })));
 const recommended = recommendedDraft(snapshot);
@@ -38,7 +38,9 @@ const olderSnapshot = withPlanWeeks(
 const olderCopy = recommendedDraft(olderSnapshot);
 
 check("the recommended draft has every move in the plan", same(recommended.moves, planMoves));
-check("the recommended draft has the plan's chips, Free Hit included", recommended.chips[freeHitWeek.gameweek] === "freehit" && recommended.chips[13] === "3xc");
+const planChips = plan.weeks.filter((week) => week.chip).map((week) => [week.gameweek, week.chip]);
+check("the recommended draft has the plan's chips, Free Hit included",
+  recommended.chips[freeHitWeek.gameweek] === "freehit" && planChips.every(([gameweek, chip]) => recommended.chips[gameweek as number] === chip));
 check("the recommended draft records which plan it came from", recommended.planKey === planKey(snapshot));
 check("a snapshot with no plan gives an empty draft", same(recommendedDraft({ ...snapshot, solverPlan: null }), emptyDraft));
 check("the older plan really is different", planKey(olderSnapshot) !== planKey(snapshot));
@@ -77,13 +79,14 @@ const ownDraft: PlannerDraft = { moves: [ownMove], chips: {}, captains: {}, line
 check("a draft built from scratch opens as you left it", same(openingDraft(ownDraft, snapshot).moves, [ownMove]));
 check("a draft built from scratch gets no 'plan changed' note", !planChangedSince(ownDraft, snapshot));
 
-// On the plan, the Free Hit week plays the one-week squad and the week after goes back to yours.
+// On the plan, the Free Hit week plays the one-week squad and the weeks around it play yours.
+// The week next to it is the week after, or the week before when Free Hit is the plan's last week.
 const plans = simulatePlan(snapshot, recommended.moves, recommended.chips, plan.freeHitSquads);
 const freeHitPlan = plans.find((week) => week.week === freeHitWeek.gameweek)!;
-const weekAfter = plans.find((week) => week.week === freeHitWeek.gameweek + 1)!;
+const nextDoor = plans.find((week) => week.week === freeHitWeek.gameweek + 1) ?? plans.find((week) => week.week === freeHitWeek.gameweek - 1)!;
 const onPitch = [...freeHitPlan.starters, ...freeHitPlan.bench];
 check("the Free Hit week's pitch shows the one-week squad", same([...onPitch].sort(), [...freeHitWeek.freeHitSquad!].sort()));
-check("the week after a Free Hit shows your own squad again", [...weekAfter.starters, ...weekAfter.bench].every((id) => weekAfter.squad.includes(id)) && !same([...weekAfter.squad].sort(), [...freeHitWeek.freeHitSquad!].sort()));
+check("the week next to a Free Hit shows your own squad", [...nextDoor.starters, ...nextDoor.bench].every((id) => nextDoor.squad.includes(id)) && !same([...nextDoor.squad].sort(), [...freeHitWeek.freeHitSquad!].sort()));
 
 // A plan with a Wildcard in GW15: picking Wildcard that week loads the plan's Wildcard transfers.
 const wildcardOut = snapshot.squad.slice(0, 2);

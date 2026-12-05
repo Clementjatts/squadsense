@@ -227,7 +227,8 @@ def test_ticker_shows_blanks_doubles_and_window_scores(tmp_path, fake_client, mo
 
 def test_prediction_labels_follow_fpl_likelihood():
     assert prediction_label(5, None) == "Changes tonight"
-    assert prediction_label(-4, None) == "Very likely"
+    assert prediction_label(-4, None) == "Next 2 or 3 nights"
+    assert prediction_label(3, None) == "Building"
     assert prediction_label(0, None) == "No change"
     assert prediction_label(5, "2026-11-21T18:35:54Z") == "Price locked"
 
@@ -241,8 +242,9 @@ def test_price_watch_sorts_by_progress_and_flags_the_squad(tmp_path, fake_client
     assert progress == sorted(progress, reverse=True)
     assert {row["id"] for row in watch["players"] if row["inSquad"]} == set(snapshot["squad"])
     rows_by_id = {row["id"]: row for row in watch["players"]}
-    assert all(rows_by_id[player_id]["likelihood"] <= -3 for player_id in watch["atRisk"])
-    assert all(rows_by_id[player_id]["likelihood"] >= 3 for player_id in watch["rising"])
+    # Only band 5 meant a change that night in the price audit, so only it counts
+    assert all(rows_by_id[player_id]["likelihood"] == -5 for player_id in watch["atRisk"])
+    assert all(rows_by_id[player_id]["likelihood"] == 5 for player_id in watch["rising"])
 
 
 def test_recent_gameweeks_adds_up_doubles():
@@ -369,8 +371,11 @@ def test_blank_week_means_no_haul():
 
 
 def test_price_note_warns_about_a_rise_before_buying():
-    rows = {1: {"name": "Out", "likelihood": 0, "lockedUntil": None}, 2: {"name": "In", "likelihood": 4, "lockedUntil": None}}
+    rows = {1: {"name": "Out", "likelihood": 0, "lockedUntil": None}, 2: {"name": "In", "likelihood": 5, "lockedUntil": None}}
     assert "In may rise" in price_timing_note({"out": 1, "in": 2}, rows)
+    rows[2]["likelihood"] = 4  # band 4 moved a night or two later in the price audit, never that night
+    assert price_timing_note({"out": 1, "in": 2}, rows) is None
+    rows[2]["likelihood"] = 5
     rows[2]["lockedUntil"] = "2026-11-22T00:00:00Z"
     assert price_timing_note({"out": 1, "in": 2}, rows) is None
 
@@ -588,7 +593,7 @@ def test_likely_price_moves_follow_fpl_projections():
         {"id": 3, "price_change_projections": [{"offset": 0, "likelihood": 2, "projected_percent": "40"}]},
         {"id": 4, "price_change_projections": [{"offset": 0, "likelihood": 5, "projected_percent": "140"}], "price_change_locked_until": "2026-11-22"},
     ]}
-    assert likely_price_moves(bootstrap) == {1: 1, 2: -1}
+    assert likely_price_moves(bootstrap) == {2: -1}  # band 4 isn't tonight; band 2 and a locked price aren't either
 
 
 def test_price_notes_say_buy_now_before_a_rise():

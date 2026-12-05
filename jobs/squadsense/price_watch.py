@@ -9,6 +9,9 @@ In 2026/27 every player in bootstrap-static carries FPL's official numbers:
   the next few changes. Each has a `likelihood` from -5 to 5. Looking at
   live data, it's a banding of the projected percentage: 5 means past
   100%, 4 means 95-100%, 3 means 40-95%, and so on, negative for falls.
+  The price audit (22 November to 4 December 2026, 12 nights) found that
+  only 5 means tonight: 97% of band 5 moved that night, band 4 none that
+  night but most within two or three, band 3 under a fifth within three.
 - `price_change_locked_until`: set when FPL has frozen his price for now.
 
 We only read the first projection (the next change). How far ahead the
@@ -20,16 +23,15 @@ from zoneinfo import ZoneInfo
 UK_TIME = ZoneInfo("Europe/London")
 
 # Our wording for each likelihood band. The sign gives the direction.
-LIKELIHOOD_LABELS = {5: "Changes tonight", 4: "Very likely", 3: "Likely", 2: "Possible", 1: "Unlikely", 0: "No change"}
-# Bands of 3 or more count as a real risk or chance for the summary cards.
-ALERT_LIKELIHOOD = 3
-# Only the end band means the change is expected at the next 00:00. The
-# website's TONIGHT tag uses the same rule (changesTonight in web/lib/prices.ts).
+LIKELIHOOD_LABELS = {5: "Changes tonight", 4: "Next 2 or 3 nights", 3: "Building", 2: "Possible", 1: "Unlikely", 0: "No change"}
+# Only the end band means the change is expected at the next 00:00. Price
+# notes, the plan's price maths, the squad's at-risk and rising lists and
+# the website's TONIGHT tag (changesTonight in web/lib/prices.ts) all use it.
 TONIGHT_LIKELIHOOD = 5
 
 
 def prediction_label(likelihood, locked_until):
-    """Short text for the Prediction column, e.g. "Very likely" or "Price locked"."""
+    """Short text for the Prediction column, e.g. "Changes tonight" or "Price locked"."""
     if locked_until:
         return "Price locked"
     return LIKELIHOOD_LABELS[abs(likelihood)]
@@ -49,15 +51,14 @@ def next_change(player):
 def likely_price_moves(bootstrap):
     """{player_id: +1 or -1} for players FPL expects to rise or fall at the next change (00:00 UK).
 
-    Only bands of ALERT_LIKELIHOOD or more count, and locked prices are
-    left out. Prices are in tenths of a million, so +1 is £0.1m.
+    Only TONIGHT_LIKELIHOOD counts, and locked prices are left out. Prices are in tenths of a million, so +1 is £0.1m.
     """
     moves = {}
     for player in bootstrap["elements"]:
         projection = next_change(player)
         if projection is None or player.get("price_change_locked_until"):
             continue
-        if abs(projection["likelihood"]) >= ALERT_LIKELIHOOD:
+        if abs(projection["likelihood"]) >= TONIGHT_LIKELIHOOD:
             moves[player["id"]] = 1 if projection["likelihood"] > 0 else -1
     return moves
 
@@ -117,8 +118,8 @@ def price_timing_note(move, rows_by_id):
     """
     incoming = rows_by_id.get(move["in"])
     outgoing = rows_by_id.get(move["out"])
-    buy_rises = incoming is not None and not incoming["lockedUntil"] and incoming["likelihood"] >= ALERT_LIKELIHOOD
-    sell_falls = outgoing is not None and not outgoing["lockedUntil"] and outgoing["likelihood"] <= -ALERT_LIKELIHOOD
+    buy_rises = incoming is not None and not incoming["lockedUntil"] and incoming["likelihood"] >= TONIGHT_LIKELIHOOD
+    sell_falls = outgoing is not None and not outgoing["lockedUntil"] and outgoing["likelihood"] <= -TONIGHT_LIKELIHOOD
     if buy_rises and sell_falls:
         return f'Before 00:00: {incoming["name"]} may rise and {outgoing["name"]} may fall'
     if buy_rises:
@@ -153,7 +154,7 @@ def build_price_watch(bootstrap, squad_ids, position_names):
     mine = [row for row in rows if row["inSquad"] and not row["lockedUntil"]]
     return {
         "calibrating": any(player.get("price_change_calibrating") for player in bootstrap["elements"]),
-        "atRisk": [row["id"] for row in mine if row["likelihood"] <= -ALERT_LIKELIHOOD],
-        "rising": [row["id"] for row in mine if row["likelihood"] >= ALERT_LIKELIHOOD],
+        "atRisk": [row["id"] for row in mine if row["likelihood"] <= -TONIGHT_LIKELIHOOD],
+        "rising": [row["id"] for row in mine if row["likelihood"] >= TONIGHT_LIKELIHOOD],
         "players": rows,
     }

@@ -344,19 +344,20 @@ def test_cache_clean_up_picks_old_weeks_and_old_price_days():
     names = [
         "picks/1001/8", "picks/1001/9", "history/1001/5", "strategy/42/8", "brief/42/12", "forecast/1001/2",
         "picks/42/2", "forecast/42/2",  # a member's own picks and forecasts feed the season review
-        "price_predictions/2026-10-25", "price_predictions/2026-10-26",
+        # Price predictions stay a year, so price_audit can look back over the whole season
+        "price_predictions/2025-11-20", "price_predictions/2026-10-25",
         "bootstrap-static", "standings/555", "changes/42", "alerts-sent",
     ]
     gone = cache_names_to_prune(names, current_gameweek=12, today=date(2026, 11, 25), keep_team_ids=[42])
-    assert sorted(gone) == ["forecast/1001/2", "history/1001/5", "picks/1001/8", "price_predictions/2026-10-25", "strategy/42/8"]
+    assert sorted(gone) == ["forecast/1001/2", "history/1001/5", "picks/1001/8", "price_predictions/2025-11-20", "strategy/42/8"]
 
 
 def test_file_storage_prunes_old_cache_files(tmp_path):
     storage = FileStorage(tmp_path)
-    for name in ("picks/1001/2", "picks/1001/12", "price_predictions/2026-01-01", "price_predictions/2026-11-24", "bootstrap-static"):
+    for name in ("picks/1001/2", "picks/1001/12", "price_predictions/2025-06-01", "price_predictions/2026-11-24", "bootstrap-static"):
         storage.save_raw(name, {"name": name})
     assert storage.prune_cache(12, date(2026, 11, 25), keep_team_ids=[]) == 2
-    assert storage.load_raw("picks/1001/2") is None and storage.load_raw("price_predictions/2026-01-01") is None
+    assert storage.load_raw("picks/1001/2") is None and storage.load_raw("price_predictions/2025-06-01") is None
     assert storage.load_raw("picks/1001/12") and storage.load_raw("price_predictions/2026-11-24") and storage.load_raw("bootstrap-static")
 
 

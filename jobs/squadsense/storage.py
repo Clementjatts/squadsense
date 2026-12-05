@@ -16,7 +16,7 @@ log = logging.getLogger("squadsense.storage")
 
 # The nightly clean-up (prune_cache) deletes cache rows nothing reads any more.
 GAMEWEEKS_KEPT = 3  # per-gameweek rows more than this many weeks behind the current one go
-PRICE_PREDICTION_DAYS_KEPT = 30  # price_audit.py only compares each day with the next
+PRICE_PREDICTION_DAYS_KEPT = 366  # a year, so price_audit.py can check the whole season
 WEEKLY_NAME = re.compile(r"^(picks|history|strategy|brief|forecast)/(\d+)/(\d+)$")
 OWN_TEAM_PREFIXES = ("picks", "forecast")  # a member's own rows feed the season review, so they stay
 PRICE_DAY_NAME = re.compile(r"^price_predictions/(\d{4}-\d{2}-\d{2})$")

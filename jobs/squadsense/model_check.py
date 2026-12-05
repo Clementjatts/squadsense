@@ -1,0 +1,82 @@
+"""How close the model's xP came to real points, across every player.
+
+Each sync saves the model's xP for every player for the coming gameweek
+as model_forecast/{gw}, overwriting earlier runs until the deadline. Once
+that week's points are final, the Review page compares the two in xP bands
+and by position. Your own eleven is too few players to judge the model
+on; every player in the game gives several hundred a week.
+"""
+
+from . import rules
+
+# xP bands: (label, lowest xP, highest xP). The top bands hold the players
+# the planner buys and captains, so a bias there matters most.
+XP_BANDS = [("0-2", 0, 2), ("2-4", 2, 4), ("4-6", 4, 6), ("6+", 6, float("inf"))]
+# The position rows only count players the model expected to play a real
+# part. Hundreds of benchwarmers on 0 xP and 0 points would hide a bias.
+POSITION_MIN_XP = 2
+
+
+def model_forecast_name(gameweek):
+    return f"model_forecast/{gameweek}"
+
+
+def save_model_forecast(storage, gameweek, expected_points):
+    """Stores every player's xP for `gameweek`, overwriting earlier runs until the deadline."""
+    storage.save_raw(model_forecast_name(gameweek), {
+        "gameweek": gameweek,
+        "xp": {str(player_id): round(weeks[gameweek], 2) for player_id, weeks in expected_points.items() if gameweek in weeks},
+    })
+
+
+def load_model_forecasts(storage):
+    """{gameweek: {player_id: xp}} for every saved week."""
+    return {saved["gameweek"]: {int(player_id): xp for player_id, xp in saved["xp"].items()}
+            for saved in storage.load_raws("model_forecast/")}
+
+
+def calibration(forecasts, stats_by_week, element_types):
+    """Average xP against average points by xP band and by position, or None without data.
+
+    `forecasts` is {gameweek: {player_id: xp}}, `stats_by_week` is
+    {gameweek: {player_id: week stats}} and `element_types` is
+    {player_id: position number}. Only weeks with both are used.
+    """
+    pairs = [(player_id, xp, stats_by_week[week][player_id]["points"])
+             for week, xps in forecasts.items() if week in stats_by_week
+             for player_id, xp in xps.items() if player_id in stats_by_week[week]]
+    if not pairs:
+        return None
+    return {
+        "weeks": sorted(week for week in forecasts if week in stats_by_week),
+        "playerWeeks": len(pairs),
+        "bands": [band_row(label, [(xp, points) for _, xp, points in pairs if low <= xp < high]) for label, low, high in XP_BANDS],
+        "positions": position_rows(pairs, element_types),
+    }
+
+
+def band_row(label, xp_and_points):
+    """One xP band: how many player-weeks, their average xP and average points."""
+    return {"label": label, **averages(xp_and_points)}
+
+
+def position_rows(pairs, element_types):
+    """Average xP against points per position, for players the model gave POSITION_MIN_XP or more."""
+    rows = []
+    for position, name in rules.POSITION_NAMES.items():
+        group = [(xp, points) for player_id, xp, points in pairs if element_types.get(player_id) == position and xp >= POSITION_MIN_XP]
+        if group:
+            rows.append({"position": name, **averages(group)})
+    return rows
+
+
+def averages(xp_and_points):
+    """{"count", "xp", "points"}: averages rounded to two places, zeros for an empty group."""
+    count = len(xp_and_points)
+    if count == 0:
+        return {"count": 0, "xp": 0, "points": 0}
+    return {
+        "count": count,
+        "xp": round(sum(xp for xp, _ in xp_and_points) / count, 2),
+        "points": round(sum(points for _, points in xp_and_points) / count, 2),
+    }

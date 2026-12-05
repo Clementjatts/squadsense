@@ -1,4 +1,4 @@
-"""Tests for the review's points source: FPL's final points for the whole
+"""Tests for the review's points source: FPL's final stats for the whole
 week, so "Across FPL" shows the real top scorers, not only players whose
 saved history happened to be up to date.
 
@@ -8,23 +8,15 @@ Run from the jobs/ folder with:  python -m pytest tests/test_review_points.py
 from squadsense import review
 
 
-def live(*players):
-    """An event/{gw}/live/ answer with the given (player id, points) pairs."""
-    return {"elements": [{"id": player_id, "stats": {"total_points": points}} for player_id, points in players]}
-
-
 BOOTSTRAP = {"events": [{"id": 11, "finished": True, "data_checked": True, "average_entry_score": 35,
                          "highest_score": 106, "most_captained": 3}]}
 
 
-def test_live_points_read_every_player():
-    assert review.live_week_points(live((1, 4), (2, 15), (3, 2))) == {1: 4, 2: 15, 3: 2}
-
-
-def test_top_scorers_come_from_fpls_points_when_given():
-    # Saved histories only know players 1 and 3; FPL's live data knows the real top scorer, player 2.
+def test_top_scorers_come_from_fpls_week_stats_when_saved():
+    # Saved histories only know players 1 and 3; FPL's week stats know the real top scorer, player 2.
     histories = {1: [{"round": 11, "total_points": 4}], 3: [{"round": 11, "total_points": 2}]}
-    result = review.build_review(BOOTSTRAP, histories, None, None, None, live_points={1: 4, 2: 15, 3: 2})
+    stats = {11: {player_id: {"points": points, "minutes": 90} for player_id, points in ((1, 4), (2, 15), (3, 2))}}
+    result = review.build_review(BOOTSTRAP, histories, None, None, None, stats_by_week=stats)
     assert [line["playerId"] for line in result["topPlayers"]][:2] == [2, 1]
     assert result["mostCaptained"] == {"playerId": 3, "points": 2}
 
