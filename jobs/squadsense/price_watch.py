@@ -18,9 +18,7 @@ We only read the first projection (the next change). How far ahead the
 later ones look isn't documented anywhere we've found.
 """
 
-from zoneinfo import ZoneInfo
-
-UK_TIME = ZoneInfo("Europe/London")
+from .price_forecast import ALERT_CHANCE, DAYS_BEFORE_SHOWN, UK_TIME
 
 # Our wording for each likelihood band. The sign gives the direction.
 LIKELIHOOD_LABELS = {5: "Changes tonight", 4: "Next 2 or 3 nights", 3: "Building", 2: "Possible", 1: "Unlikely", 0: "No change"}
@@ -87,8 +85,12 @@ def predictions_record(bootstrap, now):
     return {"day": price_day(now), "takenAt": now.isoformat(), "players": players}
 
 
-def watch_row(player, teams_by_id, position_names, squad_ids):
-    """One player's row for the Price Watch table."""
+def watch_row(player, teams_by_id, position_names, squad_ids, forecasts):
+    """One player's row for the Price Watch table.
+
+    `forecasts` is our own forecast by player id as text (price_forecast.py);
+    a player without one gets None.
+    """
     projection = next_change(player)
     likelihood = projection["likelihood"] if projection else 0
     return {
@@ -106,6 +108,7 @@ def watch_row(player, teams_by_id, position_names, squad_ids):
         "lockedUntil": player.get("price_change_locked_until"),
         "changedThisWeek": player["cost_change_event"],
         "inSquad": player["id"] in squad_ids,
+        "forecast": forecasts.get(str(player["id"])),
     }
 
 
@@ -137,15 +140,34 @@ def add_price_timing(suggestions, price_watch):
     return suggestions
 
 
-def build_price_watch(bootstrap, squad_ids, position_names):
+def forecast_summary(record):
+    """What the website needs to know about our forecast as a whole, or None when there isn't one.
+
+    `ready` turns the Price Watch column on once DAYS_BEFORE_SHOWN days of
+    progress history exist; `live` says the backtest has passed and the
+    alerts use it (price_forecast.PRICE_FORECAST_LIVE).
+    """
+    if not record:
+        return None
+    return {
+        "ready": record["historyDays"] >= DAYS_BEFORE_SHOWN,
+        "live": record["live"],
+        "historyDays": record["historyDays"],
+        "madeAt": record["madeAt"],
+    }
+
+
+def build_price_watch(bootstrap, squad_ids, position_names, forecast_record=None):
     """Every player FPL is tracking, closest to a change first, plus the summary cards.
 
     Players with no movement at all are left out unless they're in the
-    squad, to keep the snapshot small.
+    squad, to keep the snapshot small. `forecast_record` is the saved
+    raw `price_forecast` (price_forecast.forecast_record), if any.
     """
     teams_by_id = {team["id"]: team for team in bootstrap["teams"]}
+    forecasts = forecast_record["players"] if forecast_record else {}
     rows = [
-        watch_row(player, teams_by_id, position_names, squad_ids)
+        watch_row(player, teams_by_id, position_names, squad_ids, forecasts)
         for player in bootstrap["elements"]
         if float(player["price_change_percent"]) != 0 or player["id"] in squad_ids
     ]
@@ -154,7 +176,35 @@ def build_price_watch(bootstrap, squad_ids, position_names):
     mine = [row for row in rows if row["inSquad"] and not row["lockedUntil"]]
     return {
         "calibrating": any(player.get("price_change_calibrating") for player in bootstrap["elements"]),
+        "forecast": forecast_summary(forecast_record),
         "atRisk": [row["id"] for row in mine if row["likelihood"] <= -TONIGHT_LIKELIHOOD],
         "rising": [row["id"] for row in mine if row["likelihood"] >= TONIGHT_LIKELIHOOD],
         "players": rows,
     }
+
+
+def forecast_is_live(price_watch):
+    """True when our own forecast has passed its backtest and may drive alerts and plan notes."""
+    summary = price_watch.get("forecast")
+    return bool(summary and summary["live"])
+
+
+def rises_soon(row):
+    """True when our forecast gives a rise within 2 nights at least ALERT_CHANCE (and FPL doesn't already say tonight)."""
+    forecast = row.get("forecast")
+    return bool(forecast) and forecast["rise"][1] >= ALERT_CHANCE and not rises_tonight(row)
+
+
+def add_forecast_notes(plan, price_watch):
+    """Adds "buy early" to the plan's first-week buys our forecast expects to rise within 2 nights.
+
+    Only while the forecast is live, and only on moves with no price note
+    yet (tonight's notes from FPL's band come first).
+    """
+    if not plan or not plan.get("weeks") or not forecast_is_live(price_watch):
+        return
+    rows_by_id = {row["id"]: row for row in price_watch["players"]}
+    for move in plan["weeks"][0]["moves"]:
+        row = rows_by_id.get(move["in"])
+        if not move.get("priceNote") and row and rises_soon(row):
+            move["priceNote"] = "buy early: likely to rise £0.1m within 2 nights"

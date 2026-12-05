@@ -26,6 +26,7 @@ from pathlib import Path
 from . import alerts, changes, leagues, model_check, odds, review, rules, week_stats
 from .fpl_client import FplApiError, FplClient
 from .planner import best_lineup
+from .price_forecast import forecast_record
 from .price_watch import predictions_record
 from .snapshot import MODEL_VERSION, SnapshotExtras, build_snapshot, run_model
 from .squad_builder import pick_best_squad
@@ -301,7 +302,20 @@ def download_shared(client, storage, run_started):
     # run before 00:00 is what price_audit.py checks against the next day.
     record = predictions_record(bootstrap, run_started)
     storage.save_raw(f"price_predictions/{record['day']}", record)
+    save_price_forecast(storage, run_started)
     return bootstrap, fixtures, rule_changes
+
+
+def save_price_forecast(storage, run_started):
+    """Saves our own price forecast (price_forecast.py) as raw `price_forecast` for every team's Price Watch.
+
+    The forecast is a trial, so a failure here is logged with its traceback
+    and the sync carries on; Price Watch then shows the last saved one.
+    """
+    try:
+        storage.save_raw("price_forecast", forecast_record(storage, run_started))
+    except Exception:
+        log.exception("Couldn't build the price forecast; Price Watch keeps the last one")
 
 
 def apply_rules(bootstrap):
