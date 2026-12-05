@@ -79,13 +79,14 @@ const ownDraft: PlannerDraft = { moves: [ownMove], chips: {}, captains: {}, line
 check("a draft built from scratch opens as you left it", same(openingDraft(ownDraft, snapshot).moves, [ownMove]));
 check("a draft built from scratch gets no 'plan changed' note", !planChangedSince(ownDraft, snapshot));
 
-// On the plan, the Free Hit week plays the one-week squad and the week after goes back to yours.
+// On the plan, the Free Hit week plays the one-week squad and the weeks around it play yours.
+// The week next to it is the week after, or the week before when Free Hit is the plan's last week.
 const plans = simulatePlan(snapshot, recommended.moves, recommended.chips, plan.freeHitSquads);
 const freeHitPlan = plans.find((week) => week.week === freeHitWeek.gameweek)!;
-const weekAfter = plans.find((week) => week.week === freeHitWeek.gameweek + 1)!;
+const nextDoor = plans.find((week) => week.week === freeHitWeek.gameweek + 1) ?? plans.find((week) => week.week === freeHitWeek.gameweek - 1)!;
 const onPitch = [...freeHitPlan.starters, ...freeHitPlan.bench];
 check("the Free Hit week's pitch shows the one-week squad", same([...onPitch].sort(), [...freeHitWeek.freeHitSquad!].sort()));
-check("the week after a Free Hit shows your own squad again", [...weekAfter.starters, ...weekAfter.bench].every((id) => weekAfter.squad.includes(id)) && !same([...weekAfter.squad].sort(), [...freeHitWeek.freeHitSquad!].sort()));
+check("the week next to a Free Hit shows your own squad", [...nextDoor.starters, ...nextDoor.bench].every((id) => nextDoor.squad.includes(id)) && !same([...nextDoor.squad].sort(), [...freeHitWeek.freeHitSquad!].sort()));
 
 // A plan with a Wildcard in GW15: picking Wildcard that week loads the plan's Wildcard transfers.
 const wildcardOut = snapshot.squad.slice(0, 2);
