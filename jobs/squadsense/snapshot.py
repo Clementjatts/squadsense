@@ -15,7 +15,7 @@ from .chips import build_chip_plan, current_half
 from .fixtures import FixtureModel, fixtures_by_team_and_week, team_ratings
 from .model import expected_points_for_week, player_rates
 from .player_detail import build_player_details, recent_gameweeks
-from .price_watch import add_price_timing, build_price_watch
+from .price_watch import add_forecast_notes, add_price_timing, build_price_watch
 from .strategy import cached_plan_and_chips
 from .ticker import build_ticker
 
@@ -207,7 +207,9 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
     captain_options = sorted(this_week["starters"], key=lambda pid: expected_points[pid][first_week], reverse=True)[:5]
 
     next_event = next(event for event in bootstrap["events"] if event["id"] == first_week)
-    price_watch = build_price_watch(bootstrap, set(squad_ids), rules.POSITION_NAMES)
+    price_forecast = extras.storage.load_raw("price_forecast") if extras.storage else None
+    price_watch = build_price_watch(bootstrap, set(squad_ids), rules.POSITION_NAMES, price_forecast)
+    add_forecast_notes(solver_plan, price_watch)
     ticker = build_ticker(model_results.fixture_model, fixtures, bootstrap["teams"], first_week)
 
     return {

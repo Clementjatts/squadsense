@@ -419,3 +419,9 @@ strategy+fplreview  852   1195     945   1358    1005   1148     1083.8
 - Without chips, FPL Review's settings together scored 21.5 points a half more than ours and won 4 of 6 halves. That is under the noise level but steady.
 - With chips, which is what the site runs, they scored 16.3 points a half less and won 3 of 6. With them the solver also ran out of time in 14 weeks (none with ours) and fell back to the simple estimate, which is likely part of the loss.
 - So the live settings stay: `planner.WEEKLY_DISCOUNT` and `transfer_solver.END_FREE_TRANSFER_VALUE` are unchanged. Rerun `plan_backtest --managers strategy,strategy+fplreview` if the solver gets more time or the chip strategy changes.
+
+## Our own price forecast (5 December 2026)
+
+`python -m squadsense.price_backtest` (from `jobs/`, with the dev requirements) scores `price_forecast.py` against FPL's likelihood bands. Each night is scored with a chance curve fitted only on nights whose outcomes were settled by then, from the eighth night on, so every scored night is held out. FPL's band is turned into a chance from how often that band moved on the same earlier nights. The main number is the Brier score for rises within 2 nights.
+
+No results yet. The forecast needs FPL's progress percent over time, and the sync only started saving it on 5 December 2026 (the price rows before then have prices and transfers only). The first scored night needs about 10 days of rows, and the switch-on rule (`PRICE_FORECAST_LIVE`) needs 21 scored nights, so the earliest verdict is around 5 January 2027. When it runs, it also prints the curve fitted on every night, to type into `price_forecast.CURVE` (the starting guess is slope 2.5, bias 0).
