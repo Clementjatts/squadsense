@@ -138,6 +138,8 @@ All 189 Python tests pass (5 December 2026; 47 when this section was first writt
 
 On 21 November 2026 hosting went live: Supabase, the GitHub repo (private then, public since 24 November 2026) with its Actions schedule, and Vercel at https://squadsense.vercel.app. Since 22 November 2026 it is also at https://squadsense.clementadegbenro.com (Cloudflare CNAME `squadsense`, DNS only, pointing at Vercel; Vercel issues the certificate), and the `SITE_URL` secret uses the new address. The scheduled sync writes to Supabase, and the site reads from it and saves push subscriptions with the new `sb_secret_...` key as `SUPABASE_SERVICE_ROLE_KEY`. Alerts work end to end: a test alert (Run workflow, "Only send a test email and phone alert", which runs `python -m squadsense.alerts --test`) reached Clement's inbox and his iPhone's Home Screen app. The iPhone bell menu checks for push support, not `display-mode: standalone`, which an iPhone opened from its icon reported as false.
 
+Real alerts checked on 5 December 2026: since 22 November `alerts_sent` records plan briefs and final calls for GW12 and GW13, the GW14 brief, price drop warnings, injury news and a ban risk, each only marked once delivered. About 15 of them reached Clement's Gmail, the run logs show Resend answering 200, and the iPhone's push subscription (since 21 November) was never removed, with no push errors logged.
+
 On 26 November 2026 the rebuilt squad was compared with FPL's own Transfers page for GW12 (after Raya → Trafford, marked "Done on FPL"): bank £2.2m, 0 free transfers and all 15 selling prices matched exactly, including the half-rise rounding (Evanilson, N.Jackson, Rudoni, Tavernier and Van Hecke sell for £0.1m under their price).
 
 ### Not verified
@@ -145,7 +147,7 @@ On 26 November 2026 the rebuilt squad was compared with FPL's own Transfers page
 - Free Hit handling: in a Free Hit week the sync plans with the previous week's picks and bank, and leaves Free Hit transfers out of purchase prices. Tested with sample data only; FPL listing Free Hit transfers in the transfer history is about 85% sure.
 - Mini-leagues, Review and Live haven't been seen with Clement's own picks yet, since his squad is hidden until the GW11 deadline. Review needs GW11 to finish first. Live was only checked against GW10 data (see below for what was verified).
 - The Review checks of 5 December 2026 were only seen on the demo data plus the real model-check numbers: FPL's API was blocked from the session that built them, so `week_stats` has not yet been fetched from the real API. The first sync after they reach `main` fetches GW11 to GW13 once. GW14's forecast still needs its plan copied from `strategy/11304359/14` after the 5 December deadline, since the live sync rewrites the forecast until then.
-- No real alert (deadline, price drop, injury, ban, plan change) has gone out yet, only the test alert.
+- Alerts that have never fired for real: watched player rising, FPL rules changed, a marked move missing from the FPL team, and the watchdog's stale and refused emails. Whether pushes show on the iPhone lock screen hasn't been confirmed by Clement yet.
 
 ## Known gaps and assumptions
 
