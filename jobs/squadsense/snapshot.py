@@ -177,7 +177,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
         included_ids.update(player["id"] for player in pool[:CANDIDATES_IN_SNAPSHOT])
 
     # One strategy decides transfers and chips for every page (strategy.py).
-    solver_plan, chip_values, chip_decisions, chip_source = cached_plan_and_chips(
+    solver_plan, chip_values, chip_decisions, chip_source, roadmap_page = cached_plan_and_chips(
         extras.storage, bootstrap, fixtures, model_results, squad_state, weeks,
     )
     # The plan can buy anyone in its candidate pool, so make sure the website knows them.
@@ -262,6 +262,8 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
             fixtures_by_team_and_week(fixtures, first_week, current_half(bootstrap, first_week)[1]),
             rival_chips=leagues.rival_chip_summary(league_summaries),
         ),
+        # Chip weeks and squad targets to GW38 (roadmap.py), for the Roadmap page.
+        "roadmap": roadmap_page,
         "fixtureTicker": ticker,
         "predictedLineups": build_lineups(bootstrap, rates_by_player, squad_ids),
         # Not sent with pages; the player panel loads one entry at a time.

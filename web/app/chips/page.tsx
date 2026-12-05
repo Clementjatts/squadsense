@@ -43,6 +43,7 @@ export default async function ChipsPage() {
         the half; a Wildcard must also clear a 5-point safety margin, since it can&apos;t be undone. Bars show each week&apos;s value. In the
         chip backtest, Bench Boost still did better on the first double gameweek, so give a known double extra weight.
         {snapshot.solverPlan && <> <a href="/plan">See the full plan and how it was reached.</a></>}
+        {snapshot.roadmap && <> <a href="/roadmap">See the season roadmap to GW38.</a></>}
       </p>
     </div>
   );

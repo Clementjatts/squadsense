@@ -21,6 +21,7 @@ const PAGES = [
   { label: "Lineups", href: "/lineups" },
   { label: "Prices", href: "/prices" },
   { label: "Chips", href: "/chips" },
+  { label: "Roadmap", href: "/roadmap" },
   { label: "Leagues", href: "/leagues" },
   { label: "Review", href: "/review" },
   { label: "Live", href: "/live" },

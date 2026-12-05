@@ -38,7 +38,7 @@ from datetime import datetime, timedelta, timezone
 
 import numpy
 
-from . import chips
+from . import chips, roadmap
 from .captaincy import outcome_chances
 from .chips import ChipValue, chance_all_play
 from .planner import WEEKLY_DISCOUNT, best_lineup
@@ -68,8 +68,12 @@ DOUBLE_CHIPS = ("bboost", "3xc")
 # a double is only in FPL's fixture list once it has been announced. The
 # backtests set it, since past fixture files already hold every double.
 DOUBLE_NOTICE_WEEKS = None
+# When True, keep values come from the season roadmap (roadmap.py), which
+# values later weeks on the squad you're likely to have then, not today's.
+# It stays off unless plan_backtest shows it winning; see docs/backtest-results.md.
+ROADMAP_KEEP_VALUES = False
 # Bump this whenever the strategy's rules change, so a saved plan made under old rules isn't reused.
-STRATEGY_VERSION = 11  # 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
+STRATEGY_VERSION = 12  # 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
 
 
 def scaled(value, keep_share, note):
@@ -156,6 +160,15 @@ def keep_values(values, window_end, double_weeks=None):
         week = saved_for.get(chip)
         keep[chip] = (chips.PLAY_SHARE * by_week[week].gain if week is not None else 0.0) + CHIP_MARGINS.get(chip, 0.0)
     return keep
+
+
+def roadmap_keep_values(season_roadmap, stop, chip_names):
+    """Keep values from the season roadmap: PLAY_SHARE of each chip's roadmap week in this half, plus its margin."""
+    picks = season_roadmap.picks.get(stop, {})
+    return {
+        chip: (chips.PLAY_SHARE * picks[chip]["gain"] if chip in picks else 0.0) + CHIP_MARGINS.get(chip, 0.0)
+        for chip in chip_names
+    }
 
 
 def free_hit_squads(context, weeks):
@@ -335,19 +348,25 @@ def estimate_only(values, first_week):
 
 
 def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
-    """The five-week plan (with its explanation) and every chip's decision.
+    """The five-week plan (with its explanation), every chip's decision and the season roadmap.
 
-    Returns (solver_plan or None, chip values by week, decisions by chip, source),
-    where source is "plan" or "estimate".
+    Returns (solver_plan or None, chip values by week, decisions by chip, source,
+    roadmap page), where source is "plan" or "estimate".
     """
     first_week = squad_state.gameweek
     start, stop = chips.current_half(bootstrap, first_week)
     half_weeks = list(range(first_week, stop + 1))
-    context = chips.chip_context(bootstrap, fixtures, model_results, squad_state, stop)
+    context = chips.chip_context(bootstrap, fixtures, model_results, squad_state)
     available = [chip for chip in chips.VALUED_CHIPS if chips.used_in_window(squad_state.chips_used, chip, start, stop) is None]
     raw_values = chips.chip_values(available, half_weeks, squad_state, context)
+    season_roadmap = roadmap.build_roadmap(bootstrap, squad_state, context, weeks[-1])
+
+    def with_roadmap(plan, values, decisions, source):
+        """The four results plus the Roadmap page, which shows these same decisions inside the plan."""
+        return plan, values, decisions, source, roadmap.roadmap_page(season_roadmap, decisions, squad_state, bootstrap, context)
+
     if squad_state.squad_source == "model":
-        return None, raw_values, estimate_only(raw_values, first_week), "estimate"
+        return with_roadmap(None, raw_values, estimate_only(raw_values, first_week), "estimate")
 
     players_by_id, expected_points = context.players_by_id, model_results.expected_points
     try:
@@ -356,7 +375,10 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
         gap = chips.wildcard_value(context, first_week).gain
         values, share_left = against_normal_transfers(raw_values, gap, normal["gain"])
         double_weeks = first_double_weeks(values, context, first_week, [week for week in half_weeks if week > weeks[-1]])
-        keep = keep_values(values, weeks[-1], double_weeks)
+        if ROADMAP_KEEP_VALUES:
+            keep = roadmap_keep_values(season_roadmap, stop, available)
+        else:
+            keep = keep_values(values, weeks[-1], double_weeks)
         chip_weeks = chips.available_chip_weeks(bootstrap, squad_state, weeks, [chip for chip in SOLVER_CHIPS if chip in available])
         free_hit_best = free_hit_squads(context, chip_weeks.get("freehit", []))
         plan = solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip_weeks, free_hit_best, keep, price_moves)
@@ -367,7 +389,7 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
             plan = dict(normal)
     except TransferSolverError as error:
         log.warning("Chips fall back to the simple estimate: %s", error)
-        return None, raw_values, estimate_only(raw_values, first_week), "estimate"
+        return with_roadmap(None, raw_values, estimate_only(raw_values, first_week), "estimate")
 
     weeks_by_number = {week["gameweek"]: week for week in plan["weeks"]}
     marginals = {
@@ -397,7 +419,7 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
         # so the Planner can try it in any of them, not just the plan's pick.
         freeHitSquads={str(week): best["squad"] for week, best in free_hit_best.items()},
     )
-    return plan, values, decisions, "plan"
+    return with_roadmap(plan, values, decisions, "plan")
 
 
 def plan_inputs_key(bootstrap, squad_state):
@@ -439,18 +461,22 @@ def refresh_price_notes(plan, bootstrap):
 
 
 def cached_plan_and_chips(storage, bootstrap, fixtures, model_results, squad_state, weeks):
-    """plan_and_chips(), reusing the last result while nothing that matters has changed."""
+    """plan_and_chips(), reusing the last result while nothing that matters has changed.
+
+    A saved result from before STRATEGY_VERSION 11 has no roadmap, but its
+    key holds the old version, so it is never reused.
+    """
     name = f"strategy/{squad_state.team_id}/{squad_state.gameweek}"
     key = plan_inputs_key(bootstrap, squad_state)
     saved = storage.load_raw(name) if storage else None
     if saved and saved["key"] == key and datetime.now(timezone.utc) - datetime.fromisoformat(saved["savedAt"]) < timedelta(hours=MAX_PLAN_AGE_HOURS):
         log.info("Reusing the plan from %s (nothing that matters has changed)", saved["savedAt"])
         refresh_price_notes(saved["plan"], bootstrap)
-        return saved["plan"], values_from_json(saved["values"]), saved["decisions"], saved["source"]
-    plan, values, decisions, source = plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks)
+        return saved["plan"], values_from_json(saved["values"]), saved["decisions"], saved["source"], saved["roadmap"]
+    plan, values, decisions, source, roadmap_page = plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks)
     if storage:
         storage.save_raw(name, {
             "key": key, "savedAt": datetime.now(timezone.utc).isoformat(),
-            "plan": plan, "values": values_to_json(values), "decisions": decisions, "source": source,
+            "plan": plan, "values": values_to_json(values), "decisions": decisions, "source": source, "roadmap": roadmap_page,
         })
-    return plan, values, decisions, source
+    return plan, values, decisions, source, roadmap_page

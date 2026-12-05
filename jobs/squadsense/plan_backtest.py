@@ -14,6 +14,8 @@ the real points his lineup got. The managers (MANAGERS) are:
 - single: the best single transfer each week, if it beats rolling
   (planner.suggest_transfers, the older advice)
 - hold: never transfers, never plays a chip
+- strategy+roadmap: the strategy with keep values from the season
+  roadmap (roadmap.py) instead of today's squad
 
 By default the first five run; --managers picks others. --double-weight
 sets strategy.DOUBLE_WEIGHT for the run, and doubles only count as known
@@ -66,6 +68,7 @@ class Settings:
     `discount`, `end_free_transfer_value` and `bench_weight` replace the
     transfer solver's WEEKLY_DISCOUNT, END_FREE_TRANSFER_VALUE and
     BENCH_WEIGHT (FPL Review's defaults are tried as FPL_REVIEW_*).
+    `roadmap` turns on strategy.ROADMAP_KEEP_VALUES.
     """
 
     margins: dict | None = None
@@ -73,6 +76,7 @@ class Settings:
     discount: float | None = None
     end_free_transfer_value: float | None = None
     bench_weight: float | None = None
+    roadmap: bool | None = None
 
 
 # Settings names in strategy.py and transfer_solver.py, by Settings field.
@@ -82,6 +86,7 @@ SETTING_TARGETS = {
     "discount": (transfer_solver, "WEEKLY_DISCOUNT"),
     "end_free_transfer_value": (transfer_solver, "END_FREE_TRANSFER_VALUE"),
     "bench_weight": (transfer_solver, "BENCH_WEIGHT"),
+    "roadmap": (strategy, "ROADMAP_KEEP_VALUES"),
 }
 
 
@@ -152,7 +157,7 @@ def strategy_decision(forecaster, week, last_week, manager):
     rates = {p: player_rates(players[p], context.past_histories.get(p, [])) for p in players}
     schedule = fixtures_by_team_and_week(forecaster.season.fixtures, window[0], window[-1])
     results = ModelResults(forecast, schedule, rates, context.fixture_model, {})
-    plan, _, _, _ = strategy.plan_and_chips(bootstrap, forecaster.season.fixtures, results, state, window)
+    plan, _, _, _, _ = strategy.plan_and_chips(bootstrap, forecaster.season.fixtures, results, state, window)
     first = plan["weeks"][0] if plan else {"moves": [], "chip": None, "freeHitSquad": None}
     return first["moves"], first["chip"], first["freeHitSquad"], players, forecast
 
@@ -189,6 +194,7 @@ MANAGERS = {
     "plan+bench": (plan_decision, Settings(bench_weight=FPL_REVIEW_BENCH_WEIGHT)),
     "plan+fplreview": (plan_decision, Settings(discount=FPL_REVIEW_DISCOUNT, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
     "strategy+fplreview": (strategy_decision, Settings(discount=FPL_REVIEW_DISCOUNT, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
+    "strategy+roadmap": (strategy_decision, Settings(roadmap=True)),
     "single": (single_decision, Settings()),
     "hold": (hold_decision, Settings()),
 }

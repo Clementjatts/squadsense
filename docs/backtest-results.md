@@ -420,7 +420,6 @@ strategy+fplreview  852   1195     945   1358    1005   1148     1083.8
 - With chips, which is what the site runs, they scored 16.3 points a half less and won 3 of 6. With them the solver also ran out of time in 14 weeks (none with ours) and fell back to the simple estimate, which is likely part of the loss.
 - So the live settings stay: `planner.WEEKLY_DISCOUNT` and `transfer_solver.END_FREE_TRANSFER_VALUE` are unchanged. Rerun `plan_backtest --managers strategy,strategy+fplreview` if the solver gets more time or the chip strategy changes.
 
-<<<<<<< HEAD
 ## The minutes predictor (model v5, 5 December 2026)
 
 Until now a fit player's chance of 60+ minutes was his share of starts in his last five matches times 0.95 (`FIT_PLAY_FACTOR`). `minutes.py` replaces it with two logistic regressions fitted on the three past seasons (`python -m squadsense.minutes_fit`): one for 60+ minutes, one for a shorter appearance. They read his last 10 club matches: recency-weighted start and sub shares, whether he started or came on last time, how many matches in a row he has just missed, his usual minutes when starting, and his price. Days of rest between league matches were tried in the prototype and added nothing (European matches aren't in the free data).
@@ -467,10 +466,38 @@ strategy, fitted   1009   1351     899   1398    1006   1185     1141.3
 ```
 
 With chips, which is what the site runs, the fitted minutes scored 41.1 points a half more and won 5 of 6 halves. That is above the plan backtest's noise of about 30 points. Without chips it gained 18.8 and won 4 of 6. The one big loss, 2023-24's first half, lost on both. So `MINUTES_MODEL` is "fitted".
-=======
+
 ## Our own price forecast (5 December 2026)
 
 `python -m squadsense.price_backtest` (from `jobs/`, with the dev requirements) scores `price_forecast.py` against FPL's likelihood bands. Each night is scored with a chance curve fitted only on nights whose outcomes were settled by then, from the eighth night on, so every scored night is held out. FPL's band is turned into a chance from how often that band moved on the same earlier nights. The main number is the Brier score for rises within 2 nights.
 
 No results yet. The forecast needs FPL's progress percent over time, and the sync only started saving it on 5 December 2026 (the price rows before then have prices and transfers only). The first scored night needs about 10 days of rows, and the switch-on rule (`PRICE_FORECAST_LIVE`) needs 21 scored nights, so the earliest verdict is around 5 January 2027. When it runs, it also prints the curve fitted on every night, to type into `price_forecast.CURVE` (the starting guess is slope 2.5, bias 0).
->>>>>>> origin/main
+
+## Season roadmap keep values (5 December 2026)
+
+The strategy's keep values used to value a chip saved for later in the half on today's squad, with no transfers. The season roadmap (`roadmap.py`) values those later weeks on the squad you're likely to have instead: today's squad moving one transfer a week toward a target squad for each five-week window, with a Bench Boost right after a Wildcard valued on the Wildcard's squad. `strategy.ROADMAP_KEEP_VALUES` switches the keep values over. `python -m squadsense.plan_backtest --managers strategy,strategy+roadmap`, on model v4 (before the minutes predictor):
+
+```
+                    2022-23        2023-24        2024-25        average
+                    1st    2nd     1st    2nd     1st    2nd
+strategy            941   1240     992   1347     961   1141     1103.7
+strategy+roadmap    909   1279     954   1347     952   1144     1097.5
+```
+
+Chip weeks:
+
+```
+half              strategy                     strategy+roadmap
+2022-23 1st       TC 4, BB 6, WC 8, FH 12      TC 4, BB 5, WC 9, FH 17
+2022-23 2nd       BB 20, WC 21, TC 23, FH 25   BB 20, WC 22, TC 23, FH 25
+2023-24 1st       BB 4, WC 6, FH 7, TC 9       BB 4, FH 7, WC 8, TC 9
+2023-24 2nd       BB 20, WC 22, FH 25, TC 35   WC 22, TC 25, FH 29, BB 34
+2024-25 1st       TC 4, BB 5, FH 6, WC 7       TC 4, WC 6, BB 8, FH 11
+2024-25 2nd       WC 21, BB 22, TC 24, FH 25   BB 20, TC 25, WC 27, FH 34
+```
+
+- The roadmap scored 6.2 points a half less, won 2 halves, lost 3 and tied 1. That is well inside the noise level of about 30 points a half.
+- It did what it was built to do in the second halves: a chip moved to GW34 in two of them (Bench Boost in 2023-24, Free Hit in 2024-25), and the second halves scored 14 points more on average. Every first half was worse, by 26 points on average.
+- Both managers still play a chip in GW4 or GW5 of every first half. The keep values only ask whether this week beats 90% of a later week, and early weeks often do.
+- The solver ran out of time and fell back to the simple estimate in two weeks across the six halves.
+- So `ROADMAP_KEEP_VALUES` stays off. The Roadmap page still uses the roadmap, since it is the only view of the second half's chips. Worth rerunning once a few more seasons of data are downloaded, or if the keep-value rule itself changes.
