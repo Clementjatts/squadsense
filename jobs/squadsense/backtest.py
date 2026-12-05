@@ -80,6 +80,10 @@ class Prediction:
     club_tier: int = 1
     # Minutes he really played that week (all matches added together).
     minutes: int = 90
+    # The model's chance he plays 60+ minutes and its expected minutes
+    # (None for starters-only runs, which fix both).
+    chance_60: float | None = None
+    expected_minutes: float | None = None
 
 
 def season_odds(season, odds_folder):
@@ -181,11 +185,36 @@ def player_predictions(season, context, target_week=None):
         rates = model.player_rates(player, earlier, season.pasts.get(player_id))
         matches = schedule[team].get(target_week, [])
         predicted = model.expected_points_for_week(player, rates, matches, fixture_model, later_week=later_week)
+        week_rates = [model.rates_for_match(player, rates, match, later_week) for match in matches]
         predictions.append(Prediction(
             target_week, player["element_type"], predicted, sum(row["total_points"] for row in this_week),
             tiers.get(team, 1), sum(row["minutes"] for row in this_week),
+            # Doubles count once: the minutes score is about single matches.
+            week_rates[0].chance_60_minutes if len(this_week) == 1 and week_rates else None,
+            sum(expected_minutes(match_rates) for match_rates in week_rates),
         ))
     return predictions
+
+
+def expected_minutes(rates):
+    """Expected minutes in one match from the playing chances."""
+    return rates.chance_60_minutes * model.MINUTES_WHEN_STARTING + rates.chance_under_60 * model.MINUTES_WHEN_SUBBED_ON
+
+
+def minutes_scores(predictions):
+    """How good the minutes guess was, or None for a starters-only run.
+
+    brier: average squared miss of the 60+ minute chance (0 perfect; 0.25
+    is a coin flip), over single-match weeks. miss: average gap in minutes
+    between expected and played.
+    """
+    singles = [item for item in predictions if item.chance_60 is not None]
+    if not singles:
+        return None
+    return {
+        "brier": round(statistics.mean((item.chance_60 - (item.minutes >= 60)) ** 2 for item in singles), 4),
+        "miss": round(statistics.mean(abs(item.expected_minutes - item.minutes) for item in predictions), 1),
+    }
 
 
 def club_tiers(ratings):
@@ -217,6 +246,7 @@ def score(predictions_by_week):
             for position, name in POSITION_NAMES.items()
         },
         "starts": len(everything),
+        "minutes": minutes_scores(everything),
         # Average xP of players who then didn't play at all (0 for starters-only runs).
         "zeros": round(statistics.mean(zeros), 2) if (zeros := [item.predicted for item in everything if item.minutes == 0]) else None,
         # Midfielders' and forwards' bias by club attack tier: a model that
@@ -279,7 +309,7 @@ def model_settings(**settings):
     """
     saved = {name: getattr(model, name) for name in ("PRIOR_MINUTES", "HALF_LIFE_MATCHES", "RECENT_POINTS_WEIGHT", "ASSIST_FACTOR", "PAST_MINUTES_CAP",
                                           "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES",
-                                          "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR", "ATTACK_SHARE_MODEL",
+                                          "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR", "ATTACK_SHARE_MODEL", "MINUTES_MODEL",
                                           "DEFCON_MODEL", "DEFCON_PRIOR_MINUTES", "BONUS_FIXTURE_POWER",
                                           "SAVES_FIXTURE_POWER", "SAVES_ROUNDED_DOWN")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
@@ -355,13 +385,14 @@ def load_seasons(past_folder, live_folder, include_current):
 def format_results(title, results):
     """A small plain-text table, one line per season."""
     bucket_names = " ".join(name for name, _, _ in BUCKETS)
-    lines = [title, f'{"season":8} {"top20":>6} {"captain":>7} {"slope":>5} {"mae":>5}  bias (GK DEF MID FWD)   starts  bias by real points ({bucket_names})  attackers by club (weak mid strong)  zeros']
+    lines = [title, f'{"season":8} {"top20":>6} {"captain":>7} {"slope":>5} {"mae":>5}  bias (GK DEF MID FWD)   starts  bias by real points ({bucket_names})  attackers by club (weak mid strong)  zeros  minutes (Brier, miss)']
     for name, result in results.items():
         bias = " ".join(f'{result["bias"][position]:+.2f}' for position in POSITION_NAMES.values())
         buckets = " ".join("  n/a" if value is None else f"{value:+.2f}" for value in result["buckets"].values())
         tiers = " ".join("  n/a" if value is None else f"{value:+.2f}" for value in result["tiers"])
         zeros = "  n/a" if result["zeros"] is None else f'{result["zeros"]:5.2f}'
-        lines.append(f'{name:8} {result["top20"]:6.2f} {result["captain"]:7.2f} {result["slope"]:5.2f} {result["mae"]:5.2f}  {bias}  {result["starts"]:6}  {buckets}  {tiers}  {zeros}')
+        played = "" if result["minutes"] is None else f'  {result["minutes"]["brier"]:.4f} {result["minutes"]["miss"]:4.1f}'
+        lines.append(f'{name:8} {result["top20"]:6.2f} {result["captain"]:7.2f} {result["slope"]:5.2f} {result["mae"]:5.2f}  {bias}  {result["starts"]:6}  {buckets}  {tiers}  {zeros}{played}')
     return "\n".join(lines)
 
 

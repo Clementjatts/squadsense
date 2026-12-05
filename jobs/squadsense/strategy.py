@@ -73,7 +73,7 @@ DOUBLE_NOTICE_WEEKS = None
 # It stays off unless plan_backtest shows it winning; see docs/backtest-results.md.
 ROADMAP_KEEP_VALUES = False
 # Bump this whenever the strategy's rules change, so a saved plan made under old rules isn't reused.
-STRATEGY_VERSION = 11  # 11: season roadmap; 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
+STRATEGY_VERSION = 12  # 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
 
 
 def scaled(value, keep_share, note):

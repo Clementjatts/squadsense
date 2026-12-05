@@ -420,6 +420,53 @@ strategy+fplreview  852   1195     945   1358    1005   1148     1083.8
 - With chips, which is what the site runs, they scored 16.3 points a half less and won 3 of 6. With them the solver also ran out of time in 14 weeks (none with ours) and fell back to the simple estimate, which is likely part of the loss.
 - So the live settings stay: `planner.WEEKLY_DISCOUNT` and `transfer_solver.END_FREE_TRANSFER_VALUE` are unchanged. Rerun `plan_backtest --managers strategy,strategy+fplreview` if the solver gets more time or the chip strategy changes.
 
+## The minutes predictor (model v5, 5 December 2026)
+
+Until now a fit player's chance of 60+ minutes was his share of starts in his last five matches times 0.95 (`FIT_PLAY_FACTOR`). `minutes.py` replaces it with two logistic regressions fitted on the three past seasons (`python -m squadsense.minutes_fit`): one for 60+ minutes, one for a shorter appearance. They read his last 10 club matches: recency-weighted start and sub shares, whether he started or came on last time, how many matches in a row he has just missed, his usual minutes when starting, and his price. Days of rest between league matches were tried in the prototype and added nothing (European matches aren't in the free data).
+
+### Minutes on their own
+
+Every player in the all-players pool, each match from GW4. Brier is the average squared miss of the 60+ minute chance (0.25 is a coin flip); minutes miss is the average gap between expected and played minutes. Each past season is scored with weights fitted on the other two, so it never saw them:
+
+```
+                    Brier (flat → fitted)    minutes miss (flat → fitted)
+2022-23             0.1751 → 0.1518          24.6 → 23.9
+2023-24             0.1782 → 0.1475          25.2 → 24.1
+2024-25             0.1766 → 0.1525          24.6 → 23.9
+2026-27 (GW4-11)    0.1636 → 0.1349          22.8 → 21.9
+```
+
+The weights that went live are fitted on all three past seasons, which scored almost the same as the left-out fits, so the past-season numbers below are only a little flattered.
+
+### Expected points (`--all-players`)
+
+```
+                         top20         captain       slope         MAE
+Past, 1 week ahead       5.04 → 5.06   8.16 → 8.45   0.91 → 1.04   1.74 → 1.70
+Past, 3 weeks ahead      4.76 → 4.83   6.48 → 7.24   0.87 → 0.95   1.76 → 1.75
+2026-27, 1 week ahead    4.93 → 4.75   6.12 → 6.12   0.89 → 1.03   1.80 → 1.75
+2026-27, 3 weeks ahead   4.31 → 4.26   4.67 → 4.67   0.81 → 0.86   1.80 → 1.80
+```
+
+This season's top20 fell by 0.18 one week ahead. Traced week by week, it comes from one to six borderline swaps a week between players whose xP differed by 0.1 to 0.5 (GW4 lost a 15-point haul to a 6; GW10 gained an 8 and a 10). Every other number this season moved the right way or stayed the same, and the season is only eight weeks of 2,907 player-weeks against 41,305 in the past seasons. Recheck after a few more gameweeks with `--set MINUTES_MODEL=flat`.
+
+`LATER_WEEK_PLAY_FACTOR` 1.0 was tried with the fitted model: same ranking, worse MAE two and three weeks ahead (1.71 to 1.75 and 1.75 to 1.78), so it stays 0.95.
+
+### The five-week plan
+
+`plan_backtest --managers plan,strategy`, real points per half:
+
+```
+                    2022-23        2023-24        2024-25        average
+                    1st    2nd     1st    2nd     1st    2nd
+plan, flat          923   1182     928   1282     936   1052     1050.5
+plan, fitted        968   1224     855   1269    1019   1081     1069.3
+strategy, flat      940   1240     992   1335     977   1117     1100.2
+strategy, fitted   1009   1351     899   1398    1006   1185     1141.3
+```
+
+With chips, which is what the site runs, the fitted minutes scored 41.1 points a half more and won 5 of 6 halves. That is above the plan backtest's noise of about 30 points. Without chips it gained 18.8 and won 4 of 6. The one big loss, 2023-24's first half, lost on both. So `MINUTES_MODEL` is "fitted".
+
 ## Our own price forecast (5 December 2026)
 
 `python -m squadsense.price_backtest` (from `jobs/`, with the dev requirements) scores `price_forecast.py` against FPL's likelihood bands. Each night is scored with a chance curve fitted only on nights whose outcomes were settled by then, from the eighth night on, so every scored night is held out. FPL's band is turned into a chance from how often that band moved on the same earlier nights. The main number is the Brier score for rises within 2 nights.
@@ -428,7 +475,7 @@ No results yet. The forecast needs FPL's progress percent over time, and the syn
 
 ## Season roadmap keep values (5 December 2026)
 
-The strategy's keep values used to value a chip saved for later in the half on today's squad, with no transfers. The season roadmap (`roadmap.py`) values those later weeks on the squad you're likely to have instead: today's squad moving one transfer a week toward a target squad for each five-week window, with a Bench Boost right after a Wildcard valued on the Wildcard's squad. `strategy.ROADMAP_KEEP_VALUES` switches the keep values over. `python -m squadsense.plan_backtest --managers strategy,strategy+roadmap`, on model v4:
+The strategy's keep values used to value a chip saved for later in the half on today's squad, with no transfers. The season roadmap (`roadmap.py`) values those later weeks on the squad you're likely to have instead: today's squad moving one transfer a week toward a target squad for each five-week window, with a Bench Boost right after a Wildcard valued on the Wildcard's squad. `strategy.ROADMAP_KEEP_VALUES` switches the keep values over. `python -m squadsense.plan_backtest --managers strategy,strategy+roadmap`, on model v4 (before the minutes predictor):
 
 ```
                     2022-23        2023-24        2024-25        average

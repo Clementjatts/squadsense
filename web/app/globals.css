@@ -1251,3 +1251,36 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .roadmap-pick-head { grid-template-columns: 1fr auto; }
   .roadmap-pick-head .num { grid-column: 1 / -1; text-align: left; }
 }
+
+/* Lineups page (December 2026): one card per club with its predicted
+   eleven as a small team sheet. A chip fills from the left by the
+   player's start chance (--fill), so certainty reads at a glance. */
+.lu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-top: 20px; }
+.lu-card { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+.lu-empty { padding: 24px; }
+.lu-head { display: flex; align-items: center; gap: 12px; }
+.lu-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lu-title h2 { margin: 0; font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 26px; line-height: 28px; }
+.lu-shape { display: flex; flex-direction: column; align-items: flex-end; }
+.lu-shape b { font-family: var(--condensed); font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+.lu-sheet { display: flex; flex-direction: column; gap: 8px; padding: 12px 8px; border-radius: 12px;
+  background: repeating-linear-gradient(180deg, var(--pitch-a) 0 28px, var(--pitch-b) 28px 56px); }
+.lu-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.lu-chip { position: relative; display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 9px; border-radius: 8px;
+  font-size: 13px; color: var(--ink); background: rgba(11, 18, 32, 0.78); border: 1px solid var(--line); overflow: hidden; }
+.lu-chip::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill); background: rgba(232, 237, 247, 0.1); pointer-events: none; }
+.lu-chip .player-link { position: relative; }
+.lu-chance { position: relative; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+.lu-sure { border-color: rgba(232, 237, 247, 0.28); }
+.lu-likely { border-color: var(--blue); }
+.lu-guess { border-style: dashed; border-color: var(--warn); }
+.lu-mine { box-shadow: 0 0 0 1px var(--accent), 0 0 14px var(--accent-glow); }
+.lu-mine .lu-chance, .lu-mine-text { color: var(--accent); }
+.lu-list { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.lu-list-label { color: var(--muted); }
+.lu-inline { font-variant-numeric: tabular-nums; }
+.lu-doubts { margin: 0; padding: 10px 0 0; list-style: none; border-top: 1px solid var(--line); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.lu-doubts li::before { content: "Doubt: "; color: var(--warn); }
+@media (max-width: 560px) {
+  .lu-grid { grid-template-columns: 1fr; }
+}

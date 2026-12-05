@@ -54,9 +54,9 @@ def test_discipline_points_follow_fpl_scoring():
 
 
 def test_five_starts_do_not_make_a_player_certain():
-    """A player who started his last five still gets FIT_PLAY_FACTOR, not 100%, to play 60+ minutes."""
+    """A player who started his last five still isn't given 100% to play 60+ minutes."""
     full, short = model.fit_playing_chances([history_row() for _ in range(5)])
-    assert full == model.FIT_PLAY_FACTOR < 1 and short == 0
+    assert 0.8 < full < 1 and short < 0.1
 
 
 def test_later_weeks_allow_for_news_not_known_yet():

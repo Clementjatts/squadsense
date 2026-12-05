@@ -78,3 +78,11 @@ def test_model_settings_always_restores_the_real_weights():
         pass
     assert model.PRIOR_MINUTES == original_prior
     assert model.POSITION_PRIORS[4]["bonus"] == original_bonus
+
+
+def test_minutes_scores_compare_the_playing_chance_with_what_happened():
+    """A 0.8 chance for a starter misses by 0.2 and a 0.2 chance for a benched player by 0.2, so Brier is 0.04."""
+    from squadsense.backtest import Prediction, minutes_scores
+    predictions = [Prediction(5, 3, 4.0, 6, minutes=90, chance_60=0.8, expected_minutes=70),
+                   Prediction(5, 3, 1.0, 0, minutes=0, chance_60=0.2, expected_minutes=20)]
+    assert minutes_scores(predictions) == {"brier": 0.04, "miss": 20.0}
