@@ -231,6 +231,8 @@ end;
 $$;
 
 -- The hourly check: email about a new problem, repeat one every 6 hours, and say when it clears.
+-- Its variable is current_problem: Postgres only lets a function's name label its
+-- parameters, so the old check_sync_health.problem failed on the first real problem.
 create or replace function public.check_sync_health()
 returns text
 language plpgsql
@@ -238,18 +240,18 @@ security definer
 set search_path = ''
 as $$
 declare
-  problem text := public.sync_problem();
+  current_problem text := public.sync_problem();
   state public.watchdog_state;
 begin
   select * into state from public.watchdog_state where id = 1;
-  if problem is not null and (state.problem is distinct from problem or state.alerted_at < now() - interval '6 hours') then
-    perform public.send_watchdog_email(problem);
-    update public.watchdog_state set problem = check_sync_health.problem, alerted_at = now() where id = 1;
-  elsif problem is null and state.problem is not null then
+  if current_problem is not null and (state.problem is distinct from current_problem or state.alerted_at < now() - interval '6 hours') then
+    perform public.send_watchdog_email(current_problem);
+    update public.watchdog_state set problem = current_problem, alerted_at = now() where id = 1;
+  elsif current_problem is null and state.problem is not null then
     perform public.send_watchdog_email('recovered');
     update public.watchdog_state set problem = null, alerted_at = now() where id = 1;
   end if;
-  return problem;
+  return current_problem;
 end;
 $$;
 
