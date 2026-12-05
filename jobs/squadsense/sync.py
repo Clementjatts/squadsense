@@ -23,7 +23,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import alerts, changes, leagues, model_check, odds, review, rules, week_stats
+from . import alerts, changes, leagues, minutes, model_check, odds, review, rules, week_stats
 from .fpl_client import FplApiError, FplClient
 from .planner import best_lineup
 from .price_watch import predictions_record
@@ -301,6 +301,9 @@ def download_shared(client, storage, run_started):
     # run before 00:00 is what price_audit.py checks against the next day.
     record = predictions_record(bootstrap, run_started)
     storage.save_raw(f"price_predictions/{record['day']}", record)
+    # FPL's injury flags before the coming gameweek, kept for the minutes predictor.
+    _, upcoming = find_gameweeks(bootstrap)
+    storage.save_raw(f"player_status/{upcoming}", minutes.status_record(bootstrap))
     return bootstrap, fixtures, rule_changes
 
 

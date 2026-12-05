@@ -13,13 +13,14 @@ from . import flags, leagues, planner, review, rules
 from .captaincy import outcome_chances
 from .chips import build_chip_plan, current_half
 from .fixtures import FixtureModel, fixtures_by_team_and_week, team_ratings
+from .lineups import build_lineups
 from .model import expected_points_for_week, player_rates
 from .player_detail import build_player_details, recent_gameweeks
 from .price_watch import add_price_timing, build_price_watch
 from .strategy import cached_plan_and_chips
 from .ticker import build_ticker
 
-MODEL_VERSION = "v4"  # v4: club strength counted once, cards, minutes factors, defensive contribution counts, fixture bonus and saves; v3: availability by match for weeks after the next; v2: assist factor and forward bonus
+MODEL_VERSION = "v5"  # v5: fitted minutes predictor (minutes.py); v4: club strength counted once, cards, minutes factors, defensive contribution counts, fixture bonus and saves; v3: availability by match for weeks after the next; v2: assist factor and forward bonus
 PLANNING_WINDOW = 5
 CANDIDATES_IN_SNAPSHOT = 30  # per position, for the planner's search table
 
@@ -260,6 +261,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
             rival_chips=leagues.rival_chip_summary(league_summaries),
         ),
         "fixtureTicker": ticker,
+        "predictedLineups": build_lineups(bootstrap, rates_by_player, squad_ids),
         # Not sent with pages; the player panel loads one entry at a time.
         "playerDetails": build_player_details(
             bootstrap, histories, model_results, squad_state, ticker, price_watch, rules.POSITION_NAMES
