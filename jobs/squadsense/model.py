@@ -64,6 +64,14 @@ DISCIPLINE_WEIGHT = 1.0
 # season, so it's left out of the estimate.)
 ASSIST_FACTOR = 1.4
 
+# Factor on every fit player's playing chances: even a regular starter
+# misses games to late knocks, rotation and red cards that his last five
+# matches don't show. 1.0 means none (before December 2026).
+FIT_PLAY_FACTOR = 0.95  # all-players backtest: 0.85 to 1.0 tried; 0.95 brought the bias to about 0
+# Extra factor on the playing chances for any gameweek after the next one:
+# injuries and rotation that aren't known yet. 1.0 means none.
+LATER_WEEK_PLAY_FACTOR = 0.95  # all-players backtest, 3 weeks ahead: 0.92 to 1.0 tried
+
 MINUTES_WHEN_STARTING = 85
 MINUTES_WHEN_SUBBED_ON = 25
 
@@ -144,18 +152,25 @@ def starting_rates(position, past_seasons):
     }
 
 
+def appearance_shares(rows):
+    """Share of these club matches where he played 60+ minutes, and share where he played less."""
+    full_games = sum(1 for row in rows if row["minutes"] >= 60)
+    short_games = sum(1 for row in rows if 0 < row["minutes"] < 60)
+    return full_games / len(rows), short_games / len(rows)
+
+
 def fit_playing_chances(history_rows):
     """Chance of playing 60+ minutes and of a shorter appearance when fit.
 
-    His share of the last five matches. No history means a new signing,
-    so we assume he's a squad player until he proves otherwise.
+    His share of the last five matches, scaled by FIT_PLAY_FACTOR so five
+    starts don't make him certain. No history means a new signing, so we
+    assume he's a squad player until he proves otherwise.
     """
     recent = history_rows[-RECENT_MATCHES:]
     if not recent:
         return 0.5, 0.2
-    full_games = sum(1 for row in recent if row["minutes"] >= 60)
-    short_games = sum(1 for row in recent if 0 < row["minutes"] < 60)
-    return full_games / len(recent), short_games / len(recent)
+    full, short = appearance_shares(recent)
+    return full * FIT_PLAY_FACTOR, short * FIT_PLAY_FACTOR
 
 
 def playing_chances(player, history_rows):
@@ -297,7 +312,7 @@ def rates_for_match(player, rates, match, later_week):
     """The rates for one match: the next gameweek's as they are, later ones scaled by that match's availability."""
     if not later_week or rates.fit_chance_60 is None:
         return rates
-    availability = match_availability(player, match, later_week=True)
+    availability = match_availability(player, match, later_week=True) * LATER_WEEK_PLAY_FACTOR
     return replace(rates, chance_60_minutes=rates.fit_chance_60 * availability,
                    chance_under_60=rates.fit_chance_under_60 * availability)
 

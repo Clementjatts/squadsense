@@ -49,3 +49,17 @@ def test_discipline_points_follow_fpl_scoring():
     from squadsense import rules
     rules.apply_fpl_settings({"game_config": {"scoring": {"yellow_cards": -2}}})
     assert rules.POINTS_FOR_YELLOW_CARD == -2
+
+
+def test_five_starts_do_not_make_a_player_certain():
+    """A player who started his last five still gets FIT_PLAY_FACTOR, not 100%, to play 60+ minutes."""
+    full, short = model.fit_playing_chances([history_row() for _ in range(5)])
+    assert full == model.FIT_PLAY_FACTOR < 1 and short == 0
+
+
+def test_later_weeks_allow_for_news_not_known_yet():
+    """A fit player's chances in a later week carry LATER_WEEK_PLAY_FACTOR on top."""
+    player = {"id": 1, "element_type": 3, "team": 1, "chance_of_playing_next_round": None, "news": "", "status": "a"}
+    rates = model.player_rates(player, [history_row() for _ in range(5)])
+    later = model.rates_for_match(player, rates, {"opponent": 2, "is_home": True, "kickoff_time": "2026-12-20T15:00:00Z"}, True)
+    assert abs(later.chance_60_minutes - rates.chance_60_minutes * model.LATER_WEEK_PLAY_FACTOR) < 1e-9

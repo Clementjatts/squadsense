@@ -54,7 +54,9 @@ from .odds import market_goals, parse_matches, season_code
 from .past_seasons import current_season, load_season
 from .storage import FileStorage
 
-FIRST_TEST_WEEK = 4  # earlier weeks have almost no history to learn from
+FIRST_TEST_WEEK = 4
+# A player is in the all-players pool if he played in one of his last this-many club matches.
+POOL_MATCHES = 5  # earlier weeks have almost no history to learn from
 TOP_PICKS = 20
 POSITION_NAMES = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 
@@ -76,6 +78,8 @@ class Prediction:
     actual: int
     # 0 for the clubs with the weakest attack rating that week, 1 middle, 2 strongest.
     club_tier: int = 1
+    # Minutes he really played that week (all matches added together).
+    minutes: int = 90
 
 
 def season_odds(season, odds_folder):
@@ -152,6 +156,38 @@ def starter_predictions(season, context, target_week=None):
     return predictions
 
 
+def player_predictions(season, context, target_week=None):
+    """Predicted and real points for every player in the pool, whether he played or not.
+
+    Unlike starter_predictions, this keeps the model's own playing chances,
+    so a wrong guess about minutes shows up. The pool is every player with
+    a match that week who played in at least one of his last POOL_MATCHES
+    club matches, which is roughly who a manager would consider. Old
+    injury news isn't in the data, so everyone counts as fit.
+    """
+    target_week = target_week or context.week
+    later_week = target_week != context.week
+    fixture_model = context.fixture_model if not later_week else FixtureModel(context.fixture_model.ratings)
+    schedule = fixtures_by_team_and_week(season.fixtures, target_week, target_week)
+    tiers = club_tiers(context.fixture_model.ratings)
+    predictions = []
+    for player_id, rows in season.histories.items():
+        this_week = [row for row in rows if row["round"] == target_week]
+        earlier = context.past_histories.get(player_id, [])
+        if not this_week or not any(row["minutes"] > 0 for row in earlier[-POOL_MATCHES:]):
+            continue
+        team = this_week[0]["team"]
+        player = dict(season.players[player_id], team=team, chance_of_playing_next_round=None)
+        rates = model.player_rates(player, earlier, season.pasts.get(player_id))
+        matches = schedule[team].get(target_week, [])
+        predicted = model.expected_points_for_week(player, rates, matches, fixture_model, later_week=later_week)
+        predictions.append(Prediction(
+            target_week, player["element_type"], predicted, sum(row["total_points"] for row in this_week),
+            tiers.get(team, 1), sum(row["minutes"] for row in this_week),
+        ))
+    return predictions
+
+
 def club_tiers(ratings):
     """Each club's attack tier: 0 for the weakest third, 1 the middle, 2 the strongest third."""
     ranked = sorted(ratings, key=lambda team_id: ratings[team_id]["attack"])
@@ -181,6 +217,8 @@ def score(predictions_by_week):
             for position, name in POSITION_NAMES.items()
         },
         "starts": len(everything),
+        # Average xP of players who then didn't play at all (0 for starters-only runs).
+        "zeros": round(statistics.mean(zeros), 2) if (zeros := [item.predicted for item in everything if item.minutes == 0]) else None,
         # Midfielders' and forwards' bias by club attack tier: a model that
         # counts club strength twice over-rates the top tier and under-rates the bottom.
         "tiers": [
@@ -204,17 +242,19 @@ def bucket_members(predictions):
     return {name: [item for item in predictions if low <= item.actual <= high] for name, low, high in BUCKETS}
 
 
-def evaluate(seasons_with_contexts, weeks_ahead=1):
+def evaluate(seasons_with_contexts, weeks_ahead=1, predict=None):
     """Scores the current model settings on each season and on all of them together.
 
     `weeks_ahead` 1 predicts each week just before it; 2 predicts it a
-    week earlier, using only what was known then, and so on.
+    week earlier, using only what was known then, and so on. `predict` is
+    starter_predictions (the default) or player_predictions.
     """
+    predict = predict or starter_predictions
     results, all_weeks = {}, []
     for season, contexts in seasons_with_contexts:
         known = {context.week for context in contexts}
         weeks = [
-            starter_predictions(season, context, context.week + weeks_ahead - 1)
+            predict(season, context, context.week + weeks_ahead - 1)
             for context in contexts
             if context.week + weeks_ahead - 1 in known
         ]
@@ -238,7 +278,8 @@ def model_settings(**settings):
     Bonus priors go in as bonus_GK, bonus_DEF, bonus_MID or bonus_FWD.
     """
     saved = {name: getattr(model, name) for name in ("PRIOR_MINUTES", "HALF_LIFE_MATCHES", "RECENT_POINTS_WEIGHT", "ASSIST_FACTOR", "PAST_MINUTES_CAP",
-                                          "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES")}
+                                          "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES",
+                                          "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
     saved_priors = deepcopy(model.POSITION_PRIORS)
     try:
@@ -312,12 +353,13 @@ def load_seasons(past_folder, live_folder, include_current):
 def format_results(title, results):
     """A small plain-text table, one line per season."""
     bucket_names = " ".join(name for name, _, _ in BUCKETS)
-    lines = [title, f'{"season":8} {"top20":>6} {"captain":>7} {"slope":>5} {"mae":>5}  bias (GK DEF MID FWD)   starts  bias by real points ({bucket_names})  attackers by club (weak mid strong)']
+    lines = [title, f'{"season":8} {"top20":>6} {"captain":>7} {"slope":>5} {"mae":>5}  bias (GK DEF MID FWD)   starts  bias by real points ({bucket_names})  attackers by club (weak mid strong)  zeros']
     for name, result in results.items():
         bias = " ".join(f'{result["bias"][position]:+.2f}' for position in POSITION_NAMES.values())
         buckets = " ".join("  n/a" if value is None else f"{value:+.2f}" for value in result["buckets"].values())
         tiers = " ".join("  n/a" if value is None else f"{value:+.2f}" for value in result["tiers"])
-        lines.append(f'{name:8} {result["top20"]:6.2f} {result["captain"]:7.2f} {result["slope"]:5.2f} {result["mae"]:5.2f}  {bias}  {result["starts"]:6}  {buckets}  {tiers}')
+        zeros = "  n/a" if result["zeros"] is None else f'{result["zeros"]:5.2f}'
+        lines.append(f'{name:8} {result["top20"]:6.2f} {result["captain"]:7.2f} {result["slope"]:5.2f} {result["mae"]:5.2f}  {bias}  {result["starts"]:6}  {buckets}  {tiers}  {zeros}')
     return "\n".join(lines)
 
 
@@ -339,6 +381,8 @@ def main():
     parser.add_argument("--elo", action="store_true", help="Start clubs from Elo ratings")
     parser.add_argument("--odds", action="store_true", help="Blend in bookmaker odds for the coming week")
     parser.add_argument("--horizon", type=int, default=1, help="Also score predictions made up to this many weeks ahead")
+    parser.add_argument("--all-players", action="store_true",
+                        help="Score every likely player, minutes guesses included, not only those who started")
     parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
                         help="Score with a model setting changed, e.g. --set ATTACK_BASELINE=league (repeatable)")
     args = parser.parse_args()
@@ -348,11 +392,14 @@ def main():
     past = [(season, week_contexts(season, **options)) for season in load_seasons(args.past_folder, args.live_folder, False)]
     current = [(season, week_contexts(season, **options)) for season in load_seasons(args.past_folder, args.live_folder, True)[-1:]]
     label = "Current model" if not settings else "With " + ", ".join(args.set)
+    predict = player_predictions if args.all_players else starter_predictions
+    if args.all_players:
+        label += " (all players)"
     with model_settings(**settings):
         for weeks_ahead in range(1, args.horizon + 1):
             ahead = "" if weeks_ahead == 1 else f", predicted {weeks_ahead} weeks ahead"
-            print(format_results(f"{label}, past seasons{ahead}", evaluate(past, weeks_ahead)))
-            print(format_results(f"{label}, this season{ahead}", evaluate(current, weeks_ahead)))
+            print(format_results(f"{label}, past seasons{ahead}", evaluate(past, weeks_ahead, predict)))
+            print(format_results(f"{label}, this season{ahead}", evaluate(current, weeks_ahead, predict)))
     if args.tune:
         chosen, _ = tune(past)
         print(f"\nBest settings on past seasons: {chosen}")
