@@ -58,6 +58,8 @@ EXTRA_HIT_PENALTY = 2.0
 FPL_REVIEW_DISCOUNT = 0.85
 FPL_REVIEW_FREE_TRANSFER_VALUE = 1.75
 FPL_REVIEW_BENCH_WEIGHT = 0.12
+# Weeks over which a chip's margin falls to 0 before it expires, for strategy+decay.
+MARGIN_DECAY_WEEKS = 4
 CHIP_WINDOWS = [{"start_event": 1, "stop_event": 19}, {"start_event": 20, "stop_event": 38}]
 
 
@@ -68,7 +70,9 @@ class Settings:
     `discount`, `end_free_transfer_value` and `bench_weight` replace the
     transfer solver's WEEKLY_DISCOUNT, END_FREE_TRANSFER_VALUE and
     BENCH_WEIGHT (FPL Review's defaults are tried as FPL_REVIEW_*).
-    `roadmap` turns on strategy.ROADMAP_KEEP_VALUES.
+    `roadmap` turns on strategy.ROADMAP_KEEP_VALUES, `margin_decay_weeks`
+    sets strategy.CHIP_MARGIN_DECAY_WEEKS and `autosub_cover` turns on
+    strategy.AUTOSUB_COVER.
     """
 
     margins: dict | None = None
@@ -77,6 +81,8 @@ class Settings:
     end_free_transfer_value: float | None = None
     bench_weight: float | None = None
     roadmap: bool | None = None
+    margin_decay_weeks: int | None = None
+    autosub_cover: bool | None = None
 
 
 # Settings names in strategy.py and transfer_solver.py, by Settings field.
@@ -87,6 +93,8 @@ SETTING_TARGETS = {
     "end_free_transfer_value": (transfer_solver, "END_FREE_TRANSFER_VALUE"),
     "bench_weight": (transfer_solver, "BENCH_WEIGHT"),
     "roadmap": (strategy, "ROADMAP_KEEP_VALUES"),
+    "margin_decay_weeks": (strategy, "CHIP_MARGIN_DECAY_WEEKS"),
+    "autosub_cover": (strategy, "AUTOSUB_COVER"),
 }
 
 
@@ -196,6 +204,9 @@ MANAGERS = {
     "plan+fplreview": (plan_decision, Settings(discount=FPL_REVIEW_DISCOUNT, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
     "strategy+fplreview": (strategy_decision, Settings(discount=FPL_REVIEW_DISCOUNT, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
     "strategy+roadmap": (strategy_decision, Settings(roadmap=True)),
+    "strategy+decay": (strategy_decision, Settings(margin_decay_weeks=MARGIN_DECAY_WEEKS)),
+    "strategy+cover": (strategy_decision, Settings(autosub_cover=True)),
+    "strategy+ftvalue": (strategy_decision, Settings(end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
     "single": (single_decision, Settings()),
     "hold": (hold_decision, Settings()),
 }

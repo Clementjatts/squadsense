@@ -272,6 +272,10 @@ def card_reason(chip, decision, values, source):
         closeness = "only just " if decision["closeCall"] else ""
         why = decision.get("savedReason") or values[chip][decision["week"]].reason
         return f"Saved for GW{decision['week']} ({decision['gain']:+.1f} xP), {closeness}worth more than any week in the next five. {why}"
+    best = max(values.get(chip, {}).items(), key=lambda item: item[1].gain, default=None)
+    if best is not None and best[1].gain > 0 and decision.get("keepValue") is not None:
+        return (f"Its best week left is GW{best[0]} ({best[1].gain:+.1f} xP), under the {decision['keepValue']:.1f} points "
+                f"the plan needs before it plays {label}.")
     return "No week left in this half where it adds points to your squad."
 
 

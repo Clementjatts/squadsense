@@ -118,6 +118,9 @@ def load_season(folder):
     return Season(folder.name, convert_teams(read_csv(folder / "teams.csv")), fixtures, players, histories)
 
 
+SET_PIECE_ORDER_FIELDS = ("penalties_order", "corners_and_indirect_freekicks_order", "direct_freekicks_order")
+
+
 def current_season(bootstrap, fixtures, histories, pasts=None):
     """This season's cached live data as a Season, for the final check.
 
@@ -125,8 +128,13 @@ def current_season(bootstrap, fixtures, histories, pasts=None):
     from each row's fixture, the same way load_season does.
     """
     fixtures_by_id = {fixture["id"]: fixture for fixture in fixtures}
-    players = {player["id"]: {"id": player["id"], "web_name": player["web_name"], "element_type": player["element_type"]}
-               for player in bootstrap["elements"]}
+    # The set-piece orders are today's, not each week's, so scoring
+    # model.SET_PIECE_ROLES on them looks a little ahead.
+    players = {
+        player["id"]: {"id": player["id"], "web_name": player["web_name"], "element_type": player["element_type"],
+                       **{field: player.get(field) for field in SET_PIECE_ORDER_FIELDS}}
+        for player in bootstrap["elements"]
+    }
     with_teams = {}
     for player_id, rows in histories.items():
         with_teams[player_id] = [

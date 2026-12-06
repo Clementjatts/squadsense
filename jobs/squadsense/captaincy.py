@@ -19,7 +19,7 @@ import math
 import random
 
 from . import rules
-from .model import ASSIST_FACTOR, MINUTES_WHEN_STARTING, MINUTES_WHEN_SUBBED_ON, own_club_weight
+from .model import ASSIST_FACTOR, own_club_weight
 
 SIMULATIONS = 4000
 HAUL_POINTS = 10  # his own points, before the captain doubles them
@@ -58,9 +58,9 @@ def simulate_match(rng, position, team_id, rates, match, fixture_model):
     """One random outcome of one match, in FPL points."""
     roll = rng.random()
     if roll < rates.chance_60_minutes:
-        minutes_share, full_game = MINUTES_WHEN_STARTING / 90, True
+        minutes_share, full_game = rates.minutes_when_starting / 90, True
     elif roll < rates.chance_60_minutes + rates.chance_under_60:
-        minutes_share, full_game = MINUTES_WHEN_SUBBED_ON / 90, False
+        minutes_share, full_game = rates.minutes_when_subbed / 90, False
     else:
         return 0
 

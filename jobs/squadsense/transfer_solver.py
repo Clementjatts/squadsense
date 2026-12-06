@@ -74,12 +74,17 @@ def candidate_pool(squad_ids, players_by_id, expected_points, weeks):
 class PlanProblem:
     """The integer problem: variables for every player in every week, plus rules."""
 
-    def __init__(self, squad_state, players_by_id, expected_points, weeks, pool, chip_weeks=None, free_hit_best=None, keep_values=None, price_moves=None):
+    def __init__(self, squad_state, players_by_id, expected_points, weeks, pool, chip_weeks=None, free_hit_best=None, keep_values=None, price_moves=None,
+                 margin_refunds=None, start_bonus=None):
         self.state = squad_state
         self.price_moves = price_moves or {}  # {player_id: +1 or -1}, tonight's likely change
         self.chip_weeks = chip_weeks or {}  # {chip: [weeks it may be played]}
         self.free_hit_best = free_hit_best or {}  # {week: {"points": xP, "squad": [ids]}}
         self.keep_values = keep_values or {}  # {chip: points it's worth saved for later}
+        # {chip: {week: points}}: the part of the chip's margin dropped in that week (strategy.margin_refunds)
+        self.margin_refunds = margin_refunds or {}
+        # {player: {week: points}}: extra for starting him, from bench cover (strategy.autosub_cover)
+        self.start_bonus = start_bonus or {}
         self.players = {player_id: players_by_id[player_id] for player_id in pool}
         self.xp = expected_points
         self.weeks = weeks
@@ -151,6 +156,9 @@ class PlanProblem:
                     + (1 - BENCH_WEIGHT) * self.bench_boosted[p, week]
                     + self.triple[p, week]
                 ))
+                cover = self.start_bonus.get(p, {}).get(week, 0.0)
+                if cover:
+                    total.append(discount * cover * self.starts[p, week])
             free_hit = self.free_hit_best.get(week)
             if free_hit:
                 total.append(discount * free_hit["points"] * self.chip_played("freehit", week))
@@ -160,6 +168,9 @@ class PlanProblem:
         for chip, allowed in self.chip_weeks.items():
             # A chip left unplayed is still worth its keep value later in the half.
             total.append(self.keep_values.get(chip, 0.0) * (1 - pulp.lpSum(self.chip[chip, w] for w in allowed)))
+            # Close to the chip's last week less of its margin applies, so playing it costs less.
+            refunds = self.margin_refunds.get(chip, {})
+            total.extend(refunds.get(w, 0.0) * self.chip[chip, w] for w in allowed if refunds.get(w))
         self.problem += pulp.lpSum(total)
 
     def add_squad_flow(self):
@@ -302,7 +313,8 @@ def read_plan(plan, players_by_id):
     return weeks
 
 
-def solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip_weeks=None, free_hit_best=None, keep_values=None, price_moves=None, seconds=None):
+def solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip_weeks=None, free_hit_best=None, keep_values=None, price_moves=None, seconds=None,
+                        margin_refunds=None, start_bonus=None):
     """The best transfer plan over `weeks`, or None for a squad the model picked.
 
     `chip_weeks` is {chip: [weeks it may be played]} for the chips still
@@ -310,7 +322,8 @@ def solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip
     needed when Free Hit is allowed, and `keep_values` gives each chip's
     worth if saved (see strategy.py). `price_moves` is tonight's likely
     price changes (price_watch.likely_price_moves); `seconds` overrides
-    the time limit.
+    the time limit. `margin_refunds` and `start_bonus` come from
+    strategy.margin_refunds and strategy.autosub_cover.
 
     `gain` compares the plan's discounted xP (after hits) with keeping the
     squad as it is, using the same discounting as the single-move suggestions.
@@ -318,7 +331,8 @@ def solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip
     if squad_state.squad_source == "model":
         return None
     pool = candidate_pool(squad_state.player_ids, players_by_id, expected_points, weeks)
-    plan = PlanProblem(squad_state, players_by_id, expected_points, weeks, pool, chip_weeks, free_hit_best, keep_values, price_moves)
+    plan = PlanProblem(squad_state, players_by_id, expected_points, weeks, pool, chip_weeks, free_hit_best, keep_values, price_moves,
+                       margin_refunds, start_bonus)
     plan.solve(seconds)
     plan_weeks = read_plan(plan, players_by_id)
 

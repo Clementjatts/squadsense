@@ -25,7 +25,7 @@ from pathlib import Path
 
 from . import alerts, changes, leagues, minutes, model_check, odds, review, rules, week_stats
 from .fpl_client import FplApiError, FplClient
-from .model import played_histories
+from .model import played_histories, set_piece_record
 from .planner import best_lineup
 from .price_forecast import forecast_record
 from .price_watch import predictions_record
@@ -307,6 +307,8 @@ def download_shared(client, storage, run_started):
     # FPL's injury flags before the coming gameweek, kept for the minutes predictor.
     _, upcoming = find_gameweeks(bootstrap)
     storage.save_raw(f"player_status/{upcoming}", minutes.status_record(bootstrap))
+    # Set-piece orders before the coming gameweek, kept to score model.SET_PIECE_ROLES later.
+    storage.save_raw(f"set_pieces/{upcoming}", set_piece_record(bootstrap))
     return bootstrap, fixtures, rule_changes
 
 
