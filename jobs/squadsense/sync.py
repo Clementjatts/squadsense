@@ -25,6 +25,7 @@ from pathlib import Path
 
 from . import alerts, changes, leagues, minutes, model_check, odds, review, rules, week_stats
 from .fpl_client import FplApiError, FplClient
+from .model import played_histories
 from .planner import best_lineup
 from .price_forecast import forecast_record
 from .price_watch import predictions_record
@@ -337,9 +338,9 @@ def refresh_shared_histories(client, storage, bootstrap, fixtures, priority_ids,
 
 
 def build_shared(storage, bootstrap, fixtures, rule_changes, odds_client=None):
-    """Runs the model on the saved player histories. Every team in the run uses its results."""
+    """Runs the model on the saved player histories, played matches only. Every team in the run uses its results."""
     current_week, next_week = find_gameweeks(bootstrap)
-    histories = storage.load_player_histories()
+    histories = played_histories(storage.load_player_histories(), fixtures)
     market = market_expected_goals(storage, bootstrap, fixtures, next_week, odds_client)
     model_results = run_model(bootstrap, fixtures, histories, next_week, storage.load_player_pasts(), market)
     return SharedData(bootstrap, fixtures, rule_changes, histories, model_results, current_week, next_week)

@@ -501,3 +501,23 @@ half              strategy                     strategy+roadmap
 - Both managers still play a chip in GW4 or GW5 of every first half. The keep values only ask whether this week beats 90% of a later week, and early weeks often do.
 - The solver ran out of time and fell back to the simple estimate in two weeks across the six halves.
 - So `ROADMAP_KEEP_VALUES` stays off. The Roadmap page still uses the roadmap, since it is the only view of the second half's chips. Worth rerunning once a few more seasons of data are downloaded, or if the keep-value rule itself changes.
+
+## Unplayed matches and club start totals (6 December 2026)
+
+Two changes to the playing chances, found while checking why the GW15 plan sold Gabriel, Konsa and Van Hecke.
+
+**Unplayed matches.** Once a deadline passes, FPL lists that gameweek's matches in every player's history with 0 minutes, before they kick off. The model read them as missed matches. On 6 December, with Spurs v Arsenal still to play that evening, the minutes predictor gave Gabriel 51% to play 60+ minutes, Konsa 28% and Van Hecke 35%. Without the unplayed row they get 90%, 46% and 68%. The sync re-downloads a team's own players every run and most others only overnight, so a team's own players were the ones hit. `model.played_histories` now leaves out matches that haven't finished (FPL's `finished_provisional`). It's a bug fix, so it wasn't backtested; the downloaded seasons have no unplayed rows.
+
+**Club start totals** (`model.CLUB_START_TOTALS`). The minutes predictor guesses each player on his own, so a club's chances of 60+ minutes don't have to add up to the players it fields. This setting scales them, position by position, to the club's average over its last 6 matches. `python -m squadsense.backtest --all-players --odds --set CLUB_START_TOTALS=True`, next week:
+
+```
+                          top20  captain   mae   minutes Brier
+past seasons, off          5.07    8.41   1.70    0.1496
+past seasons, on           5.01    7.99   1.68    0.1516
+past seasons, up only      5.07    8.13   1.71    0.1499
+this season, off           4.90    6.25   1.76    0.1349
+this season, on            4.73    6.00   1.73    0.1355
+this season, up only       4.75    6.25   1.76    0.1344
+```
+
+"Up only" scaled a club's chances up when they added up to too few, never down. Two and three weeks ahead gave the same picture. Both versions scored worse on top20 and the captain pick, and the minutes guess didn't improve, so the setting stays off and the five-week plan backtest wasn't run. The likely reason: at a club that rotates, scaling everyone up doesn't say which players will play, and the predictor's own chances were already right on average (bias by position stayed within 0.1 with it off).

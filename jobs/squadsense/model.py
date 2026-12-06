@@ -7,6 +7,7 @@ what the backtest (squadsense/backtest.py) found about it.
 """
 
 import math
+from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from . import minutes, rules
@@ -107,6 +108,20 @@ LATER_WEEK_PLAY_FACTOR = 0.95  # all-players backtest, 3 weeks ahead: 0.92 to 1.
 MINUTES_WHEN_STARTING = 85
 MINUTES_WHEN_SUBBED_ON = 25
 
+# When True, each club's chances of 60+ minutes are scaled, position by
+# position, so they add up to how many players of that position usually
+# play 60+ minutes for the club (see club_full_game_counts). The minutes
+# predictor guesses each player on his own, so at a club that rotates
+# (Arsenal in December 2026) every player looks unlikely to start and the
+# club's chances add up to fewer players than it fields.
+CLUB_START_TOTALS = False
+# How many of a club's latest matches give its usual count per position.
+CLUB_TOTAL_MATCHES = 6
+# No player's chance of 60+ minutes is scaled above this.
+CLUB_TOTAL_CAP = 0.97
+# Scaling, then capping, then scaling the rest again gets within a hair of the total in a few rounds.
+CLUB_TOTAL_ROUNDS = 4
+
 
 @dataclass
 class PlayerRates:
@@ -185,6 +200,119 @@ def starting_rates(position, past_seasons):
         stat: (prior[stat] * PRIOR_MINUTES + per_90[stat] * past_weight) / (PRIOR_MINUTES + past_weight)
         for stat in prior
     }
+
+
+def played_histories(histories, fixtures):
+    """Each player's history without matches that haven't finished.
+
+    Once a deadline passes, FPL lists that gameweek's matches in every
+    player's history with 0 minutes, even before kick-off. Left in, they
+    read as matches he missed: on 6 December 2026 Gabriel's chance of
+    starting fell to 51% because of a match due to kick off that evening.
+    A match in progress is left out too, since its minutes so far would
+    look like a short sub appearance. A finished match counts from full
+    time (`finished_provisional`), before FPL's final checks.
+    """
+    unfinished = {
+        fixture["id"] for fixture in fixtures
+        if not (fixture.get("finished") or fixture.get("finished_provisional"))
+    }
+    return {
+        player_id: [row for row in rows if row.get("fixture") not in unfinished]
+        for player_id, rows in histories.items()
+    }
+
+
+# A club match counts towards its usual totals only if this many of its
+# players have a row for it. Every registered player has one, even on 0
+# minutes, so this leaves out a new signing's matches for his old club.
+CLUB_MATCH_MIN_ROWS = 11
+
+
+def club_full_game_counts(players, histories):
+    """{(club id, position): players of that position with 60+ minutes per match, over the club's latest matches}.
+
+    Uses each club's last CLUB_TOTAL_MATCHES matches, counting the players
+    it has now. A row's own `team` wins over the player's club, for past
+    seasons where players moved.
+    """
+    rows_per_match = defaultdict(int)
+    full_games = defaultdict(int)
+    match_order = {}
+    for player in players:
+        for row in histories.get(player["id"], []):
+            match = (row.get("team", player["team"]), row["fixture"])
+            rows_per_match[match] += 1
+            match_order[match] = (row["round"], row.get("kickoff_time") or "", row["fixture"])
+            if row["minutes"] >= 60:
+                full_games[match + (player["element_type"],)] += 1
+    latest = defaultdict(list)
+    for match in sorted(match_order, key=match_order.get):
+        if rows_per_match[match] >= CLUB_MATCH_MIN_ROWS:
+            latest[match[0]].append(match)
+    return {
+        (club, position): sum(full_games[match + (position,)] for match in matches[-CLUB_TOTAL_MATCHES:]) / len(matches[-CLUB_TOTAL_MATCHES:])
+        for club, matches in latest.items()
+        for position in rules.MIN_STARTERS
+    }
+
+
+def scaled_chances(fit_chances, availability, target):
+    """Fit chances of 60+ minutes scaled so that, after each player's availability, they add up to `target`.
+
+    No chance goes above CLUB_TOTAL_CAP (or his own chance, if that was
+    already higher). A capped player's share is spread over the rest in
+    the next round.
+    """
+    scaled = dict(fit_chances)
+    for _ in range(CLUB_TOTAL_ROUNDS):
+        total = sum(availability[player_id] * chance for player_id, chance in scaled.items())
+        if total <= 0:
+            break
+        factor = target / total
+        scaled = {
+            player_id: min(max(CLUB_TOTAL_CAP, fit_chances[player_id]), chance * factor)
+            for player_id, chance in scaled.items()
+        }
+    return scaled
+
+
+def with_new_fit_chance(rates, new_fit_60):
+    """His rates with a new fit chance of 60+ minutes; FPL's flag and the shorter-appearance chance follow it."""
+    availability = rates.chance_60_minutes / rates.fit_chance_60 if rates.fit_chance_60 else 0.0
+    new_fit_short = min(rates.fit_chance_under_60, 1 - new_fit_60)
+    short_ratio = new_fit_short / rates.fit_chance_under_60 if rates.fit_chance_under_60 else 1.0
+    return replace(
+        rates, fit_chance_60=new_fit_60, chance_60_minutes=availability * new_fit_60,
+        fit_chance_under_60=new_fit_short, chance_under_60=rates.chance_under_60 * short_ratio,
+    )
+
+
+def apply_club_totals(players, histories, rates_by_player):
+    """Rates with each club's chances of 60+ minutes scaled to its usual totals, when CLUB_START_TOTALS is on.
+
+    `players` are FPL player records (id, team, element_type) for everyone
+    in `rates_by_player`. Off, the rates come back as they were.
+    """
+    if not CLUB_START_TOTALS:
+        return rates_by_player
+    targets = club_full_game_counts(players, histories)
+    groups = defaultdict(list)
+    for player in players:
+        if rates_by_player[player["id"]].fit_chance_60 is not None:
+            groups[(player["team"], player["element_type"])].append(player["id"])
+    adjusted = dict(rates_by_player)
+    for group, player_ids in groups.items():
+        if not targets.get(group):
+            continue
+        fit = {player_id: rates_by_player[player_id].fit_chance_60 for player_id in player_ids}
+        availability = {
+            player_id: rates_by_player[player_id].chance_60_minutes / fit[player_id] if fit[player_id] else 0.0
+            for player_id in player_ids
+        }
+        for player_id, chance in scaled_chances(fit, availability, targets[group]).items():
+            adjusted[player_id] = with_new_fit_chance(rates_by_player[player_id], chance)
+    return adjusted
 
 
 def appearance_shares(rows):

@@ -154,7 +154,8 @@ def strategy_decision(forecaster, week, last_week, manager):
         "events": [{"id": event} for event in range(1, 39)],
         "chips": CHIP_WINDOWS,
     }
-    rates = {p: player_rates(players[p], context.past_histories.get(p, [])) for p in players}
+    league_rates = forecaster.rates(week)
+    rates = {p: league_rates.get(p) or player_rates(players[p], context.past_histories.get(p, [])) for p in players}
     schedule = fixtures_by_team_and_week(forecaster.season.fixtures, window[0], window[-1])
     results = ModelResults(forecast, schedule, rates, context.fixture_model, {})
     plan, _, _, _, _ = strategy.plan_and_chips(bootstrap, forecaster.season.fixtures, results, state, window)
