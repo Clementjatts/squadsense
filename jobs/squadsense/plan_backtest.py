@@ -207,6 +207,7 @@ MANAGERS = {
     "strategy+decay": (strategy_decision, Settings(margin_decay_weeks=MARGIN_DECAY_WEEKS)),
     "strategy+cover": (strategy_decision, Settings(autosub_cover=True)),
     "strategy+ftvalue": (strategy_decision, Settings(end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
+    "strategy+cover+ftvalue": (strategy_decision, Settings(autosub_cover=True, end_free_transfer_value=FPL_REVIEW_FREE_TRANSFER_VALUE)),
     "single": (single_decision, Settings()),
     "hold": (hold_decision, Settings()),
 }

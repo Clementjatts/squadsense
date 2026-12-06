@@ -54,8 +54,11 @@ log = logging.getLogger("squadsense.strategy")
 CHIP_MARGINS = {"wildcard": 5.0, "freehit": 0.0, "bboost": 0.0, "3xc": 0.0}
 # When set, a chip's margin shrinks over its last this-many weeks before it
 # expires, reaching 0 in its last week, so a chip worth a few points isn't left
-# to expire unused. None keeps the full margin until the end.
-CHIP_MARGIN_DECAY_WEEKS = None
+# to expire unused. None keeps the full margin until the end. plan_backtest
+# couldn't score it (every simulated half played all four chips by GW12), so
+# it was switched on by Clement's choice on 6 December 2026: saving a chip in
+# its last week is worth nothing.
+CHIP_MARGIN_DECAY_WEEKS = 4
 # When True, the plan counts bench cover: a starter who might not play is
 # worth a little more, since the first substitute's xP fills in for him
 # (autosub_cover). False leaves it out, as before.
@@ -83,7 +86,7 @@ DOUBLE_NOTICE_WEEKS = None
 # It stays off unless plan_backtest shows it winning; see docs/backtest-results.md.
 ROADMAP_KEEP_VALUES = False
 # Bump this whenever the strategy's rules change, so a saved plan made under old rules isn't reused.
-STRATEGY_VERSION = 14  # 14: unplayed matches left out of histories; 13: saved chips take the roadmap's week; 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
+STRATEGY_VERSION = 15  # 15: chip margins fall to 0 near expiry; 14: unplayed matches left out of histories; 13: saved chips take the roadmap's week; 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
 
 
 def scaled(value, keep_share, note):
