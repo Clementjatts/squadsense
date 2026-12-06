@@ -19,7 +19,7 @@ export function ThisWeekCard({ snapshot, planned, marks }: { snapshot: Snapshot;
     <section className="bc-card bc-thisweek">
       <div className="bc-thisweek-head">
         <span className="bc-title">THIS WEEK</span>
-        <span className="bc-eyebrow">3 DECISIONS</span>
+        <Link href="/deadline" className="bc-eyebrow bc-accent">DEADLINE ROOM</Link>
       </div>
       <TransferBlock snapshot={snapshot} planned={planned} marks={marks} />
       <CaptainBlock snapshot={snapshot} week={planned.weeks[0]} />

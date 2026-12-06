@@ -19,6 +19,7 @@ export interface Player {
   ownership: number;
   chance: number | null;
   news: string;
+  newsAdded?: string | null; // when FPL added the news (ISO time); missing in snapshots before 7 December 2026
   yellowCards: number;
   netTransfersToday: number;
   xp: Record<string, number>;
@@ -380,6 +381,8 @@ export interface Snapshot {
   leagues: League[];
   review: GameweekReview | null;
   changes?: { at: string; changes: string[] }[]; // the "What changed" feed, newest first
+  // Whether the plan brief email went out for this gameweek, and what moved in the plan since. Missing before 7 December 2026.
+  briefCheck?: { saved: boolean; changes: string[] };
   ruleChanges?: string[]; // FPL rules that differ from the typed-in ones in jobs/squadsense/rules.py
   // Moves marked "Done on FPL" that this snapshot's squad already includes, and
   // marks from the last deadline that FPL's real squad didn't have.

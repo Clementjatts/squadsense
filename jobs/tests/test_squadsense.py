@@ -145,6 +145,10 @@ def test_full_sync_builds_a_legal_lineup(tmp_path, fake_client, monkeypatch):
     assert snapshot["captainOptions"][0]["playerId"] == planned["captain"]
     if snapshot["solverPlan"]:
         assert snapshot["solverPlan"]["weeks"][0]["captain"] == planned["captain"]
+    # The Deadline room's inputs: the brief check and when FPL added each piece of news.
+    assert snapshot["briefCheck"] == {"saved": False, "changes": []}
+    cash = next(player for player in snapshot["players"].values() if player["name"] == "Cash")
+    assert cash["newsAdded"] == "2026-11-26T09:00:00Z"
 
 
 def test_suggestions_respect_budget(tmp_path, fake_client, monkeypatch):

@@ -105,6 +105,7 @@ def describe_player(player, teams_by_id, expected_points, weeks, history_rows, s
         "ownership": float(player["selected_by_percent"]),
         "chance": player.get("chance_of_playing_next_round"),
         "news": player.get("news") or "",
+        "newsAdded": player.get("news_added"),  # when FPL added the news, for the Deadline room's NEW tag
         "yellowCards": player.get("yellow_cards", 0),
         "netTransfersToday": player["transfers_in_event"] - player["transfers_out_event"],
         "xp": {str(week): expected_points[player["id"]][week] for week in weeks},
