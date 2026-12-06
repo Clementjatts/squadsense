@@ -174,6 +174,7 @@ def player_predictions(season, context, target_week=None):
     fixture_model = context.fixture_model if not later_week else FixtureModel(context.fixture_model.ratings)
     schedule = fixtures_by_team_and_week(season.fixtures, target_week, target_week)
     tiers = club_tiers(context.fixture_model.ratings)
+    rates_by_player = league_rates(season, context)
     predictions = []
     for player_id, rows in season.histories.items():
         this_week = [row for row in rows if row["round"] == target_week]
@@ -182,7 +183,7 @@ def player_predictions(season, context, target_week=None):
             continue
         team = this_week[0]["team"]
         player = dict(season.players[player_id], team=team, chance_of_playing_next_round=None)
-        rates = model.player_rates(player, earlier, season.pasts.get(player_id))
+        rates = rates_by_player[player_id]
         matches = schedule[team].get(target_week, [])
         predicted = model.expected_points_for_week(player, rates, matches, fixture_model, later_week=later_week)
         week_rates = [model.rates_for_match(player, rates, match, later_week) for match in matches]
@@ -194,6 +195,18 @@ def player_predictions(season, context, target_week=None):
             sum(expected_minutes(match_rates) for match_rates in week_rates),
         ))
     return predictions
+
+
+def league_rates(season, context):
+    """{player_id: rates} before this week for everyone with a match so far, club totals applied (model.apply_club_totals)."""
+    players, rates = [], {}
+    for player_id, earlier in context.past_histories.items():
+        if not earlier:
+            continue
+        player = dict(season.players[player_id], team=earlier[-1]["team"], chance_of_playing_next_round=None)
+        players.append(player)
+        rates[player_id] = model.player_rates(player, earlier, season.pasts.get(player_id))
+    return model.apply_club_totals(players, context.past_histories, rates)
 
 
 def expected_minutes(rates):
@@ -311,7 +324,7 @@ def model_settings(**settings):
                                           "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES",
                                           "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR", "ATTACK_SHARE_MODEL", "MINUTES_MODEL",
                                           "DEFCON_MODEL", "DEFCON_PRIOR_MINUTES", "BONUS_FIXTURE_POWER",
-                                          "SAVES_FIXTURE_POWER", "SAVES_ROUNDED_DOWN")}
+                                          "SAVES_FIXTURE_POWER", "SAVES_ROUNDED_DOWN", "CLUB_START_TOTALS", "CLUB_TOTAL_MATCHES", "CLUB_TOTAL_CAP")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
     saved_priors = deepcopy(model.POSITION_PRIORS)
     try:
@@ -378,7 +391,8 @@ def load_seasons(past_folder, live_folder, include_current):
         bootstrap = json.loads((live / "raw_bootstrap-static.json").read_text())
         fixtures = json.loads((live / "raw_fixtures.json").read_text())
         storage = FileStorage(live)
-        seasons.append(current_season(bootstrap, fixtures, storage.load_player_histories(), storage.load_player_pasts()))
+        histories = model.played_histories(storage.load_player_histories(), fixtures)
+        seasons.append(current_season(bootstrap, fixtures, histories, storage.load_player_pasts()))
     return seasons
 
 

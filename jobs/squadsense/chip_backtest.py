@@ -57,6 +57,7 @@ class SeasonForecaster:
         self.season = season
         self.contexts = {context.week: context for context in week_contexts(season)}
         self.schedules = {}
+        self.rates_by_week = {}
 
     def schedule(self, week):
         if week not in self.schedules:
@@ -73,15 +74,29 @@ class SeasonForecaster:
     def forecast(self, player_ids, decision_week, weeks):
         """{player_id: {week: xP}} for `weeks`, as predicted before `decision_week`."""
         context = self.contexts[decision_week]
+        rates_by_player = self.rates(decision_week)
         result = {}
         for player_id in player_ids:
             player = self.player_at(player_id, decision_week)
-            rates = model.player_rates(player, context.past_histories.get(player_id, []))
+            rates = rates_by_player.get(player_id) or model.player_rates(player, context.past_histories.get(player_id, []))
             result[player_id] = {
                 week: model.expected_points_for_week(player, rates, self.schedule(week)[player["team"]].get(week, []), context.fixture_model)
                 for week in weeks
             }
         return result
+
+    def rates(self, decision_week):
+        """{player_id: rates} as the model saw them before `decision_week`, for everyone with a match by then.
+
+        Worked out once per week for the whole league, because
+        model.apply_club_totals needs every player of a club at once.
+        """
+        if decision_week not in self.rates_by_week:
+            histories = self.contexts[decision_week].past_histories
+            players = [self.player_at(player_id, decision_week) for player_id, rows in histories.items() if rows]
+            rates = {player["id"]: model.player_rates(player, histories[player["id"]]) for player in players}
+            self.rates_by_week[decision_week] = model.apply_club_totals(players, histories, rates)
+        return self.rates_by_week[decision_week]
 
     def matches(self, player_id, decision_week, week):
         return self.schedule(week)[self.player_at(player_id, decision_week)["team"]].get(week, [])

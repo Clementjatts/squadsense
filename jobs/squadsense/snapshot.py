@@ -14,13 +14,13 @@ from .captaincy import outcome_chances
 from .chips import build_chip_plan, current_half
 from .fixtures import FixtureModel, fixtures_by_team_and_week, team_ratings
 from .lineups import build_lineups
-from .model import expected_points_for_week, player_rates
+from .model import apply_club_totals, expected_points_for_week, player_rates
 from .player_detail import build_player_details, recent_gameweeks
 from .price_watch import add_forecast_notes, add_price_timing, build_price_watch
 from .strategy import cached_plan_and_chips
 from .ticker import build_ticker
 
-MODEL_VERSION = "v5"  # v5: fitted minutes predictor (minutes.py); v4: club strength counted once, cards, minutes factors, defensive contribution counts, fixture bonus and saves; v3: availability by match for weeks after the next; v2: assist factor and forward bonus
+MODEL_VERSION = "v6"  # v6: unplayed matches left out (model.played_histories); v5: fitted minutes predictor (minutes.py); v4: club strength counted once, cards, minutes factors, defensive contribution counts, fixture bonus and saves; v3: availability by match for weeks after the next; v2: assist factor and forward bonus
 PLANNING_WINDOW = 5
 CANDIDATES_IN_SNAPSHOT = 30  # per position, for the planner's search table
 
@@ -48,16 +48,19 @@ def run_model(bootstrap, fixtures, histories, first_week, pasts=None, market=Non
     fixture_model = FixtureModel(team_ratings(bootstrap["teams"], fixtures, histories), market)
     schedule = fixtures_by_team_and_week(fixtures, first_week, last_week)
 
-    expected_points = {}
-    rates_by_player = {}
-    for player in bootstrap["elements"]:
-        rates = player_rates(player, histories.get(player["id"], []), pasts.get(player["id"]))
-        rates_by_player[player["id"]] = rates
-        expected_points[player["id"]] = {
-            week: expected_points_for_week(player, rates, schedule[player["team"]].get(week, []), fixture_model,
-                                           later_week=week != first_week)
+    rates_by_player = {
+        player["id"]: player_rates(player, histories.get(player["id"], []), pasts.get(player["id"]))
+        for player in bootstrap["elements"]
+    }
+    rates_by_player = apply_club_totals(bootstrap["elements"], histories, rates_by_player)
+    expected_points = {
+        player["id"]: {
+            week: expected_points_for_week(player, rates_by_player[player["id"]], schedule[player["team"]].get(week, []),
+                                           fixture_model, later_week=week != first_week)
             for week in range(first_week, last_week + 1)
         }
+        for player in bootstrap["elements"]
+    }
 
     return ModelResults(expected_points, schedule, rates_by_player, fixture_model, pasts)
 
