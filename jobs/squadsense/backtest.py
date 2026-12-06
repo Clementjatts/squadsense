@@ -211,7 +211,7 @@ def league_rates(season, context):
 
 def expected_minutes(rates):
     """Expected minutes in one match from the playing chances."""
-    return rates.chance_60_minutes * model.MINUTES_WHEN_STARTING + rates.chance_under_60 * model.MINUTES_WHEN_SUBBED_ON
+    return rates.chance_60_minutes * rates.minutes_when_starting + rates.chance_under_60 * rates.minutes_when_subbed
 
 
 def minutes_scores(predictions):
@@ -324,7 +324,8 @@ def model_settings(**settings):
                                           "DISCIPLINE_WEIGHT", "DISCIPLINE_PRIOR_MINUTES",
                                           "FIT_PLAY_FACTOR", "LATER_WEEK_PLAY_FACTOR", "ATTACK_SHARE_MODEL", "MINUTES_MODEL",
                                           "DEFCON_MODEL", "DEFCON_PRIOR_MINUTES", "BONUS_FIXTURE_POWER",
-                                          "SAVES_FIXTURE_POWER", "SAVES_ROUNDED_DOWN", "CLUB_START_TOTALS", "CLUB_TOTAL_MATCHES", "CLUB_TOTAL_CAP")}
+                                          "SAVES_FIXTURE_POWER", "SAVES_ROUNDED_DOWN", "CLUB_START_TOTALS", "CLUB_TOTAL_MATCHES", "CLUB_TOTAL_CAP",
+                                          "MINUTES_SPLIT", "USUAL_MINUTES_PRIOR_MATCHES", "SET_PIECE_ROLES")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
     saved_priors = deepcopy(model.POSITION_PRIORS)
     try:

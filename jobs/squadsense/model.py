@@ -107,6 +107,27 @@ LATER_WEEK_PLAY_FACTOR = 0.95  # all-players backtest, 3 weeks ahead: 0.92 to 1.
 
 MINUTES_WHEN_STARTING = 85
 MINUTES_WHEN_SUBBED_ON = 25
+# When True, each player's attacking, bonus, save and card numbers use his
+# own usual minutes when he starts and when he comes on (recency-weighted,
+# pulled towards the two flat figures above), and his defensive contribution
+# chance uses his usual minutes when starting. A winger taken off at 68
+# minutes then gets 68 minutes of output, not 85. False keeps the flat figures.
+MINUTES_SPLIT = False
+# How many matches' worth of the flat figure his own average is pulled towards.
+USUAL_MINUTES_PRIOR_MATCHES = 3
+# When True, FPL's first-choice set-piece takers (bootstrap `penalties_order`,
+# `corners_and_indirect_freekicks_order`, `direct_freekicks_order`) start from
+# a higher xG or xA. The extra goes into his starting point, so it counts most
+# for a new taker with few matches and fades as his own matches pile up (his
+# own xG already holds any penalties he took). False ignores the orders.
+SET_PIECE_ROLES = False
+# Per 90, for the first-choice taker only. Penalties: about one per eight club
+# matches at about 0.78 xG each. Corners and direct free kicks are rough guesses.
+SET_PIECE_BONUSES = {
+    "penalties_order": ("xg", 0.09),
+    "corners_and_indirect_freekicks_order": ("xa", 0.03),
+    "direct_freekicks_order": ("xg", 0.02),
+}
 
 # When True, each club's chances of 60+ minutes are scaled, position by
 # position, so they add up to how many players of that position usually
@@ -145,6 +166,9 @@ class PlayerRates:
     # scale these by availability.match_availability. None means use the above.
     fit_chance_60: float | None = None
     fit_chance_under_60: float | None = None
+    # Minutes he usually plays when he starts and when he comes on (see MINUTES_SPLIT).
+    minutes_when_starting: float = MINUTES_WHEN_STARTING
+    minutes_when_subbed: float = MINUTES_WHEN_SUBBED_ON
 
 
 def _as_float(value):
@@ -352,8 +376,8 @@ def playing_chances(player, history_rows):
     return availability * full, availability * short
 
 
-def defensive_contribution_rate(position, history_rows, past_seasons=None):
-    """Chance he reaches the defensive contribution target in a full game.
+def defensive_contribution_rate(position, history_rows, past_seasons=None, minutes_when_starting=MINUTES_WHEN_STARTING):
+    """Chance he reaches the defensive contribution target in a game he starts.
 
     With DEFCON_MODEL "count", his defensive actions per 90 (recent
     matches weighted more, pulled towards a starting point) are taken as
@@ -373,7 +397,7 @@ def defensive_contribution_rate(position, history_rows, past_seasons=None):
             return 0.0
         return sum(1 for row in full_games if row.get("defensive_contribution", 0) >= threshold) / len(full_games)
     per_90 = defensive_actions_per_90(position, history_rows, past_seasons)
-    return poisson_at_least(per_90 * MINUTES_WHEN_STARTING / 90, threshold)
+    return poisson_at_least(per_90 * minutes_when_starting / 90, threshold)
 
 
 def defensive_actions_per_90(position, history_rows, past_seasons=None):
@@ -422,6 +446,57 @@ def discipline_points_per_90(position, appearances):
     return total
 
 
+def with_set_piece_roles(player, prior):
+    """His starting rates plus SET_PIECE_BONUSES for each set piece FPL lists him first for (only with SET_PIECE_ROLES)."""
+    if not SET_PIECE_ROLES:
+        return prior
+    raised = dict(prior)
+    for order_field, (stat, bonus) in SET_PIECE_BONUSES.items():
+        if player.get(order_field) == 1:
+            raised[stat] += bonus
+    return raised
+
+
+def set_piece_record(bootstrap):
+    """FPL's set-piece orders for every player listed for any: {id: [penalties, corners, direct free kicks]}.
+
+    The sync saves this once per gameweek, so SET_PIECE_ROLES can later be
+    scored with the orders each week really had, not today's.
+    """
+    fields = list(SET_PIECE_BONUSES)
+    return {
+        str(player["id"]): [player.get(field) for field in fields]
+        for player in bootstrap["elements"]
+        if any(player.get(field) is not None for field in fields)
+    }
+
+
+def usual_minutes(appearances, counts, flat_minutes):
+    """His recency-weighted average minutes in the appearances `counts(minutes)` picks, pulled towards `flat_minutes`.
+
+    USUAL_MINUTES_PRIOR_MATCHES matches of `flat_minutes` are mixed in, so
+    one or two odd games don't set the figure on their own.
+    """
+    total = flat_minutes * USUAL_MINUTES_PRIOR_MATCHES
+    weights = float(USUAL_MINUTES_PRIOR_MATCHES)
+    for matches_ago, row in enumerate(reversed(appearances)):
+        if counts(row["minutes"]):
+            weight = _recency_weight(matches_ago)
+            total += weight * row["minutes"]
+            weights += weight
+    return total / weights
+
+
+def usual_minutes_split(appearances):
+    """(minutes when starting, minutes when coming on): his own with MINUTES_SPLIT, the flat figures without."""
+    if not MINUTES_SPLIT:
+        return MINUTES_WHEN_STARTING, MINUTES_WHEN_SUBBED_ON
+    return (
+        usual_minutes(appearances, lambda played: played >= 60, MINUTES_WHEN_STARTING),
+        usual_minutes(appearances, lambda played: 0 < played < 60, MINUTES_WHEN_SUBBED_ON),
+    )
+
+
 def player_rates(player, history_rows, past_seasons=None):
     """Builds PlayerRates from bootstrap data plus element-summary history.
 
@@ -430,7 +505,7 @@ def player_rates(player, history_rows, past_seasons=None):
     he starts from his position's typical numbers.
     """
     position = player["element_type"]
-    prior = starting_rates(position, past_seasons)
+    prior = with_set_piece_roles(player, starting_rates(position, past_seasons))
     appearances = [row for row in history_rows if row["minutes"] > 0]
 
     totals = {"xg": 0.0, "xa": 0.0, "bonus": 0.0, "saves": 0.0}
@@ -451,13 +526,14 @@ def player_rates(player, history_rows, past_seasons=None):
     )
     chance_60, chance_short = playing_chances(player, history_rows)
     fit_60, fit_short = fit_playing_chances(history_rows)
+    minutes_starting, minutes_subbed = usual_minutes_split(appearances)
 
     return PlayerRates(
         xg_per_90=_blend_with_prior(totals["xg"], weighted_minutes, prior["xg"]),
         xa_per_90=_blend_with_prior(totals["xa"], weighted_minutes, prior["xa"]),
         bonus_per_90=_blend_with_prior(totals["bonus"], weighted_minutes, prior["bonus"]),
         saves_per_90=_blend_with_prior(totals["saves"], weighted_minutes, prior["saves"]),
-        defensive_contribution_rate=defensive_contribution_rate(position, history_rows, past_seasons),
+        defensive_contribution_rate=defensive_contribution_rate(position, history_rows, past_seasons, minutes_starting),
         chance_60_minutes=chance_60,
         chance_under_60=chance_short,
         recent_points_per_match=recent_points,
@@ -465,6 +541,8 @@ def player_rates(player, history_rows, past_seasons=None):
         own_data_share=weighted_minutes / (weighted_minutes + PRIOR_MINUTES),
         fit_chance_60=fit_60,
         fit_chance_under_60=fit_short,
+        minutes_when_starting=minutes_starting,
+        minutes_when_subbed=minutes_subbed,
     )
 
 
@@ -533,7 +611,7 @@ def expected_goals_conceded_penalty(goals_against, max_goals=12):
 def expected_points_for_match(position, team_id, rates, match, fixture_model):
     """xP for one match. Follows the formula in the planning doc, section 3."""
     expected_minutes_share = (
-        rates.chance_60_minutes * MINUTES_WHEN_STARTING + rates.chance_under_60 * MINUTES_WHEN_SUBBED_ON
+        rates.chance_60_minutes * rates.minutes_when_starting + rates.chance_under_60 * rates.minutes_when_subbed
     ) / 90
     goals_against = fixture_model.expected_goals(match["opponent"], team_id, not match["is_home"])
     attack_multiplier = fixture_model.attack_multiplier(team_id, match["opponent"], match["is_home"], own_club_weight(rates))

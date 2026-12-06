@@ -521,3 +521,59 @@ this season, up only       4.75    6.25   1.76    0.1344
 ```
 
 "Up only" scaled a club's chances up when they added up to too few, never down. Two and three weeks ahead gave the same picture. Both versions scored worse on top20 and the captain pick, and the minutes guess didn't improve, so the setting stays off and the five-week plan backtest wasn't run. The likely reason: at a club that rotates, scaling everyone up doesn't say which players will play, and the predictor's own chances were already right on average (bias by position stayed within 0.1 with it off).
+
+## Four settings from an outside review (6 December 2026)
+
+A review of the model by Google Gemini suggested four changes. Each was built behind a setting and scored with the usual backtests.
+
+**Minutes when starting** (`model.MINUTES_SPLIT`). Every starter was given 85 minutes of attacking output, so a winger taken off at 68 minutes was overrated. With the setting on, each player uses his own recency-weighted minutes when he starts and when he comes on (pulled towards 85 and 25 by `USUAL_MINUTES_PRIOR_MATCHES` 3), and his defensive contribution chance uses his starting minutes too. `backtest --odds [--all-players] --set MINUTES_SPLIT=True`:
+
+```
+                               top20  captain   mae
+past seasons, all players, off  5.07    8.41   1.70
+past seasons, all players, on   5.08    8.20   1.70
+this season, all players, off   4.90    6.25   1.76
+this season, all players, on    4.82    6.12   1.75
+past seasons, starters, off     5.14    7.64   2.28
+past seasons, starters, on      5.12    7.64   2.28
+this season, starters, off      5.12    6.25   2.33
+this season, starters, on       5.21    6.25   2.33
+```
+
+The captain pick got worse in both all-players runs and nothing else moved beyond noise, so it stays off. A prior of 6 matches scored the same.
+
+**Set-piece takers** (`model.SET_PIECE_ROLES`). FPL's first-choice penalty taker starts from 0.09 more xG per 90, the first corner taker from 0.03 more xA and the first direct free kick taker from 0.02 more xG (`SET_PIECE_BONUSES`). The extra goes into his starting point, so it fades as his own matches pile up. The past seasons don't have the orders, so only this season can be scored, and only with today's orders, which looks a little ahead:
+
+```
+                               top20  captain   mae
+this season, all players, off   4.90    6.25   1.76
+this season, all players, on    4.95    6.12   1.76
+this season, starters, off      5.12    6.25   2.33
+this season, starters, on       5.27    6.25   2.33
+```
+
+Top20 rose and the captain pick fell. It stays off. The sync now saves the orders before each gameweek (raw `set_pieces/{gw}`, from `model.set_piece_record`), so it can be scored with the orders each week really had once a few weeks are saved.
+
+**Chip margin near expiry** (`strategy.CHIP_MARGIN_DECAY_WEEKS`). The Wildcard had to beat saving it by 5 points in every week, so a Wildcard worth 3.5 would expire unused after GW19. Now a chip's margin falls in a straight line over the last 4 weeks before it expires and is 0 in its last week (`strategy.chip_margin`; the solver gets the dropped part back through `margin_refunds`). `plan_backtest` couldn't score it: every simulated half played all four chips by GW12, so the margin never applied. Saving a chip in its last week is worth nothing, so Clement switched it on. `STRATEGY_VERSION` 15.
+
+**Bench cover and saved transfers** (`strategy.AUTOSUB_COVER`, `transfer_solver.END_FREE_TRANSFER_VALUE`). With bench cover, starting a player is worth his chance of not playing times the xP of your squad's best outfield substitute that week (the backup keeper for a keeper). The saved-transfer test raised the value of each transfer banked at the end of the plan from 1.0 to FPL Review's 1.75. `plan_backtest --season <season> --managers strategy,strategy+cover,strategy+ftvalue,strategy+cover+ftvalue`, real points per half after hits, two runs:
+
+```
+                    2022-23        2023-24        2024-25        average
+                    1st    2nd     1st    2nd     1st    2nd
+run 1
+strategy            942   1351     881   1288     986   1192     1106.7
+strategy+cover      982   1291     901   1376    1050   1159     1126.5
+strategy+ftvalue    976   1324     955   1339    1018   1152     1127.3
+run 2
+strategy            938   1351     881   1288     986   1192     1106.0
+strategy+cover      982   1291     901   1404    1050   1190     1136.3
+strategy+ftvalue    955   1324     955   1339    1018   1152     1123.8
+strategy+cover+ftvalue
+                    970   1319     944   1297    1027   1161     1119.7
+```
+
+- Bench cover won 4 of 6 halves in both runs, by 25 points a half on average. The saved-transfer value also won 4 of 6, by 19.
+- Both together scored less than bench cover alone, and the halves swing by up to 116 points either way, so both gains sit inside the noise. Half-to-half, the standard error of a 6-half average is about 25 points.
+- The runs mostly repeat exactly. Where they differ (2022-23, and bench cover in 2023-24's second half), the solver hit its time limit with three seasons running at once.
+- Both stay off for now, the same bar the FPL Review settings were held to on 5 December.

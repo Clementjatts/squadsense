@@ -41,7 +41,9 @@ import numpy
 from . import chips, roadmap
 from .captaincy import outcome_chances
 from .chips import ChipValue, chance_all_play
+from .model import LATER_WEEK_PLAY_FACTOR
 from .planner import WEEKLY_DISCOUNT, best_lineup
+from .rules import GOALKEEPER
 from .price_watch import likely_price_moves
 from .squad_builder import pick_best_squad
 from .transfer_solver import SOLVER_CHIPS, TransferSolverError, solve_transfer_plan
@@ -50,6 +52,17 @@ log = logging.getLogger("squadsense.strategy")
 
 # Points a chip must beat saving it by before the plan plays it. Added to its keep value.
 CHIP_MARGINS = {"wildcard": 5.0, "freehit": 0.0, "bboost": 0.0, "3xc": 0.0}
+# When set, a chip's margin shrinks over its last this-many weeks before it
+# expires, reaching 0 in its last week, so a chip worth a few points isn't left
+# to expire unused. None keeps the full margin until the end. plan_backtest
+# couldn't score it (every simulated half played all four chips by GW12), so
+# it was switched on by Clement's choice on 6 December 2026: saving a chip in
+# its last week is worth nothing.
+CHIP_MARGIN_DECAY_WEEKS = 4
+# When True, the plan counts bench cover: a starter who might not play is
+# worth a little more, since the first substitute's xP fills in for him
+# (autosub_cover). False leaves it out, as before.
+AUTOSUB_COVER = False
 CLOSE_CALL = 2.0  # points between playing and saving a chip that count as "your call"
 MAX_PLAN_AGE_HOURS = 12  # re-plan at least twice a day, so new matches and form count
 # How sure is each move: the plan is re-solved this many times with random
@@ -73,7 +86,7 @@ DOUBLE_NOTICE_WEEKS = None
 # It stays off unless plan_backtest shows it winning; see docs/backtest-results.md.
 ROADMAP_KEEP_VALUES = False
 # Bump this whenever the strategy's rules change, so a saved plan made under old rules isn't reused.
-STRATEGY_VERSION = 14  # 14: unplayed matches left out of histories; 13: saved chips take the roadmap's week; 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
+STRATEGY_VERSION = 15  # 15: chip margins fall to 0 near expiry; 14: unplayed matches left out of histories; 13: saved chips take the roadmap's week; 12: season roadmap; 11: model v5 (fitted minutes); 10: model v4 (December 2026 xP changes); 9: only band 5 counts as a price change tonight (price_watch.py)
 
 
 def scaled(value, keep_share, note):
@@ -160,6 +173,65 @@ def keep_values(values, window_end, double_weeks=None):
         week = saved_for.get(chip)
         keep[chip] = (chips.PLAY_SHARE * by_week[week].gain if week is not None else 0.0) + CHIP_MARGINS.get(chip, 0.0)
     return keep
+
+
+def chip_margin(chip, week, stop):
+    """The margin `chip` must clear when played in `week`, where `stop` is the last week it can be played.
+
+    With CHIP_MARGIN_DECAY_WEEKS it falls in a straight line over that many
+    weeks before `stop` and is 0 in `stop` itself, since saving the chip
+    then is worth nothing.
+    """
+    full = CHIP_MARGINS.get(chip, 0.0)
+    if not CHIP_MARGIN_DECAY_WEEKS:
+        return full
+    return full * min(1.0, (stop - week) / CHIP_MARGIN_DECAY_WEEKS)
+
+
+def margin_refunds(chip_weeks, stop):
+    """{chip: {week: points}}: how much of each chip's margin no longer applies in each week it may be played.
+
+    keep_values adds the full margin; the solver gives this part back when
+    the chip is played in that week.
+    """
+    return {
+        chip: {week: CHIP_MARGINS.get(chip, 0.0) - chip_margin(chip, week, stop) for week in weeks}
+        for chip, weeks in chip_weeks.items()
+    }
+
+
+def play_chance(rates, later_week):
+    """His chance of playing at all: the next week's after FPL's flag, a later week's from his fit chances."""
+    if later_week and rates.fit_chance_60 is not None:
+        return (rates.fit_chance_60 + rates.fit_chance_under_60) * LATER_WEEK_PLAY_FACTOR
+    return rates.chance_60_minutes + rates.chance_under_60
+
+
+def autosub_cover(squad_state, players_by_id, expected_points, rates_by_player, weeks):
+    """{player: {week: points}}: what bench cover adds to starting each player.
+
+    If a starter doesn't play, FPL brings on the first substitute who
+    keeps the formation legal. This counts his chance of not playing
+    times the xP of your squad's best outfield substitute that week (the
+    backup keeper for a keeper). It's rough: it uses today's squad's
+    bench and ignores two starters missing at once.
+    """
+    cover = {}
+    for index, week in enumerate(weeks):
+        bench = best_lineup(squad_state.player_ids, players_by_id, expected_points, week)["bench"]
+        keepers = [p for p in bench if players_by_id[p]["element_type"] == GOALKEEPER]
+        outfield = [p for p in bench if players_by_id[p]["element_type"] != GOALKEEPER]
+        sub_xp = {
+            GOALKEEPER: expected_points.get(keepers[0], {}).get(week, 0.0) if keepers else 0.0,
+            "outfield": expected_points.get(outfield[0], {}).get(week, 0.0) if outfield else 0.0,
+        }
+        for player_id, rates in rates_by_player.items():
+            if player_id not in players_by_id or rates is None:
+                continue
+            is_keeper = players_by_id[player_id]["element_type"] == GOALKEEPER
+            missing = max(0.0, 1.0 - play_chance(rates, later_week=index > 0))
+            cover.setdefault(player_id, {})[week] = missing * sub_xp[GOALKEEPER if is_keeper else "outfield"]
+    return cover
 
 
 def roadmap_keep_values(season_roadmap, stop, chip_names):
@@ -400,7 +472,9 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
     players_by_id, expected_points = context.players_by_id, model_results.expected_points
     try:
         price_moves = likely_price_moves(bootstrap)
-        normal = solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, price_moves=price_moves)
+        start_bonus = (autosub_cover(squad_state, players_by_id, expected_points, model_results.rates_by_player, weeks)
+                       if AUTOSUB_COVER else None)
+        normal = solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, price_moves=price_moves, start_bonus=start_bonus)
         gap = chips.wildcard_value(context, first_week).gain
         values, share_left = against_normal_transfers(raw_values, gap, normal["gain"])
         double_weeks = first_double_weeks(values, context, first_week, [week for week in half_weeks if week > weeks[-1]])
@@ -410,7 +484,9 @@ def plan_and_chips(bootstrap, fixtures, model_results, squad_state, weeks):
             keep = keep_values(values, weeks[-1], double_weeks)
         chip_weeks = chips.available_chip_weeks(bootstrap, squad_state, weeks, [chip for chip in SOLVER_CHIPS if chip in available])
         free_hit_best = free_hit_squads(context, chip_weeks.get("freehit", []))
-        plan = solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip_weeks, free_hit_best, keep, price_moves)
+        refunds = margin_refunds(chip_weeks, stop) if CHIP_MARGIN_DECAY_WEEKS else None
+        plan = solve_transfer_plan(squad_state, players_by_id, expected_points, weeks, chip_weeks, free_hit_best, keep, price_moves,
+                                   margin_refunds=refunds, start_bonus=start_bonus)
         if not plan["chips"]:
             # No chip beats saving it, so this is the normal-transfer problem. Use that
             # plan itself: two separate solves can stop on slightly different
