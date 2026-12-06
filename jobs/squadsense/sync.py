@@ -23,7 +23,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import alerts, changes, leagues, minutes, model_check, odds, review, rules, week_stats
+from . import alerts, briefs, changes, leagues, minutes, model_check, odds, review, rules, week_stats
 from .fpl_client import FplApiError, FplClient
 from .model import played_histories, set_piece_record
 from .planner import best_lineup
@@ -420,6 +420,7 @@ def run_team(client, storage, shared, member, start=None, web_snapshot_path=None
     snapshot["madeMoves"] = made_moves
     snapshot["madeMoveMismatches"] = mismatches
     snapshot["changes"] = changes.update_feed(storage, team_id, snapshot)
+    snapshot["briefCheck"] = briefs.brief_check(storage.load_raw(alerts.brief_name(snapshot)), snapshot)
     # The forecast keeps the plan's eleven and captain, so the review judges you against what the Planner showed.
     lineup = snapshot["plannedLineup"]
     forecast_ids = sorted(set(squad_state.player_ids) | set(lineup["starters"]) | set(lineup["bench"]))

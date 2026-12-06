@@ -155,6 +155,11 @@ def changes_since(saved, snapshot):
     return lines
 
 
+def brief_check(saved, snapshot):
+    """For the Deadline room: whether the plan brief went out, and what moved in the plan since."""
+    return {"saved": saved is not None, "changes": changes_since(saved, snapshot)}
+
+
 def uk_time(iso):
     """An FPL timestamp as UK time, like 'Fri 27 Nov, 18:30 UK'."""
     moment = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(UK)

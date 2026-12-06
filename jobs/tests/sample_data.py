@@ -23,7 +23,7 @@ NAMED_PLAYERS = [
     ("Sánchez", "CHE", 1, 45, 0.0, {}),
     ("Gabriel", "ARS", 2, 60, 0.35, {}),
     ("Gvardiol", "MCI", 2, 60, 0.3, {}),
-    ("Cash", "AVL", 2, 49, 0.25, {"chance_of_playing_next_round": 75, "news": "Knock"}),
+    ("Cash", "AVL", 2, 49, 0.25, {"chance_of_playing_next_round": 75, "news": "Knock", "news_added": "2026-11-26T09:00:00Z"}),
     ("Mings", "AVL", 2, 44, 0.1, {}),
     ("Mykolenko", "EVE", 2, 44, 0.1, {}),
     ("Saka", "ARS", 3, 102, 0.8, {}),

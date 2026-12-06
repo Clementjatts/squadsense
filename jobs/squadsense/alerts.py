@@ -136,7 +136,7 @@ def plan_brief_alert(snapshot, now, storage):
     rows = briefs.plan_rows(snapshot)
     summary = briefs.brief_summary(snapshot)
     return [Alert(
-        [f"brief-{snapshot['gameweek']}"], f"Plan for GW{snapshot['gameweek']}", push_line(rows), "/plan",
+        [f"brief-{snapshot['gameweek']}"], f"Plan for GW{snapshot['gameweek']}", push_line(rows), "/deadline",
         rows=rows, intro=f"Deadline {briefs.uk_time(snapshot['deadline'])}. Nothing here needs doing yet, "
                          "unless it's marked MAKE NOW. The final call comes about 2.5 hours before the deadline. "
                          "Already made a move? Mark it done in the app.",
@@ -153,7 +153,7 @@ def final_call_alert(snapshot, now, storage):
     changes = briefs.changes_since(storage.load_raw(brief_name(snapshot)), snapshot)
     return [Alert(
         [f"final-{snapshot['gameweek']}"], f"GW{snapshot['gameweek']} final call: deadline {briefs.uk_time(snapshot['deadline'])}",
-        push_line(rows), "/plan", rows=rows,
+        push_line(rows), "/deadline", rows=rows,
         intro=f"About {hours:.1f} hours to go. This is the plan to act on. Make the changes on the FPL site.",
         note=f"Changed since the plan brief: {'; '.join(changes)}." if changes else None,
     )]

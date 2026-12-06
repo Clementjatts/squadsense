@@ -1500,3 +1500,39 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 @media (min-width: 1200px) {
   .planner-row .squad-sheet-scroll { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); padding-bottom: 20px; }
 }
+
+/* Deadline room (app/deadline): four cards in two rows. Every card has the
+   same header, a body sized for five rows plus two labels that scrolls
+   inside, and a one-line footer, so the cards in a row end together. */
+.dr-card { display: flex; flex-direction: column; }
+.dr-head { flex: none; height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: #0f1830; }
+.dr-body { flex: none; height: 376px; overflow-y: auto; display: flex; flex-direction: column; }
+.dr-foot { flex: none; height: 44px; line-height: 44px; padding: 0 20px; border-top: 1px solid #16213a; font-size: 13px; color: #a7b2c9; }
+.dr-row { flex: none; height: 64px; padding: 0 20px; display: grid; grid-template-columns: 84px minmax(0, 1fr) 168px; align-items: center; gap: 12px; border-top: 1px solid #16213a; }
+.dr-tag-slot { display: flex; }
+.dr-tag-plain { background: #24304d; color: var(--ink); }
+.dr-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dr-text b { font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dr-detail { font-size: 13px; line-height: 18px; color: #a7b2c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dr-side { display: flex; justify-content: flex-end; align-items: center; min-width: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dr-empty { flex: none; height: 64px; margin: 0; padding: 0 20px; display: flex; align-items: center; border-top: 1px solid #16213a; font-size: 14px; color: #a7b2c9; }
+.dr-label { flex: none; height: 28px; margin: 0; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; background: #0c1428;
+  font-family: var(--condensed); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8c98b3; }
+.dr-label .num { color: var(--ink); font-variant-numeric: tabular-nums; }
+.dr-error { flex: none; margin: 0; padding: 8px 20px; font-size: 13px; }
+.dr-tag-slot .bc-tag { white-space: nowrap; }
+/* Phones: the cards stack, so the body grows to fit. Details and the footer
+   get a fixed two-line slot, and the right slot only takes the room its
+   content needs, so the text column starts in the same place on every row. */
+@media (max-width: 560px) {
+  .dr-head, .dr-row, .dr-foot, .dr-empty, .dr-label { padding-left: 14px; padding-right: 14px; }
+  .dr-row { height: 84px; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 10px; }
+  .dr-detail { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; height: 36px; }
+  .dr-body { height: auto; }
+  .dr-empty { height: auto; min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
+  .dr-foot { height: 56px; padding-top: 9px; padding-bottom: 9px; line-height: 19px; font-size: 12px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+/* A soft fade at the bottom edge says a card's list scrolls. */
+@media (min-width: 561px) {
+  .dr-body { mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent); }
+}
