@@ -218,13 +218,13 @@ export function hitPoints(transfersMade: number, freeTransfers: number | null, c
 
 /**
  * Free transfers for the following week. After an unlimited week you have 1.
- * A Wildcard or Free Hit week keeps the banked ones and still adds one (the
- * same assumption as squad_state.py). Otherwise unused ones carry over, plus
+ * A Wildcard or Free Hit week keeps the banked ones and adds none (as FPL
+ * showed after a Free Hit in GW14). Otherwise unused ones carry over, plus
  * one, up to MAX_BANKED_FREE_TRANSFERS.
  */
 export function nextFreeTransfers(freeTransfers: number | null, transfersMade: number, chip: PlannerChip | null): number {
   if (freeTransfers === null) return 1;
-  const banked = UNLIMITED_TRANSFER_CHIPS.includes(chip) ? freeTransfers + 1 : Math.max(0, freeTransfers - transfersMade) + 1;
+  const banked = UNLIMITED_TRANSFER_CHIPS.includes(chip) ? freeTransfers : Math.max(0, freeTransfers - transfersMade) + 1;
   return Math.min(MAX_BANKED_FREE_TRANSFERS, banked);
 }
 

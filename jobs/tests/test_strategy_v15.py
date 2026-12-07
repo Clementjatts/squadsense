@@ -99,3 +99,15 @@ def test_a_chip_with_no_value_left_still_says_it_adds_nothing():
     values = {"wildcard": {15: ChipValue(0.0, "")}}
     decision = {"action": "none", "week": None, "gain": None, "closeCall": False, "keepValue": 5.0, "laterWeek": None, "laterGain": None}
     assert card_reason("wildcard", decision, values, "plan") == "No week left in this half where it adds points to your squad."
+
+
+def test_no_extra_free_transfer_after_a_free_hit_week():
+    """A Free Hit keeps the banked transfer but adds none, so a 1-transfer bank is still 1 the week after."""
+    players, state = tiny_squad()
+    expected = {p: {15: 2.0, 16: 2.0} for p in players}
+    free_hit_best = {15: {"points": 40.0, "squad": list(players), "captain": 1}}
+    plan = transfer_solver.PlanProblem(state, players, expected, [15, 16], list(players), {"freehit": [15]},
+                                       free_hit_best=free_hit_best)
+    plan.problem += plan.chip["freehit", 15] == 1
+    plan.solve(seconds=20)
+    assert plan.free[16].value() == pytest.approx(1)

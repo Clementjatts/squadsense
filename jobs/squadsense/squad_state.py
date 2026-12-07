@@ -12,12 +12,6 @@ from . import rules
 
 WILDCARD_CHIPS = {"wildcard", "freehit"}
 
-# Assumption, roughly 70% confident: on a Wildcard or Free Hit week you keep
-# your banked transfers and still get the usual +1 for the next week. If FPL
-# turns out to skip the +1, set this to False.
-GAIN_TRANSFER_ON_CHIP_WEEKS = True
-
-
 @dataclass
 class SquadState:
     """Everything the planner needs to know about a squad right now."""
@@ -53,7 +47,7 @@ def count_free_transfers(gameweek_history, chips_played, next_gameweek, started_
     for gameweek in range(started_event + 1, next_gameweek):
         chip = "wildcard" if gameweek in chip_weeks else None
         free_transfers = rules.next_free_transfers(
-            free_transfers, transfers_by_week.get(gameweek, 0), chip, gain_on_chip_week=GAIN_TRANSFER_ON_CHIP_WEEKS,
+            free_transfers, transfers_by_week.get(gameweek, 0), chip,
         )
     return free_transfers
 

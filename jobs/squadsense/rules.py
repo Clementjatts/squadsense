@@ -152,11 +152,12 @@ def hit_points(transfers_made, free_transfers, chip=None):
     return max(0, transfers_made - free_transfers) * POINTS_PER_EXTRA_TRANSFER
 
 
-def next_free_transfers(free_transfers, transfers_made, chip=None, gain_on_chip_week=True):
+def next_free_transfers(free_transfers, transfers_made, chip=None):
     """Free transfers for the following week.
 
     After an unlimited first week you have 1. A Wildcard or Free Hit week
-    keeps the banked ones and, by default, still adds one. Otherwise you
+    keeps the banked ones but adds none: FPL showed Clement 1 for GW15 after
+    a GW14 Free Hit with 1 banked. Otherwise you
     keep what you didn't use (never below zero, since extra transfers are
     paid for in points) plus one, up to MAX_BANKED_FREE_TRANSFERS.
     Mirrored by nextFreeTransfers in web/lib/planning.ts.
@@ -164,7 +165,7 @@ def next_free_transfers(free_transfers, transfers_made, chip=None, gain_on_chip_
     if free_transfers is None:
         return 1
     if chip in UNLIMITED_TRANSFER_CHIPS:
-        banked = free_transfers + (1 if gain_on_chip_week else 0)
+        banked = free_transfers
     else:
         banked = max(0, free_transfers - transfers_made) + 1
     return min(banked, MAX_BANKED_FREE_TRANSFERS)

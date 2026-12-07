@@ -204,7 +204,7 @@ class PlanProblem:
                 self.problem += self.hits[week] == 0
                 self.problem += self.carry[week] == 0
             else:
-                # A Wildcard week has unlimited free moves and keeps the banked transfers.
+                # A Wildcard week has unlimited free moves and keeps the banked transfers, with no +1.
                 self.problem += moves <= MAX_TRANSFERS_PER_WEEK + 15 * wildcard
                 self.problem += self.hits[week] >= moves - self.free[week] - BIG_NUMBER * wildcard
                 self.problem += self.carry[week] <= self.free[week] - moves + BIG_NUMBER * (1 - self.carries_any[week]) + BIG_NUMBER * (wildcard + free_hit)
@@ -213,7 +213,8 @@ class PlanProblem:
             if index == 0 and not self.unlimited_first_week:
                 self.problem += self.free[week] == min(self.state.free_transfers, rules.MAX_BANKED_FREE_TRANSFERS)
             if index + 1 < len(self.weeks):
-                self.problem += self.free[self.weeks[index + 1]] <= self.carry[week] + 1
+                # The weekly +1 is skipped after a Wildcard or Free Hit week.
+                self.problem += self.free[self.weeks[index + 1]] <= self.carry[week] + 1 - wildcard - free_hit
 
     def add_chip_rules(self):
         """Each chip at most once, one chip per week, and chip points only where the chip is played."""

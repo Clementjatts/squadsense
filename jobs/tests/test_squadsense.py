@@ -71,6 +71,15 @@ def test_late_joiner_counts_free_transfers_from_their_first_week():
     assert count_free_transfers(history, [], next_gameweek=13, started_event=11) == 2
 
 
+def test_free_hit_keeps_banked_transfers_without_adding_one():
+    # Clement's 2026/27 team: joined GW11 with a Bench Boost, one transfer
+    # in GW12 and GW13, Free Hit in GW14. FPL showed 1 free transfer for
+    # GW15; counting a +1 for the Free Hit week gave 2.
+    history = [{"event": week, "event_transfers": transfers} for week, transfers in {11: 0, 12: 1, 13: 1, 14: 0}.items()]
+    chips = [{"name": "bboost", "event": 11}, {"name": "freehit", "event": 14}]
+    assert count_free_transfers(history, chips, next_gameweek=15, started_event=11) == 1
+
+
 def test_late_joiner_purchase_price_comes_from_their_first_week():
     rows = [{"round": 1, "value": 60}, {"round": 10, "value": 64}, {"round": 11, "value": 65}]
     lookup = starting_price_lookup_from({7: rows}, started_event=11)

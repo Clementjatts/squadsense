@@ -119,8 +119,8 @@
       "freeTransfers": 2,
       "transfersMade": 8,
       "chip": "wildcard",
-      "expected": 3,
-      "why": "a Wildcard keeps banked transfers and adds one"
+      "expected": 2,
+      "why": "a Wildcard keeps banked transfers and adds none"
     },
     {
       "freeTransfers": 5,
@@ -128,6 +128,13 @@
       "chip": "freehit",
       "expected": 5,
       "why": "Free Hit keeps banked transfers, still capped"
+    },
+    {
+      "freeTransfers": 1,
+      "transfersMade": 11,
+      "chip": "freehit",
+      "expected": 1,
+      "why": "Free Hit with one banked leaves one"
     }
   ],
   "clubsOverLimit": [
