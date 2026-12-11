@@ -7,7 +7,7 @@
 import { SegmentedControl } from "./SegmentedControl";
 import { useEffect, useState } from "react";
 import type { OwnershipLine } from "@/lib/live";
-import { liveTag, type LivePitch } from "@/lib/livePitch";
+import { liveNote, liveTag, type LivePitch } from "@/lib/livePitch";
 import { BroadcastPitch } from "./BroadcastPitch";
 import { PageHero } from "./PageHero";
 import { PlayerLink, useOpenPlayer } from "./PlayerPanel";
@@ -161,15 +161,15 @@ function benchNote(pitch: LivePitch): string {
 }
 
 // Your live team on the shared pitch. Each tag is what the player has earned
-// you so far: lime while his match is on, a dash before kick-off. A sub who
-// came on glows lime in the slot of the starter he replaced.
+// you so far: green while his match is on, a dash before kick-off. A sub who
+// came on glows green in the slot of the starter he replaced.
 function LivePitchCard({ pitch, gameweek }: { pitch: LivePitch; gameweek: number }) {
   const openPlayer = useOpenPlayer();
   const subbedOn = Object.entries(pitch.lines).filter(([, line]) => line.subbedOn).map(([id]) => Number(id));
   return (
     <BroadcastPitch
       title={`YOUR TEAM IN GW${gameweek}`}
-      hint="Lime tags are playing now"
+      hint="Green tags are playing now"
       starters={pitch.starters}
       bench={pitch.bench}
       captain={pitch.captain}
@@ -178,6 +178,7 @@ function LivePitchCard({ pitch, gameweek }: { pitch: LivePitch; gameweek: number
       week={gameweek}
       incomingIds={subbedOn}
       tagFor={(id) => liveTag(pitch.lines[String(id)])}
+      noteFor={(id) => liveNote(pitch.lines[String(id)])}
       benchNote={benchNote(pitch)}
       onPlayerClick={openPlayer}
     />

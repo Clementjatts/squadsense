@@ -5,7 +5,7 @@
 // Run with: npm test
 
 import { teamLivePoints, type PlayerLive } from "../lib/live.ts";
-import { livePitch, liveTag } from "../lib/livePitch.ts";
+import { liveNote, livePitch, liveTag } from "../lib/livePitch.ts";
 import type { LivePick } from "../lib/types.ts";
 
 // Prints PASS or FAIL for one check, and makes the run fail if any check fails.
@@ -51,3 +51,9 @@ check("its label gives minutes and bonus so far", captainTag.label === "16 point
 check("a finished player's tag is plain", liveTag(pitch.lines["1"]).tone === "plain");
 check("a player not kicked off shows a dash", liveTag(pitch.lines["15"]).text === "-" && liveTag(pitch.lines["15"]).tone === "waiting");
 check("an uncounted bench player shows his own points", liveTag(pitch.lines["2"]).text === "0" && liveTag(pitch.lines["2"]).label.includes("not counted"));
+
+// The card note under each tag: minutes and bonus, "on now" while playing, nothing played yet before kick-off.
+const line = (status: PlayerLive["status"], minutes: number, provisionalBonus = 0) => ({ points: 0, multiplier: 1, minutes, provisionalBonus, confirmedBonus: 0, status, subbedOn: false, subbedOff: false });
+check("note before kick-off", liveNote(line("waiting", 0)).text === "Not kicked off");
+check("note while playing", liveNote(line("playing", 62, 2)).text === "62 min, 2 bonus, on now" && liveNote(line("playing", 62)).tone === "good");
+check("note once finished", liveNote(line("done", 90)).text === "90 min" && liveNote(line("done", 90)).tone === "plain");

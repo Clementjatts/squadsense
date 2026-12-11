@@ -15,9 +15,16 @@ export function SquadTable({ snapshot }: { snapshot: Snapshot }) {
   const bestWindowXp = Math.max(...ids.map((id) => snapshot.players[String(id)].windowXp));
 
   return (
-    <section className="bc-card bc-table-card">
+    <section className="ds-card ds-table-card">
+      <div className="ds-card-head">
+        <h2 className="ds-title">
+          Squad analysis
+          <span className="ds-title-meta">{ids.length} players</span>
+        </h2>
+        <span className="ds-head-note">Starters first, then the bench in order</span>
+      </div>
       <div className="table-wrap">
-        <table className="bc-table squad-table" style={{ minWidth: 880 }}>
+        <table className="bc-table ds-table squad-table" style={{ minWidth: 880 }}>
           <colgroup>
             <col style={{ width: 58 }} />
             <col />

@@ -4,7 +4,7 @@
 // slides in like the player panel, asks /api/teams/[entry] for the team's
 // latest public lineup and draws it on the shared pitch: each player's tag
 // shows the points he scored for that team, and players you own too glow
-// lime. Clicking a player opens his own panel on top.
+// green. Clicking a player opens his own panel on top.
 
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -130,7 +130,7 @@ function TeamBody({ team, row, snapshot }: { team: TeamView; row: LeagueRow; sna
       )}
       <BroadcastPitch
         title={`THEIR TEAM IN GW${team.gameweek}`}
-        hint={team.shared.length > 0 ? `Lime glow: you own him too (${team.shared.length})` : "No players in common with you"}
+        hint={team.shared.length > 0 ? `Green dashed border: you own him too (${team.shared.length})` : "No players in common with you"}
         starters={team.starters}
         bench={team.bench}
         captain={team.captain}

@@ -102,7 +102,7 @@ export interface LiveTag {
 /**
  * The tag for one player: the points he has earned you so far (captains
  * doubled or tripled; an uncounted bench player shows his own points),
- * lime while his match is on, plain once it's over, and a dash before
+ * green while his match is on, plain once it's over, and a dash before
  * kick-off. The screen-reader label adds minutes and bonus.
  */
 export function liveTag(line: LivePitchLine): LiveTag {
@@ -114,4 +114,12 @@ export function liveTag(line: LivePitchLine): LiveTag {
   if (line.multiplier === 0) details.push("not counted");
   const tone = line.status === "playing" ? "live" : "plain";
   return { text: String(earned), label: `${earned} points, ${details.join(", ")}${tone === "live" ? ", playing now" : ""}`, tone };
+}
+
+/** The last line of a player's card on the Live pitch: minutes so far and any bonus. */
+export function liveNote(line: LivePitchLine): { text: string; tone: "plain" | "good" } {
+  if (line.status === "waiting") return { text: "Not kicked off", tone: "plain" };
+  const bonus = line.confirmedBonus + line.provisionalBonus;
+  const minutes = `${line.minutes} min${bonus > 0 ? `, ${bonus} bonus` : ""}`;
+  return line.status === "playing" ? { text: `${minutes}, on now`, tone: "good" } : { text: minutes, tone: "plain" };
 }

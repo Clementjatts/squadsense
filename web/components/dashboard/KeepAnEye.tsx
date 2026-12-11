@@ -31,7 +31,7 @@ function collectItems(snapshot: Snapshot): Item[] {
       key: `${flag.playerId}-${flag.kind}`,
       tag: FLAG_TAGS[flag.kind],
       tone: "warn",
-      title: `${snapshot.players[String(flag.playerId)].name} · ${headline}`,
+      title: `${snapshot.players[String(flag.playerId)].name}: ${headline}`,
       detail: rest,
     };
   });
@@ -52,21 +52,25 @@ function collectItems(snapshot: Snapshot): Item[] {
 export function KeepAnEye({ snapshot }: { snapshot: Snapshot }) {
   const items = collectItems(snapshot);
   return (
-    <section className="bc-card bc-eye">
-      <div className="bc-eye-head">
-        <span className="bc-title-small">KEEP AN EYE ON</span>
-        <span className="bc-eyebrow">{items.length}</span>
+    <section className="ds-card ds-side-card">
+      <div className="ds-card-head">
+        <h2 className="ds-title">
+          Keep an eye on
+          <span className="ds-title-meta">{items.length}</span>
+        </h2>
       </div>
       {items.length === 0 && <p className="bc-eye-empty">Nothing needs your attention right now.</p>}
-      {items.map((item) => (
-        <div key={item.key} className="bc-eye-row">
-          <span className={item.tone === "warn" ? "bc-tag bc-tag-warn" : "bc-tag bc-tag-info"}>{item.tag}</span>
-          <span className="bc-eye-text">
-            <b>{item.title}</b>
-            {item.detail && <span>{item.detail}</span>}
-          </span>
-        </div>
-      ))}
+      <div className="ds-side-scroll">
+        {items.map((item) => (
+          <div key={item.key} className="bc-eye-row">
+            <span className={item.tone === "warn" ? "bc-tag bc-tag-warn" : "bc-tag bc-tag-info"}>{item.tag}</span>
+            <span className="bc-eye-text">
+              <b>{item.title}</b>
+              {item.detail && <span>{item.detail}</span>}
+            </span>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
