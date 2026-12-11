@@ -1595,3 +1595,40 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .ds-meter { grid-template-columns: 136px minmax(0, 1fr); }
   .ds-side-stack { flex-direction: column; gap: 16px; }
 }
+
+/* ===== December 2026 design for the other pages: headings and panels =====
+   Gives every other page the Dashboard's card surface, header strip and
+   type: Space Grotesk headings in place of the italic condensed ones, mono
+   labels, and rounded tiles in place of the mint top bars. Only headings
+   and panels change here; each page's own layout stays as it is. */
+.bc-page { padding: 24px 32px 40px; gap: 24px; }
+.bc-page .card, .bc-page .bc-card { background: linear-gradient(180deg, var(--ds-card-raised) 0%, var(--ds-card) 120px); border: 1px solid var(--ds-line); border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.8); }
+.bc-page .card > .card-head:first-child { margin: -22px -24px 0; padding: 12px 24px; min-height: 56px; border-bottom: 1px solid var(--ds-line-soft); }
+.bc-page .card-head h2, .chip-card h2, .bc-title, .bc-title-small { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 16px; line-height: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+.bc-eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
+.bc-section-title, .week-card-gw { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; letter-spacing: -0.01em; }
+.bc-section-title { font-size: 32px; line-height: 38px; }
+
+/* Page banner: a plain card with the title in the Dashboard's type. */
+.bc-page-hero { padding: 24px 28px; }
+.bc-page-hero .bc-slash { display: none; }
+.bc-page-title { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 40px; line-height: 46px; letter-spacing: -0.02em; }
+
+/* Figure tiles: rounded and outlined like the Dashboard's finance tiles. */
+.bc-hero-figure, .bc-stat, .summary-grid > div, .panel-tile { border: 1px solid var(--ds-line); border-radius: 10px; background: rgba(7, 13, 24, 0.55); }
+.summary-card { border-top: 1px solid var(--ds-line); border-radius: 14px; }
+.bc-hero-figure .bc-stat-label { color: var(--muted); }
+.bc-hero-figure-value { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; }
+
+/* Player panel heading. */
+.panel-head h2 { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.01em; text-transform: none; }
+.panel-section h3 { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
+
+@media (max-width: 560px) {
+  .bc-page { padding: 16px 14px 32px; gap: 16px; }
+  .bc-page-title { font-size: 30px; line-height: 36px; }
+  .bc-hero-figure { height: 92px; padding: 10px; }
+  .bc-hero-figure-value { font-size: 18px; line-height: 22px; }
+  .bc-page .card > .card-head:first-child { min-height: 48px; }
+}
