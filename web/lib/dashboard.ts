@@ -69,3 +69,55 @@ export function fplGap(player: Player, week: number): number | null {
   if (player.fplXp === null || player.fplXp === undefined) return null;
   return (player.xp[String(week)] ?? 0) - player.fplXp;
 }
+
+/** "v BRE (A)", "v BRE (A), FUL (H)" for a double, or null for a blank, in one gameweek. */
+export function weekFixtureLabel(snapshot: Pick<Snapshot, "fixtureTicker">, teamId: number, week: number): string | null {
+  const team = snapshot.fixtureTicker.teams.find((candidate) => candidate.id === teamId);
+  const matches = team?.matches[String(week)] ?? [];
+  if (matches.length === 0) return null;
+  return `v ${matches.map((match) => `${match.opponent} (${match.isHome ? "H" : "A"})`).join(", ")}`;
+}
+
+/** The last line of a player's card on the Dashboard's and Planner's pitch. */
+export interface CardNote {
+  text: string;
+  tone: "plain" | "good" | "warn";
+}
+
+/**
+ * The note for one player's pitch card in a planned week. FPL's injury
+ * chance only covers the coming gameweek, so it shows there and nowhere
+ * else; the captain gets the sync's chance of 10+ points when it scored him
+ * for the coming week; everyone else gets that week's fixture.
+ */
+export function pitchNote(snapshot: Pick<Snapshot, "players" | "fixtureTicker" | "captainOptions" | "weeks">, playerId: number, week: number, captainId: number): CardNote {
+  const player = snapshot.players[String(playerId)];
+  if (!player) return { text: "", tone: "plain" };
+  const comingWeek = week === snapshot.weeks[0];
+  if (comingWeek && player.chance !== null && player.chance < 100) return { text: `${player.chance}% to play`, tone: "warn" };
+  const option = snapshot.captainOptions.find((each) => each.playerId === playerId);
+  if (comingWeek && playerId === captainId && option) return { text: `${Math.round(option.haulChance * 100)}% chance of 10+`, tone: "good" };
+  const fixture = weekFixtureLabel(snapshot, player.teamId, week);
+  return fixture ? { text: fixture, tone: "plain" } : { text: "No match", tone: "warn" };
+}
+
+/**
+ * How sure the plan is of each of this week's moves: the share of the
+ * sync's noisy re-solves (strategy.add_sensitivity) that made it in the
+ * same week. Null when the plan has no such numbers.
+ */
+export function moveShares(moves: { out: number; in: number; sameWeekShare?: number }[], runs: number | undefined): { out: number; in: number; share: number; runs: number }[] | null {
+  if (!runs || moves.length === 0 || moves.some((move) => move.sameWeekShare === undefined)) return null;
+  return moves.map((move) => ({ out: move.out, in: move.in, share: move.sameWeekShare ?? 0, runs }));
+}
+
+/**
+ * The sync's projected range when it was worked out for the eleven, captain
+ * and chip this week shows, or null. A range for a different eleven (your
+ * own Planner changes) would be wrong, so it isn't shown then.
+ */
+export function rangeForWeek(range: Snapshot["projectionRange"], week: { week: number; starters: number[]; captain: number; chip: string | null }): { low: number; high: number } | null {
+  if (!range || range.week !== week.week || range.captain !== week.captain || (range.chip ?? null) !== (week.chip ?? null)) return null;
+  const same = range.starters.length === week.starters.length && week.starters.every((id) => range.starters.includes(id));
+  return same ? { low: range.low, high: range.high } : null;
+}

@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 // Fonts load from Google in the browser. next/font would bundle them at
 // build time instead, but that needs network access during the build.
 const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap";
 
 // "13:19" in UK time, for the footer's last-sync note.
 function formatSyncTime(isoTime: string): string {

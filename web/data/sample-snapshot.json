@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T23:28:08.918170+00:00",
+ "generatedAt": "2026-12-11T13:32:12.750112+00:00",
  "modelVersion": "v6",
  "team": {
   "id": 11304359,
@@ -4912,27 +4912,48 @@
  },
  "plannedLineup": {
   "starters": [
-   46,
+   62,
    3,
    18,
-   217,
+   213,
    23,
    53,
    28,
    8,
-   192,
+   10,
    113,
    103
   ],
   "bench": [
-   1,
-   213,
+   46,
    78,
-   253
+   253,
+   79
   ],
   "captain": 23,
   "vice_captain": 28,
-  "expected_points": 55.38
+  "expected_points": 55.72
+ },
+ "projectionRange": {
+  "week": 13,
+  "starters": [
+   62,
+   3,
+   18,
+   213,
+   23,
+   53,
+   28,
+   8,
+   10,
+   113,
+   103
+  ],
+  "captain": 23,
+  "chip": null,
+  "expected": 55.7,
+  "low": 33.9,
+  "high": 80.9
  },
  "captainOptions": [
   {
@@ -4968,12 +4989,12 @@
    "blankChance": 0.414
   },
   {
-   "playerId": 3,
-   "xp": 4.52,
+   "playerId": 10,
+   "xp": 4.55,
    "safety": "Safe",
-   "chance60": 0.87,
-   "haulChance": 0.198,
-   "blankChance": 0.472
+   "chance60": 0.9,
+   "haulChance": 0.186,
+   "blankChance": 0.457
   }
  ],
  "squadSource": "fpl",
@@ -5039,117 +5060,117 @@
    {
     "gameweek": 13,
     "squad": [
-     1,
      3,
      8,
+     10,
      18,
      23,
      28,
      46,
      53,
+     62,
      78,
+     79,
      103,
      113,
-     192,
      213,
-     217,
      253
     ],
     "freeHitSquad": null,
     "moves": [
      {
-      "out": 79,
-      "in": 217,
-      "value": 0.61,
+      "out": 1,
+      "in": 62,
+      "value": 2.99,
       "priceNote": null,
-      "sameWeekShare": 0.0,
-      "anyWeekShare": 0.07
+      "sameWeekShare": 0.13,
+      "anyWeekShare": 0.27
      },
      {
       "out": 83,
-      "in": 23,
-      "value": 11.11,
+      "in": 10,
+      "value": 3.57,
       "priceNote": null,
-      "sameWeekShare": 0.8,
-      "anyWeekShare": 0.8
+      "sameWeekShare": 0.0,
+      "anyWeekShare": 0.2
      },
      {
       "out": 114,
-      "in": 192,
-      "value": 1.85,
+      "in": 23,
+      "value": 11.85,
       "priceNote": null,
-      "sameWeekShare": 0.2,
+      "sameWeekShare": 0.27,
       "anyWeekShare": 0.27
      }
     ],
     "hits": 0,
     "freeTransfers": 5,
-    "bank": 8,
+    "bank": 7,
     "captain": 23,
-    "chip": "3xc",
-    "xp": 61.23
+    "chip": null,
+    "xp": 55.72
    },
    {
     "gameweek": 14,
     "squad": [
      3,
      8,
+     10,
      18,
      23,
      28,
      46,
      53,
+     62,
      78,
      103,
      113,
      180,
-     181,
-     192,
      213,
      217
     ],
     "freeHitSquad": null,
     "moves": [
      {
-      "out": 1,
-      "in": 181,
-      "value": 1.45,
+      "out": 79,
+      "in": 217,
+      "value": 0.39,
       "priceNote": null,
-      "sameWeekShare": 0.0,
-      "anyWeekShare": 0.07
+      "sameWeekShare": 0.13,
+      "anyWeekShare": 0.13
      },
      {
       "out": 253,
       "in": 180,
-      "value": 0.95,
+      "value": 0.47,
       "priceNote": null,
-      "sameWeekShare": 0.2,
-      "anyWeekShare": 0.33
+      "sameWeekShare": 0.0,
+      "anyWeekShare": 0.13
      }
     ],
     "hits": 0,
     "freeTransfers": 3,
-    "bank": 1,
+    "bank": 4,
     "captain": 23,
     "chip": "bboost",
-    "xp": 66.93
+    "xp": 66.89
    },
    {
     "gameweek": 15,
     "squad": [
      3,
      8,
+     10,
      18,
      23,
      28,
      46,
      53,
+     62,
      78,
      103,
      113,
      180,
-     181,
-     192,
      213,
      217
     ],
@@ -5157,109 +5178,134 @@
     "moves": [],
     "hits": 0,
     "freeTransfers": 2,
-    "bank": 1,
+    "bank": 4,
     "captain": 23,
     "chip": null,
-    "xp": 54.42
+    "xp": 53.76
    },
    {
     "gameweek": 16,
     "squad": [
      3,
      8,
-     18,
-     23,
-     28,
-     46,
-     53,
-     78,
-     103,
-     113,
-     180,
-     181,
-     192,
-     213,
-     217
-    ],
-    "freeHitSquad": [
-     3,
-     8,
      10,
      18,
      23,
      28,
+     46,
      62,
      72,
      75,
-     76,
      78,
      85,
-     169,
      180,
-     202
+     213,
+     217
     ],
-    "moves": [],
+    "freeHitSquad": null,
+    "moves": [
+     {
+      "out": 53,
+      "in": 72,
+      "value": 1.27,
+      "priceNote": null,
+      "sameWeekShare": 0.13,
+      "anyWeekShare": 0.13
+     },
+     {
+      "out": 103,
+      "in": 75,
+      "value": 2.04,
+      "priceNote": null,
+      "sameWeekShare": 0.07,
+      "anyWeekShare": 0.4
+     },
+     {
+      "out": 113,
+      "in": 85,
+      "value": 1.65,
+      "priceNote": null,
+      "sameWeekShare": 0.2,
+      "anyWeekShare": 0.2
+     }
+    ],
     "hits": 0,
     "freeTransfers": 3,
-    "bank": 1,
+    "bank": 99,
     "captain": 23,
-    "chip": "freehit",
-    "xp": 100.01
+    "chip": "3xc",
+    "xp": 110.73
    },
    {
     "gameweek": 17,
     "squad": [
      3,
      8,
+     10,
      18,
      23,
      28,
      46,
-     53,
+     62,
+     72,
+     75,
      78,
-     103,
-     113,
+     85,
      180,
-     181,
-     192,
      213,
      217
     ],
-    "freeHitSquad": null,
+    "freeHitSquad": [
+     3,
+     8,
+     23,
+     28,
+     53,
+     103,
+     113,
+     127,
+     136,
+     142,
+     151,
+     169,
+     172,
+     180,
+     192
+    ],
     "moves": [],
     "hits": 0,
-    "freeTransfers": 4,
-    "bank": 1,
+    "freeTransfers": 1,
+    "bank": 99,
     "captain": 23,
-    "chip": null,
-    "xp": 52.63
+    "chip": "freehit",
+    "xp": 53.75
    }
   ],
   "totalHits": 0,
   "chips": {
-   "3xc": 13,
    "bboost": 14,
-   "freehit": 16
+   "3xc": 16,
+   "freehit": 17
   },
-  "gain": 46.63,
+  "gain": 49.1,
   "finishedSearch": true,
   "sensitivity": {
    "runs": 15,
    "firstWeekAlternatives": [
     {
-     "out": 103,
-     "in": 60,
+     "out": 83,
+     "in": 23,
+     "share": 0.67
+    },
+    {
+     "out": 1,
+     "in": 76,
      "share": 0.27
     },
     {
-     "out": 1,
-     "in": 226,
-     "share": 0.13
-    },
-    {
-     "out": 1,
-     "in": 227,
-     "share": 0.13
+     "out": 114,
+     "in": 192,
+     "share": 0.2
     }
    ]
   },
@@ -5580,7 +5626,7 @@
    "ready": true,
    "live": false,
    "historyDays": 9,
-   "madeAt": "2026-12-06T23:22:09.386515+00:00"
+   "madeAt": "2026-12-11T13:25:44.501301+00:00"
   },
   "atRisk": [
    46
@@ -6206,7 +6252,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 1.01,
+     "nights": 0.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -6214,9 +6260,9 @@
       0.0
      ],
      "fall": [
-      0.773,
-      0.976,
-      0.998
+      0.972,
+      0.998,
+      1.0
      ]
     }
    },
@@ -6236,7 +6282,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.01,
+     "nights": 0.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -6244,9 +6290,9 @@
       0.0
      ],
      "fall": [
-      0.773,
-      0.976,
-      0.998
+      0.972,
+      0.998,
+      1.0
      ]
     }
    },
@@ -6266,12 +6312,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.01,
+     "nights": 0.09,
      "direction": 1,
      "rise": [
-      0.771,
-      0.976,
-      0.998
+      0.971,
+      0.998,
+      1.0
      ],
      "fall": [
       0.0,
@@ -6296,7 +6342,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.06,
+     "nights": 0.19,
      "direction": -1,
      "rise": [
       0.0,
@@ -6304,9 +6350,9 @@
       0.0
      ],
      "fall": [
-      0.751,
-      0.973,
-      0.998
+      0.963,
+      0.997,
+      1.0
      ]
     }
    },
@@ -6326,7 +6372,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.06,
+     "nights": 0.2,
      "direction": -1,
      "rise": [
       0.0,
@@ -6334,9 +6380,9 @@
       0.0
      ],
      "fall": [
-      0.749,
-      0.973,
-      0.998
+      0.962,
+      0.997,
+      1.0
      ]
     }
    },
@@ -6356,12 +6402,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 1.08,
+     "nights": 0.24,
      "direction": 1,
      "rise": [
-      0.741,
-      0.972,
-      0.998
+      0.959,
+      0.997,
+      1.0
      ],
      "fall": [
       0.0,
@@ -6386,12 +6432,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.08,
+     "nights": 0.24,
      "direction": 1,
      "rise": [
-      0.74,
-      0.972,
-      0.998
+      0.958,
+      0.996,
+      1.0
      ],
      "fall": [
       0.0,
@@ -6416,7 +6462,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.13,
+     "nights": 0.35,
      "direction": -1,
      "rise": [
       0.0,
@@ -6424,9 +6470,9 @@
       0.0
      ],
      "fall": [
-      0.718,
-      0.969,
-      0.997
+      0.947,
+      0.995,
+      1.0
      ]
     }
    },
@@ -6446,12 +6492,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.14,
+     "nights": 0.37,
      "direction": 1,
      "rise": [
-      0.712,
-      0.968,
-      0.997
+      0.944,
+      0.995,
+      1.0
      ],
      "fall": [
       0.0,
@@ -6476,12 +6522,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.14,
+     "nights": 0.38,
      "direction": 1,
      "rise": [
-      0.711,
-      0.968,
-      0.997
+      0.943,
+      0.995,
+      1.0
      ],
      "fall": [
       0.0,
@@ -6506,12 +6552,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.17,
+     "nights": 0.44,
      "direction": 1,
      "rise": [
-      0.697,
-      0.966,
-      0.997
+      0.934,
+      0.994,
+      1.0
      ],
      "fall": [
       0.0,
@@ -6536,12 +6582,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 1.18,
+     "nights": 0.46,
      "direction": 1,
      "rise": [
-      0.692,
-      0.965,
-      0.997
+      0.931,
+      0.994,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6566,7 +6612,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.2,
+     "nights": 0.52,
      "direction": -1,
      "rise": [
       0.0,
@@ -6574,9 +6620,9 @@
       0.0
      ],
      "fall": [
-      0.679,
-      0.963,
-      0.997
+      0.921,
+      0.993,
+      0.999
      ]
     }
    },
@@ -6596,12 +6642,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.27,
+     "nights": 0.67,
      "direction": 1,
      "rise": [
-      0.64,
-      0.956,
-      0.996
+      0.888,
+      0.99,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6626,12 +6672,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.27,
+     "nights": 0.68,
      "direction": 1,
      "rise": [
-      0.639,
-      0.956,
-      0.996
+      0.887,
+      0.99,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6656,7 +6702,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.28,
+     "nights": 0.7,
      "direction": -1,
      "rise": [
       0.0,
@@ -6664,9 +6710,9 @@
       0.0
      ],
      "fall": [
-      0.633,
-      0.954,
-      0.996
+      0.88,
+      0.989,
+      0.999
      ]
     }
    },
@@ -6686,12 +6732,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.3,
+     "nights": 0.74,
      "direction": 1,
      "rise": [
-      0.623,
-      0.953,
-      0.996
+      0.87,
+      0.988,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6716,7 +6762,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.3,
+     "nights": 0.75,
      "direction": -1,
      "rise": [
       0.0,
@@ -6724,9 +6770,9 @@
       0.0
      ],
      "fall": [
-      0.62,
-      0.952,
-      0.996
+      0.867,
+      0.988,
+      0.999
      ]
     }
    },
@@ -6746,7 +6792,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.32,
+     "nights": 0.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -6754,9 +6800,9 @@
       0.0
      ],
      "fall": [
-      0.61,
-      0.95,
-      0.996
+      0.856,
+      0.986,
+      0.999
      ]
     }
    },
@@ -6776,7 +6822,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.38,
+     "nights": 0.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -6784,9 +6830,9 @@
       0.0
      ],
      "fall": [
-      0.574,
-      0.943,
-      0.995
+      0.809,
+      0.981,
+      0.998
      ]
     }
    },
@@ -6806,7 +6852,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.4,
+     "nights": 0.96,
      "direction": -1,
      "rise": [
       0.0,
@@ -6814,9 +6860,9 @@
       0.0
      ],
      "fall": [
-      0.564,
-      0.94,
-      0.995
+      0.793,
+      0.979,
+      0.998
      ]
     }
    },
@@ -6836,7 +6882,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.4,
+     "nights": 0.96,
      "direction": -1,
      "rise": [
       0.0,
@@ -6844,9 +6890,9 @@
       0.0
      ],
      "fall": [
-      0.564,
-      0.94,
-      0.995
+      0.793,
+      0.979,
+      0.998
      ]
     }
    },
@@ -6866,12 +6912,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.43,
+     "nights": 1.02,
      "direction": 1,
      "rise": [
-      0.541,
-      0.935,
-      0.994
+      0.769,
+      0.976,
+      0.998
      ],
      "fall": [
       0.0,
@@ -6896,7 +6942,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.43,
+     "nights": 1.02,
      "direction": -1,
      "rise": [
       0.0,
@@ -6904,9 +6950,9 @@
       0.0
      ],
      "fall": [
-      0.541,
-      0.935,
-      0.994
+      0.769,
+      0.976,
+      0.998
      ]
     }
    },
@@ -6926,12 +6972,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.44,
+     "nights": 1.03,
      "direction": 1,
      "rise": [
-      0.536,
-      0.934,
-      0.994
+      0.765,
+      0.975,
+      0.998
      ],
      "fall": [
       0.0,
@@ -6956,12 +7002,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.47,
+     "nights": 1.06,
      "direction": 1,
      "rise": [
-      0.519,
-      0.929,
-      0.994
+      0.752,
+      0.974,
+      0.998
      ],
      "fall": [
       0.0,
@@ -6986,12 +7032,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.49,
+     "nights": 1.08,
      "direction": 1,
      "rise": [
-      0.505,
-      0.926,
-      0.993
+      0.742,
+      0.972,
+      0.998
      ],
      "fall": [
       0.0,
@@ -7016,7 +7062,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.49,
+     "nights": 1.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -7024,9 +7070,9 @@
       0.0
      ],
      "fall": [
-      0.505,
-      0.926,
-      0.993
+      0.742,
+      0.972,
+      0.998
      ]
     }
    },
@@ -7046,7 +7092,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.52,
+     "nights": 1.1,
      "direction": -1,
      "rise": [
       0.0,
@@ -7054,9 +7100,9 @@
       0.0
      ],
      "fall": [
-      0.488,
-      0.921,
-      0.993
+      0.729,
+      0.97,
+      0.998
      ]
     }
    },
@@ -7076,7 +7122,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.53,
+     "nights": 1.12,
      "direction": -1,
      "rise": [
       0.0,
@@ -7084,9 +7130,9 @@
       0.0
      ],
      "fall": [
-      0.48,
-      0.918,
-      0.993
+      0.722,
+      0.969,
+      0.997
      ]
     }
    },
@@ -7106,12 +7152,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.54,
+     "nights": 1.13,
      "direction": 1,
      "rise": [
-      0.475,
-      0.917,
-      0.993
+      0.718,
+      0.969,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7136,12 +7182,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.55,
+     "nights": 1.14,
      "direction": 1,
      "rise": [
-      0.468,
-      0.915,
-      0.992
+      0.713,
+      0.968,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7166,12 +7212,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.56,
+     "nights": 1.15,
      "direction": 1,
      "rise": [
-      0.462,
-      0.913,
-      0.992
+      0.707,
+      0.967,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7196,12 +7242,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.59,
+     "nights": 1.18,
      "direction": 1,
      "rise": [
-      0.443,
-      0.906,
-      0.992
+      0.691,
+      0.965,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7226,12 +7272,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 1.6,
+     "nights": 1.19,
      "direction": 1,
      "rise": [
-      0.437,
-      0.904,
-      0.991
+      0.686,
+      0.964,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7256,12 +7302,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.6,
+     "nights": 1.19,
      "direction": 1,
      "rise": [
-      0.437,
-      0.904,
-      0.991
+      0.686,
+      0.964,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7286,12 +7332,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.61,
+     "nights": 1.19,
      "direction": 1,
      "rise": [
-      0.432,
-      0.903,
-      0.991
+      0.682,
+      0.963,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7316,12 +7362,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 1.62,
+     "nights": 1.2,
      "direction": 1,
      "rise": [
-      0.428,
-      0.901,
-      0.991
+      0.678,
+      0.962,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7346,7 +7392,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.64,
+     "nights": 1.23,
      "direction": -1,
      "rise": [
       0.0,
@@ -7354,9 +7400,9 @@
       0.0
      ],
      "fall": [
-      0.414,
-      0.896,
-      0.991
+      0.665,
+      0.96,
+      0.997
      ]
     }
    },
@@ -7376,12 +7422,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.66,
+     "nights": 1.25,
      "direction": 1,
      "rise": [
-      0.4,
-      0.89,
-      0.99
+      0.653,
+      0.958,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7406,7 +7452,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.69,
+     "nights": 1.28,
      "direction": -1,
      "rise": [
       0.0,
@@ -7414,9 +7460,9 @@
       0.0
      ],
      "fall": [
-      0.383,
-      0.883,
-      0.989
+      0.636,
+      0.955,
+      0.996
      ]
     }
    },
@@ -7436,12 +7482,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.71,
+     "nights": 1.29,
      "direction": 1,
      "rise": [
-      0.374,
-      0.879,
-      0.989
+      0.627,
+      0.953,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7466,7 +7512,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.71,
+     "nights": 1.3,
      "direction": -1,
      "rise": [
       0.0,
@@ -7474,9 +7520,9 @@
       0.0
      ],
      "fall": [
-      0.37,
-      0.877,
-      0.989
+      0.623,
+      0.953,
+      0.996
      ]
     }
    },
@@ -7496,12 +7542,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.71,
+     "nights": 1.3,
      "direction": 1,
      "rise": [
-      0.37,
-      0.877,
-      0.989
+      0.623,
+      0.953,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7526,7 +7572,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.73,
+     "nights": 1.32,
      "direction": -1,
      "rise": [
       0.0,
@@ -7534,9 +7580,9 @@
       0.0
      ],
      "fall": [
-      0.359,
-      0.872,
-      0.988
+      0.612,
+      0.95,
+      0.996
      ]
     }
    },
@@ -7556,12 +7602,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.74,
+     "nights": 1.33,
      "direction": 1,
      "rise": [
-      0.353,
-      0.869,
-      0.988
+      0.606,
+      0.949,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7586,12 +7632,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.76,
+     "nights": 1.35,
      "direction": 1,
      "rise": [
-      0.343,
-      0.864,
-      0.987
+      0.595,
+      0.947,
+      0.995
      ],
      "fall": [
       0.0,
@@ -7616,12 +7662,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.78,
+     "nights": 1.36,
      "direction": 1,
      "rise": [
-      0.333,
-      0.859,
-      0.987
+      0.584,
+      0.945,
+      0.995
      ],
      "fall": [
       0.0,
@@ -7646,12 +7692,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.79,
+     "nights": 1.38,
      "direction": 1,
      "rise": [
-      0.326,
-      0.855,
-      0.986
+      0.576,
+      0.943,
+      0.995
      ],
      "fall": [
       0.0,
@@ -7676,12 +7722,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.87,
+     "nights": 1.45,
      "direction": 1,
      "rise": [
-      0.285,
-      0.829,
-      0.983
+      0.529,
+      0.932,
+      0.994
      ],
      "fall": [
       0.0,
@@ -7706,7 +7752,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.87,
+     "nights": 1.46,
      "direction": -1,
      "rise": [
       0.0,
@@ -7714,9 +7760,9 @@
       0.0
      ],
      "fall": [
-      0.283,
-      0.828,
-      0.983
+      0.526,
+      0.931,
+      0.994
      ]
     }
    },
@@ -7736,12 +7782,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.92,
+     "nights": 1.51,
      "direction": 1,
      "rise": [
-      0.258,
-      0.809,
-      0.981
+      0.494,
+      0.923,
+      0.993
      ],
      "fall": [
       0.0,
@@ -7766,12 +7812,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.96,
+     "nights": 1.55,
      "direction": 1,
      "rise": [
-      0.24,
-      0.794,
-      0.979
+      0.471,
+      0.916,
+      0.992
      ],
      "fall": [
       0.0,
@@ -7796,7 +7842,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.99,
+     "nights": 1.57,
      "direction": -1,
      "rise": [
       0.0,
@@ -7804,9 +7850,9 @@
       0.0
      ],
      "fall": [
-      0.229,
-      0.783,
-      0.978
+      0.455,
+      0.911,
+      0.992
      ]
     }
    },
@@ -7826,12 +7872,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.03,
+     "nights": 1.61,
      "direction": 1,
      "rise": [
-      0.211,
-      0.765,
-      0.975
+      0.43,
+      0.902,
+      0.991
      ],
      "fall": [
       0.0,
@@ -7856,12 +7902,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.04,
+     "nights": 1.62,
      "direction": 1,
      "rise": [
-      0.207,
-      0.761,
-      0.975
+      0.424,
+      0.9,
+      0.991
      ],
      "fall": [
       0.0,
@@ -7886,12 +7932,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.05,
+     "nights": 1.63,
      "direction": 1,
      "rise": [
-      0.202,
-      0.756,
-      0.974
+      0.417,
+      0.897,
+      0.991
      ],
      "fall": [
       0.0,
@@ -7916,7 +7962,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.06,
+     "nights": 1.64,
      "direction": -1,
      "rise": [
       0.0,
@@ -7924,9 +7970,9 @@
       0.0
      ],
      "fall": [
-      0.199,
-      0.752,
-      0.974
+      0.412,
+      0.895,
+      0.99
      ]
     }
    },
@@ -7946,12 +7992,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.06,
+     "nights": 1.65,
      "direction": 1,
      "rise": [
-      0.198,
-      0.75,
-      0.973
+      0.41,
+      0.894,
+      0.99
      ],
      "fall": [
       0.0,
@@ -7976,7 +8022,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.09,
+     "nights": 1.68,
      "direction": -1,
      "rise": [
       0.0,
@@ -7984,9 +8030,9 @@
       0.0
      ],
      "fall": [
-      0.185,
-      0.734,
-      0.971
+      0.39,
+      0.886,
+      0.99
      ]
     }
    },
@@ -8006,7 +8052,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.09,
+     "nights": 1.68,
      "direction": -1,
      "rise": [
       0.0,
@@ -8014,9 +8060,9 @@
       0.0
      ],
      "fall": [
-      0.185,
-      0.734,
-      0.971
+      0.39,
+      0.886,
+      0.99
      ]
     }
    },
@@ -8036,12 +8082,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.1,
+     "nights": 1.69,
      "direction": 1,
      "rise": [
-      0.183,
-      0.731,
-      0.971
+      0.386,
+      0.885,
+      0.989
      ],
      "fall": [
       0.0,
@@ -8066,7 +8112,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.1,
+     "nights": 1.69,
      "direction": -1,
      "rise": [
       0.0,
@@ -8074,9 +8120,9 @@
       0.0
      ],
      "fall": [
-      0.181,
-      0.729,
-      0.97
+      0.383,
+      0.883,
+      0.989
      ]
     }
    },
@@ -8096,7 +8142,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.12,
+     "nights": 1.71,
      "direction": -1,
      "rise": [
       0.0,
@@ -8104,9 +8150,9 @@
       0.0
      ],
      "fall": [
-      0.175,
-      0.72,
-      0.969
+      0.373,
+      0.879,
+      0.989
      ]
     }
    },
@@ -8126,12 +8172,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.13,
+     "nights": 1.71,
      "direction": 1,
      "rise": [
-      0.173,
-      0.718,
-      0.969
+      0.37,
+      0.877,
+      0.989
      ],
      "fall": [
       0.0,
@@ -8156,12 +8202,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.15,
+     "nights": 1.74,
      "direction": 1,
      "rise": [
-      0.163,
-      0.704,
-      0.967
+      0.355,
+      0.87,
+      0.988
      ],
      "fall": [
       0.0,
@@ -8186,12 +8232,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.16,
+     "nights": 1.74,
      "direction": 1,
      "rise": [
-      0.162,
-      0.702,
-      0.966
+      0.353,
+      0.869,
+      0.988
      ],
      "fall": [
       0.0,
@@ -8216,12 +8262,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.19,
+     "nights": 1.78,
      "direction": 1,
      "rise": [
-      0.15,
-      0.683,
-      0.963
+      0.332,
+      0.858,
+      0.987
      ],
      "fall": [
       0.0,
@@ -8246,7 +8292,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.2,
+     "nights": 1.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -8254,9 +8300,9 @@
       0.0
      ],
      "fall": [
-      0.147,
-      0.678,
-      0.962
+      0.328,
+      0.856,
+      0.986
      ]
     }
    },
@@ -8276,7 +8322,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.24,
+     "nights": 1.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -8284,9 +8330,9 @@
       0.0
      ],
      "fall": [
-      0.134,
-      0.654,
-      0.958
+      0.304,
+      0.842,
+      0.985
      ]
     }
    },
@@ -8306,7 +8352,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.24,
+     "nights": 1.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -8314,9 +8360,9 @@
       0.0
      ],
      "fall": [
-      0.134,
-      0.654,
-      0.958
+      0.304,
+      0.842,
+      0.985
      ]
     }
    },
@@ -8336,7 +8382,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.26,
+     "nights": 1.85,
      "direction": -1,
      "rise": [
       0.0,
@@ -8344,9 +8390,9 @@
       0.0
      ],
      "fall": [
-      0.129,
-      0.644,
-      0.957
+      0.295,
+      0.836,
+      0.984
      ]
     }
    },
@@ -8366,7 +8412,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.27,
+     "nights": 1.85,
      "direction": -1,
      "rise": [
       0.0,
@@ -8374,9 +8420,9 @@
       0.0
      ],
      "fall": [
-      0.128,
-      0.641,
-      0.956
+      0.292,
+      0.834,
+      0.984
      ]
     }
    },
@@ -8396,7 +8442,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.28,
+     "nights": 1.87,
      "direction": -1,
      "rise": [
       0.0,
@@ -8404,9 +8450,9 @@
       0.0
      ],
      "fall": [
-      0.125,
-      0.634,
-      0.955
+      0.286,
+      0.83,
+      0.983
      ]
     }
    },
@@ -8426,7 +8472,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.28,
+     "nights": 1.87,
      "direction": -1,
      "rise": [
       0.0,
@@ -8434,9 +8480,9 @@
       0.0
      ],
      "fall": [
-      0.124,
-      0.632,
-      0.954
+      0.284,
+      0.829,
+      0.983
      ]
     }
    },
@@ -8456,7 +8502,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.29,
+     "nights": 1.88,
      "direction": -1,
      "rise": [
       0.0,
@@ -8464,9 +8510,9 @@
       0.0
      ],
      "fall": [
-      0.122,
-      0.628,
-      0.954
+      0.28,
+      0.826,
+      0.983
      ]
     }
    },
@@ -8486,12 +8532,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.3,
+     "nights": 1.89,
      "direction": 1,
      "rise": [
-      0.118,
-      0.62,
-      0.952
+      0.274,
+      0.821,
+      0.982
      ],
      "fall": [
       0.0,
@@ -8516,7 +8562,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.3,
+     "nights": 1.89,
      "direction": -1,
      "rise": [
       0.0,
@@ -8524,9 +8570,9 @@
       0.0
      ],
      "fall": [
-      0.118,
-      0.62,
-      0.952
+      0.274,
+      0.821,
+      0.982
      ]
     }
    },
@@ -8546,12 +8592,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.32,
+     "nights": 1.91,
      "direction": 1,
      "rise": [
-      0.114,
-      0.61,
-      0.95
+      0.266,
+      0.815,
+      0.982
      ],
      "fall": [
       0.0,
@@ -8576,12 +8622,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.32,
+     "nights": 1.91,
      "direction": 1,
      "rise": [
-      0.113,
-      0.609,
-      0.95
+      0.265,
+      0.814,
+      0.982
      ],
      "fall": [
       0.0,
@@ -8606,7 +8652,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.33,
+     "nights": 1.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -8614,9 +8660,9 @@
       0.0
      ],
      "fall": [
-      0.111,
-      0.604,
-      0.949
+      0.261,
+      0.811,
+      0.981
      ]
     }
    },
@@ -8636,7 +8682,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.34,
+     "nights": 1.93,
      "direction": -1,
      "rise": [
       0.0,
@@ -8644,9 +8690,9 @@
       0.0
      ],
      "fall": [
-      0.109,
-      0.598,
-      0.948
+      0.256,
+      0.807,
+      0.981
      ]
     }
    },
@@ -8666,7 +8712,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.37,
+     "nights": 1.95,
      "direction": -1,
      "rise": [
       0.0,
@@ -8674,9 +8720,9 @@
       0.0
      ],
      "fall": [
-      0.103,
-      0.583,
-      0.945
+      0.245,
+      0.798,
+      0.98
      ]
     }
    },
@@ -8696,7 +8742,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.41,
+     "nights": 1.99,
      "direction": -1,
      "rise": [
       0.0,
@@ -8704,9 +8750,9 @@
       0.0
      ],
      "fall": [
-      0.094,
-      0.558,
-      0.939
+      0.226,
+      0.78,
+      0.977
      ]
     }
    },
@@ -8726,7 +8772,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.42,
+     "nights": 2.0,
      "direction": -1,
      "rise": [
       0.0,
@@ -8734,9 +8780,9 @@
       0.0
      ],
      "fall": [
-      0.092,
-      0.552,
-      0.938
+      0.222,
+      0.777,
+      0.977
      ]
     }
    },
@@ -8756,12 +8802,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.45,
+     "nights": 2.03,
      "direction": 1,
      "rise": [
-      0.086,
-      0.534,
-      0.933
+      0.209,
+      0.763,
+      0.975
      ],
      "fall": [
       0.0,
@@ -8786,12 +8832,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.46,
+     "nights": 2.05,
      "direction": 1,
      "rise": [
-      0.083,
-      0.524,
-      0.931
+      0.203,
+      0.756,
+      0.974
      ],
      "fall": [
       0.0,
@@ -8816,12 +8862,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.46,
+     "nights": 2.05,
      "direction": 1,
      "rise": [
-      0.083,
-      0.523,
-      0.93
+      0.202,
+      0.755,
+      0.974
      ],
      "fall": [
       0.0,
@@ -8846,12 +8892,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.48,
+     "nights": 2.06,
      "direction": 1,
      "rise": [
-      0.08,
-      0.515,
-      0.928
+      0.197,
+      0.749,
+      0.973
      ],
      "fall": [
       0.0,
@@ -8876,12 +8922,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.48,
+     "nights": 2.07,
      "direction": 1,
      "rise": [
-      0.079,
-      0.51,
-      0.927
+      0.194,
+      0.746,
+      0.973
      ],
      "fall": [
       0.0,
@@ -8906,7 +8952,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.49,
+     "nights": 2.07,
      "direction": -1,
      "rise": [
       0.0,
@@ -8914,9 +8960,9 @@
       0.0
      ],
      "fall": [
-      0.078,
-      0.507,
-      0.926
+      0.192,
+      0.743,
+      0.972
      ]
     }
    },
@@ -8936,12 +8982,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.49,
+     "nights": 2.07,
      "direction": 1,
      "rise": [
-      0.078,
-      0.507,
-      0.926
+      0.192,
+      0.743,
+      0.972
      ],
      "fall": [
       0.0,
@@ -8966,7 +9012,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.53,
+     "nights": 2.12,
      "direction": -1,
      "rise": [
       0.0,
@@ -8974,9 +9020,9 @@
       0.0
      ],
      "fall": [
-      0.071,
-      0.481,
-      0.919
+      0.176,
+      0.723,
+      0.97
      ]
     }
    },
@@ -8996,12 +9042,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.54,
+     "nights": 2.12,
      "direction": 1,
      "rise": [
-      0.07,
-      0.476,
-      0.917
+      0.174,
+      0.719,
+      0.969
      ],
      "fall": [
       0.0,
@@ -9026,7 +9072,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.67,
+     "nights": 2.25,
      "direction": -1,
      "rise": [
       0.0,
@@ -9034,9 +9080,9 @@
       0.0
      ],
      "fall": [
-      0.051,
-      0.398,
-      0.889
+      0.132,
+      0.65,
+      0.958
      ]
     }
    },
@@ -9056,12 +9102,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.71,
+     "nights": 2.3,
      "direction": 1,
      "rise": [
-      0.046,
-      0.37,
-      0.878
+      0.12,
+      0.624,
+      0.953
      ],
      "fall": [
       0.0,
@@ -9086,12 +9132,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.73,
+     "nights": 2.31,
      "direction": 1,
      "rise": [
-      0.044,
-      0.361,
-      0.873
+      0.115,
+      0.614,
+      0.951
      ],
      "fall": [
       0.0,
@@ -9116,12 +9162,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.8,
+     "nights": 2.39,
      "direction": 1,
      "rise": [
-      0.037,
-      0.319,
-      0.851
+      0.098,
+      0.569,
+      0.941
      ],
      "fall": [
       0.0,
@@ -9146,12 +9192,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.82,
+     "nights": 2.41,
      "direction": 1,
      "rise": [
-      0.035,
-      0.31,
-      0.845
+      0.094,
+      0.558,
+      0.939
      ],
      "fall": [
       0.0,
@@ -9176,12 +9222,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.85,
+     "nights": 2.43,
      "direction": 1,
      "rise": [
-      0.033,
-      0.296,
-      0.837
+      0.089,
+      0.543,
+      0.935
      ],
      "fall": [
       0.0,
@@ -9206,12 +9252,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.85,
+     "nights": 2.43,
      "direction": 1,
      "rise": [
-      0.033,
-      0.295,
-      0.836
+      0.088,
+      0.541,
+      0.935
      ],
      "fall": [
       0.0,
@@ -9236,12 +9282,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.88,
+     "nights": 2.46,
      "direction": 1,
      "rise": [
-      0.031,
-      0.279,
-      0.825
+      0.082,
+      0.522,
+      0.93
      ],
      "fall": [
       0.0,
@@ -9266,7 +9312,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.89,
+     "nights": 2.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -9274,9 +9320,9 @@
       0.0
      ],
      "fall": [
-      0.03,
-      0.275,
-      0.822
+      0.081,
+      0.517,
+      0.929
      ]
     }
    },
@@ -9296,7 +9342,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.89,
+     "nights": 2.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -9304,9 +9350,9 @@
       0.0
      ],
      "fall": [
-      0.03,
-      0.275,
-      0.822
+      0.081,
+      0.517,
+      0.929
      ]
     }
    },
@@ -9326,7 +9372,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.9,
+     "nights": 2.49,
      "direction": -1,
      "rise": [
       0.0,
@@ -9334,9 +9380,9 @@
       0.0
      ],
      "fall": [
-      0.029,
-      0.268,
-      0.816
+      0.078,
+      0.507,
+      0.926
      ]
     }
    },
@@ -9356,7 +9402,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.91,
+     "nights": 2.5,
      "direction": -1,
      "rise": [
       0.0,
@@ -9364,9 +9410,9 @@
       0.0
      ],
      "fall": [
-      0.029,
-      0.264,
-      0.813
+      0.076,
+      0.502,
+      0.925
      ]
     }
    },
@@ -9386,12 +9432,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.95,
+     "nights": 2.53,
      "direction": 1,
      "rise": [
-      0.026,
-      0.247,
-      0.8
+      0.07,
+      0.48,
+      0.918
      ],
      "fall": [
       0.0,
@@ -9416,7 +9462,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.96,
+     "nights": 2.55,
      "direction": -1,
      "rise": [
       0.0,
@@ -9424,9 +9470,9 @@
       0.0
      ],
      "fall": [
-      0.025,
-      0.239,
-      0.793
+      0.068,
+      0.47,
+      0.915
      ]
     }
    },
@@ -9446,12 +9492,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.96,
+     "nights": 2.55,
      "direction": 1,
      "rise": [
-      0.025,
-      0.239,
-      0.793
+      0.068,
+      0.47,
+      0.915
      ],
      "fall": [
       0.0,
@@ -9476,12 +9522,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.03,
+     "nights": 2.61,
      "direction": 1,
      "rise": [
-      0.022,
-      0.212,
-      0.766
+      0.059,
+      0.431,
+      0.902
      ],
      "fall": [
       0.0,
@@ -9506,12 +9552,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.03,
+     "nights": 2.62,
      "direction": 1,
      "rise": [
-      0.021,
-      0.208,
-      0.762
+      0.057,
+      0.425,
+      0.9
      ],
      "fall": [
       0.0,
@@ -9536,7 +9582,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.03,
+     "nights": 2.62,
      "direction": -1,
      "rise": [
       0.0,
@@ -9544,9 +9590,9 @@
       0.0
      ],
      "fall": [
-      0.021,
-      0.208,
-      0.762
+      0.057,
+      0.425,
+      0.9
      ]
     }
    },
@@ -9566,12 +9612,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.07,
+     "nights": 2.66,
      "direction": 1,
      "rise": [
-      0.019,
-      0.194,
-      0.745
+      0.053,
+      0.403,
+      0.892
      ],
      "fall": [
       0.0,
@@ -9596,12 +9642,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.14,
+     "nights": 2.73,
      "direction": 1,
      "rise": [
-      0.016,
-      0.168,
-      0.711
+      0.045,
+      0.362,
+      0.874
      ],
      "fall": [
       0.0,
@@ -9626,7 +9672,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.14,
+     "nights": 2.73,
      "direction": -1,
      "rise": [
       0.0,
@@ -9634,9 +9680,9 @@
       0.0
      ],
      "fall": [
-      0.016,
-      0.168,
-      0.711
+      0.045,
+      0.362,
+      0.874
      ]
     }
    },
@@ -9656,12 +9702,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 3.19,
+     "nights": 2.78,
      "direction": 1,
      "rise": [
-      0.014,
-      0.15,
-      0.682
+      0.039,
+      0.332,
+      0.858
      ],
      "fall": [
       0.0,
@@ -9686,7 +9732,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.25,
+     "nights": 2.84,
      "direction": -1,
      "rise": [
       0.0,
@@ -9694,9 +9740,9 @@
       0.0
      ],
      "fall": [
-      0.012,
-      0.133,
-      0.651
+      0.034,
+      0.301,
+      0.84
      ]
     }
    },
@@ -9716,7 +9762,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.26,
+     "nights": 2.85,
      "direction": -1,
      "rise": [
       0.0,
@@ -9724,9 +9770,9 @@
       0.0
      ],
      "fall": [
-      0.012,
-      0.129,
-      0.644
+      0.033,
+      0.295,
+      0.836
      ]
     }
    },
@@ -9746,12 +9792,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.3,
+     "nights": 2.88,
      "direction": 1,
      "rise": [
-      0.011,
-      0.12,
-      0.624
+      0.031,
+      0.278,
+      0.824
      ],
      "fall": [
       0.0,
@@ -9776,12 +9822,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.33,
+     "nights": 2.92,
      "direction": 1,
      "rise": [
-      0.01,
-      0.111,
-      0.603
+      0.028,
+      0.26,
+      0.81
      ],
      "fall": [
       0.0,
@@ -9806,7 +9852,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.33,
+     "nights": 2.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -9814,9 +9860,9 @@
       0.0
      ],
      "fall": [
-      0.01,
-      0.111,
-      0.602
+      0.028,
+      0.259,
+      0.81
      ]
     }
    },
@@ -9836,7 +9882,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.46,
+     "nights": 3.05,
      "direction": -1,
      "rise": [
       0.0,
@@ -9844,9 +9890,9 @@
       0.0
      ],
      "fall": [
-      0.007,
-      0.083,
-      0.524
+      0.02,
+      0.203,
+      0.756
      ]
     }
    },
@@ -9866,12 +9912,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.48,
+     "nights": 3.07,
      "direction": 1,
      "rise": [
-      0.007,
-      0.079,
-      0.51
+      0.019,
+      0.194,
+      0.745
      ],
      "fall": [
       0.0,
@@ -9896,7 +9942,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.51,
+     "nights": 3.09,
      "direction": -1,
      "rise": [
       0.0,
@@ -9904,9 +9950,9 @@
       0.0
      ],
      "fall": [
-      0.007,
-      0.075,
-      0.496
+      0.018,
+      0.185,
+      0.735
      ]
     }
    },
@@ -9926,12 +9972,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.54,
+     "nights": 3.12,
      "direction": 1,
      "rise": [
-      0.006,
-      0.069,
-      0.476
+      0.017,
+      0.174,
+      0.719
      ],
      "fall": [
       0.0,
@@ -9956,7 +10002,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.56,
+     "nights": 3.14,
      "direction": -1,
      "rise": [
       0.0,
@@ -9964,9 +10010,9 @@
       0.0
      ],
      "fall": [
-      0.006,
-      0.066,
-      0.464
+      0.016,
+      0.167,
+      0.709
      ]
     }
    },
@@ -9986,7 +10032,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.57,
+     "nights": 3.16,
      "direction": -1,
      "rise": [
       0.0,
@@ -9994,9 +10040,9 @@
       0.0
      ],
      "fall": [
-      0.006,
-      0.064,
-      0.454
+      0.016,
+      0.161,
+      0.701
      ]
     }
    },
@@ -10016,12 +10062,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.57,
+     "nights": 3.16,
      "direction": 1,
      "rise": [
-      0.006,
-      0.064,
-      0.454
+      0.016,
+      0.161,
+      0.701
      ],
      "fall": [
       0.0,
@@ -10046,12 +10092,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.57,
+     "nights": 3.16,
      "direction": 1,
      "rise": [
-      0.006,
-      0.064,
-      0.454
+      0.016,
+      0.161,
+      0.7
      ],
      "fall": [
       0.0,
@@ -10076,12 +10122,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.67,
+     "nights": 3.26,
      "direction": 1,
      "rise": [
-      0.004,
-      0.051,
-      0.395
+      0.012,
+      0.131,
+      0.648
      ],
      "fall": [
       0.0,
@@ -10106,7 +10152,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.74,
+     "nights": 3.32,
      "direction": -1,
      "rise": [
       0.0,
@@ -10114,9 +10160,9 @@
       0.0
      ],
      "fall": [
-      0.004,
-      0.043,
-      0.355
+      0.01,
+      0.113,
+      0.608
      ]
     }
    },
@@ -10136,12 +10182,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.75,
+     "nights": 3.34,
      "direction": 1,
      "rise": [
-      0.004,
-      0.042,
-      0.346
+      0.01,
+      0.109,
+      0.599
      ],
      "fall": [
       0.0,
@@ -10166,7 +10212,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.79,
+     "nights": 3.38,
      "direction": -1,
      "rise": [
       0.0,
@@ -10174,9 +10220,9 @@
       0.0
      ],
      "fall": [
-      0.003,
-      0.038,
-      0.325
+      0.009,
+      0.1,
+      0.575
      ]
     }
    },
@@ -10196,12 +10242,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.82,
+     "nights": 3.4,
      "direction": 1,
      "rise": [
-      0.003,
-      0.036,
-      0.312
+      0.009,
+      0.095,
+      0.561
      ],
      "fall": [
       0.0,
@@ -10226,12 +10272,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 3.94,
+     "nights": 3.53,
      "direction": 1,
      "rise": [
-      0.002,
-      0.026,
-      0.247
+      0.006,
+      0.071,
+      0.481
      ],
      "fall": [
       0.0,
@@ -10256,7 +10302,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.99,
+     "nights": 3.57,
      "direction": -1,
      "rise": [
       0.0,
@@ -10264,9 +10310,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.024,
-      0.227
+      0.006,
+      0.064,
+      0.453
      ]
     }
    },
@@ -10286,7 +10332,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.03,
+     "nights": 3.61,
      "direction": -1,
      "rise": [
       0.0,
@@ -10294,9 +10340,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.021,
-      0.211
+      0.005,
+      0.058,
+      0.43
      ]
     }
    },
@@ -10316,7 +10362,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.06,
+     "nights": 3.65,
      "direction": -1,
      "rise": [
       0.0,
@@ -10324,9 +10370,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.02,
-      0.198
+      0.005,
+      0.054,
+      0.41
      ]
     }
    },
@@ -10346,7 +10392,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.07,
+     "nights": 3.66,
      "direction": -1,
      "rise": [
       0.0,
@@ -10354,9 +10400,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.019,
-      0.193
+      0.005,
+      0.052,
+      0.402
      ]
     }
    },
@@ -10376,7 +10422,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.09,
+     "nights": 3.67,
      "direction": -1,
      "rise": [
       0.0,
@@ -10384,9 +10430,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.018,
-      0.187
+      0.004,
+      0.05,
+      0.392
      ]
     }
    },
@@ -10406,7 +10452,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.09,
+     "nights": 3.68,
      "direction": -1,
      "rise": [
       0.0,
@@ -10414,9 +10460,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.018,
-      0.185
+      0.004,
+      0.05,
+      0.39
      ]
     }
    },
@@ -10436,7 +10482,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.14,
+     "nights": 3.73,
      "direction": -1,
      "rise": [
       0.0,
@@ -10444,9 +10490,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.016,
-      0.168
+      0.004,
+      0.044,
+      0.362
      ]
     }
    },
@@ -10466,12 +10512,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.14,
+     "nights": 3.73,
      "direction": 1,
      "rise": [
-      0.001,
-      0.016,
-      0.168
+      0.004,
+      0.044,
+      0.362
      ],
      "fall": [
       0.0,
@@ -10496,7 +10542,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.14,
+     "nights": 3.73,
      "direction": -1,
      "rise": [
       0.0,
@@ -10504,9 +10550,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.016,
-      0.166
+      0.004,
+      0.044,
+      0.36
      ]
     }
    },
@@ -10526,7 +10572,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.18,
+     "nights": 3.76,
      "direction": -1,
      "rise": [
       0.0,
@@ -10534,9 +10580,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.015,
-      0.155
+      0.003,
+      0.041,
+      0.341
      ]
     }
    },
@@ -10556,7 +10602,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.19,
+     "nights": 3.77,
      "direction": -1,
      "rise": [
       0.0,
@@ -10564,9 +10610,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.015,
-      0.152
+      0.003,
+      0.04,
+      0.336
      ]
     }
    },
@@ -10586,12 +10632,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.22,
+     "nights": 3.81,
      "direction": 1,
      "rise": [
-      0.001,
-      0.013,
-      0.142
+      0.003,
+      0.037,
+      0.318
      ],
      "fall": [
       0.0,
@@ -10616,7 +10662,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.25,
+     "nights": 3.84,
      "direction": -1,
      "rise": [
       0.0,
@@ -10624,9 +10670,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.012,
-      0.133
+      0.003,
+      0.034,
+      0.301
      ]
     }
    },
@@ -10646,7 +10692,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.28,
+     "nights": 3.86,
      "direction": -1,
      "rise": [
       0.0,
@@ -10654,9 +10700,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.012,
-      0.125
+      0.003,
+      0.032,
+      0.287
      ]
     }
    },
@@ -10676,7 +10722,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.3,
+     "nights": 3.88,
      "direction": -1,
      "rise": [
       0.0,
@@ -10684,9 +10730,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.011,
-      0.12
+      0.003,
+      0.031,
+      0.278
      ]
     }
    },
@@ -10706,12 +10752,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.33,
+     "nights": 3.91,
      "direction": 1,
      "rise": [
-      0.001,
-      0.01,
-      0.112
+      0.002,
+      0.028,
+      0.262
      ],
      "fall": [
       0.0,
@@ -10736,7 +10782,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.37,
+     "nights": 3.96,
      "direction": -1,
      "rise": [
       0.0,
@@ -10744,9 +10790,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.009,
-      0.101
+      0.002,
+      0.025,
+      0.241
      ]
     }
    },
@@ -10766,7 +10812,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.42,
+     "nights": 4.01,
      "direction": -1,
      "rise": [
       0.0,
@@ -10774,9 +10820,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.008,
-      0.09
+      0.002,
+      0.022,
+      0.219
      ]
     }
    },
@@ -10796,12 +10842,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.44,
+     "nights": 4.02,
      "direction": 1,
      "rise": [
-      0.001,
-      0.008,
-      0.088
+      0.002,
+      0.022,
+      0.214
      ],
      "fall": [
       0.0,
@@ -10826,12 +10872,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.45,
+     "nights": 4.04,
      "direction": 1,
      "rise": [
-      0.001,
-      0.008,
-      0.085
+      0.002,
+      0.021,
+      0.206
      ],
      "fall": [
       0.0,
@@ -10856,12 +10902,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.49,
+     "nights": 4.07,
      "direction": 1,
      "rise": [
-      0.001,
-      0.007,
-      0.078
+      0.002,
+      0.019,
+      0.193
      ],
      "fall": [
       0.0,
@@ -10886,12 +10932,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.49,
+     "nights": 4.07,
      "direction": 1,
      "rise": [
-      0.001,
-      0.007,
-      0.078
+      0.002,
+      0.019,
+      0.193
      ],
      "fall": [
       0.0,
@@ -10916,7 +10962,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.52,
+     "nights": 4.11,
      "direction": -1,
      "rise": [
       0.0,
@@ -10925,8 +10971,8 @@
      ],
      "fall": [
       0.001,
-      0.006,
-      0.072
+      0.018,
+      0.179
      ]
     }
    },
@@ -10946,7 +10992,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.63,
+     "nights": 4.21,
      "direction": -1,
      "rise": [
       0.0,
@@ -10954,9 +11000,9 @@
       0.0
      ],
      "fall": [
-      0.0,
-      0.005,
-      0.056
+      0.001,
+      0.014,
+      0.144
      ]
     }
    },
@@ -10976,7 +11022,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.66,
+     "nights": 4.24,
      "direction": -1,
      "rise": [
       0.0,
@@ -10984,9 +11030,9 @@
       0.0
      ],
      "fall": [
-      0.0,
-      0.005,
-      0.052
+      0.001,
+      0.013,
+      0.135
      ]
     }
    },
@@ -11006,12 +11052,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.67,
+     "nights": 4.26,
      "direction": 1,
      "rise": [
-      0.0,
-      0.004,
-      0.051
+      0.001,
+      0.012,
+      0.131
      ],
      "fall": [
       0.0,
@@ -11036,7 +11082,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.7,
+     "nights": 4.28,
      "direction": -1,
      "rise": [
       0.0,
@@ -11044,9 +11090,9 @@
       0.0
      ],
      "fall": [
-      0.0,
-      0.004,
-      0.048
+      0.001,
+      0.012,
+      0.124
      ]
     }
    },
@@ -11066,7 +11112,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.7,
+     "nights": 4.28,
      "direction": -1,
      "rise": [
       0.0,
@@ -11074,9 +11120,9 @@
       0.0
      ],
      "fall": [
-      0.0,
-      0.004,
-      0.048
+      0.001,
+      0.012,
+      0.124
      ]
     }
    },
@@ -11096,7 +11142,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.93,
+     "nights": 4.51,
      "direction": -1,
      "rise": [
       0.0,
@@ -11104,9 +11150,9 @@
       0.0
      ],
      "fall": [
-      0.0,
-      0.002,
-      0.028
+      0.001,
+      0.006,
+      0.074
      ]
     }
    },
@@ -11126,12 +11172,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.0,
+     "nights": 4.59,
      "direction": 1,
      "rise": [
       0.0,
-      0.002,
-      0.023
+      0.005,
+      0.061
      ],
      "fall": [
       0.0,
@@ -11156,7 +11202,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.02,
+     "nights": 4.6,
      "direction": -1,
      "rise": [
       0.0,
@@ -11165,8 +11211,8 @@
      ],
      "fall": [
       0.0,
-      0.002,
-      0.022
+      0.005,
+      0.06
      ]
     }
    },
@@ -11186,7 +11232,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.04,
+     "nights": 4.62,
      "direction": -1,
      "rise": [
       0.0,
@@ -11195,8 +11241,8 @@
      ],
      "fall": [
       0.0,
-      0.002,
-      0.021
+      0.005,
+      0.057
      ]
     }
    },
@@ -11216,12 +11262,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.09,
+     "nights": 4.68,
      "direction": 1,
      "rise": [
       0.0,
-      0.002,
-      0.018
+      0.004,
+      0.05
      ],
      "fall": [
       0.0,
@@ -11246,7 +11292,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.63,
+     "nights": 5.22,
      "direction": -1,
      "rise": [
       0.0,
@@ -11255,8 +11301,8 @@
      ],
      "fall": [
       0.0,
-      0.0,
-      0.005
+      0.001,
+      0.013
      ]
     }
    },
@@ -11276,12 +11322,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.63,
+     "nights": 5.22,
      "direction": 1,
      "rise": [
       0.0,
-      0.0,
-      0.005
+      0.001,
+      0.013
      ],
      "fall": [
       0.0,
@@ -11306,7 +11352,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.65,
+     "nights": 5.23,
      "direction": -1,
      "rise": [
       0.0,
@@ -11315,8 +11361,8 @@
      ],
      "fall": [
       0.0,
-      0.0,
-      0.005
+      0.001,
+      0.013
      ]
     }
    },
@@ -11336,12 +11382,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.73,
+     "nights": 5.31,
      "direction": 1,
      "rise": [
       0.0,
-      0.0,
-      0.004
+      0.001,
+      0.011
      ],
      "fall": [
       0.0,
@@ -11366,12 +11412,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.91,
+     "nights": 5.5,
      "direction": 1,
      "rise": [
       0.0,
-      0.0,
-      0.002
+      0.001,
+      0.007
      ],
      "fall": [
       0.0,
@@ -11396,12 +11442,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.91,
+     "nights": 5.5,
      "direction": 1,
      "rise": [
       0.0,
-      0.0,
-      0.002
+      0.001,
+      0.007
      ],
      "fall": [
       0.0,
@@ -11426,7 +11472,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.12,
+     "nights": 5.71,
      "direction": -1,
      "rise": [
       0.0,
@@ -11436,7 +11482,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.004
      ]
     }
    },
@@ -11456,7 +11502,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.23,
+     "nights": 5.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -11466,7 +11512,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.003
      ]
     }
    },
@@ -11486,7 +11532,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.26,
+     "nights": 5.85,
      "direction": -1,
      "rise": [
       0.0,
@@ -11496,7 +11542,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.003
      ]
     }
    },
@@ -11516,7 +11562,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.36,
+     "nights": 5.94,
      "direction": -1,
      "rise": [
       0.0,
@@ -11526,7 +11572,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.002
      ]
     }
    },
@@ -11546,7 +11592,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.47,
+     "nights": 6.06,
      "direction": -1,
      "rise": [
       0.0,
@@ -11556,7 +11602,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.002
      ]
     }
    },
@@ -11576,12 +11622,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.55,
+     "nights": 6.14,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.0
+      0.001
      ],
      "fall": [
       0.0,
@@ -11606,12 +11652,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.66,
+     "nights": 6.25,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.0
+      0.001
      ],
      "fall": [
       0.0,
@@ -11636,7 +11682,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.73,
+     "nights": 6.32,
      "direction": -1,
      "rise": [
       0.0,
@@ -11646,7 +11692,7 @@
      "fall": [
       0.0,
       0.0,
-      0.0
+      0.001
      ]
     }
    },
@@ -11666,12 +11712,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.76,
+     "nights": 6.34,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.0
+      0.001
      ],
      "fall": [
       0.0,
@@ -11696,7 +11742,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.9,
+     "nights": 6.49,
      "direction": -1,
      "rise": [
       0.0,
@@ -11706,7 +11752,7 @@
      "fall": [
       0.0,
       0.0,
-      0.0
+      0.001
      ]
     }
    },
@@ -11726,7 +11772,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.94,
+     "nights": 6.52,
      "direction": -1,
      "rise": [
       0.0,
@@ -11736,7 +11782,7 @@
      "fall": [
       0.0,
       0.0,
-      0.0
+      0.001
      ]
     }
    },
@@ -11756,7 +11802,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.96,
+     "nights": 6.54,
      "direction": 1,
      "rise": [
       0.0,
@@ -11786,7 +11832,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.07,
+     "nights": 6.66,
      "direction": -1,
      "rise": [
       0.0,
@@ -11816,7 +11862,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.07,
+     "nights": 6.66,
      "direction": 1,
      "rise": [
       0.0,
@@ -11846,7 +11892,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.16,
+     "nights": 6.74,
      "direction": 1,
      "rise": [
       0.0,
@@ -11876,7 +11922,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.16,
+     "nights": 6.74,
      "direction": 1,
      "rise": [
       0.0,
@@ -11906,7 +11952,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.21,
+     "nights": 6.8,
      "direction": 1,
      "rise": [
       0.0,
@@ -11936,7 +11982,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.21,
+     "nights": 6.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -11966,7 +12012,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.63,
+     "nights": 7.22,
      "direction": 1,
      "rise": [
       0.0,
@@ -11996,7 +12042,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.74,
+     "nights": 7.32,
      "direction": -1,
      "rise": [
       0.0,
@@ -12026,7 +12072,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.97,
+     "nights": 7.56,
      "direction": 1,
      "rise": [
       0.0,
@@ -12056,7 +12102,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.22,
+     "nights": 7.81,
      "direction": 1,
      "rise": [
       0.0,
@@ -12086,7 +12132,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.36,
+     "nights": 7.95,
      "direction": -1,
      "rise": [
       0.0,
@@ -12116,7 +12162,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.35,
+     "nights": 7.94,
      "direction": 1,
      "rise": [
       0.0,
@@ -12146,7 +12192,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.35,
+     "nights": 7.94,
      "direction": 1,
      "rise": [
       0.0,
@@ -12176,7 +12222,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.6,
+     "nights": 8.19,
      "direction": 1,
      "rise": [
       0.0,
@@ -12206,7 +12252,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.6,
+     "nights": 8.19,
      "direction": -1,
      "rise": [
       0.0,
@@ -12236,7 +12282,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.71,
+     "nights": 8.29,
      "direction": 1,
      "rise": [
       0.0,
@@ -12266,7 +12312,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.8,
+     "nights": 8.39,
      "direction": -1,
      "rise": [
       0.0,
@@ -12296,7 +12342,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.91,
+     "nights": 8.49,
      "direction": -1,
      "rise": [
       0.0,
@@ -12326,7 +12372,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.96,
+     "nights": 8.55,
      "direction": -1,
      "rise": [
       0.0,
@@ -12356,7 +12402,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.06,
+     "nights": 8.65,
      "direction": 1,
      "rise": [
       0.0,
@@ -12386,7 +12432,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.13,
+     "nights": 8.71,
      "direction": -1,
      "rise": [
       0.0,
@@ -12416,7 +12462,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.67,
+     "nights": 9.26,
      "direction": 1,
      "rise": [
       0.0,
@@ -12446,7 +12492,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.86,
+     "nights": 9.44,
      "direction": -1,
      "rise": [
       0.0,
@@ -12476,7 +12522,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 10.0,
+     "nights": 9.58,
      "direction": 1,
      "rise": [
       0.0,
@@ -12506,7 +12552,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 10.61,
+     "nights": 10.19,
      "direction": 1,
      "rise": [
       0.0,
@@ -12536,7 +12582,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.24,
+     "nights": 10.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -12566,7 +12612,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.24,
+     "nights": 10.83,
      "direction": 1,
      "rise": [
       0.0,
@@ -12596,7 +12642,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.34,
+     "nights": 10.93,
      "direction": 1,
      "rise": [
       0.0,
@@ -12626,7 +12672,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.81,
+     "nights": 11.39,
      "direction": -1,
      "rise": [
       0.0,
@@ -12656,7 +12702,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 12.02,
+     "nights": 11.6,
      "direction": -1,
      "rise": [
       0.0,
@@ -12686,7 +12732,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 12.22,
+     "nights": 11.81,
      "direction": 1,
      "rise": [
       0.0,
@@ -12716,7 +12762,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 12.4,
+     "nights": 11.98,
      "direction": 1,
      "rise": [
       0.0,
@@ -12746,7 +12792,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 12.39,
+     "nights": 11.98,
      "direction": -1,
      "rise": [
       0.0,
@@ -12776,7 +12822,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.13,
+     "nights": 12.71,
      "direction": -1,
      "rise": [
       0.0,
@@ -12806,7 +12852,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.42,
+     "nights": 13.0,
      "direction": 1,
      "rise": [
       0.0,
@@ -12836,7 +12882,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.82,
+     "nights": 13.41,
      "direction": 1,
      "rise": [
       0.0,
@@ -12866,7 +12912,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.11,
+     "nights": 13.7,
      "direction": -1,
      "rise": [
       0.0,
@@ -12896,7 +12942,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.14,
+     "nights": 13.73,
      "direction": -1,
      "rise": [
       0.0,
@@ -12926,7 +12972,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.57,
+     "nights": 14.15,
      "direction": -1,
      "rise": [
       0.0,
@@ -12956,7 +13002,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.97,
+     "nights": 14.56,
      "direction": 1,
      "rise": [
       0.0,
@@ -12986,7 +13032,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.97,
+     "nights": 14.56,
      "direction": 1,
      "rise": [
       0.0,
@@ -13016,7 +13062,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.97,
+     "nights": 14.56,
      "direction": 1,
      "rise": [
       0.0,
@@ -13046,7 +13092,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.11,
+     "nights": 14.7,
      "direction": -1,
      "rise": [
       0.0,
@@ -13076,7 +13122,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 15.23,
+     "nights": 14.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -13106,7 +13152,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.22,
+     "nights": 14.8,
      "direction": -1,
      "rise": [
       0.0,
@@ -13136,7 +13182,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.62,
+     "nights": 15.21,
      "direction": 1,
      "rise": [
       0.0,
@@ -13166,7 +13212,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.66,
+     "nights": 15.24,
      "direction": -1,
      "rise": [
       0.0,
@@ -13196,7 +13242,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 16.09,
+     "nights": 15.67,
      "direction": 1,
      "rise": [
       0.0,
@@ -13226,7 +13272,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 16.21,
+     "nights": 15.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -13256,7 +13302,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 16.56,
+     "nights": 16.15,
      "direction": -1,
      "rise": [
       0.0,
@@ -13286,7 +13332,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 17.05,
+     "nights": 16.63,
      "direction": -1,
      "rise": [
       0.0,
@@ -13316,7 +13362,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 17.46,
+     "nights": 17.04,
      "direction": 1,
      "rise": [
       0.0,
@@ -13346,7 +13392,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 17.51,
+     "nights": 17.1,
      "direction": -1,
      "rise": [
       0.0,
@@ -13376,7 +13422,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 18.53,
+     "nights": 18.11,
      "direction": -1,
      "rise": [
       0.0,
@@ -13406,7 +13452,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 19.25,
+     "nights": 18.83,
      "direction": 1,
      "rise": [
       0.0,
@@ -13436,7 +13482,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 19.81,
+     "nights": 19.39,
      "direction": 1,
      "rise": [
       0.0,
@@ -13466,7 +13512,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 20.51,
+     "nights": 20.1,
      "direction": -1,
      "rise": [
       0.0,
@@ -13496,7 +13542,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 21.44,
+     "nights": 21.03,
      "direction": 1,
      "rise": [
       0.0,
@@ -13526,7 +13572,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 22.4,
+     "nights": 21.99,
      "direction": 1,
      "rise": [
       0.0,
@@ -13556,7 +13602,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 23.18,
+     "nights": 22.76,
      "direction": -1,
      "rise": [
       0.0,
@@ -13586,7 +13632,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 23.89,
+     "nights": 23.48,
      "direction": -1,
      "rise": [
       0.0,
@@ -13616,7 +13662,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 25.58,
+     "nights": 25.16,
      "direction": 1,
      "rise": [
       0.0,
@@ -13646,7 +13692,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 26.72,
+     "nights": 26.31,
      "direction": 1,
      "rise": [
       0.0,
@@ -13676,7 +13722,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 26.72,
+     "nights": 26.31,
      "direction": 1,
      "rise": [
       0.0,
@@ -13706,7 +13752,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 26.78,
+     "nights": 26.37,
      "direction": 1,
      "rise": [
       0.0,
@@ -13736,7 +13782,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 28.04,
+     "nights": 27.62,
      "direction": -1,
      "rise": [
       0.0,
@@ -13766,7 +13812,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 28.36,
+     "nights": 27.94,
      "direction": 1,
      "rise": [
       0.0,
@@ -13796,7 +13842,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 28.83,
+     "nights": 28.42,
      "direction": 1,
      "rise": [
       0.0,
@@ -13826,7 +13872,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 28.83,
+     "nights": 28.42,
      "direction": 1,
      "rise": [
       0.0,
@@ -13856,7 +13902,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 30.36,
+     "nights": 29.94,
      "direction": -1,
      "rise": [
       0.0,
@@ -13886,7 +13932,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 30.36,
+     "nights": 29.94,
      "direction": 1,
      "rise": [
       0.0,
@@ -13916,7 +13962,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 35.25,
+     "nights": 34.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -13946,7 +13992,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 35.25,
+     "nights": 34.83,
      "direction": 1,
      "rise": [
       0.0,
@@ -13976,7 +14022,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 38.47,
+     "nights": 38.06,
      "direction": 1,
      "rise": [
       0.0,
@@ -14006,7 +14052,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 40.64,
+     "nights": 40.23,
      "direction": 1,
      "rise": [
       0.0,
@@ -14036,7 +14082,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 43.63,
+     "nights": 43.22,
      "direction": 1,
      "rise": [
       0.0,
@@ -14066,7 +14112,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 45.5,
+     "nights": 45.09,
      "direction": -1,
      "rise": [
       0.0,
@@ -14096,7 +14142,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 46.01,
+     "nights": 45.59,
      "direction": -1,
      "rise": [
       0.0,
@@ -14126,7 +14172,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 46.01,
+     "nights": 45.59,
      "direction": 1,
      "rise": [
       0.0,
@@ -14156,7 +14202,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 54.21,
+     "nights": 53.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -14186,7 +14232,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 54.58,
+     "nights": 54.17,
      "direction": 1,
      "rise": [
       0.0,
@@ -14216,7 +14262,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 58.91,
+     "nights": 58.5,
      "direction": -1,
      "rise": [
       0.0,
@@ -14246,7 +14292,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 63.53,
+     "nights": 63.11,
      "direction": -1,
      "rise": [
       0.0,
@@ -14276,7 +14322,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 63.15,
+     "nights": 62.74,
      "direction": -1,
      "rise": [
       0.0,
@@ -14306,7 +14352,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 67.9,
+     "nights": 67.48,
      "direction": -1,
      "rise": [
       0.0,
@@ -14336,7 +14382,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 92.55,
+     "nights": 92.13,
      "direction": 1,
      "rise": [
       0.0,
@@ -14366,7 +14412,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 98.62,
+     "nights": 98.2,
      "direction": -1,
      "rise": [
       0.0,
@@ -14396,7 +14442,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 126.25,
+     "nights": 125.84,
      "direction": 1,
      "rise": [
       0.0,
@@ -14426,7 +14472,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 135.74,
+     "nights": 135.32,
      "direction": 1,
      "rise": [
       0.0,
@@ -14456,7 +14502,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 135.74,
+     "nights": 135.32,
      "direction": 1,
      "rise": [
       0.0,
@@ -14486,7 +14532,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 182.11,
+     "nights": 181.69,
      "direction": 1,
      "rise": [
       0.0,
@@ -14516,7 +14562,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 240.27,
+     "nights": 239.86,
      "direction": -1,
      "rise": [
       0.0,
@@ -14546,7 +14592,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 285.43,
+     "nights": 285.01,
      "direction": -1,
      "rise": [
       0.0,
@@ -14576,7 +14622,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 762.57,
+     "nights": 762.16,
      "direction": 1,
      "rise": [
       0.0,
@@ -14667,21 +14713,21 @@
      "laterWeek": null,
      "laterGain": null,
      "action": "play",
-     "week": 13,
-     "gain": 5.8,
-     "closeCall": true,
-     "playNow": true,
-     "planReason": "Semenyo is the plan's captain that week, so his 5.8 xP counts a third time.",
+     "week": 16,
+     "gain": 11.0,
+     "closeCall": false,
+     "playNow": false,
+     "planReason": "Semenyo is the plan's captain that week, so his 11.0 xP counts a third time.",
      "planRisk": {
       "captainId": 23,
-      "haulChance": 0.228,
-      "blankChance": 0.399
+      "haulChance": 0.358,
+      "blankChance": 0.081
      }
     },
     "risk": {
      "captainId": 23,
-     "haulChance": 0.228,
-     "blankChance": 0.399
+     "haulChance": 0.358,
+     "blankChance": 0.081
     },
     "quality": "near",
     "byWeek": [
@@ -14715,7 +14761,7 @@
      }
     ],
     "source": "plan",
-    "reason": "The five-week plan plays Triple Captain in GW13: +5.8 xP over the best plan without it. Semenyo is the plan's captain that week, so his 5.8 xP counts a third time."
+    "reason": "The five-week plan plays Triple Captain in GW16: +11.0 xP over the best plan without it. Semenyo is the plan's captain that week, so his 11.0 xP counts a third time."
    },
    {
     "chip": "freehit",
@@ -14727,11 +14773,11 @@
      "laterWeek": null,
      "laterGain": null,
      "action": "play",
-     "week": 16,
-     "gain": 14.8,
+     "week": 17,
+     "gain": 3.7,
      "closeCall": false,
      "playNow": false,
-     "planReason": "A one-week squad scores 14.8 xP more than your own squad would that week; yours comes back the week after.",
+     "planReason": "A one-week squad scores 3.7 xP more than your own squad would that week; yours comes back the week after.",
      "planRisk": {}
     },
     "risk": {},
@@ -14767,7 +14813,7 @@
      }
     ],
     "source": "plan",
-    "reason": "The five-week plan plays Free Hit in GW16: +14.8 xP over the best plan without it. A one-week squad scores 14.8 xP more than your own squad would that week; yours comes back the week after."
+    "reason": "The five-week plan plays Free Hit in GW17: +3.7 xP over the best plan without it. A one-week squad scores 3.7 xP more than your own squad would that week; yours comes back the week after."
    },
    {
     "chip": "wildcard",
@@ -14872,9 +14918,7 @@
    {
     "gameweek": 13,
     "used": [],
-    "recommended": [
-     "TC"
-    ],
+    "recommended": [],
     "saved": [],
     "quality": "near"
    },
@@ -14898,7 +14942,7 @@
     "gameweek": 16,
     "used": [],
     "recommended": [
-     "FH"
+     "TC"
     ],
     "saved": [],
     "quality": "near"
@@ -14906,7 +14950,9 @@
    {
     "gameweek": 17,
     "used": [],
-    "recommended": [],
+    "recommended": [
+     "FH"
+    ],
     "saved": [],
     "quality": "near"
    },
@@ -15135,13 +15181,7 @@
     "quality": "near",
     "blanks": [],
     "doubles": [],
-    "chips": [
-     {
-      "chip": "3xc",
-      "source": "plan",
-      "gain": 5.8
-     }
-    ]
+    "chips": []
    },
    {
     "gameweek": 14,
@@ -15181,9 +15221,9 @@
     ],
     "chips": [
      {
-      "chip": "freehit",
+      "chip": "3xc",
       "source": "plan",
-      "gain": 14.8
+      "gain": 11.0
      }
     ]
    },
@@ -15193,7 +15233,13 @@
     "quality": "near",
     "blanks": [],
     "doubles": [],
-    "chips": []
+    "chips": [
+     {
+      "chip": "freehit",
+      "source": "plan",
+      "gain": 3.7
+     }
+    ]
    },
    {
     "gameweek": 18,
@@ -15406,18 +15452,18 @@
      {
       "chip": "3xc",
       "label": "Triple Captain",
-      "week": 13,
-      "gain": 5.8,
-      "reason": "Semenyo is the plan's captain that week, so his 5.8 xP counts a third time.",
+      "week": 16,
+      "gain": 11.0,
+      "reason": "Semenyo is the plan's captain that week, so his 11.0 xP counts a third time.",
       "source": "plan",
       "nextBest": null
      },
      {
       "chip": "freehit",
       "label": "Free Hit",
-      "week": 16,
-      "gain": 14.8,
-      "reason": "A one-week squad scores 14.8 xP more than your own squad would that week; yours comes back the week after.",
+      "week": 17,
+      "gain": 3.7,
+      "reason": "A one-week squad scores 3.7 xP more than your own squad would that week; yours comes back the week after.",
       "source": "plan",
       "nextBest": null
      }
@@ -58434,7 +58480,7 @@
       "key": "all",
       "label": "Everyone",
       "rivals": 3,
-      "swing": 15.0,
+      "swing": 15.3,
       "costing": [
        {
         "playerId": 83,
@@ -58446,13 +58492,13 @@
         "swing": -4.68
        },
        {
-        "playerId": 213,
+        "playerId": 46,
         "owned": 1.0,
         "captained": 0.0,
         "eo": 1.0,
         "mine": 0,
-        "xp": 3.47,
-        "swing": -3.47
+        "xp": 3.01,
+        "swing": -3.01
        },
        {
         "playerId": 78,
@@ -58473,15 +58519,6 @@
         "swing": -1.76
        },
        {
-        "playerId": 10,
-        "owned": 0.333,
-        "captained": 0.0,
-        "eo": 0.333,
-        "mine": 0,
-        "xp": 4.55,
-        "swing": -1.52
-       },
-       {
         "playerId": 113,
         "owned": 1.0,
         "captained": 0.333,
@@ -58489,6 +58526,15 @@
         "mine": 1,
         "xp": 4.1,
         "swing": -1.37
+       },
+       {
+        "playerId": 1,
+        "owned": 1.0,
+        "captained": 0.0,
+        "eo": 1.0,
+        "mine": 0,
+        "xp": 1.34,
+        "swing": -1.34
        }
       ],
       "gaining": [
@@ -58520,15 +58566,6 @@
         "swing": 5.22
        },
        {
-        "playerId": 192,
-        "owned": 0.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 1,
-        "xp": 4.37,
-        "swing": 4.37
-       },
-       {
         "playerId": 18,
         "owned": 0.0,
         "captained": 0.0,
@@ -58545,6 +58582,15 @@
         "mine": 1,
         "xp": 3.98,
         "swing": 3.98
+       },
+       {
+        "playerId": 62,
+        "owned": 0.0,
+        "captained": 0.0,
+        "eo": 0.0,
+        "mine": 1,
+        "xp": 3.39,
+        "swing": 3.39
        }
       ]
      }

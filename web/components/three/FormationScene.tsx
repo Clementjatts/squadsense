@@ -43,7 +43,7 @@ export default function FormationScene({ still }: FormationSceneProps) {
 function Formation({ still }: FormationSceneProps) {
   const group = useRef<Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
-  const accent = useMemo(() => new Color(readToken("--accent", "#b7f34a")), []);
+  const accent = useMemo(() => new Color(readToken("--accent", "#34e3a0")), []);
   const places = useMemo(() => FORMATION_DOTS.map(toWorld), []);
   const starts = useMemo(() => places.map((_, index) => scatteredStart(index)), [places]);
 

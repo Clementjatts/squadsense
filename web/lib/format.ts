@@ -45,3 +45,18 @@ export function formatDeadline(isoTime: string): string {
     timeZone: "Europe/London",
   }).format(new Date(isoTime));
 }
+
+/**
+ * Time left to a deadline, to the minute: "1d 14h 22m", "3h 05m", "42m".
+ * Falls back to the day and time ("Sat 11:00") once it has passed.
+ */
+export function formatCountdown(isoTime: string, now: number): string {
+  const minutesLeft = Math.floor((new Date(isoTime).getTime() - now) / 60_000);
+  if (minutesLeft < 0) return formatDeadline(isoTime);
+  const days = Math.floor(minutesLeft / 1440);
+  const hours = Math.floor((minutesLeft % 1440) / 60);
+  const minutes = String(minutesLeft % 60).padStart(2, "0");
+  if (days > 0) return `${days}d ${hours}h ${minutes}m`;
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  return `${minutesLeft}m`;
+}

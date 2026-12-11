@@ -22,6 +22,7 @@ import {
   MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
   type FreeHitSquads, type LineupChoice, type PlannedCaptains, type PlannedChips, type PlannedLineups, type PlannedMove, type PlannerChip, type WeekPlan,
 } from "@/lib/planning";
+import { pitchNote } from "@/lib/dashboard";
 import { freeHitSquadsFrom } from "@/lib/plannedWeek";
 import { rankScorers, seasonPoints } from "@/lib/topScorers";
 import { DRAFT_VERSION, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
@@ -365,6 +366,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
             selectedId={pitchMode === "transfers" ? swapOutId : lineupPick}
             incomingIds={incomingIds}
             captainMultiplier={weekPlan.chip === "3xc" ? 3 : 2}
+            noteFor={(id) => pitchNote(snapshot, id, selectedWeek, weekPlan.captain)}
             onPlayerClick={pitchMode === "transfers" ? pickPlayerToReplace : pickForLineup}
           />
           {/* The five-week plan sits under the pitch at its own height; the squad sheet beside them takes up the rest. */}
@@ -785,7 +787,7 @@ function SolverPlanCard({ plan, snapshot, onApply }: { plan: SolverPlan; snapsho
   );
 }
 
-// Lime for a gain, grey for no gain or a loss, so a minus never looks good.
+// Green for a gain, grey for no gain or a loss, so a minus never looks good.
 function gainClass(gain: number): string {
   return gain > 0 ? "right gain" : "right muted";
 }

@@ -6,14 +6,14 @@
   --line: #26324d;
   --ink: #e8edf7;
   --muted: #9aa6bf;
-  --accent: #b7f34a;
+  --accent: #34e3a0;
   --warn: #ffa24c;
   --blue: #6cb4ff;
   --pitch-a: #13301f;
   --pitch-b: #153622;
   /* Fixture difficulty, 1 easiest to 5 hardest (the ticker and its 3D terrain). */
-  --level-1: #b7f34a;
-  --level-2: #7fbf3a;
+  --level-1: #34e3a0;
+  --level-2: #1fa776;
   --level-3: #3a4a6b;
   --level-4: #b8622a;
   --level-5: #7a2e14;
@@ -26,8 +26,8 @@
 
   /* Surface lighting, glows and shadows. */
   --edge-light: rgba(255, 255, 255, 0.065);
-  --edge-lime: rgba(183, 243, 74, 0.28);
-  --accent-glow: rgba(183, 243, 74, 0.14);
+  --edge-lime: rgba(52, 227, 160, 0.28);
+  --accent-glow: rgba(52, 227, 160, 0.14);
   --warn-glow: rgba(255, 162, 76, 0.16);
   --shadow-card: inset 0 1px 0 var(--edge-light), 0 10px 28px -12px rgba(3, 6, 14, 0.72);
 }
@@ -99,7 +99,7 @@ td { padding: 10px 12px; border-top: 1px solid var(--line); white-space: nowrap;
 /* The 3D fixture terrain (FixtureTerrain.tsx): wide screens only. */
 .terrain { display: flex; flex-direction: column; gap: 10px; }
 .terrain-status { margin: 0; min-height: 20px; font-size: 14px; color: var(--muted); }
-.terrain-stage { height: 560px; border-radius: 10px; background: radial-gradient(80% 70% at 50% 40%, rgba(183, 243, 74, 0.05) 0%, transparent 70%); cursor: grab; touch-action: none; }
+.terrain-stage { height: 560px; border-radius: 10px; background: radial-gradient(80% 70% at 50% 40%, rgba(52, 227, 160, 0.05) 0%, transparent 70%); cursor: grab; touch-action: none; }
 .terrain-stage:active { cursor: grabbing; }
 @media (min-width: 1101px) { .behind-terrain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (max-width: 1100px) { .ticker-view, .ticker-terrain { display: none; } }
@@ -230,8 +230,6 @@ table.prices .right { text-align: right; }
 .chip-card-stats b { font-size: 18px; }
 .chip-card .muted:last-child { font-size: 13px; line-height: 1.5; }
 
-/* Polish layer: fixed-width digits, hover feedback, focus rings and small animations. */
-
 /* Fixed-width digits, so numbers don't shift sideways as they change or sort. */
 .num, .big, .summary-grid b, table td, .chip-card-stats b, .panel-tile b, .progress b { font-variant-numeric: tabular-nums; }
 
@@ -247,7 +245,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 /* Price Watch: players 95% or more of the way to a change glow gently. */
 .progress.imminent.rise .progress-fill { animation: pulse-lime 2s ease-in-out infinite; }
 .progress.imminent.fall .progress-fill { animation: pulse-warn 2s ease-in-out infinite; }
-@keyframes pulse-lime { 0%, 100% { box-shadow: 0 0 0 0 rgba(183, 243, 74, 0.45); } 50% { box-shadow: 0 0 10px 1px rgba(183, 243, 74, 0.55); } }
+@keyframes pulse-lime { 0%, 100% { box-shadow: 0 0 0 0 rgba(52, 227, 160, 0.45); } 50% { box-shadow: 0 0 10px 1px rgba(52, 227, 160, 0.55); } }
 @keyframes pulse-warn { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 162, 76, 0.45); } 50% { box-shadow: 0 0 10px 1px rgba(255, 162, 76, 0.55); } }
 
 /* Fixture Ticker: with "Highlight my teams" on, clubs you don't own fade smoothly. */
@@ -282,26 +280,25 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 /* Top header on every page. */
 .topnav { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 36px; background: #0a1120; border-bottom: 1px solid #1a2540; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9); }
 .topnav-brand { display: flex; align-items: center; gap: 12px; height: 42px; color: var(--ink); text-decoration: none; }
-.topnav-wordmark { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 28px; letter-spacing: 0.02em; }
-.topnav-links { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; background: #0f1830; border: 1px solid var(--panel-line); border-radius: 12px; }
-.topnav-link { position: relative; height: 42px; display: inline-flex; align-items: center; padding: 0 12px; color: #b9c3d8; text-decoration: none; font-family: var(--condensed); font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; }
+.topnav-wordmark { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 25px; letter-spacing: -0.01em; }
+.topnav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.topnav-link { position: relative; height: 42px; display: inline-flex; align-items: center; padding: 0 14px; color: #b9c3d8; text-decoration: none; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 15px; }
 .topnav-link:hover { color: var(--ink); }
-.topnav-link[aria-current="page"] { color: var(--bg); font-weight: 800; }
-/* The active page's slanted lime block, which slides between links. */
-.topnav-pill { position: absolute; inset: 0; background: var(--accent); transform: skewX(-12deg); z-index: 0; }
+.topnav-link[aria-current="page"] { color: var(--accent); font-weight: 600; }
+/* The active page's outlined pill with a glowing underline, which slides between links. */
+.topnav-pill { position: absolute; inset: 0; border: 1px solid rgba(52, 227, 160, 0.45); border-radius: 10px; background: rgba(52, 227, 160, 0.08); z-index: 0; }
+.topnav-pill::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -9px; height: 2px; border-radius: 1px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 .topnav-label { position: relative; z-index: 1; }
-.topnav-deadline { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; background: #0f1830; border: 1px solid var(--panel-line); border-radius: 10px; }
+.topnav-deadline { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; background: rgba(52, 227, 160, 0.06); border: 1px solid rgba(52, 227, 160, 0.35); border-radius: 21px; }
 .topnav-dot { width: 8px; height: 8px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-.topnav-deadline-label { font-family: var(--condensed); font-weight: 700; font-size: 16px; letter-spacing: 0.08em; color: #8c98b3; text-transform: uppercase; }
-.topnav-deadline b { font-family: var(--condensed); font-weight: 800; font-size: 20px; text-transform: uppercase; }
+.topnav-deadline-label { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.06em; color: #8c98b3; text-transform: uppercase; white-space: nowrap; }
+.topnav-deadline b { min-width: 92px; font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .site-footer { max-width: 1440px; margin: 0 auto; padding: 8px 36px 32px; font-size: 12px; color: #8c98b3; }
 
 /* Page frame and grids. Rows stretch so neighbouring cards share a height. */
 .bc-page { max-width: 1440px; margin: 0 auto; padding: 28px 36px 24px; display: flex; flex-direction: column; gap: 20px; }
-.bc-grid-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; align-items: stretch; }
-.bc-grid-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 20px; }
-.bc-grid-main { align-items: stretch; }
-@media (max-width: 1100px) { .bc-grid-main { grid-template-columns: minmax(0, 1fr); } .chip-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 1100px) {  .chip-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Shared card pieces. */
 .bc-card { position: relative; overflow: hidden; border-radius: 18px; background: var(--panel); border: 1px solid var(--panel-line); }
@@ -312,8 +309,7 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 .bc-one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bc-accent { color: var(--accent); }
 .bc-warn { color: var(--warn); }
-.bc-button { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; background: var(--accent); color: var(--bg); font-family: var(--condensed); font-weight: 800; font-size: 18px; letter-spacing: 0.06em; text-decoration: none; transform: skewX(-12deg); transition: background-color var(--dur-fast) var(--ease-out-quart); }
-.bc-button:hover { background: #c8fa6b; }
+
 .bc-tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; padding: 0 8px; font-family: var(--condensed); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; background: var(--accent); color: var(--bg); transform: skewX(-12deg); }
 .bc-tag-warn { background: var(--warn); }
 .bc-tag-info { background: var(--blue); }
@@ -324,79 +320,13 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 .bc-slash-wide { right: -110px; width: 200px; opacity: 0.1; }
 .bc-slash-thin { right: 70px; width: 10px; opacity: 0.45; }
 .bc-hero > :not(.bc-slash) { position: relative; z-index: 1; }
-.bc-hero-body { display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
-.bc-giant { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 132px; line-height: 0.82; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.bc-bars { display: flex; align-items: flex-end; gap: 12px; }
-.bc-bar-col { width: 48px; height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
-.bc-bar-value { font-family: var(--condensed); font-weight: 700; font-size: 17px; line-height: 18px; }
-.bc-bar { width: 34px; border-radius: 3px; background: #2a3a5c; transform: skewX(-12deg); }
-.bc-bar-now { background: var(--accent); }
-.bc-bar-label { font-size: 12px; line-height: 14px; color: #8c98b3; }
 
-/* Hero: squad money. */
-.bc-squad { min-height: 300px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-.bc-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* Figure tiles in page heroes. */
 .bc-stat { height: 104px; padding: 14px 16px; background: var(--raised); border-top: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; }
 .bc-stat-label { font-size: 12px; line-height: 16px; color: #8c98b3; }
-.bc-stat-value { font-family: var(--condensed); font-weight: 800; font-size: 36px; line-height: 40px; white-space: nowrap; }
-.bc-squad-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-/* Lineup: pitch and substitutes. */
-.bc-lineup { display: flex; flex-direction: column; border-color: #1e3a2a; }
-.bc-lineup-head { height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #0f2a1c, #0b1220); }
-/* The pitch seen from a TV camera behind your goal: the turf tilts back
-   inside a perspective, the dark band above it is the far stand, and the
-   player rows stay upright (BroadcastPitch.tsx scales each by depth). */
-.bc-pitch { --pitch-tilt: 30deg; position: relative; height: 540px; padding: 30px 16px; display: grid; grid-auto-rows: minmax(0, 1fr); align-items: center;
-  overflow: hidden; perspective: 900px; perspective-origin: 50% 0%; background: linear-gradient(180deg, #070b14 0%, #111a2e 30%, #111a2e 100%); }
-.bc-pitch-turf { position: absolute; left: -8%; right: -8%; top: -6%; bottom: 0; pointer-events: none; transform-origin: 50% 100%; transform: rotateX(var(--pitch-tilt));
-  background: radial-gradient(70% 55% at 50% 55%, rgba(183, 243, 74, 0.1) 0%, transparent 70%), repeating-linear-gradient(180deg, #102e1d 0 67.5px, #153a24 67.5px 135px);
-  box-shadow: 0 -30px 60px -20px rgba(183, 243, 74, 0.1); }
-.bc-pitch-line { position: absolute; pointer-events: none; border: 1.5px solid rgba(207, 232, 214, 0.16); }
-.bc-pitch-box { inset: 16px; border-radius: 6px; }
-.bc-pitch-half { left: 16px; right: 16px; top: 50%; height: 0; border-width: 1.5px 0 0; }
-.bc-pitch-circle { left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; }
-.bc-pitch-row { position: relative; display: flex; justify-content: space-evenly; transform: scale(var(--depth, 1)); transform-origin: 50% 100%; }
-/* A soft spotlight on the grass under the captain's shirt. */
-.bc-token-is-captain .bc-token-shirt::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -14px; width: 104px; height: 30px; margin-left: -52px; border-radius: 50%; background: radial-gradient(closest-side, rgba(183, 243, 74, 0.7), rgba(183, 243, 74, 0) 100%); }
-/* Every player gets the same slot: shirt, name plate, xP tag. */
-.bc-token { width: 120px; height: 104px; padding: 0; background: none; border: 0; color: inherit; display: grid; grid-template-rows: 52px 26px 22px; justify-items: center; align-items: center; gap: 2px; transition: transform var(--dur-fast) var(--ease-spring-soft); }
-.bc-token:hover { transform: translateY(-3px); }
-.bc-token-sub { height: 122px; grid-template-rows: 16px 48px 26px 22px; }
-.bc-token-order { font-family: var(--condensed); font-weight: 700; font-size: 13px; line-height: 16px; letter-spacing: 0.1em; color: #9db5a6; }
-.bc-token-shirt { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
-.bc-token-captain { position: absolute; top: -6px; right: -14px; width: 24px; height: 24px; border-radius: 12px; background: var(--accent); color: var(--bg); font-family: var(--condensed); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
-.bc-token-pen { position: absolute; top: -6px; left: -14px; width: 24px; height: 24px; border-radius: 12px; background: #f3f6fb; color: var(--bg); font-family: var(--condensed); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+/* PEN and SP tags beside a player's name. */
 .bc-set-tag { margin-left: 8px; padding: 1px 6px; border: 1px solid var(--panel-line); color: var(--muted); font-family: var(--condensed); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; vertical-align: 2px; }
-.bc-token-name { max-width: 112px; height: 26px; padding: 3px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #f3f6fb; color: var(--bg); font-family: var(--condensed); font-weight: 700; font-size: 16px; line-height: 20px; letter-spacing: 0.03em; text-transform: uppercase; transform: skewX(-12deg); }
-.bc-token-xp { height: 22px; padding: 1px 10px; background: var(--accent); color: var(--bg); font-family: var(--condensed); font-weight: 800; font-size: 15px; line-height: 20px; transform: skewX(-12deg); font-variant-numeric: tabular-nums; }
-.bc-token-sub .bc-token-name { background: #c9d3e3; }
-.bc-token-sub .bc-token-xp { background: #6e8f3a; }
-/* The captain's "×2" or "×3" beside his armband xP. */
-.bc-token-times { margin-left: 3px; font-size: 0.75em; opacity: 0.8; }
-.bc-subs { padding: 14px 20px 18px; background: linear-gradient(180deg, #0c1d15 0%, #0a1610 100%); border-top: 2px solid rgba(207, 232, 214, 0.14); display: flex; flex-direction: column; gap: 10px; }
-.bc-subs-head { height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.bc-subs-note { font-size: 12px; color: #9db5a6; }
-.bc-subs-row { display: flex; justify-content: space-evenly; flex-wrap: wrap; }
-
-/* This week: captain and chip, each taking half the card. */
-.bc-thisweek { padding: 0 26px; display: flex; flex-direction: column; background: linear-gradient(160deg, #182a12 0%, #0b1220 45%); border-color: #2e4a1a; }
-.bc-thisweek-head { height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--panel-line); }
-.bc-decision { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 0; }
-.bc-decision + .bc-decision { border-top: 1px solid var(--panel-line); }
-.bc-decision-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
-.bc-decision-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.bc-decision-name { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 56px; line-height: 52px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bc-decision-name-small { font-size: 40px; line-height: 40px; }
-.bc-decision-number { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 64px; line-height: 56px; color: var(--accent); font-variant-numeric: tabular-nums; }
-.bc-decision-number-small { font-size: 48px; line-height: 44px; }
-.bc-alternatives { display: flex; flex-direction: column; gap: 8px; }
-.bc-alt { height: 22px; display: grid; grid-template-columns: 96px 92px minmax(0, 1fr) 36px; align-items: center; gap: 10px; font-size: 14px; }
-.bc-alt-role { font-size: 12px; letter-spacing: 0.04em; color: #8c98b3; }
-.bc-alt-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bc-alt-track { height: 8px; background: #1a2540; }
-.bc-alt-fill { display: block; height: 8px; background: #6e8f3a; }
-.bc-alt-xp { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Section heading. */
 .bc-section-head { display: flex; align-items: center; gap: 16px; padding-top: 28px; }
@@ -423,19 +353,11 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 .bc-spark circle { fill: var(--accent); }
 
 /* Keep an eye on: every row is exactly two lines at the same height. */
-.bc-eye-head { height: 52px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: #0f1830; }
 .bc-eye-row { height: 72px; padding: 0 20px; display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 14px; border-top: 1px solid #16213a; }
 .bc-eye-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .bc-eye-text b { font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bc-eye-text span { font-size: 13px; line-height: 18px; color: #a7b2c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bc-eye-empty { margin: 0; padding: 20px; font-size: 14px; color: #a7b2c9; }
-
-@media (prefers-reduced-motion: reduce) {
-  .bc-token, .bc-button { transition: none; }
-  .bc-token:hover { transform: none; }
-}
-
-/* ---- Broadcast look for every other page ---- */
 
 /* Page hero: title on the left, the page's own figures on the right. */
 .bc-page-hero { min-height: 0; padding: 26px 32px; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
@@ -473,22 +395,6 @@ th { font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-sp
 .week-card-meta { font-size: 13px; color: #a7b2c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-grid > div { height: 84px; padding: 12px 14px; background: var(--raised); border-top: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; }
 .summary-grid b, .summary-grid b .num { font-family: var(--condensed); font-weight: 800; font-size: 28px; line-height: 32px; }
-.bc-lineup-meta { display: flex; align-items: center; gap: 14px; }
-/* A narrow pitch card (phones, or a tight column): the title and formation
-   share the first line and the hint becomes a caption under them, so
-   nothing wraps onto a second line. Measured on the card itself. */
-.bc-lineup { container-type: inline-size; }
-@container (max-width: 560px) {
-  .bc-lineup .bc-lineup-head { height: auto; min-height: 56px; padding: 12px 16px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title formation" "hint hint"; align-items: baseline; column-gap: 12px; row-gap: 2px; }
-  .bc-lineup .bc-lineup-head > .bc-title { grid-area: title; font-size: 21px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bc-lineup-meta { display: contents; }
-  .bc-lineup-meta > .bc-title-small { grid-area: formation; font-size: 19px; line-height: 26px; white-space: nowrap; }
-  .bc-lineup-meta > .bc-subs-note { grid-area: hint; line-height: 16px; }
-}
-.bc-token-selected .bc-token-name { background: var(--warn); }
-.bc-token-selected .bc-token-shirt { filter: drop-shadow(0 0 10px rgba(255, 162, 76, 0.85)); }
-.bc-token-incoming .bc-token-name { background: var(--accent); }
-.bc-token-incoming .bc-token-shirt { filter: drop-shadow(0 0 10px rgba(183, 243, 74, 0.7)); }
 
 /* Fixture Ticker: slanted cells and condensed club names and scores. */
 .fixture { border-radius: 0; font-family: var(--condensed); font-size: 14px; letter-spacing: 0.03em; transform: skewX(-10deg); }
@@ -530,7 +436,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .ticker-key { font-size: 13px; }
 
 /* Leagues page */
-.bc-mine-row td { background: rgba(183, 243, 74, 0.07); }
+.bc-mine-row td { background: rgba(52, 227, 160, 0.07); }
 .bc-manager { margin-left: 8px; font-size: 12px; }
 .share-list { list-style: none; margin: 0; padding: 0; }
 /* This week's exposure (ExposureCard.tsx): the swing headline and group
@@ -633,22 +539,21 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .rival-chip-on { color: var(--accent); border-color: var(--accent); }
 .rival-chip-off { opacity: 0.3; text-decoration: line-through; }
 .summary-grid.rival-holding { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.bc-token-vice { background: var(--bg); color: var(--accent); border: 2px solid var(--accent); }
 
 /* Sign-in page: a dark stage with pitch lines, two soft glows and a frosted card in the middle. */
 .signin-stage { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #0d1830 0%, #070b14 60%); }
-.signin-pitch { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(183, 243, 74, 0.07); stroke-width: 2; }
-.signin-pitch-spot { fill: rgba(183, 243, 74, 0.12); }
+.signin-pitch { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(52, 227, 160, 0.07); stroke-width: 2; }
+.signin-pitch-spot { fill: rgba(52, 227, 160, 0.12); }
 /* The 3D formation fills the stage behind the card and never takes clicks. */
 .signin-scene { position: absolute !important; inset: 0; z-index: 0; pointer-events: none; }
 .signin-glow { position: absolute; width: 560px; height: 560px; border-radius: 50%; filter: blur(110px); pointer-events: none; }
-.signin-glow-lime { top: 50%; left: 50%; transform: translate(-75%, -60%); background: rgba(183, 243, 74, 0.13); }
+.signin-glow-lime { top: 50%; left: 50%; transform: translate(-75%, -60%); background: rgba(52, 227, 160, 0.13); }
 .signin-glow-blue { top: 50%; left: 50%; transform: translate(-15%, -25%); background: rgba(108, 180, 255, 0.12); }
 .signin-card { position: relative; z-index: 1; width: min(420px, 100%); display: flex; flex-direction: column; gap: 22px; padding: 36px 34px 28px; overflow: hidden;
   background: linear-gradient(160deg, rgba(22, 33, 58, 0.78) 0%, rgba(11, 18, 32, 0.86) 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   animation: signin-rise 520ms var(--ease-out-quart) both; }
-.signin-stripe { position: absolute; top: 0; left: -10%; width: 62%; height: 4px; background: var(--accent); transform: skewX(-24deg); box-shadow: 0 0 18px rgba(183, 243, 74, 0.55); }
+.signin-stripe { position: absolute; top: 0; left: -10%; width: 62%; height: 4px; background: var(--accent); transform: skewX(-24deg); box-shadow: 0 0 18px rgba(52, 227, 160, 0.55); }
 .signin-brand { display: flex; align-items: center; gap: 12px; }
 .signin-wordmark { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 26px; letter-spacing: 0.02em; }
 .signin-heading { display: flex; flex-direction: column; gap: 6px; }
@@ -657,7 +562,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .signin-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .signin-field-wrap { display: flex; flex-direction: column; gap: 6px; }
 .signin-field { height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; background: rgba(7, 11, 20, 0.7); border: 1px solid #22304f; border-radius: 12px; transition: border-color var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart); }
-.signin-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(183, 243, 74, 0.14); }
+.signin-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(52, 227, 160, 0.14); }
 .signin-field-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
 .signin-field input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; outline: none; }
 .signin-field input::placeholder { color: #5f6b85; }
@@ -681,7 +586,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .signin-hint { min-height: 16px; font-size: 12px; color: #6b7894; }
 .signin-hint-found { color: var(--accent); font-weight: 600; }
 .signin-hint-warn { color: var(--warn); }
-.signin-note { margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(183, 243, 74, 0.08); border: 1px solid rgba(183, 243, 74, 0.3); color: var(--ink); font-size: 14px; line-height: 1.5; }
+.signin-note { margin: 0; padding: 12px 14px; border-radius: 10px; background: rgba(52, 227, 160, 0.08); border: 1px solid rgba(52, 227, 160, 0.3); color: var(--ink); font-size: 14px; line-height: 1.5; }
 .signin-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 13px; }
 .signin-links a, .signin-link-button { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .signin-links a:hover, .signin-link-button:hover { color: var(--ink); }
@@ -728,8 +633,8 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .plan-squad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
 .plan-squad-player { height: 36px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 44px 56px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--panel-line); border-radius: 8px; font-size: 13px; }
 .plan-squad-player b { text-align: right; }
-.plan-squad-player.owned { border-color: rgba(183, 243, 74, 0.45); }
-.plan-squad-player.changed { border-color: rgba(183, 243, 74, 0.45); background: rgba(183, 243, 74, 0.05); }
+.plan-squad-player.owned { border-color: rgba(52, 227, 160, 0.45); }
+.plan-squad-player.changed { border-color: rgba(52, 227, 160, 0.45); background: rgba(52, 227, 160, 0.05); }
 .plan-squad-change { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .plan-squad-column { display: flex; flex-direction: column; gap: 6px; }
 .plan-squad-column h3 { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -815,38 +720,13 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .topnav { padding: 12px; }
   .topnav-links { width: 100%; }
   .bc-page, .site-footer { padding-left: 12px; padding-right: 12px; }
-  .card, .bc-hero, .bc-squad { padding: 18px 16px; }
-  .bc-hero-body { gap: 20px; }
-  .bc-bars { gap: 8px; }
-  .bc-bar-col { width: 40px; }
+  .card, .bc-hero { padding: 18px 16px; }
+
   .segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .segmented::-webkit-scrollbar { display: none; }
   .card-head > .segmented { width: 100%; }
   .segmented .segmented-btn { flex: 1 0 auto; padding: 0 10px; font-size: 14px; }
-  .bc-lineup-head { padding: 0 16px; }
-  .bc-pitch { --pitch-tilt: 20deg; height: 440px; padding: 20px 2px; }
-  .bc-pitch-box { inset: 10px; }
-  .bc-pitch-half { left: 10px; right: 10px; }
-  .bc-pitch-circle { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
-  /* Slots share the row's width (up to 66 px each), so a back five fits any phone. */
-  .bc-token { width: auto; flex: 0 1 66px; min-width: 0; height: 80px; grid-template-rows: 38px 20px 18px; }
-  .bc-token-sub { height: 96px; grid-template-rows: 14px 36px 20px 18px; }
-  .bc-token-shirt svg { width: 32px; height: auto; }
-  .bc-token-captain, .bc-token-pen { width: 18px; height: 18px; font-size: 12px; top: -4px; }
-  .bc-token-captain { right: -10px; }
-  .bc-token-pen { left: -10px; }
-  .bc-token-name { max-width: calc(100% - 4px); height: 20px; padding: 2px 5px; font-size: 12px; line-height: 16px; }
-  .bc-token-xp { height: 18px; padding: 1px 6px; font-size: 12px; line-height: 16px; }
-  .bc-token-order { font-size: 11px; line-height: 14px; }
-  .bc-subs { padding: 12px 8px 14px; }
-  .bc-subs-head { height: auto; flex-wrap: wrap; padding: 0 8px; }
 }
-
-/* ---------------------------------------------------------------------
-   Phone layout, part 2 (docs/mobile-plan.md). Desktop rules first, then
-   everything below 560 px. Nothing above 560 px changes, apart from the
-   few widths that moved here from inline styles.
-   --------------------------------------------------------------------- */
 
 /* Widths that used to be inline styles, so phones can change them. */
 .compare-stat-col { width: 280px; }
@@ -909,8 +789,8 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .topnav-wordmark { font-size: 22px; }
   .topnav-deadline { order: 1; height: 36px; padding: 0 8px; gap: 6px; }
   .topnav-dot, .topnav-deadline-word { display: none; }
-  .topnav-deadline-label { font-size: 14px; color: var(--accent); }
-  .topnav-deadline b { font-size: 17px; white-space: nowrap; }
+  .topnav-deadline-label { font-size: 11px; color: var(--accent); }
+  .topnav-deadline b { min-width: 0; font-size: 13px; white-space: nowrap; }
   .topnav-search { order: 2; width: 42px; padding: 0; justify-content: center; }
   .topnav-search kbd { display: none; }
   .topnav-search > span { font-size: 24px; line-height: 1; color: var(--ink); }
@@ -939,10 +819,6 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .bc-page-title { font-size: 42px; line-height: 0.94; }
   .bc-section-title { font-size: 30px; line-height: 32px; }
   .bc-section-slash { height: 32px; }
-  .bc-decision-name { font-size: 34px; line-height: 34px; }
-  .bc-decision-name-small { font-size: 26px; line-height: 28px; }
-  .bc-decision-number { font-size: 40px; line-height: 38px; }
-  .bc-decision-number-small { font-size: 32px; line-height: 32px; }
 
   /* Page heroes: their figures share one row instead of stacking. */
   .bc-page-hero { padding: 18px 16px; gap: 14px; }
@@ -966,23 +842,10 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .review-table th:first-child, .live-table th:first-child, .chip-reasons-table th:first-child { background: #0f1830; }
 
   /* Dashboard */
-  .bc-hero, .bc-squad { min-height: 0; gap: 12px; }
-  .bc-hero-body { flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
-  .bc-giant { font-size: 68px; }
-  .bc-bars { gap: 4px; }
-  .bc-bar-col { width: 32px; height: 96px; gap: 4px; }
-  .bc-bar { width: 22px; }
-  .bc-bar-value { font-size: 14px; line-height: 16px; }
-  .bc-bar-label { font-family: var(--condensed); font-size: 12px; }
+  .bc-hero { min-height: 0; gap: 12px; }
+
   .bc-stat { height: 72px; padding: 10px 12px; }
-  .bc-stat-value { font-size: 24px; line-height: 26px; }
-  .bc-squad-foot .bc-button { width: 100%; justify-content: center; }
-  .bc-subs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; justify-items: center; }
-  .bc-subs-row .bc-token { width: 100%; max-width: 76px; }
-  .bc-thisweek { padding: 0 16px; }
-  .bc-decision { padding: 16px 0; }
-  .bc-decision-text .bc-one-line { white-space: normal; }
-  .bc-alt { height: auto; min-height: 36px; grid-template-columns: 76px 84px minmax(0, 1fr) 34px; gap: 8px; font-size: 13px; }
+
   .bc-eye-row { height: auto; min-height: 64px; padding: 12px 16px; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
   .bc-eye-text b, .bc-eye-text span { white-space: normal; }
   .changes-entry { padding: 12px 16px; overflow-wrap: anywhere; }
@@ -1123,17 +986,10 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .bc-row > * { min-width: 0; }
 .bc-row-wide { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 .bc-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bc-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.bc-row .bc-lineup .bc-pitch { flex: 1 0 auto; }
+
 @media (max-width: 1100px) {
   .bc-row-wide, .bc-row-2 { grid-template-columns: minmax(0, 1fr); }
-  .bc-row-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) { .bc-row-4 { grid-template-columns: minmax(0, 1fr); } }
-
-/* The pitch's tag when it shows points (Review): lime beat the forecast, orange fell short. */
-.bc-token-xp-short { background: var(--warn); }
-.bc-token-xp-plain { background: var(--ink); }
 
 /* Review: colors for good and short of expectations. */
 .review-tone-good { color: var(--accent); }
@@ -1208,16 +1064,6 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .live-matches .share-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 @media (max-width: 760px) { .live-matches .share-list { grid-template-columns: minmax(0, 1fr); } }
 
-/* Dashboard: "What changed" sits beside "Keep an eye on". With two columns
-   it takes no height of its own (height 0, then 100% of the row), so the
-   row is as tall as "Keep an eye on" and the feed scrolls inside. On
-   narrower screens the cards stack and the feed shows in full. */
-.changes-card { display: flex; flex-direction: column; }
-@media (min-width: 1101px) {
-  .bc-row > .changes-card { height: 0; min-height: 100%; }
-  .bc-row > .changes-card .changes-feed { flex: 1 1 0; min-height: 0; overflow-y: auto; }
-}
-
 /* Pull to refresh in the Home Screen app (PullToRefresh.tsx): a round
    spinner that drops in from the top and turns as you pull, lit once
    letting go would reload. */
@@ -1286,7 +1132,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .mc-card { padding: 0; scroll-margin-top: 96px; }
 /* Scoreboard strip: home left, away right, gameweek in the middle. */
 .mc-board { height: 76px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center;
-  background: linear-gradient(90deg, rgba(183, 243, 74, 0.08), transparent 30%, transparent 70%, rgba(108, 180, 255, 0.08)); border-bottom: 1px solid var(--panel-line); }
+  background: linear-gradient(90deg, rgba(52, 227, 160, 0.08), transparent 30%, transparent 70%, rgba(108, 180, 255, 0.08)); border-bottom: 1px solid var(--panel-line); }
 .mc-board-side { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .mc-board-side.is-away { flex-direction: row-reverse; text-align: right; }
 .mc-board-text { min-width: 0; display: flex; flex-direction: column; }
@@ -1303,7 +1149,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   color: rgba(232, 245, 236, 0.5);
   background:
     radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(4, 10, 8, 0.55) 100%),
-    radial-gradient(30% 45% at 50% 50%, rgba(183, 243, 74, 0.08), transparent 70%),
+    radial-gradient(30% 45% at 50% 50%, rgba(52, 227, 160, 0.08), transparent 70%),
     repeating-linear-gradient(90deg, var(--pitch-b) 0 8.3333%, var(--pitch-a) 8.3333% 16.6667%);
   box-shadow: inset 0 0 0 1px rgba(207, 232, 214, 0.08), 0 18px 40px -20px rgba(0, 0, 0, 0.8); }
 .mc-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke-width: 1.5px; }
@@ -1367,7 +1213,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .mc-pitch { flex-direction: column-reverse; aspect-ratio: 68 / 105;
     background:
       radial-gradient(90% 120% at 50% 50%, transparent 55%, rgba(4, 10, 8, 0.55) 100%),
-      radial-gradient(45% 30% at 50% 50%, rgba(183, 243, 74, 0.08), transparent 70%),
+      radial-gradient(45% 30% at 50% 50%, rgba(52, 227, 160, 0.08), transparent 70%),
       repeating-linear-gradient(180deg, var(--pitch-b) 0 8.3333%, var(--pitch-a) 8.3333% 16.6667%); }
   .mc-lines-wide { display: none; }
   .mc-lines-tall { display: block; }
@@ -1385,19 +1231,15 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 
 /* Fixed-layout pass (5 December 2026): short labels never wrap, so a longer
    name or number can't push a row or a card out of line with its neighbors. */
-.nowrap, .pw-prediction, .bc-cell-num, .bc-alt-role { white-space: nowrap; }
+.nowrap, .pw-prediction, .bc-cell-num { white-space: nowrap; }
 .summary-grid .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) {
   /* Hero and Planner figures: every label takes two lines, so the numbers under them line up. */
   .bc-stat-label { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; }
 }
 
-/* Live page: the pitch tag while a match is on (lime with a beating dot) and before kick-off (dim). Declared after the bench rule so the bench keeps these colors too. */
-.bc-token .bc-token-xp-live { background: var(--accent); color: var(--bg); position: relative; }
-.bc-token .bc-token-xp-live::after { content: ""; position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); animation: live-beat 1.6s ease-in-out infinite; }
-.bc-token .bc-token-xp-waiting { background: #3a4660; color: var(--muted); }
+/* The beating dot on a Live pitch tag while his match is on (.pt-tag-live). */
 @keyframes live-beat { 50% { opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { .bc-token .bc-token-xp-live::after { animation: none; } }
 
 /* Planner: the replacement table's budget line and sort switch share one row. */
 .replace-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -1456,7 +1298,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .planner-row .squad-sheet-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
 }
 .squad-sheet-summary { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; }
-.squad-sheet-summary .bc-set-tag { margin-left: 0; color: var(--accent); border-color: rgba(183, 243, 74, 0.4); }
+.squad-sheet-summary .bc-set-tag { margin-left: 0; color: var(--accent); border-color: rgba(52, 227, 160, 0.4); }
 .squad-sheet-scroll { display: flex; flex-direction: column; gap: 6px; margin-right: -8px; padding-right: 8px; scrollbar-width: thin; scrollbar-color: var(--panel-line) transparent; }
 .squad-sheet-label { position: sticky; top: 0; z-index: 1; flex: none; margin: 0; height: 28px; display: flex; justify-content: space-between; align-items: center; background: #0f1830;
   padding: 0 10px; font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -1470,7 +1312,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .squad-sheet-none { display: flex; color: var(--muted); background: transparent; border: 1px dashed var(--panel-line); }
 .squad-sheet-pos { height: 20px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--panel-line); color: var(--muted);
   font-family: var(--condensed); font-weight: 700; font-size: 12px; letter-spacing: 0.04em; }
-.squad-sheet-change .squad-sheet-pos { color: var(--accent); border-color: rgba(183, 243, 74, 0.4); }
+.squad-sheet-change .squad-sheet-pos { color: var(--accent); border-color: rgba(52, 227, 160, 0.4); }
 .squad-sheet-kit { display: flex; align-items: center; justify-content: center; }
 .squad-sheet-names { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
 .squad-sheet-name, .squad-sheet-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1535,4 +1377,221 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 /* A soft fade at the bottom edge says a card's list scrolls. */
 @media (min-width: 561px) {
   .dr-body { mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent); }
+}
+
+/* ===== December 2026 design: Dashboard cards and the shared pitch =====
+   Navy cards with a hairline border and a header strip, mint for what the
+   plan recommends, orange for what needs a look. Card titles are Space
+   Grotesk capitals; small labels and figures are JetBrains Mono. Every
+   repeated element has a fixed size, so text length never moves the layout. */
+:root { --mono: "JetBrains Mono", ui-monospace, monospace; --ds-card: #0c1626; --ds-card-raised: #101d31; --ds-line: #1c2a42; --ds-line-soft: #16223a; }
+
+.ds-page { padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 24px; }
+.ds-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(380px, 1fr); gap: 24px; align-items: stretch; }
+.ds-card { min-width: 0; background: linear-gradient(180deg, var(--ds-card-raised) 0%, var(--ds-card) 120px); border: 1px solid var(--ds-line); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.8); }
+.ds-card-head { flex: none; height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--ds-line-soft); }
+.ds-title { margin: 0; min-width: 0; display: flex; align-items: baseline; gap: 10px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-title-meta { color: var(--accent); font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+.ds-head-note { min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-head-link { flex: none; color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+.ds-head-link:hover { text-decoration: underline; }
+.ds-label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ds-warn { color: var(--warn); }
+.ds-button { flex: none; height: 38px; padding: 0 18px; border-radius: 10px; background: var(--accent); color: #062018; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; text-decoration: none; box-shadow: 0 0 24px -6px rgba(52, 227, 160, 0.6); }
+.ds-button:hover { filter: brightness(1.08); }
+.ds-button:focus-visible, .ds-head-link:focus-visible, .pt-player:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Projection: the big number on the left, the five-week line on the right. */
+.ds-projection-body { flex: 1; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px 24px 22px; }
+.ds-projection-figure { display: flex; flex-direction: column; gap: 6px; }
+.ds-giant { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 76px; line-height: 80px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-shadow: 0 0 36px rgba(52, 227, 160, 0.22); white-space: nowrap; }
+.ds-giant small { margin-left: 8px; font-size: 34px; letter-spacing: 0; color: var(--accent); }
+.ds-range { height: 18px; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.ds-range b { color: var(--accent); font-family: var(--mono); font-weight: 600; }
+.ds-facts { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--ds-line-soft); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ds-facts div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ds-facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-facts dd { margin: 0; font-family: var(--mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.ds-chart-grid { stroke: rgba(154, 166, 191, 0.12); stroke-dasharray: 2 4; }
+.ds-chart-base { stroke: rgba(154, 166, 191, 0.22); }
+.ds-chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(52, 227, 160, 0.45)); }
+.ds-chart-point circle { fill: var(--ds-card); stroke: var(--accent); stroke-width: 2.5; }
+.ds-chart-now circle { fill: var(--accent); }
+.ds-chart-hit { fill: transparent; }
+.ds-chart-label-box { fill: #13233a; stroke: var(--ds-line); }
+.ds-chart-now .ds-chart-label-box { stroke: rgba(52, 227, 160, 0.5); }
+.ds-chart-label { fill: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 500; text-anchor: middle; }
+.ds-chart-axis { fill: var(--muted); font-family: var(--mono); font-size: 11px; text-anchor: middle; }
+.ds-chart-point:hover .ds-chart-label-box { stroke: var(--accent); }
+
+/* Finances: three equal tiles, then the note and the Planner button. */
+.ds-finances { justify-content: space-between; }
+.ds-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 24px 0; }
+.ds-tile { min-width: 0; height: 124px; padding: 14px 12px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); display: grid; grid-template-rows: 16px 1fr 32px; gap: 6px; }
+.ds-tile-value { display: flex; flex-direction: column; justify-content: center; gap: 8px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-tile-note { font-size: 12px; line-height: 16px; color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ds-pips { display: flex; gap: 4px; }
+.ds-pip { flex: 1; height: 4px; border-radius: 2px; background: #22324d; }
+.ds-pip-on { background: var(--accent); box-shadow: 0 0 8px rgba(52, 227, 160, 0.5); }
+.ds-finances-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px 20px; }
+.ds-finances-foot .ds-head-note { height: 32px; line-height: 16px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* This week: three decisions stacked, the chip lit when it's played. */
+.ds-decisions { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.ds-decision { flex: 1 0 auto; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.5); display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.ds-decision-lit { border-color: rgba(52, 227, 160, 0.45); background: linear-gradient(135deg, rgba(52, 227, 160, 0.12), rgba(7, 13, 24, 0.5) 60%); }
+.ds-decision-head { height: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ds-status { height: 20px; padding: 0 8px; border-radius: 6px; font-family: var(--mono); font-size: 11px; line-height: 20px; white-space: nowrap; border: 1px solid var(--ds-line); color: var(--muted); }
+.ds-status-accent { color: var(--accent); border-color: rgba(52, 227, 160, 0.4); background: rgba(52, 227, 160, 0.08); }
+.ds-status-warn { color: var(--warn); border-color: rgba(255, 162, 76, 0.4); background: rgba(255, 162, 76, 0.08); }
+.ds-decision-main { height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ds-decision-name { min-width: 0; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 22px; line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-gain { flex: none; height: 26px; padding: 0 10px; border-radius: 13px; background: rgba(52, 227, 160, 0.12); border: 1px solid rgba(52, 227, 160, 0.4); color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 600; line-height: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-gain-plain { background: rgba(232, 237, 247, 0.06); border-color: var(--ds-line); color: var(--ink); }
+.ds-decision-note { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-decision-note a { color: var(--accent); }
+.ds-meter { height: 18px; display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 12px; }
+.ds-meter-label { font-family: var(--mono); font-size: 11px; color: var(--ink); white-space: nowrap; }
+.ds-meter-track { height: 6px; border-radius: 3px; background: #1b2a43; overflow: hidden; }
+.ds-meter-valued { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 36px; }
+.ds-meter-valued .ds-meter-label { overflow: hidden; text-overflow: ellipsis; }
+.ds-meter-value { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ds-shares { display: flex; flex-direction: column; gap: 6px; }
+.ds-meter-fill { display: block; height: 100%; border-radius: 3px; background: var(--accent); box-shadow: 0 0 10px rgba(52, 227, 160, 0.5); }
+.ds-alternatives { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid var(--ds-line-soft); }
+.ds-alt { height: 20px; display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; align-items: center; gap: 8px; font-size: 13px; }
+.ds-alt-role { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.ds-alt-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-alt-xp { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ds-decision .made-move-button, .ds-decision > button { align-self: flex-start; }
+
+/* Squad analysis: the table sets the row height; the side lists share it. */
+.ds-table-card .table-wrap { flex: 1; }
+.ds-table th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; color: var(--muted); }
+.ds-side-stack { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.ds-side-card { flex: 1 1 0; min-height: 260px; }
+.ds-side-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 4px 20px 12px; }
+.ds-side-card .bc-eye-empty { padding: 16px 24px; margin: 0; }
+
+/* ----- The shared pitch (BroadcastPitch.tsx) ----- */
+.pt-card { container-type: inline-size; }
+.pt-field { --pitch-tilt: 32deg; position: relative; flex: 1 0 auto; min-height: 520px; padding: 34px 20px 26px; display: grid; grid-auto-rows: minmax(0, 1fr); align-items: center; perspective: 1100px; overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(52, 227, 160, 0.07), transparent 70%), #08111e; }
+/* The turf is a flat rectangle tilted back from its bottom edge: stripes, a soft glow and the markings. */
+.pt-turf { position: absolute; left: 6%; right: 6%; top: -22%; bottom: 0; pointer-events: none; transform-origin: 50% 100%; transform: rotateX(var(--pitch-tilt));
+  background:
+    radial-gradient(60% 45% at 50% 55%, rgba(52, 227, 160, 0.12), transparent 75%),
+    repeating-linear-gradient(180deg, rgba(52, 227, 160, 0.055) 0 9.09%, rgba(52, 227, 160, 0.015) 9.09% 18.18%),
+    radial-gradient(rgba(52, 227, 160, 0.16) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    #0b2219;
+  border-radius: 6px; box-shadow: 0 0 0 1px rgba(52, 227, 160, 0.2), 0 -24px 60px -20px rgba(52, 227, 160, 0.25); }
+.pt-line { position: absolute; pointer-events: none; border: 1.5px solid rgba(160, 240, 205, 0.28); }
+.pt-outline { inset: 3%; border-radius: 3px; }
+.pt-halfway { left: 3%; right: 3%; top: 50%; height: 0; border-width: 1.5px 0 0; }
+.pt-circle { left: 50%; top: 50%; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
+.pt-box { left: 30%; right: 30%; height: 15%; }
+.pt-box-far { top: 3%; border-top: 0; }
+.pt-box-near { bottom: 3%; border-bottom: 0; }
+.pt-six { left: 41%; right: 41%; height: 5.5%; }
+.pt-six-far { top: 3%; border-top: 0; }
+.pt-six-near { bottom: 3%; border-bottom: 0; }
+.pt-row { position: relative; display: flex; justify-content: space-evenly; gap: 8px; transform: scale(var(--depth, 1)); transform-origin: 50% 100%; }
+
+/* One player card: shirt on the left, then name, position and tag, then a note. Always 156 by 74. */
+.pt-player { position: relative; flex: none; width: 156px; height: 74px; padding: 8px 10px 8px 8px; border-radius: 10px; border: 1px solid rgba(160, 240, 205, 0.16);
+  background: linear-gradient(180deg, rgba(20, 34, 55, 0.94), rgba(11, 21, 36, 0.94)); color: inherit; text-align: left;
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 20px 20px 16px; column-gap: 8px; row-gap: 2px; align-items: center;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.9); transition: transform var(--dur-fast) var(--ease-out-quart), border-color var(--dur-fast) var(--ease-out-quart); }
+.pt-player:hover { transform: translateY(-2px); border-color: rgba(52, 227, 160, 0.55); }
+.pt-shirt { grid-row: 1 / 3; position: relative; display: flex; align-items: center; justify-content: center; }
+.pt-shirt svg { width: 34px; height: auto; }
+.pt-name { font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px; }
+.pt-meta { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pt-pos { height: 18px; padding: 0 5px; border-radius: 4px; background: rgba(154, 166, 191, 0.14); color: #b9c3d8; font-family: var(--mono); font-size: 10px; line-height: 18px; }
+.pt-tag { height: 18px; padding: 0 6px; border-radius: 4px; background: rgba(52, 227, 160, 0.14); color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 600; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pt-times { margin-left: 3px; opacity: 0.75; font-weight: 500; }
+.pt-tag-good { background: rgba(52, 227, 160, 0.16); color: var(--accent); }
+.pt-tag-short { background: rgba(255, 162, 76, 0.16); color: var(--warn); }
+.pt-tag-plain { background: rgba(232, 237, 247, 0.1); color: var(--ink); }
+.pt-tag-live { position: relative; background: var(--accent); color: #062018; }
+.pt-tag-live::after { content: ""; position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--ds-card); animation: live-beat 1.6s ease-in-out infinite; }
+.pt-tag-waiting { background: rgba(154, 166, 191, 0.1); color: var(--muted); }
+.pt-note { grid-column: 1 / 3; font-size: 11px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-note-good { color: var(--accent); }
+.pt-note-warn { color: var(--warn); }
+.pt-armband { position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: #062018; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 12px; line-height: 22px; text-align: center; box-shadow: 0 0 0 3px #08111e; }
+.pt-armband-vice { background: #08111e; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 3px #08111e; }
+.pt-pen { position: absolute; left: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 8px; background: #f3f6fb; color: #0b1220; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 10px; line-height: 16px; text-align: center; }
+.pt-order { position: absolute; top: 7px; right: 8px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.pt-player-sub .pt-name { padding-right: 28px; }
+.pt-player-captain { border-color: rgba(52, 227, 160, 0.7); background: linear-gradient(180deg, rgba(20, 52, 46, 0.96), rgba(11, 26, 30, 0.96)); box-shadow: 0 0 0 1px rgba(52, 227, 160, 0.25), 0 0 28px -4px rgba(52, 227, 160, 0.45); }
+.pt-player-selected { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn), 0 0 24px -4px rgba(255, 162, 76, 0.6); }
+.pt-player-incoming { border-color: var(--accent); border-style: dashed; }
+
+.pt-bench { flex: none; padding: 14px 20px 18px; border-top: 1px solid var(--ds-line-soft); background: #0a1422; display: flex; flex-direction: column; gap: 10px; }
+.pt-bench-head { height: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pt-bench-row { display: flex; justify-content: space-evenly; gap: 8px; }
+.pt-bench-row .pt-player { background: rgba(14, 25, 42, 0.9); }
+
+/* A narrower pitch (the Planner's column, small laptops): shirt on top, name and tag under it, no note. */
+@container (max-width: 860px) {
+  .pt-field { min-height: 470px; padding: 30px 10px 22px; }
+  .pt-row, .pt-bench-row { gap: 4px; }
+  .pt-player { width: 108px; height: 92px; padding: 6px; grid-template-columns: minmax(0, 1fr); grid-template-rows: 34px 18px 18px; justify-items: center; row-gap: 3px; text-align: center; }
+  .pt-shirt { grid-row: auto; }
+  .pt-shirt svg { width: 30px; }
+  .pt-name { max-width: 100%; padding: 0; font-size: 13px; line-height: 18px; }
+  .pt-player-sub .pt-name { padding: 0; }
+  .pt-pos { display: none; }
+  .pt-note { display: none; }
+  .pt-order { top: 5px; right: 6px; }
+}
+/* Phones: five cards across a 390 px screen. */
+@container (max-width: 520px) {
+  .pt-field { --pitch-tilt: 22deg; min-height: 420px; padding: 24px 4px 16px; }
+  .pt-row, .pt-bench-row { gap: 3px; }
+  .pt-player { width: auto; flex: 0 1 68px; min-width: 0; height: 80px; padding: 5px 3px; grid-template-rows: 30px 16px 18px; border-radius: 8px; }
+  .pt-shirt svg { width: 26px; }
+  .pt-name { font-size: 11px; line-height: 16px; }
+  .pt-tag { padding: 0 4px; font-size: 10px; }
+  .pt-armband { top: -7px; right: -6px; width: 18px; height: 18px; font-size: 10px; line-height: 18px; }
+  .pt-pen { width: 14px; height: 14px; font-size: 9px; line-height: 14px; }
+  .pt-order { position: static; display: none; }
+  .pt-bench { padding: 12px 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-player { transition: none; }
+  .pt-player:hover { transform: none; }
+  .pt-tag-live::after { animation: none; }
+}
+
+/* Dashboard layout at smaller widths. */
+@media (max-width: 1360px) {
+  .ds-grid-analysis { grid-template-columns: minmax(0, 1fr); }
+  .ds-side-stack { flex-direction: row; }
+  .ds-side-card { min-height: 320px; max-height: 420px; }
+}
+@media (max-width: 1100px) {
+  .ds-grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-projection-body { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ds-page { padding: 16px 12px 96px; gap: 16px; }
+  .ds-card-head { height: 48px; padding: 0 16px; }
+  .ds-title { font-size: 14px; }
+  .ds-card-head .ds-head-note { display: none; }
+  .ds-projection-body { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 12px; }
+  .ds-giant { font-size: 60px; line-height: 64px; }
+  .ds-giant small { font-size: 26px; }
+  .ds-tiles { padding: 16px 16px 0; gap: 8px; }
+  .ds-tile { height: 116px; padding: 10px; }
+  .ds-tile-value { font-size: 20px; line-height: 24px; }
+  .ds-tile-note { font-size: 10px; }
+  .ds-finances-foot { padding: 14px 16px 16px; }
+  .ds-decisions { padding: 12px; }
+  .ds-decision-name { font-size: 19px; }
+  .ds-meter { grid-template-columns: 136px minmax(0, 1fr); }
+  .ds-side-stack { flex-direction: column; gap: 16px; }
 }

@@ -375,6 +375,9 @@ export interface Snapshot {
   plannedLineup?: Lineup;
   // From the plan's eleven, best first.
   // haulChance: chance of 10+ points of his own; blankChance: 2 or fewer. Both from a simulation.
+  // The plan's coming-week eleven's 10th to 90th percentile points (jobs/squadsense/team_range.py),
+  // with the eleven, captain and chip it was worked out for. Missing in snapshots before 11 December 2026.
+  projectionRange?: { week: number; starters: number[]; captain: number; chip: ChipCode | null; expected: number; low: number; high: number } | null;
   captainOptions: { playerId: number; xp: number; safety: string; chance60: number; haulChance: number; blankChance: number }[];
   suggestions: Suggestion[];
   solverPlan: SolverPlan | null; // null for a squad the model picked

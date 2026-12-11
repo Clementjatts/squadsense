@@ -1,11 +1,13 @@
 "use client";
 
-// The Broadcast-style pitch with substitutes, shared by the Dashboard, the
-// Planner and the Review. Every player sits in the same fixed-size slot
-// (shirt, name plate, tag), so long names never push the layout around.
-// The tag shows this week's xP, or what the page gives instead (the Review
-// shows real points). The captain's xP tag counts the armband, so the tags
-// add up to the week's total. What a click does is up to the page.
+// The shared pitch, used by the Dashboard, the Planner, Live, the Review and
+// a rival's team panel. The turf tilts back like a TV camera behind your
+// goal, and each player stands on it as a fixed-size card: shirt, name,
+// position, a value tag and a one-line note. Long names are cut short, so a
+// card never changes size. The tag shows this week's xP unless the page
+// gives another (the Review shows real points, Live shows points so far),
+// and the captain's xP tag counts the armband, so the tags add up to the
+// week's total. What a click does is up to the page.
 
 import { armbandXp, formatXp } from "@/lib/format";
 import { formation, pitchRows } from "@/lib/dashboard";
@@ -13,7 +15,7 @@ import { rowDepthScale } from "@/lib/pitchDepth";
 import type { PitchPlayer } from "@/lib/types";
 import { ClubKit } from "./ClubKit";
 
-const SUB_LABELS = ["GK", "1ST SUB", "2ND SUB", "3RD SUB"];
+const SUB_LABELS = ["GK", "1st", "2nd", "3rd"];
 
 interface BroadcastPitchProps {
   title: string;
@@ -26,14 +28,15 @@ interface BroadcastPitchProps {
   onPlayerClick: (playerId: number) => void;
   selectedId?: number | null; // Planner: the player being replaced
   incomingIds?: number[]; // Planner: players bought this week
-  hint?: string; // a short line under the title, e.g. "Click a player to replace him"
+  hint?: string; // a short line beside the title, e.g. "Click a player to replace him"
   tagFor?: (playerId: number) => PlayerTag; // replaces the xP tag (Review: points scored)
-  benchNote?: string; // replaces the note beside "Substitutes"
-  captainMultiplier?: number; // 2 normally, 3 in a Triple Captain week (Planner)
+  noteFor?: (playerId: number) => PitchNote | undefined; // the card's last line; his club when not given
+  benchNote?: string; // replaces the note beside "Bench"
+  captainMultiplier?: number; // 2 normally, 3 in a Triple Captain week
 }
 
 /**
- * What a player's tag says, and its color: lime when he beat his forecast,
+ * What a player's tag says, and its color: green when he beat his forecast,
  * orange when he fell short. The Live page uses "live" for a match being
  * played and "waiting" for one not started yet.
  */
@@ -43,51 +46,60 @@ export interface PlayerTag {
   tone: "good" | "short" | "plain" | "live" | "waiting"; // plain: no forecast to compare with
 }
 
+/** The short line at the bottom of a player's card, e.g. "v BRE (A)" or "75% to play". */
+export interface PitchNote {
+  text: string;
+  tone: "plain" | "good" | "warn";
+}
+
 export function BroadcastPitch(props: BroadcastPitchProps) {
-  const { title, starters, bench, captain, viceCaptain, players, week, onPlayerClick, selectedId = null, incomingIds = [], hint, tagFor, benchNote, captainMultiplier = 2 } = props;
+  const { title, starters, bench, captain, viceCaptain, players, week, onPlayerClick, selectedId = null, incomingIds = [], hint, tagFor, noteFor, benchNote, captainMultiplier = 2 } = props;
   const stateOf = (id: number) => (id === selectedId ? "selected" : incomingIds.includes(id) ? "incoming" : undefined);
   const rows = pitchRows(starters, players);
+  // Everything a card needs that doesn't change from player to player.
+  const shared = { week, captainMultiplier, tagFor, noteFor, onClick: onPlayerClick };
   return (
-    <section className="bc-card bc-lineup">
-      <div className="bc-lineup-head">
-        <span className="bc-title">{title}</span>
-        <span className="bc-lineup-meta">
-          {hint && <span className="bc-subs-note">{hint}</span>}
-          <span className="bc-title-small bc-accent">{formation(starters, players)}</span>
-        </span>
+    <section className="ds-card pt-card">
+      <div className="ds-card-head">
+        <h2 className="ds-title">
+          {title}
+          <span className="ds-title-meta">{formation(starters, players)}</span>
+        </h2>
+        {hint && <span className="ds-head-note">{hint}</span>}
       </div>
-      <div className="bc-pitch">
-        {/* Only the turf tilts back; the players stand upright on top of it, so they stay easy to read and click. */}
-        <div className="bc-pitch-turf" aria-hidden="true">
-          <span className="bc-pitch-line bc-pitch-box" />
-          <span className="bc-pitch-line bc-pitch-half" />
-          <span className="bc-pitch-line bc-pitch-circle" />
+      <div className="pt-field">
+        {/* Only the turf tilts back; the cards stand upright on top of it, so they stay easy to read and click. */}
+        <div className="pt-turf" aria-hidden="true">
+          <span className="pt-line pt-outline" />
+          <span className="pt-line pt-halfway" />
+          <span className="pt-line pt-circle" />
+          <span className="pt-line pt-box pt-box-far" />
+          <span className="pt-line pt-box pt-box-near" />
+          <span className="pt-line pt-six pt-six-far" />
+          <span className="pt-line pt-six pt-six-near" />
         </div>
         {rows.map((row, index) => (
-          <div key={row.join("-")} className="bc-pitch-row" style={{ "--depth": rowDepthScale(index, rows.length) } as React.CSSProperties}>
+          <div key={row.join("-")} className="pt-row" style={{ "--depth": rowDepthScale(index, rows.length) } as React.CSSProperties}>
             {row.map((id) => (
-              <PlayerToken
+              <PlayerCard
                 key={id}
+                {...shared}
                 player={players[id]}
-                week={week}
                 armband={id === captain ? "captain" : id === viceCaptain ? "vice" : undefined}
-                captainMultiplier={captainMultiplier}
                 state={stateOf(id)}
-                tag={tagFor?.(id)}
-                onClick={onPlayerClick}
               />
             ))}
           </div>
         ))}
       </div>
-      <div className="bc-subs">
-        <div className="bc-subs-head">
-          <span className="bc-title-small">SUBSTITUTES</span>
-          <span className="bc-subs-note">{benchNote ?? "Come on in this order if a starter doesn't play"}</span>
+      <div className="pt-bench">
+        <div className="pt-bench-head">
+          <span className="ds-label">Bench</span>
+          <span className="ds-head-note">{benchNote ?? "Comes on in this order if a starter doesn't play"}</span>
         </div>
-        <div className="bc-subs-row">
+        <div className="pt-bench-row">
           {bench.map((id, index) => (
-            <PlayerToken key={id} player={players[id]} week={week} subLabel={SUB_LABELS[index]} state={stateOf(id)} tag={tagFor?.(id)} onClick={onPlayerClick} />
+            <PlayerCard key={id} {...shared} player={players[id]} subLabel={SUB_LABELS[index]} state={stateOf(id)} />
           ))}
         </div>
       </div>
@@ -95,49 +107,64 @@ export function BroadcastPitch(props: BroadcastPitchProps) {
   );
 }
 
-interface PlayerTokenProps {
+interface PlayerCardProps {
   player: PitchPlayer;
   week: number;
   armband?: "captain" | "vice";
-  captainMultiplier?: number;
+  captainMultiplier: number;
   subLabel?: string;
   state?: "selected" | "incoming";
-  tag?: PlayerTag;
+  tagFor?: (playerId: number) => PlayerTag;
+  noteFor?: (playerId: number) => PitchNote | undefined;
   onClick: (playerId: number) => void;
 }
 
-// One player: shirt, name plate and a tag (this week's xP unless the page gives another), in fixed rows.
-// The captain's xP tag shows his xP times the armband, with "×2" or "×3" beside it.
-function PlayerToken({ player, week, armband, captainMultiplier = 2, subLabel, state, tag, onClick }: PlayerTokenProps) {
+// What the value tag shows: the page's own tag, or his xP (times the armband for the captain).
+function cardTag(player: PitchPlayer, week: number, armband: PlayerCardProps["armband"], captainMultiplier: number, tagFor: PlayerCardProps["tagFor"]) {
+  if (tagFor) {
+    const tag = tagFor(player.id);
+    return { text: tag.text, label: tag.label, tone: tag.tone, times: null };
+  }
   const weekXp = player.xp[String(week)] ?? 0;
-  const asCaptain = !tag && armband === "captain" ? armbandXp(weekXp, captainMultiplier) : null;
-  const xp = formatXp(weekXp);
-  const tagText = tag ? tag.text : asCaptain ? asCaptain.text : xp;
-  const tagLabel = tag ? tag.label : asCaptain ? asCaptain.label : `${xp} expected points`;
-  const classes = ["bc-token"];
-  if (subLabel) classes.push("bc-token-sub");
-  if (state) classes.push(`bc-token-${state}`);
-  if (armband === "captain") classes.push("bc-token-is-captain");
+  if (armband === "captain") {
+    const asCaptain = armbandXp(weekXp, captainMultiplier);
+    return { text: asCaptain.text, label: asCaptain.label, tone: "xp", times: asCaptain.multiplier };
+  }
+  return { text: formatXp(weekXp), label: `${formatXp(weekXp)} expected points`, tone: "xp", times: null };
+}
+
+// One player: shirt, name, position and tag, and a note line, in a card that never changes size.
+function PlayerCard({ player, week, armband, captainMultiplier, subLabel, state, tagFor, noteFor, onClick }: PlayerCardProps) {
+  const tag = cardTag(player, week, armband, captainMultiplier, tagFor);
+  const note = noteFor?.(player.id) ?? { text: player.team, tone: "plain" };
+  const classes = ["pt-player"];
+  if (subLabel) classes.push("pt-player-sub");
+  if (state) classes.push(`pt-player-${state}`);
+  if (armband === "captain") classes.push("pt-player-captain");
+  const role = armband === "captain" ? ", captain" : armband === "vice" ? ", vice-captain" : "";
   return (
     <button
       type="button"
       className={classes.join(" ")}
       onClick={() => onClick(player.id)}
       aria-pressed={state === "selected" ? true : undefined}
-      aria-label={`${player.name}, ${player.team}, ${tagLabel}${armband === "captain" ? ", captain" : armband === "vice" ? ", vice-captain" : ""}${player.setPieces?.penalties === 1 ? ", takes penalties" : ""}`}
+      aria-label={`${player.name}, ${player.team}, ${tag.label}${role}${player.setPieces?.penalties === 1 ? ", takes penalties" : ""}, ${note.text}`}
     >
-      {subLabel && <span className="bc-token-order">{subLabel}</span>}
-      <span className="bc-token-shirt">
-        <ClubKit clubCode={player.team} isGoalkeeper={player.position === "GK"} width={subLabel ? 48 : 54} />
-        {armband === "captain" && <span className="bc-token-captain">C</span>}
-        {armband === "vice" && <span className="bc-token-captain bc-token-vice" title="Vice-captain">V</span>}
-        {player.setPieces?.penalties === 1 && <span className="bc-token-pen" title="First-choice penalty taker">P</span>}
+      <span className="pt-shirt">
+        <ClubKit clubCode={player.team} isGoalkeeper={player.position === "GK"} width={34} />
+        {player.setPieces?.penalties === 1 && <span className="pt-pen" title="First-choice penalty taker">P</span>}
       </span>
-      <span className="bc-token-name">{player.name}</span>
-      <span className={tag ? `bc-token-xp bc-token-xp-${tag.tone}` : "bc-token-xp"}>
-        {tagText}
-        {asCaptain && <span className="bc-token-times">{asCaptain.multiplier}</span>}
+      <span className="pt-name">{player.name}</span>
+      <span className="pt-meta">
+        <span className="pt-pos">{player.position}</span>
+        <span className={`pt-tag pt-tag-${tag.tone}`}>
+          {tag.text}
+          {tag.times && <span className="pt-times">{tag.times}</span>}
+        </span>
       </span>
+      <span className={`pt-note pt-note-${note.tone}`}>{note.text}</span>
+      {armband && <span className={armband === "captain" ? "pt-armband" : "pt-armband pt-armband-vice"}>{armband === "captain" ? "C" : "V"}</span>}
+      {subLabel && <span className="pt-order">{subLabel}</span>}
     </button>
   );
 }

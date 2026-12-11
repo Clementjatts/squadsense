@@ -9,7 +9,7 @@ interface KitPalette {
   trim: string;
 }
 
-const DEFAULT_KIT: KitPalette = { body: "#233252", sleeves: "#1a2640", trim: "#b7f34a" };
+const DEFAULT_KIT: KitPalette = { body: "#233252", sleeves: "#1a2640", trim: "#34e3a0" };
 
 // Every 2026/27 Premier League club, plus recently relegated ones so a
 // promoted side next season still gets its colors. Approximate home kits.
