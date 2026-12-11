@@ -54,7 +54,8 @@ check("NEW only inside the window", newsLines(news, week).find((line) => line.pl
 const prices = structuredClone(snapshot);
 const bought = firstMoves[0].in;
 const row = (id: number, likelihood: number) => ({ ...prices.priceWatch.players[0], id, likelihood, lockedUntil: null });
-prices.priceWatch.players = [row(bought, 5), row(sold, -5), row(week.starters[0], -5), row(firstMoves[1].in, 4)];
+const kept = week.starters.find((id) => !firstMoves.some((move) => move.in === id))!; // a starter the plan doesn't buy
+prices.priceWatch.players = [row(bought, 5), row(sold, -5), row(kept, -5), row(firstMoves[1].in, 4)];
 const priceList = priceLines(prices, moveLines(prices, planned));
 check("a buy rising tonight says buy before 00:00", priceList.some((line) => line.playerId === bought && line.role === "buying" && line.advice.startsWith("Rising tonight. Buy before 00:00")));
 check("a sale falling tonight says sell before 00:00", priceList.some((line) => line.playerId === sold && line.role === "selling" && line.direction === -1));

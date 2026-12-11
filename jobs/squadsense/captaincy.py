@@ -54,8 +54,13 @@ def bonus_for(goals, assists):
     return min(3, round(goals * 1.5 + assists * 0.8))
 
 
-def simulate_match(rng, position, team_id, rates, match, fixture_model):
-    """One random outcome of one match, in FPL points."""
+def simulate_match(rng, position, team_id, rates, match, fixture_model, conceded=None):
+    """One random outcome of one match, in FPL points.
+
+    `conceded` is the goals his club lets in, when the caller has drawn it
+    already so teammates share one scoreline (team_range.py). Without it,
+    it's drawn here.
+    """
     roll = rng.random()
     if roll < rates.chance_60_minutes:
         minutes_share, full_game = rates.minutes_when_starting / 90, True
@@ -72,7 +77,8 @@ def simulate_match(rng, position, team_id, rates, match, fixture_model):
     points = rules.POINTS_FOR_60_MINUTES if full_game else rules.POINTS_FOR_UNDER_60_MINUTES
     points += goals * rules.POINTS_FOR_GOAL[position] + assists * rules.POINTS_FOR_ASSIST
     if full_game:
-        conceded = poisson(rng, goals_against_mean)
+        if conceded is None:
+            conceded = poisson(rng, goals_against_mean)
         if conceded == 0:
             points += rules.POINTS_FOR_CLEAN_SHEET[position]
         if position in (rules.GOALKEEPER, rules.DEFENDER):

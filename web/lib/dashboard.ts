@@ -110,3 +110,14 @@ export function moveShares(moves: { out: number; in: number; sameWeekShare?: num
   if (!runs || moves.length === 0 || moves.some((move) => move.sameWeekShare === undefined)) return null;
   return moves.map((move) => ({ out: move.out, in: move.in, share: move.sameWeekShare ?? 0, runs }));
 }
+
+/**
+ * The sync's projected range when it was worked out for the eleven, captain
+ * and chip this week shows, or null. A range for a different eleven (your
+ * own Planner changes) would be wrong, so it isn't shown then.
+ */
+export function rangeForWeek(range: Snapshot["projectionRange"], week: { week: number; starters: number[]; captain: number; chip: string | null }): { low: number; high: number } | null {
+  if (!range || range.week !== week.week || range.captain !== week.captain || (range.chip ?? null) !== (week.chip ?? null)) return null;
+  const same = range.starters.length === week.starters.length && week.starters.every((id) => range.starters.includes(id));
+  return same ? { low: range.low, high: range.high } : null;
+}

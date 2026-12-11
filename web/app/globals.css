@@ -1407,6 +1407,8 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 .ds-projection-figure { display: flex; flex-direction: column; gap: 6px; }
 .ds-giant { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 76px; line-height: 80px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-shadow: 0 0 36px rgba(52, 227, 160, 0.22); white-space: nowrap; }
 .ds-giant small { margin-left: 8px; font-size: 34px; letter-spacing: 0; color: var(--accent); }
+.ds-range { height: 18px; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.ds-range b { color: var(--accent); font-family: var(--mono); font-weight: 600; }
 .ds-facts { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--ds-line-soft); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ds-facts div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .ds-facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

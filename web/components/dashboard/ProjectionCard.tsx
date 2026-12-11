@@ -1,12 +1,18 @@
 // Projection card: this gameweek's projected points, big, with a line of
 // the next five gameweeks on the plan the Planner shows (moves and chips
-// included), so the numbers match the Planner's week cards.
+// included), so the numbers match the Planner's week cards. Under the
+// number, the range the sync's simulation gives the plan's eleven.
 
 import { formatXp } from "@/lib/format";
-import { formation } from "@/lib/dashboard";
+import { formation, rangeForWeek } from "@/lib/dashboard";
 import type { WeekPlan } from "@/lib/planning";
 import type { Snapshot } from "@/lib/types";
 import { ProjectionChart } from "./ProjectionChart";
+
+// Why there's no range: the sync hasn't made one yet, or this week isn't the plan's own eleven.
+function rangeMissing(snapshot: Snapshot): string {
+  return snapshot.projectionRange ? "Range shows for the plan's own eleven" : "Range comes with the next sync";
+}
 
 export function ProjectionCard({ snapshot, plan }: { snapshot: Snapshot; plan: WeekPlan[] }) {
   const lineup = plan[0];
@@ -14,6 +20,7 @@ export function ProjectionCard({ snapshot, plan }: { snapshot: Snapshot; plan: W
   const total = weeks.reduce((sum, item) => sum + item.xp, 0);
   const best = weeks.reduce((top, item) => (item.xp > top.xp ? item : top), weeks[0]);
   const hits = plan.reduce((sum, week) => sum + week.hitPoints, 0);
+  const range = rangeForWeek(snapshot.projectionRange, lineup);
 
   return (
     <section className="ds-card ds-projection">
@@ -31,6 +38,9 @@ export function ProjectionCard({ snapshot, plan }: { snapshot: Snapshot; plan: W
             <small>xP</small>
           </span>
           <span className="ds-label">Projected points</span>
+          <span className="ds-range" title="From 2,000 simulated weeks of your plan's eleven, checked against past seasons: about 8 weeks in 10 land in this range">
+            {range ? <>8 weeks in 10: <b>{formatXp(range.low)} to {formatXp(range.high)}</b></> : rangeMissing(snapshot)}
+          </span>
           <dl className="ds-facts">
             <div>
               <dt>{weeks.length}-week total</dt>

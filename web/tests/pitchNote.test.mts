@@ -1,11 +1,11 @@
 // Checks for the Dashboard helpers in lib/dashboard.ts that the new design
 // added: each pitch card's note (injury chance, captain's chance of 10+ or
 // the week's fixture), the fixture label, and how sure the plan is of its
-// moves, plus the header's deadline countdown. Uses the demo snapshot.
+// moves, the projected range, plus the header's deadline countdown. Uses the demo snapshot.
 // Run with: npm test
 
 import { readFileSync } from "node:fs";
-import { moveShares, pitchNote, weekFixtureLabel } from "../lib/dashboard.ts";
+import { moveShares, pitchNote, rangeForWeek, weekFixtureLabel } from "../lib/dashboard.ts";
 import { formatCountdown } from "../lib/format.ts";
 import type { Snapshot } from "../lib/types.ts";
 
@@ -51,3 +51,11 @@ check("countdown with days", formatCountdown(deadline, before(1440 + 14 * 60 + 2
 check("countdown with hours", formatCountdown(deadline, before(3 * 60 + 5)) === "3h 05m");
 check("countdown in minutes", formatCountdown(deadline, before(42)) === "42m");
 check("countdown after the deadline", formatCountdown(deadline, before(-5)) === "Sat 11:00");
+
+// The projected range shows only for the eleven, captain and chip it was worked out for.
+const range = { week: 13, starters: [1, 2, 3], captain: 1, chip: null, expected: 50, low: 40, high: 62 };
+check("range shows for its own eleven", rangeForWeek(range, { week: 13, starters: [3, 2, 1], captain: 1, chip: null })?.low === 40);
+check("range hides for another captain", rangeForWeek(range, { week: 13, starters: [1, 2, 3], captain: 2, chip: null }) === null);
+check("range hides for another eleven", rangeForWeek(range, { week: 13, starters: [1, 2, 4], captain: 1, chip: null }) === null);
+check("range hides for another chip", rangeForWeek(range, { week: 13, starters: [1, 2, 3], captain: 1, chip: "3xc" }) === null);
+check("range hides without one", rangeForWeek(undefined, { week: 13, starters: [1], captain: 1, chip: null }) === null);

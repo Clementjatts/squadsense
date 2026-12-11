@@ -18,6 +18,7 @@ from .model import apply_club_totals, expected_points_for_week, player_rates
 from .player_detail import build_player_details, recent_gameweeks
 from .price_watch import add_forecast_notes, add_price_timing, build_price_watch
 from .strategy import cached_plan_and_chips
+from .team_range import points_range
 from .ticker import build_ticker
 
 MODEL_VERSION = "v6"  # v6: unplayed matches left out (model.played_histories); v5: fitted minutes predictor (minutes.py); v4: club strength counted once, cards, minutes factors, defensive contribution counts, fixture bonus and saves; v3: availability by match for weeks after the next; v2: assist factor and forward bonus
@@ -183,6 +184,35 @@ def planned_lineup(solver_plan, squad_ids, players_by_id, expected_points, first
     return planner.best_lineup(squad, players_by_id, expected_points, first_week)
 
 
+def plan_chip(solver_plan, first_week):
+    """The chip the plan plays in the coming week, or None."""
+    first = solver_plan["weeks"][0] if solver_plan and solver_plan["weeks"] else None
+    return first["chip"] if first and first["gameweek"] == first_week else None
+
+
+def projection_range(planned, chip, players_by_id, model_results, first_week):
+    """The planned eleven's 10th to 90th percentile points for the coming week (team_range.py).
+
+    The captain counts twice, three times with Triple Captain, and the bench
+    counts too with Bench Boost. Carries the eleven, captain and chip it was
+    worked out for, so a page can tell whether it still matches what it shows.
+    """
+    counted = dict.fromkeys(planned["starters"], 1)
+    if chip == "bboost":
+        counted.update(dict.fromkeys(planned["bench"], 1))
+    counted[planned["captain"]] = 3 if chip == "3xc" else 2
+    entries = []
+    for player_id, multiplier in counted.items():
+        player = players_by_id[player_id]
+        matches = model_results.schedule[player["team"]].get(first_week, [])
+        entries.append((player, model_results.rates_by_player[player_id], matches, multiplier))
+    expected = sum(model_results.expected_points[player_id][first_week] * multiplier for player_id, multiplier in counted.items())
+    return {
+        "week": first_week, "starters": planned["starters"], "captain": planned["captain"], "chip": chip,
+        "expected": round(expected, 1), **points_range(entries, expected, model_results.fixture_model, seed=first_week),
+    }
+
+
 def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, team_entry, extras=None):
     """Builds the full snapshot the website reads.
 
@@ -268,6 +298,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
         "players": players,
         "lineups": lineups,
         "plannedLineup": planned,
+        "projectionRange": projection_range(planned, plan_chip(solver_plan, first_week), players_by_id, model_results, first_week),
         "captainOptions": [
             {
                 "playerId": player_id,

@@ -577,3 +577,20 @@ strategy+cover+ftvalue
 - Both together scored less than bench cover alone, and the halves swing by up to 116 points either way, so both gains sit inside the noise. Half-to-half, the standard error of a 6-half average is about 25 points.
 - The runs mostly repeat exactly. Where they differ (2022-23, and bench cover in 2023-24's second half), the solver hit its time limit with three seasons running at once.
 - Both stay off for now, the same bar the FPL Review settings were held to on 5 December.
+
+## The team's projected range (11 December 2026)
+
+The Dashboard shows a range under the projected points: the 10th to 90th percentile of the plan's eleven for the coming week (`team_range.py`). It plays the week 2,000 times with captaincy.py's match simulation, teammates sharing one scoreline per run, and lays the simulation's spread around the model's own total. `python -m squadsense.team_range_backtest` picks the model's best eleven and captain each past week, from what was known before it, and counts how many real scores fell outside:
+
+```
+                                 weeks  below  inside  above
+Simulation as it is (1.0)          104  12.5%   70.2%  17.3%
+2022-23, width 1.12 (others)        34   8.8%   73.5%  17.6%
+2023-24, width 1.14 (others)        35   2.9%   82.9%  14.3%
+2024-25, width 1.12 (others)        35   8.6%   80.0%  11.4%
+Every season, width 1.12           104   6.7%   80.8%  12.5%
+```
+
+- The simulation on its own is too narrow: 30% of weeks landed outside instead of 20%. Widening it by 1.12 (`SPREAD_SCALE`) puts 78.8% inside on average across the seasons left out of each fit, close to the 80% the range claims, so it is on.
+- More weeks land above the range than below. That eleven scored 2.3 points a week more than its xP: it is the best eleven in the league with no budget, and its players' hauls run past the model's average. Splitting the width into a low and a high side would need more than 104 weeks to trust.
+- Automatic subs are left out on both sides.
