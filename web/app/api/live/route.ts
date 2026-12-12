@@ -14,13 +14,30 @@ export const dynamic = "force-dynamic";
 
 const FPL_API = "https://fantasy.premierleague.com/api";
 const CACHE_SECONDS = 60;
+const BOOTSTRAP_CACHE_SECONDS = 300; // the average and highest score change a few times a day at most
 const OWNERSHIP_SHOWN = 8; // players listed per league, biggest exposure first
 
 // Fetches one FPL endpoint through Next's cache. Throws with the status on failure.
-async function fetchFpl<T>(path: string): Promise<T> {
-  const response = await fetch(`${FPL_API}/${path}`, { next: { revalidate: CACHE_SECONDS } });
+async function fetchFpl<T>(path: string, cacheSeconds = CACHE_SECONDS): Promise<T> {
+  const response = await fetch(`${FPL_API}/${path}`, { next: { revalidate: cacheSeconds } });
   if (!response.ok) throw new Error(`FPL ${path} returned HTTP ${response.status}`);
   return (await response.json()) as T;
+}
+
+// FPL's average and highest score for the week, from bootstrap-static's
+// events. FPL fills them in as it updates its ranks during the week, so
+// they are 0 (shown as missing) until its first update. A failure here
+// only loses these two numbers, so it is logged and the page carries on.
+async function fplWeekScores(week: number): Promise<{ average: number; highest: number } | null> {
+  try {
+    const bootstrap = await fetchFpl<{ events: { id: number; average_entry_score: number; highest_score: number | null }[] }>("bootstrap-static/", BOOTSTRAP_CACHE_SECONDS);
+    const event = bootstrap.events.find((candidate) => candidate.id === week);
+    if (!event || !event.average_entry_score) return null;
+    return { average: event.average_entry_score, highest: event.highest_score ?? 0 };
+  } catch (error) {
+    console.error("Live: couldn't read FPL's average score:", (error as Error).message);
+    return null;
+  }
 }
 
 // Short names from the snapshot, for older live picks tables that have none.
@@ -36,6 +53,7 @@ export async function GET() {
   const week = livePicks.gameweek;
   let live: { elements: LiveElement[] };
   let fixtures: LiveFixture[];
+  const weekScores = fplWeekScores(week);
   try {
     [live, fixtures] = await Promise.all([
       fetchFpl<{ elements: LiveElement[] }>(`event/${week}/live/`),
@@ -53,6 +71,8 @@ export async function GET() {
   return NextResponse.json({
     gameweek: week,
     fetchedAt: new Date().toISOString(),
+    myEntry: snapshot.team.id,
+    fplWeek: await weekScores,
     mine: mine && {
       ...mine,
       hits: livePicks.mine?.hits ?? 0,
@@ -78,7 +98,7 @@ export async function GET() {
             .map(({ team, result }) => {
               // totalBefore already has this week's hits taken off, so add the score before hits.
               const livePoints = result?.points ?? 0;
-              return { entry: team.entry, teamName: team.teamName, live: livePoints, total: team.totalBefore + livePoints, chip: team.chip, playersLeft: result?.playersLeft ?? 0 };
+              return { entry: team.entry, teamName: team.teamName, before: team.totalBefore, live: livePoints, total: team.totalBefore + livePoints, chip: team.chip, playersLeft: result?.playersLeft ?? 0 };
             })
             .sort((a, b) => b.total - a.total),
           ownership: leagueOwnership(rivals, mine, players, OWNERSHIP_SHOWN).map((line) => ({
@@ -96,6 +116,7 @@ export async function GET() {
       homeScore: fixture.team_h_score,
       awayScore: fixture.team_a_score,
       minutes: fixture.minutes,
+      kickoff: fixture.kickoff_time ?? null,
       status: fixture.finished || fixture.finished_provisional ? "done" : fixture.started ? "playing" : "waiting",
     })),
   });

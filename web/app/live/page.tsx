@@ -14,7 +14,7 @@ export default async function LivePage() {
     Object.values(snapshot.players).map((player) => [String(player.id), { name: player.name, team: player.team }]),
   );
   return (
-    <div className="bc-page">
+    <div className="ds-page">
       <LiveView names={names} />
     </div>
   );
