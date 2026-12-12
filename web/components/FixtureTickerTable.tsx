@@ -3,19 +3,14 @@
 // The Fixture Ticker card: every club's next gameweeks as colored cells
 // (opponent, home or away, and the number behind the color), ranked by the
 // chosen window, with the clubs you own players from pinned at the top.
-// Pills switch between attackers and defenders, the window length, and on
-// wide screens a 3D view of the same fixtures. All the numbers come from
-// the snapshot; this only sorts and colors them.
+// Pills switch between attackers and defenders and the window length. All
+// the numbers come from the snapshot; this only sorts and colors them.
 
 import { motion } from "motion/react";
 import { useState } from "react";
 import { ClubKit } from "./ClubKit";
-import { TerrainView } from "./three/TerrainView";
-import { DIFFICULTY_LABELS, terrainColumns } from "@/lib/terrain";
-import { cellNumber, tickerRows, type TickerMode, type TickerRow } from "@/lib/tickerRows";
+import { cellNumber, DIFFICULTY_LABELS, tickerRows, type TickerMode, type TickerRow } from "@/lib/tickerRows";
 import type { FixtureTicker, TickerMatch } from "@/lib/types";
-
-type View = "table" | "terrain";
 
 const MODES: { value: TickerMode; label: string }[] = [
   { value: "attack", label: "Attackers" },
@@ -30,8 +25,6 @@ interface FixtureTickerTableProps {
 export function FixtureTickerTable({ ticker, myTeamIds }: FixtureTickerTableProps) {
   const [mode, setMode] = useState<TickerMode>("attack");
   const [windowLength, setWindowLength] = useState(ticker.windows[ticker.windows.length - 1]);
-  const [view, setView] = useState<View>("table");
-  const [fadeOthers, setFadeOthers] = useState(false);
 
   const { pinned, others } = tickerRows(ticker, mode, windowLength, myTeamIds);
   const shownWeeks = ticker.weeks.slice(0, windowLength);
@@ -48,28 +41,10 @@ export function FixtureTickerTable({ ticker, myTeamIds }: FixtureTickerTableProp
           <PillGroup label="Rank for" options={MODES} value={mode} onChange={setMode} />
           <PillGroup label="Window" value={windowLength} onChange={setWindowLength}
             options={ticker.windows.map((length) => ({ value: length, label: `${length} GW` }))} />
-          {/* The 3D view is for wide screens only; phones keep the table. */}
-          <div className="ticker-view">
-            <PillGroup label="View" value={view} onChange={setView}
-              options={[{ value: "table", label: "Table" }, { value: "terrain", label: "3D" }]} />
-          </div>
         </div>
       </div>
 
-      {view === "terrain" && (
-        <div className="fx-terrain">
-          <div className="fx-terrain-bar">
-            <span className="ds-head-note">Drag to turn. Taller blocks are harder fixtures.</span>
-            <button type="button" className="pw-pill" aria-pressed={fadeOthers} onClick={() => setFadeOthers(!fadeOthers)}>
-              Fade clubs I don&apos;t own
-            </button>
-          </div>
-          <TerrainView terrain={terrainColumns(ticker, mode, windowLength, myTeamIds)} highlightMine={fadeOthers} />
-        </div>
-      )}
-
-      {/* Under the 3D view the table stays on the page for screen readers, hidden from sight. */}
-      <div className={view === "terrain" ? "fx-ticker-wrap behind-terrain" : "fx-ticker-wrap"}>
+      <div className="fx-ticker-wrap">
         <table className="fx-ticker">
           <colgroup>
             <col className="fx-col-rank" />

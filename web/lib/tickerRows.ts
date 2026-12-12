@@ -7,6 +7,9 @@ import type { FixtureTicker, TickerMatch, TickerTeam } from "./types";
 
 export type TickerMode = "attack" | "defence";
 
+// Names for the difficulty levels, 1 (easiest) to 5 (hardest).
+export const DIFFICULTY_LABELS = ["Easiest", "Easy", "Medium", "Hard", "Hardest"];
+
 // One club's row: its overall rank (1 is the easiest run) and window score.
 export interface TickerRow {
   team: TickerTeam;

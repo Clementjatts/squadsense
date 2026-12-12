@@ -11,7 +11,7 @@
   --blue: #6cb4ff;
   --pitch-a: #13301f;
   --pitch-b: #153622;
-  /* Fixture difficulty, 1 easiest to 5 hardest (the ticker and its 3D terrain). */
+  /* Fixture difficulty, 1 easiest to 5 hardest (the ticker). */
   --level-1: #34e3a0;
   --level-2: #1fa776;
   --level-3: #3a4a6b;
@@ -95,13 +95,6 @@ td { padding: 10px 12px; border-top: 1px solid var(--line); white-space: nowrap;
    matching the design. */
 .ticker-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .ticker-toolbar-right { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-/* The 3D fixture terrain (FixtureTerrain.tsx): wide screens only. */
-.terrain { display: flex; flex-direction: column; gap: 10px; }
-.terrain-status { margin: 0; min-height: 20px; font-size: 14px; color: var(--muted); }
-.terrain-stage { height: 560px; border-radius: 10px; background: radial-gradient(80% 70% at 50% 40%, rgba(52, 227, 160, 0.05) 0%, transparent 70%); cursor: grab; touch-action: none; }
-.terrain-stage:active { cursor: grabbing; }
-@media (min-width: 1101px) { .behind-terrain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-@media (max-width: 1100px) { .ticker-view, .ticker-terrain { display: none; } }
 .segmented { display: inline-flex; padding: 4px; gap: 2px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line); }
 .segmented button { min-height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font: 600 13px Inter, sans-serif; cursor: pointer; }
 .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
@@ -1188,10 +1181,7 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 /* ----- The ticker ----- */
 .fx-ticker-pills { display: flex; align-items: center; gap: 16px; }
 .fx-pill-group { display: flex; gap: 6px; }
-.fx-pill-group .pw-pill, .fx-terrain-bar .pw-pill { height: 32px; padding: 0 14px; font-size: 13px; }
-.fx-terrain { padding: 16px 24px 0; display: flex; flex-direction: column; gap: 10px; }
-.fx-terrain-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-@media (max-width: 1100px) { .fx-terrain { display: none; } }
+.fx-pill-group .pw-pill { height: 32px; padding: 0 14px; font-size: 13px; }
 .fx-ticker-wrap { overflow-x: auto; padding: 4px 16px 8px; }
 .fx-ticker { width: 100%; min-width: 980px; border-collapse: collapse; table-layout: fixed; }
 .fx-col-rank { width: 44px; }
