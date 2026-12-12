@@ -1068,123 +1068,209 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .roadmap-pick-head .num { grid-column: 1 / -1; text-align: left; }
 }
 
-/* Likely lineups on the Fixtures page (December 2026). Match tiles in a
-   fixed grid, then the open match: a scoreboard strip, both elevens on one
-   pitch and each side's notes beside it. Every slot has a fixed size and
-   long names are cut short, so no match card is ever taller than another. */
-.mc { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
-.mc .ticker-toolbar .bc-note { margin: 0; }
-.mc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.mc-tile { height: 52px; padding: 0 16px; display: grid; grid-template-columns: 26px minmax(0, 1fr) 24px minmax(0, 1fr) 26px 8px; align-items: center; gap: 12px;
-  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; color: var(--ink); font: inherit; cursor: pointer;
-  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease; }
-.mc-tile:hover { border-color: #3a4a6d; background: var(--raised); }
-.mc-tile.is-open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent-glow); }
-.mc-tile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right;
-  font-family: var(--condensed); font-weight: 700; font-size: 19px; letter-spacing: 0.02em; text-transform: uppercase; }
-.mc-tile-away { text-align: left; }
-.mc-tile-v { text-align: center; font-family: var(--condensed); font-style: italic; font-weight: 800; color: var(--muted); }
-.mc-tile-mine { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
-.mc-tile-mine.is-empty { background: none; box-shadow: none; }
+/* ===== Fixtures page (December 2026 design) =====
+   Match tiles in a fixed grid, then the picked match: both elevens facing
+   each other on a dark pitch with the shared pitch's dot grid, each player
+   a fixed-size card, and each side's notes beside it. Then the ticker:
+   colored cells in a fixed table, your clubs pinned on top. Every slot has
+   a fixed size and long names are cut short, so nothing moves with text. */
 
-.mc-card { padding: 0; scroll-margin-top: 96px; }
-/* Scoreboard strip: home left, away right, gameweek in the middle. */
-.mc-board { height: 76px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center;
-  background: linear-gradient(90deg, rgba(52, 227, 160, 0.08), transparent 30%, transparent 70%, rgba(108, 180, 255, 0.08)); border-bottom: 1px solid var(--panel-line); }
-.mc-board-side { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.mc-board-side.is-away { flex-direction: row-reverse; text-align: right; }
-.mc-board-text { min-width: 0; display: flex; flex-direction: column; }
-.mc-board-text h3 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 30px; line-height: 32px; text-transform: uppercase; }
-.mc-board-text .bc-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.mc-board-mid { display: flex; flex-direction: column; align-items: center; }
-.mc-board-gw { font-family: var(--condensed); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); }
-.mc-board-v { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 30px; line-height: 30px; color: var(--accent); }
+/* Match tiles: five across, each 132 px tall whatever it holds. */
+.fx-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding: 20px 24px 24px; }
+.fx-tile { min-width: 0; height: 132px; padding: 10px 12px 12px; border-radius: 12px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); color: var(--ink); font: inherit; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); grid-template-rows: 14px 1fr 20px; align-items: center; justify-items: center; row-gap: 4px;
+  transition: border-color 150ms, background 150ms, box-shadow 150ms; }
+.fx-tile:hover { border-color: rgba(52, 227, 160, 0.45); background: rgba(16, 29, 49, 0.8); }
+.fx-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fx-tile.is-open { border-color: var(--accent); background: linear-gradient(160deg, rgba(52, 227, 160, 0.16), rgba(7, 13, 24, 0.6) 70%); box-shadow: 0 0 0 1px rgba(52, 227, 160, 0.35), 0 0 28px -8px rgba(52, 227, 160, 0.55); }
+.fx-tile-status { grid-column: 1 / -1; height: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); line-height: 14px; }
+.fx-tile-club { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fx-tile-club b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; line-height: 18px; letter-spacing: 0.04em; }
+.fx-tile-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fx-tile-v { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; color: var(--muted); }
+.fx-tile-time { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fx-tile-foot { grid-column: 1 / -1; height: 20px; }
+.fx-mine-badge { display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(52, 227, 160, 0.4); background: rgba(52, 227, 160, 0.08);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.fx-mine-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px rgba(52, 227, 160, 0.7); }
 
-/* Pitch in the middle, each side's notes in a fixed column beside it. */
-.mc-body { display: grid; grid-template-columns: 200px minmax(0, 1fr) 200px; gap: 20px; padding: 20px; align-items: start; }
-.mc-pitch { position: relative; display: flex; aspect-ratio: 105 / 68; overflow: hidden; border-radius: 10px;
-  color: rgba(232, 245, 236, 0.5);
+/* The match card: a two-line header, then the pitch beside the notes. */
+.fx-match { scroll-margin-top: 96px; }
+.fx-match-head { height: 72px; }
+.fx-match-title { min-width: 0; display: flex; align-items: center; gap: 14px; }
+.fx-match-kits { flex: none; display: flex; gap: 2px; }
+.fx-match-names { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fx-match-names .ds-title { font-size: 18px; }
+.fx-vs { color: var(--muted); text-transform: none; }
+.fx-match-tags { flex: none; display: flex; gap: 8px; }
+.fx-match-tags .ds-status { height: 26px; line-height: 24px; padding: 0 10px; font-size: 12px; }
+.fx-match-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; padding: 20px 24px 24px; align-items: stretch; }
+.fx-pitch-wrap { min-width: 0; display: flex; flex-direction: column; gap: 12px; container-type: inline-size; }
+
+/* The pitch: the shared pitch's dark turf, stripes and dot grid, lying flat and sideways. */
+.fx-pitch { position: relative; display: flex; aspect-ratio: 105 / 68; min-height: 480px; overflow: hidden; border-radius: 10px; color: rgba(160, 240, 205, 0.3);
   background:
-    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(4, 10, 8, 0.55) 100%),
-    radial-gradient(30% 45% at 50% 50%, rgba(52, 227, 160, 0.08), transparent 70%),
-    repeating-linear-gradient(90deg, var(--pitch-b) 0 8.3333%, var(--pitch-a) 8.3333% 16.6667%);
-  box-shadow: inset 0 0 0 1px rgba(207, 232, 214, 0.08), 0 18px 40px -20px rgba(0, 0, 0, 0.8); }
+    radial-gradient(40% 55% at 50% 50%, rgba(52, 227, 160, 0.1), transparent 75%),
+    repeating-linear-gradient(90deg, rgba(52, 227, 160, 0.05) 0 8.3333%, rgba(52, 227, 160, 0.012) 8.3333% 16.6667%),
+    radial-gradient(rgba(52, 227, 160, 0.16) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    #0b2219;
+  box-shadow: 0 0 0 1px rgba(52, 227, 160, 0.2), 0 18px 40px -20px rgba(0, 0, 0, 0.8); }
 .mc-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke-width: 1.5px; }
 .mc-lines-tall { display: none; }
 /* Each half holds four lines of players; the away half runs from its own goal on the right. */
-.mc-half { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
-.mc-away { flex-direction: row-reverse; }
-.mc-line { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 8px 2px; }
-/* A player: shirt, name plate, chance. The same size for everyone. */
-.mc-token { width: 100%; max-width: 104px; height: 74px; display: grid; grid-template-rows: 30px 22px 16px; justify-items: center; align-items: center; gap: 2px; }
-.mc-plate { max-width: 100%; height: 22px; padding: 0 8px; overflow: hidden; display: flex; align-items: center;
-  background: #f3f6fb; color: var(--bg); transform: skewX(-12deg); }
-.mc-plate .player-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit;
-  font-family: var(--condensed); font-weight: 700; font-size: 15px; line-height: 20px; letter-spacing: 0.03em; text-transform: uppercase; }
-.mc-chance { height: 16px; padding: 0 6px; font-family: var(--condensed); font-weight: 700; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums;
-  background: rgba(11, 18, 32, 0.78); color: var(--ink); }
-.mc-likely .mc-chance { color: var(--blue); }
-.mc-guess .mc-chance { color: var(--warn); outline: 1px dashed var(--warn); outline-offset: -1px; }
-.mc-token.is-mine .mc-plate { background: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
-.mc-token.is-mine .mc-chance { color: var(--accent); }
+.fx-half { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
+.fx-away { flex-direction: row-reverse; }
+.fx-line { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 8px 3px; }
 
-/* Side notes: two short lists, each line one fixed row. */
-.mc-notes { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.mc-notes h4 { margin: 0; height: 20px; font-family: var(--condensed); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: var(--muted); }
-.mc-notes h4 + .mc-note-list + h4 { margin-top: 10px; }
-.mc-note-list { margin: 0; padding: 0; list-style: none; display: grid; grid-auto-rows: 26px; gap: 2px; }
-.mc-note-list li { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-left: 2px solid var(--panel-line); font-size: 13px; white-space: nowrap; }
-.mc-note-list li[aria-hidden] { border-left-color: transparent; }
-.mc-note-list .player-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.mc-note-chance { margin-left: auto; flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
-.mc-doubt-chance { color: var(--warn); }
-.mc-note-list li.is-mine { border-left-color: var(--accent); }
-.mc-note-list li.is-mine .player-link, .mc-note-list li.is-mine .mc-note-chance { color: var(--accent); }
-.mc-note-muted { color: var(--muted); }
-/* Key under the pitch: one line, never wrapping. */
-.mc-legend { height: 44px; padding: 0 20px; display: flex; align-items: center; justify-content: center; gap: 24px; overflow: hidden; white-space: nowrap;
-  border-top: 1px solid var(--panel-line); font-size: 12px; color: var(--muted); }
-.mc-legend span { display: flex; align-items: center; gap: 8px; }
-.mc-key { width: 22px; height: 12px; background: rgba(11, 18, 32, 0.78); border: 1px solid rgba(232, 237, 247, 0.5); }
-.mc-key-likely { border-color: var(--blue); }
-.mc-key-guess { border: 1px dashed var(--warn); }
-.mc-key-mine { background: var(--accent); border-color: var(--accent); }
+/* A player card: shirt on top, then the name, then position and chance. Always 104 by 68. */
+.fx-player { position: relative; flex: none; width: min(104px, 100%); height: 68px; padding: 5px 4px; border-radius: 9px; border: 1px solid rgba(160, 240, 205, 0.16);
+  background: linear-gradient(180deg, rgba(20, 34, 55, 0.94), rgba(11, 21, 36, 0.94)); color: var(--ink); font: inherit; text-align: center; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 24px 18px 16px; row-gap: 1px; justify-items: center; align-items: center;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.9); transition: transform 150ms, border-color 150ms; }
+.fx-player:hover { transform: translateY(-2px); border-color: rgba(52, 227, 160, 0.55); }
+.fx-player:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fx-player-shirt { display: flex; align-items: center; justify-content: center; }
+.fx-player-shirt svg { width: 24px; height: auto; }
+.fx-player-name { max-width: 100%; font-weight: 600; font-size: 12px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-player-meta { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+.fx-player .pt-pos { height: 16px; line-height: 16px; font-size: 9px; padding: 0 4px; }
+.fx-chance { height: 16px; padding: 0 5px; border-radius: 4px; font-family: var(--mono); font-size: 11px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fx-sure .fx-chance { background: rgba(52, 227, 160, 0.14); color: var(--accent); }
+.fx-likely .fx-chance { background: rgba(108, 180, 255, 0.14); color: var(--blue); }
+.fx-guess .fx-chance { background: rgba(255, 162, 76, 0.16); color: var(--warn); }
+.fx-player.is-mine { border-color: rgba(52, 227, 160, 0.75); background: linear-gradient(180deg, rgba(20, 52, 46, 0.96), rgba(11, 26, 30, 0.96)); box-shadow: 0 0 0 1px rgba(52, 227, 160, 0.25), 0 0 24px -4px rgba(52, 227, 160, 0.5); }
+.fx-player-mine { position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 8px; background: var(--accent); box-shadow: 0 0 0 3px #0b2219; }
+.fx-player-mine::after { content: ""; position: absolute; left: 5px; top: 3px; width: 4px; height: 7px; border: solid #062018; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 
-/* Narrower screens: notes go under the pitch, one column per side. */
-@media (max-width: 1100px) {
-  .mc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mc-pitch { grid-column: 1 / -1; order: -1; }
+/* Narrow pitch: no position tag, so the chance has room. */
+@container (max-width: 640px) {
+  .fx-pitch { min-height: 0; }
+  .fx-player .pt-pos { display: none; }
+  .fx-player-name { font-size: 11px; }
 }
-/* Phones: the pitch stands upright, home goal at the bottom, away at the top. */
-@media (max-width: 560px) {
-  .mc-tiles { grid-template-columns: minmax(0, 1fr); }
-  .mc-tile { padding: 0 12px; gap: 8px; }
-  .mc-tile-name { font-size: 17px; }
-  .mc-board { height: 64px; padding: 0 14px; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); }
-  .mc-board-side { gap: 8px; }
-  .mc-board-side :first-child { flex: none; }
-  .mc-board-text h3 { font-size: 20px; line-height: 22px; }
-  .mc-board-v { font-size: 24px; }
-  .mc-settled { display: none; }
-  .mc-body { padding: 12px; gap: 12px; }
-  .mc-pitch { flex-direction: column-reverse; aspect-ratio: 68 / 105;
+
+/* The key under the pitch: one line, never wrapping. */
+.fx-legend { height: 20px; display: flex; justify-content: center; gap: 22px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.fx-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fx-key { width: 10px; height: 10px; border-radius: 3px; }
+.fx-key-sure { background: var(--accent); }
+.fx-key-likely { background: var(--blue); }
+.fx-key-guess { background: var(--warn); }
+.fx-key-mine { border: 1.5px solid var(--accent); box-shadow: 0 0 6px rgba(52, 227, 160, 0.6); }
+
+/* Notes beside the pitch: two panels, two club columns each, fixed rows. */
+.fx-notes { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.fx-panel { flex: 1 1 0; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); display: flex; flex-direction: column; gap: 12px; }
+.fx-panel-title { margin: 0; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+.fx-panel-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fx-panel-col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.fx-note-list { margin: 0; padding: 0; list-style: none; display: grid; grid-auto-rows: 26px; gap: 4px; }
+.fx-note-list li { min-width: 0; display: flex; align-items: baseline; gap: 6px; padding-left: 10px; border-left: 2px solid var(--ds-line); white-space: nowrap; }
+.fx-note-list li[aria-hidden] { border-left-color: transparent; }
+.fx-note-list li.is-mine { border-left-color: var(--accent); }
+.fx-note-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 14px; line-height: 26px; }
+.fx-note-name .player-link { color: inherit; font-weight: 600; }
+.fx-note-list li.is-mine .player-link { color: var(--accent); }
+.fx-note-detail { flex: none; font-family: var(--mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fx-note-list .fx-doubt { height: 44px; flex-direction: column; align-items: stretch; justify-content: center; gap: 2px; }
+.fx-note-list:has(.fx-doubt) { grid-auto-rows: 44px; }
+.fx-doubt .fx-note-name { line-height: 20px; }
+.fx-doubt-line { font-size: 12px; line-height: 16px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.fx-note-muted { color: var(--muted); font-size: 13px; }
+/* Your players in the match: one fixed row each, club and position, then the chance. */
+.fx-mine-list { margin: 0; padding: 0; list-style: none; display: grid; grid-auto-rows: 28px; gap: 4px; }
+.fx-mine-list li { min-width: 0; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding-left: 10px; border-left: 2px solid var(--accent); white-space: nowrap; }
+.fx-mine-list li.fx-note-muted, .fx-mine-list li[aria-hidden] { display: flex; border-left-color: transparent; }
+.fx-mine-list .player-link { color: var(--ink); font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+.fx-mine-list .fx-chance { justify-self: end; }
+.fx-mine-role { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* ----- The ticker ----- */
+.fx-ticker-pills { display: flex; align-items: center; gap: 16px; }
+.fx-pill-group { display: flex; gap: 6px; }
+.fx-pill-group .pw-pill, .fx-terrain-bar .pw-pill { height: 32px; padding: 0 14px; font-size: 13px; }
+.fx-terrain { padding: 16px 24px 0; display: flex; flex-direction: column; gap: 10px; }
+.fx-terrain-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 1100px) { .fx-terrain { display: none; } }
+.fx-ticker-wrap { overflow-x: auto; padding: 4px 16px 8px; }
+.fx-ticker { width: 100%; min-width: 980px; border-collapse: collapse; table-layout: fixed; }
+.fx-col-rank { width: 44px; }
+.fx-col-club { width: 128px; }
+.fx-col-score { width: 112px; }
+.fx-ticker thead th { height: 40px; padding: 0 6px; border: 0; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.fx-ticker td, .fx-ticker tbody th { height: 52px; padding: 4px 4px; border-top: 1px solid var(--ds-line-soft); white-space: nowrap; text-align: left; font-weight: 400; }
+.fx-right { text-align: right !important; }
+.fx-center { text-align: center !important; }
+.fx-rank { padding-right: 12px !important; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fx-club { display: flex; align-items: center; gap: 10px; padding-left: 4px; }
+.fx-club b { font-family: "Space Grotesk", Inter, sans-serif; font-size: 14px; letter-spacing: 0.04em; color: var(--ink); }
+/* Rank and club stay in view while the weeks scroll sideways on small screens. */
+.fx-row .fx-rank, .fx-row th { position: sticky; z-index: 1; background: var(--ds-card); }
+.fx-row .fx-rank { left: 0; }
+.fx-row th { left: 44px; }
+.fx-score { padding-right: 12px !important; font-family: var(--mono); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fx-row.is-mine td { background: rgba(52, 227, 160, 0.05); }
+.fx-row.is-mine .fx-rank, .fx-row.is-mine th { background: #0e1f28; }
+.fx-row.is-mine th { box-shadow: inset 3px 0 0 var(--accent); }
+.fx-row.is-mine .fx-score { color: var(--accent); }
+.fx-group-row th { height: 30px; padding: 0 8px; border-top: 1px solid var(--ds-line-soft); text-align: left; }
+.fx-group-row .ds-label { font-size: 10px; }
+
+/* A cell: opponent and venue on the left, the number on the right. A double splits it in two. */
+.fx-cell-stack { height: 42px; display: flex; flex-direction: column; gap: 2px; }
+.fx-cell { min-width: 0; flex: 1 1 0; padding: 0 8px; border-radius: 7px; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; font-size: 13px; }
+.fx-cell b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: 0.03em; }
+.fx-cell-venue { font-family: var(--mono); font-size: 10px; opacity: 0.75; }
+.fx-cell-number { margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.is-double .fx-cell { border-radius: 5px; font-size: 11px; padding: 0 6px; }
+.is-double .fx-cell-number { font-size: 10px; }
+.fx-cell.level-1 { box-shadow: 0 0 14px -6px rgba(52, 227, 160, 0.7); }
+.fx-blank { height: 42px; justify-content: center; border: 1px dashed #33435f; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.fx-ticker-foot { display: flex; flex-direction: column; gap: 8px; }
+.fx-ticker-foot p { margin: 0; }
+.fx-ticker-key { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.fx-ticker-key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.fx-swatch { width: 12px; height: 12px; border-radius: 3px; }
+
+/* Smaller laptops: four tiles across, notes under the pitch side by side. */
+@media (max-width: 1360px) {
+  .fx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fx-match-body { grid-template-columns: minmax(0, 1fr); }
+  .fx-notes { flex-direction: row; }
+}
+@media (max-width: 1100px) {
+  .fx-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fx-match-head { height: auto; min-height: 72px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .fx-ticker-pills { gap: 10px; }
+}
+/* Phones: two tiles across, the pitch stands upright (home goal at the bottom), panels stack. */
+@media (max-width: 700px) {
+  .fx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px; }
+  .fx-match-body { padding: 14px; }
+  .fx-notes { flex-direction: column; }
+  .fx-pitch { flex-direction: column-reverse; aspect-ratio: 68 / 105;
     background:
-      radial-gradient(90% 120% at 50% 50%, transparent 55%, rgba(4, 10, 8, 0.55) 100%),
-      radial-gradient(45% 30% at 50% 50%, rgba(52, 227, 160, 0.08), transparent 70%),
-      repeating-linear-gradient(180deg, var(--pitch-b) 0 8.3333%, var(--pitch-a) 8.3333% 16.6667%); }
+      radial-gradient(55% 40% at 50% 50%, rgba(52, 227, 160, 0.1), transparent 75%),
+      repeating-linear-gradient(180deg, rgba(52, 227, 160, 0.05) 0 8.3333%, rgba(52, 227, 160, 0.012) 8.3333% 16.6667%),
+      radial-gradient(rgba(52, 227, 160, 0.16) 1px, transparent 1.4px) 0 0 / 14px 14px,
+      #0b2219; }
   .mc-lines-wide { display: none; }
   .mc-lines-tall { display: block; }
-  .mc-half { flex-direction: column-reverse; }
-  .mc-away { flex-direction: column; }
-  .mc-line { flex-direction: row; justify-content: space-evenly; padding: 2px 4px; }
-  .mc-token { flex: none; width: min(64px, 20%); height: 58px; grid-template-rows: 24px 18px 14px; gap: 1px; }
-  .mc-token svg { width: 24px; height: 23px; }
-  .mc-plate { height: 18px; padding: 0 5px; }
-  .mc-plate .player-link { font-size: 12px; line-height: 16px; }
-  .mc-chance { height: 14px; font-size: 11px; line-height: 14px; padding: 0 4px; }
-  .mc-note-list li { padding: 0 6px; font-size: 12px; }
-  .mc-legend { height: 56px; padding: 0 12px; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 4px 18px; font-size: 11px; }
+  .fx-half { flex-direction: column-reverse; }
+  .fx-away { flex-direction: column; }
+  .fx-line { flex-direction: row; justify-content: space-evenly; padding: 2px 3px; gap: 3px; }
+  .fx-player { flex: 0 1 64px; width: auto; min-width: 0; height: 60px; grid-template-rows: 22px 16px 16px; padding: 3px 2px; }
+  .fx-player-shirt svg { width: 20px; }
+  .fx-legend { height: 40px; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 4px 16px; font-size: 11px; }
+  .fx-ticker-pills { flex-wrap: wrap; justify-content: flex-end; }
+  #ticker > .ds-card-head, #lineups > .ds-card-head { height: auto; min-height: 56px; padding: 10px 16px; flex-wrap: wrap; }
+  .fx-tile { padding: 8px 6px 10px; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); }
+  .fx-tile-time { font-size: 10px; }
+  .fx-tile-club b { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-player, .fx-tile { transition: none; }
+  .fx-player:hover { transform: none; }
 }
 
 /* Fixed-layout pass (5 December 2026): short labels never wrap, so a longer

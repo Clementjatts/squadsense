@@ -239,6 +239,9 @@ def test_ticker_shows_blanks_doubles_and_window_scores(tmp_path, fake_client, mo
     assert len(teams["ARS"]["matches"]["16"]) == 2
     every_match = [match for team in ticker["teams"] for matches in team["matches"].values() for match in matches]
     assert all(1 <= match["attackDifficulty"] <= 5 for match in every_match)
+    # Each match carries its kick-off and the model's own numbers behind the colors.
+    assert all(match["kickoff"] for match in every_match)
+    assert all(match["xg"] >= 0 and 0 <= match["cleanSheet"] <= 1 for match in every_match)
     # A longer window adds more matches, so it can't score lower.
     assert teams["ARS"]["scores"]["attack"]["8"] >= teams["ARS"]["scores"]["attack"]["3"]
 

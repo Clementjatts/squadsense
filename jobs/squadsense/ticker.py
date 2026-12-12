@@ -6,6 +6,9 @@ the same direction as FPL's own fixture ratings:
 - for attackers, from the goals the club is expected to score
 - for defenders, from the club's chance of a clean sheet
 
+Each match also keeps those two numbers (`xg`, `cleanSheet`) and its
+kick-off time, which the Fixtures page shows in its match tiles and cells.
+
 Ratings are relative. All matches in the ticker are split into five
 equal-sized groups, so there's always a spread of colors to compare.
 """
@@ -49,6 +52,7 @@ def match_cells(fixture_model, schedule, teams_by_id, weeks):
                     "isHome": match["is_home"],
                     "goals": fixture_model.expected_goals(team_id, match["opponent"], match["is_home"]),
                     "cleanSheet": fixture_model.clean_sheet_chance(team_id, match["opponent"], match["is_home"]),
+                    "kickoff": match.get("kickoff"),
                 }
                 for match in schedule[team_id].get(week, [])
             ]
@@ -61,8 +65,11 @@ def match_cells(fixture_model, schedule, teams_by_id, weeks):
     attack_cuts = difficulty_cut_points(match["goals"] for match in all_matches)
     defence_cuts = difficulty_cut_points(match["cleanSheet"] for match in all_matches)
     for match in all_matches:
-        match["attackDifficulty"] = difficulty(match.pop("goals"), attack_cuts)
-        match["defenceDifficulty"] = difficulty(match.pop("cleanSheet"), defence_cuts)
+        match["attackDifficulty"] = difficulty(match["goals"], attack_cuts)
+        match["defenceDifficulty"] = difficulty(match["cleanSheet"], defence_cuts)
+        # The numbers behind the colors, shown in each ticker cell.
+        match["xg"] = round(match.pop("goals"), 2)
+        match["cleanSheet"] = round(match["cleanSheet"], 2)
     return raw
 
 

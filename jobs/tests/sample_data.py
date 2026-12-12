@@ -97,20 +97,27 @@ def make_fixtures():
         for home, away in schedule[(week - 1) % len(schedule)]:
             if week == 16 and 7 in (home, away):
                 continue  # LIV and their opponent blank in GW16
-            fixtures.append(_fixture(fixture_id, week, home, away))
+            fixtures.append(_fixture(fixture_id, week, home, away, slot=len([f for f in fixtures if f["event"] == week])))
             fixture_id += 1
     # Extra GW16 matches create doubles for ARS, MCI, BHA and AVL.
-    for home, away in [(1, 5), (2, 6)]:
-        fixtures.append(_fixture(fixture_id, 16, home, away))
+    for slot, (home, away) in enumerate([(1, 5), (2, 6)]):
+        fixtures.append(_fixture(fixture_id, 16, home, away, slot=len(KICKOFF_HOURS) - 2 + slot))
         fixture_id += 1
     return fixtures
 
 
-def _fixture(fixture_id, week, home, away):
+# Hours after the deadline for each of a week's ten matches: Saturday
+# 12:30, three at 15:00 and 17:30, then Sunday and Monday, like a real round.
+KICKOFF_HOURS = (1.5, 4, 4, 4, 6.5, 27, 27, 27, 29.5, 57)
+
+
+def _fixture(fixture_id, week, home, away, slot):
+    deadline = datetime.strptime(sample_deadline(week), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    kickoff = deadline + timedelta(hours=KICKOFF_HOURS[slot % len(KICKOFF_HOURS)])
     return {
         "id": fixture_id, "event": week, "team_h": home, "team_a": away,
         "team_h_difficulty": 2 + (away - 1) // 7, "team_a_difficulty": 2 + (home - 1) // 7,
-        "finished": week <= CURRENT_WEEK,
+        "finished": week <= CURRENT_WEEK, "kickoff_time": kickoff.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
 

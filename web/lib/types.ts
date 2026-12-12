@@ -99,6 +99,11 @@ export interface TickerMatch {
   isHome: boolean;
   attackDifficulty: number;
   defenceDifficulty: number;
+  // The numbers behind the colors and the kick-off (UTC). Snapshots made
+  // before 12 December 2026 don't have them, so the page copes without.
+  xg?: number;
+  cleanSheet?: number;
+  kickoff?: string | null;
 }
 
 export interface TickerTeam {
