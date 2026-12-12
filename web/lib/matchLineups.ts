@@ -13,13 +13,14 @@ export interface MatchLineup {
   key: string;
   home: ClubLineup;
   away: ClubLineup;
+  kickoff: string | null; // UTC, from FPL's fixtures
 }
 
 // From the keeper outwards, the way each side lines up from its own goal.
 const LINE_ORDER: Position[] = ["GK", "DEF", "MID", "FWD"];
 
-// The coming gameweek's matches, in the ticker's club order, home side first.
-// A double gameweek gives two matches. A club the predictions don't cover is skipped.
+// The coming gameweek's matches in kick-off order, home side first. A double
+// gameweek gives two matches. A club the predictions don't cover is skipped.
 export function nextMatches(ticker: FixtureTicker, clubs: ClubLineup[]): MatchLineup[] {
   const week = String(ticker.weeks[0]);
   const byShortName = new Map(clubs.map((club) => [club.shortName, club]));
@@ -30,10 +31,59 @@ export function nextMatches(ticker: FixtureTicker, clubs: ClubLineup[]): MatchLi
     (team.matches[week] ?? []).forEach((match, index) => {
       const away = byShortName.get(match.opponent);
       if (!match.isHome || !home || !away) return;
-      matches.push({ key: `${home.teamId}-${away.teamId}-${index}`, home, away });
+      matches.push({ key: `${home.teamId}-${away.teamId}-${index}`, home, away, kickoff: match.kickoff ?? null });
     });
   }
-  return matches;
+  // Matches without a time yet go last; the sort keeps the ticker's order for equal times.
+  return matches.sort((a, b) => (a.kickoff ?? "~").localeCompare(b.kickoff ?? "~"));
+}
+
+// How many of your players are in a match: elevens, benches and doubts of both sides.
+export function myPlayerCount(match: MatchLineup): number {
+  const everyone = [match.home, match.away].flatMap((club) => [...club.starters, ...club.bench, ...club.doubts]);
+  return new Set(everyone.filter((player) => player.mine).map((player) => player.id)).size;
+}
+
+// One of your players in a match: his club, whether he's in the likely
+// eleven, closest to starting or a doubt, and his chance of 60+ minutes.
+export interface MyMatchPlayer {
+  id: number;
+  name: string;
+  position: Position;
+  clubCode: string;
+  role: "Starts" | "Bench" | "Doubt";
+  start: number;
+}
+
+// Your players in a match, likeliest to play first.
+export function myPlayersIn(match: MatchLineup): MyMatchPlayer[] {
+  const found: MyMatchPlayer[] = [];
+  for (const club of [match.home, match.away]) {
+    const groups = [["Starts", club.starters], ["Bench", club.bench], ["Doubt", club.doubts]] as const;
+    for (const [role, players] of groups) {
+      for (const player of players) {
+        if (player.mine && !found.some((other) => other.id === player.id)) {
+          found.push({ id: player.id, name: player.name, position: player.position, clubCode: club.shortName, role, start: player.start });
+        }
+      }
+    }
+  }
+  return found.sort((a, b) => b.start - a.start);
+}
+
+// The match the page opens on: the first with one of your players, else the first.
+export function openingMatchKey(matches: MatchLineup[]): string | null {
+  return (matches.find((match) => myPlayerCount(match) > 0) ?? matches[0])?.key ?? null;
+}
+
+// A kick-off in UK time: "Sat 12:30", or "Saturday 12:30" in the long form.
+export function formatKickoff(kickoff: string | null | undefined, form: "short" | "long" = "short"): string {
+  if (!kickoff) return "Time to be set";
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London", weekday: form, hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(new Date(kickoff));
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("weekday")} ${part("hour")}:${part("minute")}`;
 }
 
 // Whether a club has one of your players in its eleven, bench or doubts.
