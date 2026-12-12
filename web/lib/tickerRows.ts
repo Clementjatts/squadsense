@@ -37,3 +37,39 @@ export function cellNumber(match: TickerMatch, mode: TickerMode): string {
   if (mode === "attack") return match.xg === undefined ? "" : match.xg.toFixed(1);
   return match.cleanSheet === undefined ? "" : `${Math.round(match.cleanSheet * 100)}%`;
 }
+
+// A club's numbers over the window, for the columns after the gameweeks.
+// Doubles count each match and blanks add nothing. `averageDifficulty`
+// is null when the club has no match in the window.
+export interface WindowStats {
+  averageDifficulty: number | null;
+  xg: number;
+  cleanSheet: number | null;
+}
+
+// Adds up one club's matches in the shown weeks: the average difficulty
+// for the chosen mode, its expected goals in total and its average
+// clean-sheet chance. Older snapshots without xg or cleanSheet give 0 and null.
+export function windowStats(team: TickerTeam, weeks: number[], mode: TickerMode): WindowStats {
+  const matches = weeks.flatMap((week) => team.matches[String(week)] ?? []);
+  if (matches.length === 0) return { averageDifficulty: null, xg: 0, cleanSheet: null };
+  const level = (match: TickerMatch) => (mode === "attack" ? match.attackDifficulty : match.defenceDifficulty);
+  const withSheets = matches.filter((match) => match.cleanSheet !== undefined);
+  return {
+    averageDifficulty: matches.reduce((sum, match) => sum + level(match), 0) / matches.length,
+    xg: matches.reduce((sum, match) => sum + (match.xg ?? 0), 0),
+    cleanSheet: withSheets.length
+      ? withSheets.reduce((sum, match) => sum + (match.cleanSheet ?? 0), 0) / withSheets.length
+      : null,
+  };
+}
+
+// The 1-to-5 color level for an average difficulty, rounded to the nearest.
+export function averageLevel(average: number): number {
+  return Math.min(5, Math.max(1, Math.round(average)));
+}
+
+// The opponent and venue as shown in a cell, like "TOT (H)".
+export function opponentLabel(match: TickerMatch): string {
+  return `${match.opponent} (${match.isHome ? "H" : "A"})`;
+}
