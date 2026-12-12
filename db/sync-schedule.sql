@@ -53,7 +53,8 @@ revoke all on function public.start_sync(boolean) from public, anon, authenticat
 grant execute on function public.start_sync(boolean) to service_role;
 
 -- The three timers. cron.schedule replaces a job with the same name, so
--- running this file again is safe.
+-- running this file again is safe. Price Watch draws these times from
+-- SYNC_TIMES_UTC in web/lib/priceClock.ts; change both together.
 select cron.schedule('sync-daytime', '17 7-21/2 * * *', $$select public.start_sync(false)$$);
 select cron.schedule('sync-before-price-change', '15,45 22-23 * * *', $$select public.start_sync(false)$$);
 select cron.schedule('sync-nightly-full', '37 1 * * *', $$select public.start_sync(true)$$);
