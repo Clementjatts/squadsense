@@ -1178,49 +1178,79 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .fx-mine-list .fx-chance { justify-self: end; }
 .fx-mine-role { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
-/* ----- The ticker ----- */
-.fx-ticker-pills { display: flex; align-items: center; gap: 16px; }
+/* ----- The Lineups / Fixtures switch ----- */
+.fx-switch { align-self: flex-start; display: flex; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.7); }
+.fx-switch-option { width: 180px; height: 40px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer;
+  font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; transition: background 150ms, border-color 150ms, color 150ms; }
+.fx-switch-option:hover { color: var(--ink); }
+.fx-switch-option[aria-pressed="true"] { color: var(--accent); border-color: rgba(52, 227, 160, 0.55); background: linear-gradient(160deg, rgba(52, 227, 160, 0.18), rgba(7, 13, 24, 0.4) 75%); box-shadow: 0 0 24px -10px rgba(52, 227, 160, 0.7); }
+.fx-switch-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fx-view { display: flex; flex-direction: column; gap: 24px; }
+.fx-view[hidden] { display: none; }
+
+/* ----- The ticker -----
+   Its own 1-to-5 scale, mint for the easiest through amber to red, so the
+   number in each cell reads at a glance. --tk is the level's color. */
+.tk-1 { --tk: #34e3a0; --tk-ink: #062018; }
+.tk-2 { --tk: #9bd96b; --tk-ink: #0f1d08; }
+.tk-3 { --tk: #e3bf4f; --tk-ink: #221a03; }
+.tk-4 { --tk: #f08a46; --tk-ink: #241004; }
+.tk-5 { --tk: #e5534b; --tk-ink: #fff4f2; }
+.tk-key { margin: 0; padding: 0; list-style: none; display: flex; gap: 14px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tk-key li { display: inline-flex; align-items: center; gap: 6px; }
+.tk-level { flex: none; display: inline-block; width: 20px; height: 20px; border-radius: 5px; background: var(--tk); color: var(--tk-ink); font-family: var(--mono); font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.tk-bar { flex: none; height: 60px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--ds-line-soft); }
 .fx-pill-group { display: flex; gap: 6px; }
 .fx-pill-group .pw-pill { height: 32px; padding: 0 14px; font-size: 13px; }
 .fx-ticker-wrap { overflow-x: auto; padding: 4px 16px 8px; }
-.fx-ticker { width: 100%; min-width: 980px; border-collapse: collapse; table-layout: fixed; }
-.fx-col-rank { width: 44px; }
-.fx-col-club { width: 128px; }
-.fx-col-score { width: 112px; }
-.fx-ticker thead th { height: 40px; padding: 0 6px; border: 0; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.fx-ticker td, .fx-ticker tbody th { height: 52px; padding: 4px 4px; border-top: 1px solid var(--ds-line-soft); white-space: nowrap; text-align: left; font-weight: 400; }
+.tk-table { width: 100%; min-width: 1320px; border-collapse: collapse; table-layout: fixed; }
+.tk-col-rank { width: 40px; }
+.tk-col-club { width: 88px; }
+.tk-col-avg { width: 60px; }
+.tk-col-xg { width: 140px; }
+.tk-col-cs { width: 60px; }
+.tk-table thead th { height: 40px; padding: 0 4px; border: 0; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tk-table.is-attack .tk-head-xg, .tk-table.is-defence .tk-head-cs { color: var(--accent); }
+.tk-head-xg { text-align: left; padding-left: 12px !important; }
+.tk-table td, .tk-table tbody th { height: 40px; padding: 3px 3px; border-top: 1px solid var(--ds-line-soft); white-space: nowrap; text-align: left; font-weight: 400; }
 .fx-right { text-align: right !important; }
 .fx-center { text-align: center !important; }
-.fx-rank { padding-right: 12px !important; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.fx-club { display: flex; align-items: center; gap: 10px; padding-left: 4px; }
+.fx-rank { padding-right: 10px !important; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fx-club { display: flex; align-items: center; gap: 8px; padding-left: 4px; }
 .fx-club b { font-family: "Space Grotesk", Inter, sans-serif; font-size: 14px; letter-spacing: 0.04em; color: var(--ink); }
 /* Rank and club stay in view while the weeks scroll sideways on small screens. */
-.fx-row .fx-rank, .fx-row th { position: sticky; z-index: 1; background: var(--ds-card); }
-.fx-row .fx-rank { left: 0; }
-.fx-row th { left: 44px; }
-.fx-score { padding-right: 12px !important; font-family: var(--mono); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.fx-row.is-mine td { background: rgba(52, 227, 160, 0.05); }
-.fx-row.is-mine .fx-rank, .fx-row.is-mine th { background: #0e1f28; }
-.fx-row.is-mine th { box-shadow: inset 3px 0 0 var(--accent); }
-.fx-row.is-mine .fx-score { color: var(--accent); }
+.tk-row .fx-rank, .tk-row th { position: sticky; z-index: 1; background: var(--ds-card); }
+.tk-row .fx-rank { left: 0; }
+.tk-row th { left: 40px; }
+.tk-row:hover td { background: rgba(255, 255, 255, 0.02); }
+.tk-row.is-mine td { background: rgba(52, 227, 160, 0.05); }
+.tk-row.is-mine .fx-rank, .tk-row.is-mine th { background: #0e1f28; }
+.tk-row.is-mine th { box-shadow: inset 3px 0 0 var(--accent); }
+.tk-row.is-mine .fx-club b { color: var(--accent); }
 .fx-group-row th { height: 30px; padding: 0 8px; border-top: 1px solid var(--ds-line-soft); text-align: left; }
 .fx-group-row .ds-label { font-size: 10px; }
 
-/* A cell: opponent and venue on the left, the number on the right. A double splits it in two. */
-.fx-cell-stack { height: 42px; display: flex; flex-direction: column; gap: 2px; }
-.fx-cell { min-width: 0; flex: 1 1 0; padding: 0 8px; border-radius: 7px; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; font-size: 13px; }
-.fx-cell b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: 0.03em; }
-.fx-cell-venue { font-family: var(--mono); font-size: 10px; opacity: 0.75; }
-.fx-cell-number { margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.is-double .fx-cell { border-radius: 5px; font-size: 11px; padding: 0 6px; }
-.is-double .fx-cell-number { font-size: 10px; }
-.fx-cell.level-1 { box-shadow: 0 0 14px -6px rgba(52, 227, 160, 0.7); }
-.fx-blank { height: 42px; justify-content: center; border: 1px dashed #33435f; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+/* A cell: the opponent's shirt, code and venue, then the difficulty in a
+   solid square. The cell itself is a faint wash of the same color. A
+   double splits it into two short cells without shirts. */
+.tk-stack { height: 32px; display: flex; flex-direction: column; gap: 2px; }
+.tk-cell { min-width: 0; flex: 1 1 0; padding: 0 4px 0 6px; border-radius: 7px; display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tk) 45%, transparent); background: color-mix(in srgb, var(--tk) 12%, rgba(7, 13, 24, 0.6)); }
+.tk-cell svg { flex: none; }
+.tk-opp { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0; color: var(--ink); }
+.is-double .tk-cell { border-radius: 5px; padding: 0 3px 0 6px; }
+.is-double .tk-opp { font-size: 10.5px; }
+.is-double .tk-level { width: 16px; height: 13px; line-height: 13px; font-size: 10px; border-radius: 3px; }
+.tk-blank { height: 32px; justify-content: center; border: 1px dashed #33435f; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.tk-avg { display: inline-block; width: 44px; height: 26px; border-radius: 6px; background: var(--tk); color: var(--tk-ink); font-family: var(--mono); font-size: 13px; font-weight: 700; line-height: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.tk-avg.is-empty { background: transparent; color: var(--muted); }
+.tk-xg { display: flex; align-items: center; gap: 10px; padding-left: 12px; }
+.tk-xg b { width: 34px; flex: none; text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tk-bar-track { flex: 1 1 auto; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.tk-bar-fill { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #1fa776, var(--accent)); }
+.tk-cs { font-family: var(--mono); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .fx-ticker-foot { display: flex; flex-direction: column; gap: 8px; }
 .fx-ticker-foot p { margin: 0; }
-.fx-ticker-key { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.fx-ticker-key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.fx-swatch { width: 12px; height: 12px; border-radius: 3px; }
 
 /* Smaller laptops: four tiles across, notes under the pitch side by side. */
 @media (max-width: 1360px) {
@@ -1231,7 +1261,7 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 @media (max-width: 1100px) {
   .fx-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fx-match-head { height: auto; min-height: 72px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
-  .fx-ticker-pills { gap: 10px; }
+  .tk-key li:not(:first-child):not(:last-child) { font-size: 0; gap: 0; }
 }
 /* Phones: two tiles across, the pitch stands upright (home goal at the bottom), panels stack. */
 @media (max-width: 700px) {
@@ -1252,7 +1282,10 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .fx-player { flex: 0 1 64px; width: auto; min-width: 0; height: 60px; grid-template-rows: 22px 16px 16px; padding: 3px 2px; }
   .fx-player-shirt svg { width: 20px; }
   .fx-legend { height: 40px; display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 4px 16px; font-size: 11px; }
-  .fx-ticker-pills { flex-wrap: wrap; justify-content: flex-end; }
+  .fx-switch { align-self: stretch; }
+  .fx-switch-option { flex: 1 1 0; width: auto; min-width: 0; padding: 0 10px; font-size: 13px; }
+  .tk-bar { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+  .tk-key { gap: 6px; }
   #ticker > .ds-card-head, #lineups > .ds-card-head { height: auto; min-height: 56px; padding: 10px 16px; flex-wrap: wrap; }
   .fx-tile { padding: 8px 6px 10px; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); }
   .fx-tile-time { font-size: 10px; }

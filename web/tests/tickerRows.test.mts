@@ -3,7 +3,7 @@
 // gives each cell its number (expected goals or clean-sheet chance).
 // Run with: npm test
 
-import { cellNumber, tickerRows } from "../lib/tickerRows.ts";
+import { averageLevel, cellNumber, opponentLabel, tickerRows, windowStats } from "../lib/tickerRows.ts";
 import type { FixtureTicker, TickerMatch } from "../lib/types.ts";
 
 // Prints PASS or FAIL for one check, and makes the run fail if any check fails.
@@ -36,3 +36,21 @@ const match: TickerMatch = { opponent: "ARS", isHome: true, attackDifficulty: 2,
 check("attackers see expected goals to one decimal", cellNumber(match, "attack") === "1.8");
 check("defenders see the clean-sheet chance", cellNumber(match, "defence") === "42%");
 check("an older snapshot without numbers shows nothing", cellNumber({ ...match, xg: undefined, cleanSheet: undefined }, "attack") === "");
+
+// Window totals: doubles count each match, blanks add nothing.
+const cell = (attackDifficulty: number, defenceDifficulty: number, xg: number, cleanSheet: number): TickerMatch =>
+  ({ opponent: "OPP", isHome: false, attackDifficulty, defenceDifficulty, xg, cleanSheet });
+const busy = {
+  id: 9, name: "T9",
+  matches: { "15": [cell(1, 2, 2.0, 0.5)], "16": [cell(3, 4, 1.0, 0.2), cell(2, 3, 1.5, 0.3)], "17": [] },
+  scores: { attack: {}, defence: {} },
+};
+const stats = windowStats(busy, [15, 16, 17], "attack");
+check("average difficulty counts each match of a double", stats.averageDifficulty === 2);
+check("expected goals add up over the window", Math.abs(stats.xg - 4.5) < 1e-9);
+check("clean-sheet chance is the average per match", Math.abs((stats.cleanSheet ?? 0) - 1 / 3) < 1e-9);
+check("defenders average the defence difficulty", windowStats(busy, [15, 16], "defence").averageDifficulty === 3);
+check("only the shown weeks count", windowStats(busy, [15], "attack").xg === 2.0);
+check("a club with only blanks has no average", windowStats(busy, [17], "attack").averageDifficulty === null);
+check("an average rounds to its color level", averageLevel(2.4) === 2 && averageLevel(2.5) === 3 && averageLevel(0.2) === 1);
+check("a cell reads opponent and venue", opponentLabel(cell(1, 1, 1, 1)) === "OPP (A)");
