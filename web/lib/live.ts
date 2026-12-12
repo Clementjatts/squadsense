@@ -19,6 +19,7 @@ export interface LiveFixture {
   finished: boolean;
   finished_provisional: boolean;
   minutes: number;
+  kickoff_time?: string | null; // UTC, missing while FPL hasn't set a date
   team_h: number;
   team_a: number;
   team_h_score: number | null;

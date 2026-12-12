@@ -29,6 +29,7 @@ interface BroadcastPitchProps {
   selectedId?: number | null; // Planner: the player being replaced
   incomingIds?: number[]; // Planner: players bought this week
   hint?: string; // a short line beside the title, e.g. "Click a player to replace him"
+  headAction?: React.ReactNode; // a control in the header in place of the hint (Live: the Pitch / List switch)
   tagFor?: (playerId: number) => PlayerTag; // replaces the xP tag (Review: points scored)
   noteFor?: (playerId: number) => PitchNote | undefined; // the card's last line; his club when not given
   benchNote?: string; // replaces the note beside "Bench"
@@ -53,7 +54,7 @@ export interface PitchNote {
 }
 
 export function BroadcastPitch(props: BroadcastPitchProps) {
-  const { title, starters, bench, captain, viceCaptain, players, week, onPlayerClick, selectedId = null, incomingIds = [], hint, tagFor, noteFor, benchNote, captainMultiplier = 2 } = props;
+  const { title, starters, bench, captain, viceCaptain, players, week, onPlayerClick, selectedId = null, incomingIds = [], hint, headAction, tagFor, noteFor, benchNote, captainMultiplier = 2 } = props;
   const stateOf = (id: number) => (id === selectedId ? "selected" : incomingIds.includes(id) ? "incoming" : undefined);
   const rows = pitchRows(starters, players);
   // Everything a card needs that doesn't change from player to player.
@@ -65,7 +66,7 @@ export function BroadcastPitch(props: BroadcastPitchProps) {
           {title}
           <span className="ds-title-meta">{formation(starters, players)}</span>
         </h2>
-        {hint && <span className="ds-head-note">{hint}</span>}
+        {headAction ?? (hint && <span className="ds-head-note">{hint}</span>)}
       </div>
       <div className="pt-field">
         {/* Only the turf tilts back; the cards stand upright on top of it, so they stay easy to read and click. */}
