@@ -23,3 +23,26 @@ check("no forecast at all says so", forecastText(null) === "No estimate yet");
 check("rising soon at 50% within 2 nights", risingSoon(riser(1.6, [0.2, 0.5, 0.8])));
 check("not rising soon below 50%", !risingSoon(riser(2.6, [0.05, 0.49, 0.8])));
 check("not rising soon without a forecast", !risingSoon(undefined));
+
+// The Price Watch row helpers: signed progress, the zero-centered bar, the
+// projection's color and the counts on the summary tiles.
+import { progressFill, progressText, projectionTone, tonightCounts, watchSplit } from "../lib/prices.ts";
+
+check("a rise reads with a plus sign", progressText(98.4) === "+98");
+check("a fall reads with a minus sign", progressText(-92) === "-92");
+check("no progress reads as 0", progressText(0.2) === "0");
+check("a rise fills the right half", progressFill(50).side === "rise" && progressFill(50).share === 50);
+check("a fall fills the left half", progressFill(-92).side === "fall" && progressFill(-92).share === 92);
+check("progress over 100 fills the half and no more", progressFill(132).share === 100);
+check("tonight's rise is lit as a rise", projectionTone(5, null) === "rise-now");
+check("tonight's fall is lit as a fall", projectionTone(-5, null) === "fall-now");
+check("2 or 3 nights is a softer rise", projectionTone(4, null) === "rise-soon");
+check("building is plain", projectionTone(3, null) === "plain");
+check("a locked price is plain whatever the band", projectionTone(5, "2026-12-14T00:00:00Z") === "plain");
+
+const row = (id: number, likelihood: number) => ({ id, likelihood, lockedUntil: null });
+const rows = [row(1, 5), row(2, 5), row(3, -5), row(4, 4), row(5, -3), { id: 6, likelihood: 5, lockedUntil: "2026-12-14T00:00:00Z" }];
+const counts = tonightCounts(rows);
+check("counts rises and falls expected tonight, leaving out locked prices", counts.rising === 2 && counts.falling === 1);
+const split = watchSplit(rows, [1, 4, 5, 9]);
+check("splits the watchlist by FPL's direction", split.rising === 2 && split.falling === 1);

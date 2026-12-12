@@ -45,7 +45,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The active page's background is a pill that slides between links (Sidebar.tsx). */
 
-.info-banner { background: #10223a; border: 1px solid #24476e; color: #bfe0ff; border-radius: 12px; padding: 12px 16px; font-size: 13px; }
 .demo-banner { background: #2a2210; border: 1px solid #5c4614; color: #ffd68a; border-radius: 12px; padding: 12px 16px; font-size: 13px; }
 
 /* Cards, rows and small bits. */
@@ -132,25 +131,6 @@ table.ticker.highlighting tr.mine th[scope="row"] { color: var(--accent); }
 
 /* Price Watch. Rises use lime and an up arrow, falls orange and a down
    arrow, so they can be told apart without color. */
-.summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-.summary-card { gap: 4px; }
-.summary-card .big { font: 700 28px "Space Grotesk", Inter, sans-serif; }
-.summary-card .big.warn { color: var(--warn); }
-table.prices th[scope="col"] { padding: 10px 12px; font-size: 12px; font-weight: 500; color: var(--muted); text-align: left; white-space: nowrap; }
-table.prices td { padding: 12px; white-space: nowrap; border-top: 1px solid var(--line); }
-table.prices .right { text-align: right; }
-.player-cell { display: flex; align-items: center; gap: 8px; }
-.star { background: none; border: 0; color: var(--muted); font-size: 16px; cursor: pointer; min-width: 28px; min-height: 28px; }
-.star[aria-pressed="true"] { color: var(--accent); }
-.progress-cell { width: 240px; }
-.progress { display: flex; align-items: center; gap: 10px; }
-.progress-track { flex: 1; height: 8px; border-radius: 4px; background: var(--bg); }
-.progress-fill { display: block; height: 8px; border-radius: 4px; }
-.progress b { width: 44px; text-align: right; }
-.progress.rise { color: var(--accent); }
-.progress.rise .progress-fill { background: var(--accent); }
-.progress.fall { color: var(--warn); }
-.progress.fall .progress-fill { background: var(--warn); }
 .small { font-size: 12px; margin: 0; }
 
 /* Player detail panel: a sheet sliding in from the right over a dimmed page. */
@@ -231,7 +211,7 @@ table.prices .right { text-align: right; }
 .chip-card .muted:last-child { font-size: 13px; line-height: 1.5; }
 
 /* Fixed-width digits, so numbers don't shift sideways as they change or sort. */
-.num, .big, .summary-grid b, table td, .chip-card-stats b, .panel-tile b, .progress b { font-variant-numeric: tabular-nums; }
+.num, .big, .summary-grid b, table td, .chip-card-stats b, .panel-tile b { font-variant-numeric: tabular-nums; }
 
 /* Hover and press feedback on buttons and clickable cards. */
 .btn, .week-card { transition: transform var(--dur-fast) var(--ease-out-quart), background-color var(--dur-fast) var(--ease-out-quart), border-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart); }
@@ -243,10 +223,6 @@ table.prices .right { text-align: right; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Price Watch: players 95% or more of the way to a change glow gently. */
-.progress.imminent.rise .progress-fill { animation: pulse-lime 2s ease-in-out infinite; }
-.progress.imminent.fall .progress-fill { animation: pulse-warn 2s ease-in-out infinite; }
-@keyframes pulse-lime { 0%, 100% { box-shadow: 0 0 0 0 rgba(52, 227, 160, 0.45); } 50% { box-shadow: 0 0 10px 1px rgba(52, 227, 160, 0.55); } }
-@keyframes pulse-warn { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 162, 76, 0.45); } 50% { box-shadow: 0 0 10px 1px rgba(255, 162, 76, 0.55); } }
 
 /* Fixture Ticker: with "Highlight my teams" on, clubs you don't own fade smoothly. */
 table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
@@ -270,7 +246,7 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 /* Everyone who turns on "Reduce motion" in macOS gets instant changes instead. */
 @media (prefers-reduced-motion: reduce) {
   .btn, .week-card, .card, table.ticker tbody tr, .chip-week-box, .segmented-label { transition: none; }
-  .progress.imminent .progress-fill, .skeleton-shimmer { animation: none; }
+  .skeleton-shimmer { animation: none; }
   .week-card:hover, .btn:active:not(:disabled), .btn.primary:hover:not(:disabled), .chip-week:not(.past):hover .chip-week-box { transform: none; }
 }
 
@@ -380,7 +356,6 @@ table.ticker tbody tr { transition: opacity 200ms var(--ease-out-quart); }
 .btn:active:not(:disabled), .btn.primary:hover:not(:disabled) { transform: skewX(-12deg); }
 .chip { border-radius: 0; padding: 2px 8px; font-family: var(--condensed); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; transform: skewX(-12deg); }
 th { font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #8c98b3; }
-.info-banner { border-radius: 12px; background: #0f1830; border: 1px solid #24476e; color: #bfe0ff; }
 .segmented { background: #0f1830; border-color: var(--panel-line); border-radius: 12px; }
 .segmented .segmented-btn { min-height: 38px; font-family: var(--condensed); font-weight: 700; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #b9c3d8; }
 .segmented-pill { border-radius: 0; transform: skewX(-12deg); }
@@ -404,11 +379,6 @@ table.ticker th[scope="row"] { font-family: var(--condensed); font-weight: 800; 
 table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-size: 20px; }
 
 /* Price Watch: summary cards and numbers in the condensed face. */
-.summary-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.summary-card { height: 112px; justify-content: space-between; border-top: 3px solid var(--accent); border-radius: 0 0 14px 14px; }
-.summary-card .big { font-family: var(--condensed); font-size: 40px; line-height: 40px; }
-.summary-card .big.warn { color: var(--warn); }
-table.prices td.right, .progress b { font-family: var(--condensed); font-weight: 700; font-size: 17px; }
 
 /* Chip Planner: condensed week numbers, slanted chip labels, big gains. */
 .chip-week-box { border-radius: 3px; font-family: var(--condensed); font-size: 13px; letter-spacing: 0.04em; }
@@ -879,18 +849,6 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .sell-list-tag { height: 18px; margin-left: 6px; font-size: 11px; }
   .sell-list-meta { display: block; font-size: 12px; }
 
-  /* Price Watch: two-line cards in place of the table. */
-  .price-cards { list-style: none; margin: 0; padding: 0; }
-  .price-card { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid var(--panel-line); }
-  .price-card:first-child { border-top: 0; }
-  .price-card-top { display: flex; align-items: center; gap: 8px; }
-  .price-card-top .star { width: 40px; height: 40px; flex: none; font-size: 18px; }
-  .price-card-name { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-weight: 600; }
-  .price-card-name .small { flex-basis: 100%; font-weight: 400; }
-  .price-card-progress { font-family: var(--condensed); font-weight: 800; font-size: 22px; line-height: 24px; white-space: nowrap; }
-  /* The bar's own arrow and figure already show in the top line. */
-  .price-card .progress > span[aria-hidden="true"], .price-card .progress > b { display: none; }
-  .price-card-foot { display: flex; justify-content: space-between; gap: 8px; }
 
   /* Fixture Ticker: five gameweeks fit with no sideways scroll; the club
      column stays put when the 8-week view does scroll. */
@@ -1231,7 +1189,7 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 
 /* Fixed-layout pass (5 December 2026): short labels never wrap, so a longer
    name or number can't push a row or a card out of line with its neighbors. */
-.nowrap, .pw-prediction, .bc-cell-num { white-space: nowrap; }
+.nowrap, .bc-cell-num { white-space: nowrap; }
 .summary-grid .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) {
   /* Hero and Planner figures: every label takes two lines, so the numbers under them line up. */
@@ -1617,7 +1575,6 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
 
 /* Figure tiles: rounded and outlined like the Dashboard's finance tiles. */
 .bc-hero-figure, .bc-stat, .summary-grid > div, .panel-tile { border: 1px solid var(--ds-line); border-radius: 10px; background: rgba(7, 13, 24, 0.55); }
-.summary-card { border-top: 1px solid var(--ds-line); border-radius: 14px; }
 .bc-hero-figure .bc-stat-label { color: var(--muted); }
 .bc-hero-figure-value { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 34px; }
 
@@ -1787,3 +1744,153 @@ table.prices td.right, .progress b { font-family: var(--condensed); font-weight:
   .lv-player-points { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .lv-player { transition: none; } }
+
+/* ===== Price Watch (December 2026 design) =====
+   The countdown card beside four summary tiles, the Dashboard's top row,
+   then pill filters and one fixed-height row per player. Progress sits on a
+   bar centered on zero: rises fill right in mint, falls fill left in red. */
+:root { --pw-fall: #ff5d6c; }
+.pw-accent, .pw-rise { color: var(--accent); }
+.pw-fall { color: var(--pw-fall); }
+.pw-muted { color: var(--muted); }
+.pw-num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw-right { text-align: right; }
+
+/* Countdown card: the clock and facts on the left, today's syncs on the right. */
+.pw-clock-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto auto; gap: 20px 32px; align-content: space-between; padding: 22px 24px 20px; }
+.pw-clock-facts { margin: 0; align-self: center; display: flex; flex-direction: column; }
+.pw-clock-facts div { height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ds-line-soft); }
+.pw-clock-facts div:last-child { border-bottom: 0; }
+.pw-clock-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.pw-clock-facts dd { margin: 0; font-family: var(--mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw-day { grid-column: 1 / -1; }
+.pw-clock-figure { display: flex; flex-direction: column; gap: 6px; }
+.pw-countdown { font-size: 76px; line-height: 84px; color: var(--accent); }
+.pw-day { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.pw-day-head { height: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pw-day-count { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pw-day-track { position: relative; height: 40px; border-radius: 8px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); overflow: hidden; }
+.pw-day-gone { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(52, 227, 160, 0.04), rgba(52, 227, 160, 0.16)); border-right: 1px solid rgba(52, 227, 160, 0.35); }
+.pw-day-tick { position: absolute; top: 10px; bottom: 10px; width: 3px; margin-left: -1px; border-radius: 2px; background: #2a3b5a; }
+.pw-day-tick-done { background: var(--accent); box-shadow: 0 0 6px rgba(52, 227, 160, 0.6); }
+.pw-day-now { position: absolute; top: 3px; bottom: 3px; width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 8px rgba(232, 237, 247, 0.7); }
+.pw-day-axis { height: 14px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pw-day-note { margin: 0; height: 18px; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Summary card: four tiles in two rows. */
+.pw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pw-tiles .ds-tile { height: 112px; grid-template-rows: 16px 1fr 32px; }
+.pw-tile-label { overflow: hidden; text-overflow: ellipsis; }
+.pw-tile-note { min-width: 0; display: flex; flex-direction: column; font-size: 12px; line-height: 16px; color: var(--muted); }
+.pw-tile-note span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Filters: pills on the left, the sort note on the right. */
+.pw-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pw-pills { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.pw-pill { flex: none; height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); color: var(--ink); font: 500 14px Inter, sans-serif; white-space: nowrap; cursor: pointer; transition: border-color 150ms, background 150ms; }
+.pw-pill:hover:not(:disabled) { border-color: rgba(52, 227, 160, 0.5); }
+.pw-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #062018; font-weight: 700; box-shadow: 0 0 20px -6px rgba(52, 227, 160, 0.6); }
+.pw-pill:disabled { opacity: 0.4; cursor: default; }
+.pw-pill:focus-visible, .pw-star:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pw-filter-note { min-width: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The list: a fixed layout, so names and tags of any length never move a column. */
+.pw-table-wrap { overflow-x: auto; padding: 0 12px; }
+.pw-table { width: 100%; min-width: 1060px; border-collapse: collapse; table-layout: fixed; }
+.pw-col-star { width: 44px; }
+.pw-col-price { width: 92px; }
+.pw-col-owned { width: 88px; }
+.pw-col-net { width: 120px; }
+.pw-col-progress { width: 250px; }
+.pw-col-projection { width: 190px; }
+.pw-col-forecast { width: 230px; }
+.pw-table th { height: 44px; padding: 0 12px; text-align: left; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.pw-table th.pw-right { text-align: right; }
+.pw-table td { height: 64px; padding: 0 12px; border-top: 1px solid var(--ds-line-soft); white-space: nowrap; overflow: hidden; font-size: 14px; }
+.pw-table td:first-child, .pw-table th:first-child { padding: 0 4px; text-align: center; }
+.pw-table tbody tr:hover td { background: rgba(232, 237, 247, 0.025); }
+.pw-table tr.pw-mine td { background: rgba(52, 227, 160, 0.08); border-top-color: rgba(52, 227, 160, 0.3); }
+.pw-table tr.pw-mine + tr td { border-top-color: rgba(52, 227, 160, 0.3); }
+.pw-table tr.pw-mine td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.pw-trial { margin-left: 8px; height: 18px; padding: 0 6px; display: inline-block; border-radius: 5px; border: 1px solid rgba(108, 180, 255, 0.4); color: var(--blue); font-size: 10px; line-height: 16px; vertical-align: 1px; }
+
+.pw-star { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.pw-star path { fill: none; stroke: #5b6a87; stroke-width: 1.6; stroke-linejoin: round; transition: fill 150ms, stroke 150ms; }
+.pw-star:hover path { stroke: var(--ink); }
+.pw-star[aria-pressed="true"] path { fill: #f5b83d; stroke: #f5b83d; }
+
+.pw-player { min-width: 0; display: flex; align-items: center; gap: 12px; }
+.pw-player .lv-player-shirt { flex: none; width: 32px; }
+.pw-player-id { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pw-player-name { font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-player-name .player-link { font-weight: 600; }
+.pw-player-meta { height: 16px; font-family: var(--mono); font-size: 11px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pw-bar { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
+.pw-bar-track { position: relative; height: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 4px; background: #1b2a43; }
+.pw-bar-track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: #4a5b7a; }
+.pw-bar-half { display: flex; height: 100%; }
+.pw-bar-half-fall { justify-content: flex-end; }
+.pw-bar-fill { display: block; height: 100%; }
+.pw-bar-half-rise .pw-bar-fill { border-radius: 0 4px 4px 0; background: var(--accent); box-shadow: 0 0 8px rgba(52, 227, 160, 0.45); }
+.pw-bar-half-fall .pw-bar-fill { border-radius: 4px 0 0 4px; background: var(--pw-fall); box-shadow: 0 0 8px rgba(255, 93, 108, 0.45); }
+.pw-bar-value { text-align: right; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.pw-bar-rise .pw-bar-value { color: var(--accent); }
+.pw-bar-fall .pw-bar-value { color: var(--pw-fall); }
+.pw-bar-imminent.pw-bar-rise .pw-bar-fill { animation: pw-glow-rise 2s ease-in-out infinite; }
+.pw-bar-imminent.pw-bar-fall .pw-bar-fill { animation: pw-glow-fall 2s ease-in-out infinite; }
+@keyframes pw-glow-rise { 50% { box-shadow: 0 0 14px 2px rgba(52, 227, 160, 0.7); } }
+@keyframes pw-glow-fall { 50% { box-shadow: 0 0 14px 2px rgba(255, 93, 108, 0.7); } }
+
+.pw-projection { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pw-tag { height: 22px; max-width: 100%; padding: 0 8px; border-radius: 6px; border: 1px solid var(--ds-line); color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-tag-rise-now { color: var(--accent); border-color: rgba(52, 227, 160, 0.5); background: rgba(52, 227, 160, 0.12); }
+.pw-tag-fall-now { color: var(--pw-fall); border-color: rgba(255, 93, 108, 0.5); background: rgba(255, 93, 108, 0.12); }
+.pw-tag-rise-soon { color: var(--accent); border-color: rgba(52, 227, 160, 0.3); }
+.pw-tag-fall-soon { color: var(--warn); border-color: rgba(255, 162, 76, 0.35); }
+.pw-projected { height: 14px; font-family: var(--mono); font-size: 11px; line-height: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pw-forecast { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+
+.pw-pager { flex: none; height: 60px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ds-line-soft); }
+.pw-pager-text { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pw-foot p { margin: 0; }
+.pw-foot p + p { margin-top: 6px; }
+
+/* Phones: each player is a fixed-height card. */
+.pw-cards { margin: 0; padding: 4px 12px 8px; list-style: none; }
+.pw-card { height: 116px; padding: 10px 8px; display: grid; grid-template-rows: 40px 12px 28px; gap: 8px; border-top: 1px solid var(--ds-line-soft); }
+.pw-card-forecast { height: 140px; grid-template-rows: 40px 12px 28px 16px; }
+.pw-cards > li:first-child { border-top: 0; }
+.pw-card.pw-mine { border-radius: 10px; background: rgba(52, 227, 160, 0.08); box-shadow: inset 0 0 0 1px rgba(52, 227, 160, 0.3); }
+.pw-card.pw-mine + li { border-top-color: transparent; }
+.pw-card-top { min-width: 0; display: grid; grid-template-columns: 36px minmax(0, 1fr) 96px; align-items: center; gap: 6px; }
+.pw-card-own { text-align: right; font-size: 12px; }
+.pw-card .pw-bar { padding-left: 42px; }
+.pw-card .pw-bar-track { height: 6px; }
+.pw-card-foot { min-width: 0; padding-left: 42px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+.pw-card-foot .pw-projection { flex-direction: row; align-items: center; gap: 8px; }
+.pw-card-forecast-line { padding-left: 42px; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.pw-card-forecast-line .pw-forecast { font-size: 12px; }
+
+@media (max-width: 1100px) {
+  .pw-clock-body { grid-template-columns: minmax(0, 1fr) 260px; gap: 20px 24px; }
+}
+@media (max-width: 560px) {
+  .pw-clock-body { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 12px; }
+  .pw-countdown { font-size: 60px; line-height: 66px; }
+  .pw-day-note { height: 36px; white-space: normal; }
+  .pw-tiles .ds-tile { grid-template-rows: 30px 1fr 32px; }
+  .pw-tile-label { white-space: normal; line-height: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .pw-card-foot .pw-projected { display: none; }
+  .pw-tiles .ds-tile { height: 120px; }
+  .pw-tile-note { font-size: 11px; }
+  .pw-filter-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .pw-pills { margin: 0 -12px; padding: 0 12px; }
+  .pw-pill { height: 34px; padding: 0 14px; font-size: 13px; }
+  .pw-pager { padding: 0 12px; }
+  .pw-pager-text { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-bar-fill { animation: none !important; }
+  .pw-pill, .pw-star path { transition: none; }
+}
