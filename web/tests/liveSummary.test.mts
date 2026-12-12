@@ -4,7 +4,7 @@
 // Run with: npm test
 
 import type { LivePitch, LivePitchLine } from "../lib/livePitch.ts";
-import { kickoffLabel, liveSummary, ordinal, tableMoves } from "../lib/liveSummary.ts";
+import { kickoffLabel, listSections, liveSummary, ordinal, tableMoves } from "../lib/liveSummary.ts";
 
 // Prints PASS or FAIL for one check, and makes the run fail if any check fails.
 const check = (label: string, cond: boolean) => {
@@ -64,3 +64,13 @@ check("ordinals", ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "
 check("kick-off in UK time (winter)", kickoffLabel("2026-12-12T15:00:00Z") === "Sat 15:00");
 check("kick-off in UK time (summer)", kickoffLabel("2026-08-22T11:30:00Z") === "Sat 12:30");
 check("no kick-off time", kickoffLabel(null) === "");
+
+// The list view's blocks: starters by position, then the bench.
+const shaped = basePitch();
+const positions = ["GK", "DEF", "DEF", "DEF", "DEF", "MID", "MID", "MID", "MID", "FWD", "FWD", "GK", "DEF", "MID", "FWD"] as const;
+ids.forEach((id, index) => { shaped.players[String(id)].position = positions[index]; });
+const sections = listSections(shaped);
+check("blocks in order", sections.map((section) => section.key).join() === "GK,DEF,MID,FWD,bench");
+check("defenders block", sections[1].ids.join() === "2,3,4,5" && sections[1].points === 8);
+check("forwards count the captain twice", sections[3].points === 6);
+check("bench adds nothing without Bench Boost", sections[4].ids.length === 4 && sections[4].points === 0);

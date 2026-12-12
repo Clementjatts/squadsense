@@ -8,8 +8,8 @@
 
 import { useEffect, useState } from "react";
 import type { OwnershipLine } from "@/lib/live";
-import { liveNote, liveTag, type LivePitch } from "@/lib/livePitch";
-import { kickoffLabel, liveSummary, ordinal, tableMoves } from "@/lib/liveSummary";
+import { liveNote, liveTag, type LivePitch, type LivePitchLine } from "@/lib/livePitch";
+import { kickoffLabel, listSections, liveSummary, ordinal, tableMoves } from "@/lib/liveSummary";
 import { BroadcastPitch } from "./BroadcastPitch";
 import { ClubKit } from "./ClubKit";
 import { PlayerLink, useOpenPlayer } from "./PlayerPanel";
@@ -28,7 +28,7 @@ interface LiveLine {
   status: "done" | "playing" | "waiting";
 }
 
-type Mine = { points: number; hits: number; lineup: LiveLine[]; subs: { out: number; in: number }[]; playersLeft: number; pitch: LivePitch };
+type Mine = { points: number; hits: number; lineup: LiveLine[]; subs: { out: number; in: number }[]; playersLeft: number; pitch?: LivePitch }; // no pitch in answers from before 5 December 2026
 
 interface LiveFixtureRow {
   id: number;
@@ -105,7 +105,7 @@ function useLiveData(): LoadState {
   return state;
 }
 
-export function LiveView({ names }: { names: Record<string, { name: string; team: string }> }) {
+export function LiveView() {
   const state = useLiveData();
   const [leagueId, setLeagueId] = useState<number | null>(null);
   const [groupKey, setGroupKey] = useState<LeagueGroupLive["key"]>("top");
@@ -128,7 +128,7 @@ export function LiveView({ names }: { names: Record<string, { name: string; team
         <SummaryCard data={data} />
       </div>
       <div className="ds-grid lv-grid-team">
-        {data.mine ? <MyTeam mine={data.mine} gameweek={data.gameweek} names={names} /> : (
+        {data.mine ? <MyTeam mine={data.mine} gameweek={data.gameweek} /> : (
           <section className="ds-card">
             <div className="ds-card-head"><h2 className="ds-title">Starting XI</h2></div>
             <p className="lv-message">Your team has no picks for this gameweek yet.</p>
@@ -257,21 +257,23 @@ function SummaryCard({ data }: { data: LiveResponse }) {
   );
 }
 
-// The BONUS cell: confirmed bonus as "+3", a guess from BPS as "+3?", both
-// when a double gameweek has one match confirmed and one still going.
-function bonusLabel(line: LiveLine): string {
+// The bonus a player has so far: confirmed bonus as "+3", a guess from BPS
+// as "+3?", both when a double gameweek has one match confirmed and one
+// still going. Empty when he has none.
+function bonusLabel(line: LivePitchLine): string {
   const parts: string[] = [];
   if (line.confirmedBonus > 0) parts.push(`+${line.confirmedBonus}`);
   if (line.provisionalBonus > 0) parts.push(`+${line.provisionalBonus}?`);
-  return parts.length > 0 ? parts.join(" ") : "-";
+  return parts.join(" ");
 }
 
 const STATUS_LABELS = { done: "Finished", playing: "Playing", waiting: "Not started" };
+const FULL_MATCH_MINUTES = 90;
 
 type TeamView = "pitch" | "list";
 
 // Your team, on the pitch by default, or as the list with minutes and bonus.
-function MyTeam({ mine, gameweek, names }: { mine: Mine; gameweek: number; names: Record<string, { name: string; team: string }> }) {
+function MyTeam({ mine, gameweek }: { mine: Mine; gameweek: number }) {
   const [view, setView] = useState<TeamView>("pitch");
   const toggle = (
     <SegmentedControl
@@ -282,10 +284,18 @@ function MyTeam({ mine, gameweek, names }: { mine: Mine; gameweek: number; names
       onChange={setView}
     />
   );
-  // Older API answers (a page left open over a deploy) have no pitch, so they keep the list.
-  return view === "pitch" && mine.pitch
+  if (!mine.pitch) {
+    // An answer from before the pitch was added: a page left open over a deploy.
+    return (
+      <section className="ds-card">
+        <div className="ds-card-head"><h2 className="ds-title">Starting XI</h2></div>
+        <p className="lv-message">Reload the page to see your team.</p>
+      </section>
+    );
+  }
+  return view === "pitch"
     ? <LivePitchCard pitch={mine.pitch} gameweek={gameweek} toggle={toggle} />
-    : <MyLineup mine={mine} names={names} gameweek={gameweek} toggle={toggle} />;
+    : <LiveTeamList pitch={mine.pitch} subs={mine.subs} gameweek={gameweek} toggle={toggle} />;
 }
 
 // The note beside "Bench": what the bench is doing this week.
@@ -322,54 +332,96 @@ function LivePitchCard({ pitch, gameweek, toggle }: { pitch: LivePitch; gameweek
   );
 }
 
-// Your counted players, in a fixed-height row each, with subs marked.
-function MyLineup({ mine, names, gameweek, toggle }: { mine: Mine; names: Record<string, { name: string; team: string }>; gameweek: number; toggle: React.ReactNode }) {
-  const name = (id: number) => names[String(id)]?.name ?? `#${id}`;
+// Your team as a list: the starters in blocks by position, then the bench,
+// each block with the points it has added. Every player is a fixed 56 px
+// row: shirt, name, club and position, match status, a minutes bar, bonus
+// and points. Clicking a row opens his details.
+function LiveTeamList({ pitch, subs, gameweek, toggle }: { pitch: LivePitch; subs: Mine["subs"]; gameweek: number; toggle: React.ReactNode }) {
+  const openPlayer = useOpenPlayer();
+  const name = (id: number) => pitch.players[String(id)]?.name ?? `#${id}`;
   return (
     <section className="ds-card">
       <div className="ds-card-head">
         <h2 className="ds-title">Starting XI<span className="ds-title-meta">GW{gameweek}</span></h2>
         {toggle}
       </div>
-      <div className="table-wrap lv-list">
-        <table className="bc-table ds-table live-table">
-          <colgroup>
-            <col />
-            <col style={{ width: 120 }} />
-            <col style={{ width: 70 }} />
-            <col style={{ width: 90 }} />
-            <col style={{ width: 80 }} />
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col">PLAYER</th>
-              <th scope="col">STATUS</th>
-              <th scope="col" className="right">MINS</th>
-              <th scope="col" className="right">BONUS</th>
-              <th scope="col" className="right">POINTS</th>
-            </tr>
-          </thead>
-          <tbody>
-            {mine.lineup.map((line) => (
-              <tr key={line.element}>
-                <td className="bc-cell-name">
-                  <PlayerLink id={line.element} name={name(line.element)} />
-                  {line.multiplier > 1 && <span className="bc-set-tag">{line.multiplier === 3 ? "TC" : "C"}</span>}
-                  {line.subbedOn && <span className="bc-set-tag">SUB</span>}
-                </td>
-                <td className={line.status === "playing" ? "bc-accent" : "muted"}>{STATUS_LABELS[line.status]}</td>
-                <td className="right bc-cell-num">{line.minutes}</td>
-                <td className="right bc-cell-num muted">{bonusLabel(line)}</td>
-                <td className="right bc-cell-num bc-cell-strong">{line.points * line.multiplier}</td>
-              </tr>
+      <div className="lv-team-list">
+        {listSections(pitch).map((section) => (
+          <div key={section.key} className={`lv-block${section.key === "bench" ? " lv-block-bench" : ""}`}>
+            <div className="lv-block-head">
+              <span className="ds-label">{section.label}</span>
+              <span className="lv-block-points">
+                {section.key === "bench" && !pitch.benchCounts ? benchNote(pitch) : `${section.points} pts`}
+              </span>
+            </div>
+            {section.ids.map((id, index) => (
+              <TeamListRow
+                key={id}
+                player={pitch.players[String(id)]}
+                line={pitch.lines[String(id)]}
+                armband={id === pitch.captain ? "C" : id === pitch.viceCaptain ? "V" : null}
+                order={section.key === "bench" && !pitch.lines[String(id)]?.subbedOff ? ["GK", "1st", "2nd", "3rd"][index] : null}
+                onOpen={openPlayer}
+              />
             ))}
-          </tbody>
-        </table>
+          </div>
+        ))}
       </div>
-      {mine.subs.length > 0 && (
-        <p className="lv-foot">Automatic subs: {mine.subs.map((sub) => `${name(sub.in)} for ${name(sub.out)}`).join(", ")}.</p>
+      {subs.length > 0 && (
+        <p className="lv-foot">Automatic subs: {subs.map((sub) => `${name(sub.in)} for ${name(sub.out)}`).join(", ")}.</p>
       )}
     </section>
+  );
+}
+
+interface TeamListRowProps {
+  player: LivePitch["players"][string];
+  line: LivePitchLine;
+  armband: "C" | "V" | null;
+  order: string | null; // the bench order, for bench players
+  onOpen: (playerId: number) => void;
+}
+
+// One player in the list view. Points are what he has added for you
+// (captains doubled); an uncounted bench player shows his own points dimmed.
+function TeamListRow({ player, line, armband, order, onOpen }: TeamListRowProps) {
+  const counted = line.multiplier > 0;
+  const points = line.points * Math.max(1, line.multiplier);
+  const minutesShare = Math.min(1, line.minutes / FULL_MATCH_MINUTES);
+  const bonus = bonusLabel(line);
+  const rowClasses = ["lv-player", `lv-player-${line.status}`];
+  if (!counted) rowClasses.push("lv-player-uncounted");
+  if (line.subbedOn) rowClasses.push("lv-player-subbed");
+  return (
+    <button type="button" className={rowClasses.join(" ")} onClick={() => onOpen(player.id)}>
+      <span className="lv-player-shirt">
+        <ClubKit clubCode={player.team} isGoalkeeper={player.position === "GK"} width={30} />
+        {armband && <span className={`lv-armband${armband === "V" ? " lv-armband-vice" : ""}`}>{armband}</span>}
+      </span>
+      <span className="lv-player-id">
+        <span className="lv-player-name">{player.name}</span>
+        <span className="lv-player-meta">
+          {player.team} {player.position}
+          {order && <span className="lv-player-tag">{order}</span>}
+          {line.subbedOn && <span className="lv-player-tag lv-player-tag-on">Came on</span>}
+          {line.subbedOff && <span className="lv-player-tag">Subbed off</span>}
+        </span>
+      </span>
+      <span className={`lv-player-status lv-status-${line.status}`}>
+        {line.status === "playing" && <span className="lv-dot" aria-hidden="true" />}
+        {STATUS_LABELS[line.status]}
+        {line.status !== "waiting" && <span className="lv-status-minutes">{line.minutes}&apos;</span>}
+      </span>
+      <span className="lv-minutes" aria-label={`${line.minutes} minutes`}>
+        <span className="lv-minutes-track"><span className="lv-minutes-fill" style={{ width: `${minutesShare * 100}%` }} /></span>
+        <span className="lv-minutes-text">{line.minutes}&apos;</span>
+      </span>
+      <span className="lv-player-bonus" aria-label={bonus ? `bonus ${bonus}` : "no bonus"}>{bonus}</span>
+      <span className="lv-player-points">
+        {line.status === "waiting" ? "-" : points}
+        {line.multiplier > 1 && <small>×{line.multiplier}</small>}
+      </span>
+    </button>
   );
 }
 

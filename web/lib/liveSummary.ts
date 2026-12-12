@@ -87,3 +87,38 @@ export function kickoffLabel(isoTime: string | null | undefined): string {
   const time = date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
   return `${day} ${time}`;
 }
+
+/** One block of the Live page's list view: a position's starters, or the bench. */
+export interface ListSection {
+  key: string;
+  label: string;
+  ids: number[];
+  points: number; // what this block has added to your score so far
+}
+
+const POSITION_BLOCKS: { position: string; label: string }[] = [
+  { position: "GK", label: "Goalkeeper" },
+  { position: "DEF", label: "Defenders" },
+  { position: "MID", label: "Midfielders" },
+  { position: "FWD", label: "Forwards" },
+];
+
+/**
+ * Splits the live team into the list view's blocks: the starters by
+ * position (after automatic subs), then the bench in its order. Each block
+ * carries the points it has added, captains doubled; the bench adds
+ * nothing unless Bench Boost is on. A position with no starter is left out.
+ */
+export function listSections(pitch: LivePitch): ListSection[] {
+  const added = (ids: number[]) => ids.reduce((sum, id) => {
+    const line = pitch.lines[String(id)];
+    return sum + (line ? line.points * line.multiplier : 0);
+  }, 0);
+  const blocks = POSITION_BLOCKS
+    .map(({ position, label }) => {
+      const ids = pitch.starters.filter((id) => pitch.players[String(id)]?.position === position);
+      return { key: position, label, ids, points: added(ids) };
+    })
+    .filter((block) => block.ids.length > 0);
+  return [...blocks, { key: "bench", label: "Bench", ids: pitch.bench, points: added(pitch.bench) }];
+}
