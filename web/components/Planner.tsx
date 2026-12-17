@@ -81,6 +81,8 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   const [replaceSort, setReplaceSort] = useState<"xp" | "points">("xp"); // how the replacement table is ordered
   const [planBase, setPlanBase] = useState<string | undefined>(undefined); // planKey of the plan these moves were copied from
   const replaceCardRef = useRef<HTMLElement>(null);
+  // Where to scroll the replacement card once it appears: set by a click, so opening the page with ?sell= doesn't jump.
+  const pendingScroll = useRef<ScrollLogicalPosition | null>(null);
   const sellListRef = useRef<HTMLElement>(null);
 
   // Links from the player panel (?buy=, ?sell= or ?captain=) start the
@@ -239,7 +241,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   function pickPlayerToReplace(id: number) {
     setBringInId(null);
     setSwapOutId(id);
-    replaceCardRef.current?.scrollIntoView({ behavior: "smooth", block: window.matchMedia(PHONE_QUERY).matches ? "start" : "nearest" });
+    pendingScroll.current = window.matchMedia(PHONE_QUERY).matches ? "start" : "nearest";
   }
 
   // "Bring in" from the top scorers list: the same step as the player
@@ -247,8 +249,15 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   function pickPlayerToBringIn(id: number) {
     setSwapOutId(null);
     setBringInId(id);
-    replaceCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    pendingScroll.current = "start";
   }
+
+  // The replacement card only exists while a player is picked, so scroll to it after it renders.
+  useEffect(() => {
+    if (pendingScroll.current === null) return;
+    replaceCardRef.current?.scrollIntoView({ behavior: "smooth", block: pendingScroll.current });
+    pendingScroll.current = null;
+  }, [swapOutId, bringInId]);
 
   // Why selling `outId` for `inId` this week isn't allowed, or null if it is.
   function blockedReason(outId: number, inId: number): string | null {
@@ -528,13 +537,15 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
 
       </div>
 
-      {/* The replacement table can run long, so it gets the full width under the pitch. */}
+      {/* Shown only while a player is picked to replace or bring in. The
+          table can run long, so it gets the full width under the pitch. */}
+      {(outPlayer || inPlayer) && (
       <section className="card" ref={replaceCardRef}>
         {/* Crossfade between "Suggested moves" and "Replace ...": the old
             view fades out before the new one fades in. */}
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={outPlayer ? `replace-${outPlayer.id}` : inPlayer ? `bring-${inPlayer.id}` : "suggested"}
+            key={outPlayer ? `replace-${outPlayer.id}` : `bring-${inPlayer!.id}`}
             className="card-body"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -607,7 +618,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                   </table>
                 </div>
               </>
-            ) : inPlayer ? (
+            ) : inPlayer && (
               <BringInView
                 inPlayer={inPlayer}
                 sellOptions={sellOptions}
@@ -619,54 +630,11 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                 onSell={(outId) => addMove(outId, inPlayer.id)}
                 onCancel={() => setBringInId(null)}
               />
-            ) : (
-              <>
-                <div className="card-head">
-                  <h2>Single moves to try</h2>
-                  <span className="muted">One transfer at a time, no chips. Your recommended plan is under the pitch.</span>
-                </div>
-                {snapshot.suggestions.length === 0 && (
-                  <p className="muted">
-                    {snapshot.squadSource === "model"
-                      ? "No suggestions: this squad is already the model's best pick for the week."
-                      : "No single transfer beats your current squad over the next few weeks."}
-                  </p>
-                )}
-                <ul className="list">
-                  {snapshot.suggestions.map((suggestion) => (
-                    <li key={`${suggestion.out}-${suggestion.in}`}>
-                      <span className="grow">
-                        <strong>
-                          {players[suggestion.out].name} → {players[suggestion.in].name}
-                        </strong>
-                        <span className="muted">
-                          {formatGain(suggestion.gain)} xP · {suggestion.advice === "make" ? "make it" : "roll instead"}
-                          {suggestion.priceNote && <> · <span className="bc-accent">{suggestion.priceNote}</span></>}
-                        </span>
-                      </span>
-                      <button
-                        type="button"
-                        className="btn"
-                        disabled={!plans[0].squad.includes(suggestion.out) || plans[0].squad.includes(suggestion.in)}
-                        onClick={() => {
-                          chooseWeek(weeks[0]);
-                          setMoves([...moves, { week: weeks[0], outId: suggestion.out, inId: suggestion.in }]);
-                        }}
-                      >
-                        Try it
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                <p className="muted" style={{ margin: 0 }}>
-                  <span className="desktop-only">Or click any player on the pitch to search for a replacement yourself.</span>
-                  <span className="phone-only">Or choose Sell on any player below to search for a replacement yourself.</span>
-                </p>
-              </>
             )}
           </motion.div>
         </AnimatePresence>
       </section>
+      )}
       <TopScorers players={players} squad={weekPlan.squad} week={selectedWeek} windowLength={weeks.length} onBringIn={pickPlayerToBringIn} />
       <ScenariosCard drafts={drafts} snapshot={snapshot} freeHitSquads={freeHitSquads} currentScore={totalScore} onLoad={loadScenario} />
       <SellList
