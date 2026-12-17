@@ -10,7 +10,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { ApplyToFpl } from "./ApplyToFpl";
 import { BroadcastPitch } from "./BroadcastPitch";
-import { PageHero } from "./PageHero";
 import { LineupEditor } from "./LineupEditor";
 import { ScenariosCard, usePlannerDrafts } from "./PlannerDrafts";
 import { SegmentedControl } from "./SegmentedControl";
@@ -38,6 +37,8 @@ function scrollIntoViewOnPhone(element: HTMLElement | null) {
 }
 
 const PLANNER_CHIP_LABELS: Record<PlannerChip, string> = { bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit", wildcard: "Wildcard" };
+// FPL's own short names, for the gameweek tiles on phones where the full name doesn't fit.
+const PLANNER_CHIP_SHORT: Record<PlannerChip, string> = { bboost: "BB", "3xc": "TC", freehit: "FH", wildcard: "WC" };
 
 // Chips you can still try in the sandbox: available this half, in weeks up to the half's last one.
 // Free Hit needs a one-week squad, so it's only offered in weeks the plan built one for.
@@ -286,21 +287,73 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
 
   return (
     <>
-      {/* The plan's headline numbers. They update as you add or undo moves. */}
-      <PageHero
-        eyebrow={`GW${weeks[0]} TO GW${weeks[weeks.length - 1]}`}
-        title="TRANSFER PLANNER"
-        subtitle={
-          snapshot.squadSource === "model"
-            ? "Model-picked squad until your picks go public. Nothing changes on FPL until you make it there."
-            : "Test moves before you make them. Nothing changes on FPL until you make it there."
-        }
-        figures={[
-          { label: "Plan vs no moves", value: <AnimatedNumber value={totalScore - baselineScore} format={(value) => `${formatGain(value)} xP`} />, accent: true },
-          { label: "Transfers planned", value: moves.length },
-          { label: "Points hit", value: totalHits === 0 ? "0" : `-${totalHits}` },
-        ]}
-      />
+      {/* Top row: the five gameweeks of the plan beside its headline
+          numbers. Both update as you add or undo moves. */}
+      <div className="ds-grid pl-top">
+        <section className="ds-card" aria-label="Plan by gameweek">
+          <div className="ds-card-head">
+            <h1 className="ds-title">
+              Transfer planner <span className="ds-title-meta">GW{weeks[0]} to GW{weeks[weeks.length - 1]}</span>
+            </h1>
+            <span className="ds-head-note">
+              {snapshot.squadSource === "model"
+                ? "Model-picked squad until your picks go public. Nothing changes on FPL until you make it there."
+                : "Test moves before you make them. Nothing changes on FPL until you make it there."}
+            </span>
+          </div>
+          <div className="pl-weeks">
+            {plans.map((plan) => (
+              <button key={plan.week} type="button" className="week-card" aria-pressed={plan.week === selectedWeek} onClick={() => chooseWeek(plan.week)}>
+                <span className="week-card-top">
+                  <span className="week-card-gw">GW{plan.week}</span>
+                  {plan.chip ? (
+                    <span className="chip good" title={PLANNER_CHIP_LABELS[plan.chip]}>
+                      <span className="week-chip-long">{PLANNER_CHIP_LABELS[plan.chip]}</span>
+                      <span className="week-chip-short" aria-hidden="true">{PLANNER_CHIP_SHORT[plan.chip]}</span>
+                    </span>
+                  ) : (
+                    snapshot.doubles[String(plan.week)]?.length > 0 && <span className="chip good">Double</span>
+                  )}
+                </span>
+                <span className="week-card-xp">
+                  <AnimatedNumber value={plan.expectedPoints} format={formatXp} />
+                  <span className="week-card-unit">xP</span>
+                </span>
+                <span className="week-card-meta">
+                  {plan.transfersMade === 0 ? "No transfers" : `${plan.transfersMade} transfer${plan.transfersMade > 1 ? "s" : ""}`} · Free{" "}
+                  {formatFreeTransfers(plan.freeTransfersBefore)}
+                  {plan.hitPoints > 0 && <b className="bc-warn"> · -{plan.hitPoints}</b>}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="ds-card" aria-label="Plan totals">
+          <div className="ds-card-head">
+            <h2 className="ds-title">This plan</h2>
+            <span className="ds-head-note">Updates as you plan</span>
+          </div>
+          <div className="ds-tiles pl-tiles">
+            <div className="ds-tile">
+              <span className="ds-label">Vs no moves</span>
+              <span className="ds-tile-value bc-accent">
+                <AnimatedNumber value={totalScore - baselineScore} format={(value) => `${formatGain(value)} xP`} />
+              </span>
+              <span className="ds-tile-note">Against keeping your squad</span>
+            </div>
+            <div className="ds-tile">
+              <span className="ds-label">Transfers</span>
+              <span className="ds-tile-value">{moves.length}</span>
+              <span className="ds-tile-note">Planned over {weeks.length} gameweeks</span>
+            </div>
+            <div className="ds-tile">
+              <span className="ds-label">Points hit</span>
+              <span className={totalHits === 0 ? "ds-tile-value" : "ds-tile-value bc-warn"}>{totalHits === 0 ? "0" : `-${totalHits}`}</span>
+              <span className="ds-tile-note">4 for each extra transfer</span>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* Your own changes were made on a plan that has since changed: offer the new one, never replace yours silently. */}
       {planChangedSince(currentDraft, snapshot) && (
@@ -312,30 +365,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
           <p className="muted" style={{ margin: 0 }}>The pitch shows your own version. Loading the new plan replaces your moves, chips, captains and lineups.</p>
         </section>
       )}
-
-      <section className="weeks" aria-label="Plan by gameweek">
-        {plans.map((plan) => (
-          <button key={plan.week} type="button" className="week-card" aria-pressed={plan.week === selectedWeek} onClick={() => chooseWeek(plan.week)}>
-            <span className="week-card-top">
-              <span className="week-card-gw">GW{plan.week}</span>
-              {plan.chip ? (
-                <span className="chip good">{PLANNER_CHIP_LABELS[plan.chip]}</span>
-              ) : (
-                snapshot.doubles[String(plan.week)]?.length > 0 && <span className="chip good">Double</span>
-              )}
-            </span>
-            <span className="week-card-xp">
-              <AnimatedNumber value={plan.expectedPoints} format={formatXp} />
-              <span className="week-card-unit">xP</span>
-            </span>
-            <span className="week-card-meta">
-              {plan.transfersMade === 0 ? "No transfers" : `${plan.transfersMade} transfer${plan.transfersMade > 1 ? "s" : ""}`} · Free{" "}
-              {formatFreeTransfers(plan.freeTransfersBefore)}
-              {plan.hitPoints > 0 && <b className="bc-warn"> · -{plan.hitPoints}</b>}
-            </span>
-          </button>
-        ))}
-      </section>
 
       {/* Pitch and five-week plan on the left, the week's check and squad
           sheet on the right. The left column sets the row's height; the

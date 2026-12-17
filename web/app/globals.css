@@ -74,11 +74,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 
 /* Planner. */
-.weeks { display: flex; flex-wrap: wrap; gap: 12px; }
-.week-card { flex: 1 1 170px; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
-.week-card[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--card); }
-.week-card:hover { border-color: #3a4c73; transform: translateY(-2px); }
-.week-card[aria-pressed="true"]:hover { border-color: var(--accent); }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { padding: 10px 12px; font-size: 12px; font-weight: 500; color: var(--muted); text-align: left; white-space: nowrap; }
@@ -354,13 +349,6 @@ th { font-family: var(--condensed); font-weight: 700; font-size: 14px; letter-sp
 .segmented-pill { border-radius: 0; transform: skewX(-12deg); }
 
 /* Planner: week cards, check card, move list and pitch states. */
-.week-card { min-height: 118px; padding: 14px 16px; gap: 4px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px; }
-.week-card[aria-pressed="true"] { border: 2px solid var(--accent); background: linear-gradient(160deg, #182a12 0%, #0b1220 60%); }
-.week-card-top { height: 24px; display: flex; align-items: center; justify-content: space-between; }
-.week-card-gw { font-family: var(--condensed); font-style: italic; font-weight: 800; font-size: 22px; }
-.week-card-xp { font-family: var(--condensed); font-weight: 800; font-size: 40px; line-height: 42px; font-variant-numeric: tabular-nums; }
-.week-card-unit { margin-left: 4px; font-size: 16px; color: #8c98b3; }
-.week-card-meta { font-size: 13px; color: #a7b2c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-grid > div { height: 84px; padding: 12px 14px; background: var(--raised); border-top: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; }
 .summary-grid b, .summary-grid b .num { font-family: var(--condensed); font-weight: 800; font-size: 28px; line-height: 32px; }
 
@@ -820,13 +808,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .squad-table th:nth-child(2), .squad-table td:nth-child(2) { left: 58px; box-shadow: 1px 0 0 var(--panel-line); }
 
   /* Transfer Planner: five gameweeks in one row, no pitch, moves first. */
-  .weeks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-  .week-card { min-height: 0; padding: 8px 4px; border-radius: 10px; align-items: center; text-align: center; gap: 2px; }
-  .week-card-top { height: auto; flex-direction: column; gap: 2px; }
-  .week-card-gw { font-size: 15px; }
-  .week-card-top .chip { height: 16px; padding: 0 4px; font-size: 10px; }
-  .week-card-xp { font-size: 22px; line-height: 24px; }
-  .week-card-unit, .week-card-meta { display: none; }
   /* Phones hide the pitch; the five-week plan under it moves below the week's check and transfers. */
   .planner-pitch-col { order: 1; }
   .planner-pitch-col > :not(.solver-card) { display: none; }
@@ -2002,4 +1983,118 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 @media (prefers-reduced-motion: reduce) {
   .pw-bar-fill { animation: none !important; }
   .pw-pill, .pw-star path { transition: none; }
+}
+
+/* ===== Transfer Planner (December 2026 design) =====
+   No concept image: the Planner takes its look from the Dashboard, Prices
+   and Fixtures pages. The gameweeks sit in a card beside the plan's totals,
+   the pitch gets the Dashboard's share of the width so it shows full player
+   cards, and buttons, tags, switches and tables use the Dashboard's rounded
+   shapes, Space Grotesk numbers and mono labels in place of the slanted,
+   condensed ones. Layout and content stay as they were. */
+
+/* Gameweeks: five equal tiles, each 124 px tall whatever it holds. */
+.pl-top { align-items: stretch; }
+.pl-weeks { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 20px 24px; align-content: center; }
+.week-card { min-width: 0; height: 124px; padding: 14px 12px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); color: var(--ink);
+  display: grid; grid-template-rows: 20px 1fr 16px; gap: 6px; text-align: left; font: inherit; cursor: pointer; }
+.week-card:hover { border-color: rgba(52, 227, 160, 0.5); }
+.week-card[aria-pressed="true"] { border-color: rgba(52, 227, 160, 0.6); background: linear-gradient(135deg, rgba(52, 227, 160, 0.14), rgba(7, 13, 24, 0.55) 65%); box-shadow: 0 0 24px -12px rgba(52, 227, 160, 0.6); }
+.week-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.week-card-top { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.week-card-gw { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); }
+.week-card[aria-pressed="true"] .week-card-gw { color: var(--accent); }
+.pl-page .week-card-top .chip { min-width: 0; padding: 0 6px; font-size: 10px; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; }
+.week-card-xp { align-self: center; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 30px; line-height: 34px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.week-card-unit { margin-left: 4px; font-size: 14px; color: var(--accent); }
+.week-chip-short { display: none; }
+.week-card-meta { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-tiles { flex: 1; align-content: center; padding: 20px 24px; }
+
+/* Buttons: the Dashboard's rounded shapes. Main actions are filled mint. */
+.pl-page .btn { height: 36px; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); color: var(--ink);
+  font: 600 13px Inter, sans-serif; letter-spacing: 0; text-transform: none; transform: none; white-space: nowrap; }
+.pl-page .btn:hover:not(:disabled) { border-color: rgba(52, 227, 160, 0.5); background: rgba(52, 227, 160, 0.06); }
+.pl-page .btn:active:not(:disabled), .pl-page .btn.primary:hover:not(:disabled) { transform: none; }
+.pl-page .btn.primary { border: 0; background: var(--accent); color: #062018; font-weight: 700; box-shadow: 0 0 24px -6px rgba(52, 227, 160, 0.6); }
+.pl-page .btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+.pl-page .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Tags: small outlined labels like the Dashboard's statuses. */
+.pl-page .chip { height: 20px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--ds-line); background: transparent; color: var(--muted);
+  display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.02em; text-transform: none; transform: none; }
+.pl-page .chip.good { color: var(--accent); border-color: rgba(52, 227, 160, 0.4); background: rgba(52, 227, 160, 0.08); }
+.pl-page .chip.bad, .pl-page .chip.warn { color: var(--warn); border-color: rgba(255, 162, 76, 0.4); background: rgba(255, 162, 76, 0.08); }
+.pl-page .bc-tag { height: 20px; padding: 0 7px; border-radius: 6px; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 0; transform: none; color: #062018; }
+.pl-page .sell-list-tag { align-self: flex-start; }
+.pl-page .bc-set-tag { height: 18px; padding: 0 6px; border-radius: 4px; border-color: var(--ds-line); display: inline-flex; align-items: center; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: 0.04em; vertical-align: 1px; }
+
+/* Switches: a rounded track with the mint pill sliding inside. */
+.pl-page .segmented { padding: 3px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); }
+.pl-page .segmented .segmented-btn { min-height: 32px; padding: 0 14px; border-radius: 8px; font: 600 13px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.pl-page .segmented-pill { border-radius: 8px; transform: none; box-shadow: 0 0 18px -6px rgba(52, 227, 160, 0.6); }
+.pl-page .segmented-btn[aria-pressed="true"] .segmented-label { color: #062018; }
+
+/* Tables: mono headers, one line per row, Space Grotesk for the main figures. */
+.pl-page th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pl-page td { border-top-color: var(--ds-line-soft); }
+.pl-page .ts-points { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; }
+.pl-page .ts-btn, .pl-page .ts-owned-tag { width: 104px; height: 32px; min-height: 32px; font-size: 12px; justify-content: center; }
+.pl-page .ts-owned-tag { border-color: var(--ds-line); border-radius: 10px; font-family: Inter, sans-serif; font-weight: 500; }
+.pl-page .planner-table .btn { height: 32px; min-height: 32px; }
+
+/* Check card: figures and the captain in the Dashboard's type. */
+.pl-page .summary-grid b, .pl-page .summary-grid b .num { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 24px; line-height: 28px; }
+.pl-page .summary-grid { gap: 10px; }
+.pl-page .summary-grid > div { padding: 12px 10px; }
+.pl-page .summary-grid .muted { font-size: 11px; }
+.pl-page .planner-captain b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0; text-transform: none; }
+.pl-page .chip-picker .bc-select { height: 36px; border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
+.pl-page .scenario-save .bc-select { border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
+
+/* Five-week plan: mono gameweeks, the chip as a small mint tag. */
+.pl-page .solver-week { border-bottom-color: var(--ds-line-soft); }
+.pl-page .solver-gw { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+.pl-page .solver-chip { color: var(--accent); border-color: rgba(52, 227, 160, 0.4); background: rgba(52, 227, 160, 0.08); }
+.pl-page .solver-card > a.btn { align-self: stretch; justify-content: center; }
+
+/* Squad sheet: rounded rows with a hairline border; a transfer is lit mint. */
+.pl-page .squad-sheet-label { height: 28px; border-radius: 6px; background: #0f1a2c; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; }
+.pl-page .squad-sheet-row { border-radius: 8px; border: 1px solid var(--ds-line); border-left-width: 1px; background: rgba(7, 13, 24, 0.55); grid-template-columns: 34px 26px minmax(0, 1fr) 56px 150px; column-gap: 8px; }
+.pl-page .squad-sheet-change { border-color: rgba(52, 227, 160, 0.45); background: linear-gradient(90deg, rgba(52, 227, 160, 0.1), rgba(7, 13, 24, 0.55) 60%); }
+.pl-page .squad-sheet-kept.is-selected { border-color: rgba(255, 162, 76, 0.6); background: rgba(255, 162, 76, 0.08); }
+.pl-page .squad-sheet-none { border-style: dashed; background: transparent; }
+.pl-page .squad-sheet-pos { border-radius: 4px; border-color: var(--ds-line); font-family: var(--mono); font-weight: 500; font-size: 10px; }
+.pl-page .squad-sheet-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+.pl-page .squad-sheet-link:hover, .pl-page .squad-sheet-link[aria-pressed="true"] { color: var(--accent); text-decoration: underline; }
+.pl-page .squad-sheet-xp b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; }
+.pl-page .made-move-done b { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; }
+.pl-page .made-move-compact { max-width: 150px; }
+.pl-page .made-move-compact .made-move-button { height: 26px; min-height: 26px; padding: 0 8px; font-size: 11px; }
+
+/* The pitch takes most of the width, so its cards keep their note line, and the squad sheet still has room for names. */
+@media (min-width: 1200px) {
+  .pl-page .pl-top, .pl-page .planner-row { grid-template-columns: minmax(0, 1fr) 460px; gap: 24px; }
+  .pl-page .squad-sheet { padding-left: 16px; padding-right: 16px; }
+  .pl-page .squad-sheet > .card-head:first-child { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 1100px) {
+  .pl-weeks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+}
+/* Phones: five small tiles across, the totals as three tiles under them. */
+@media (max-width: 560px) {
+  .pl-weeks { gap: 6px; padding: 12px; }
+  .week-card { height: 76px; padding: 8px 4px; grid-template-rows: 14px 1fr 16px; gap: 2px; text-align: center; justify-items: center; }
+  /* The chip tag moves under the xP; an empty third row keeps every tile the same. */
+  .week-card-top { display: contents; }
+  .week-card-gw { order: 0; font-size: 10px; }
+  .week-card-xp { order: 1; font-size: 19px; line-height: 22px; }
+  .pl-page .week-card-top .chip { order: 2; max-width: 100%; height: 16px; padding: 0 4px; font-size: 9px; }
+  .week-card-unit, .week-card-meta, .week-chip-long { display: none; }
+  .week-chip-short { display: inline; }
+  .pl-page .squad-sheet-row { grid-template-columns: 34px 26px minmax(0, 1fr) 56px; }
+  .pl-page .ts-btn, .pl-page .ts-owned-tag { width: 68px; padding: 0 4px; }
+  .pl-tiles { padding: 12px; }
+  .pl-page .segmented .segmented-btn { padding: 0 10px; }
 }
