@@ -16,7 +16,7 @@ export default async function PlannerPage() {
   // Moves already marked "Done on FPL" for the coming week, so their buttons show them as made.
   const marks = await madeMovesForPage(snapshot.weeks[0]);
   return (
-    <div className="bc-page">
+    <div className="bc-page pl-page">
       <Planner snapshot={forOnePage(snapshot)} markedOuts={[...marks.marked]} />
     </div>
   );
