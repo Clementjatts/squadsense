@@ -1993,6 +1993,9 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
    shapes, Space Grotesk numbers and mono labels in place of the slanted,
    condensed ones. Layout and content stay as they were. */
 
+/* The page spans the window like the Dashboard's, with no 1440 px cap. */
+.bc-page.pl-page { max-width: none; margin: 0; padding: 24px 32px 40px; }
+
 /* Gameweeks: five equal tiles, each 124 px tall whatever it holds. */
 .pl-top { align-items: stretch; }
 .pl-weeks { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 20px 24px; align-content: center; }
@@ -2072,9 +2075,9 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .pl-page .made-move-compact { max-width: 150px; }
 .pl-page .made-move-compact .made-move-button { height: 26px; min-height: 26px; padding: 0 8px; font-size: 11px; }
 
-/* The pitch takes most of the width, so its cards keep their note line, and the squad sheet still has room for names. */
+/* The Dashboard's two columns, with the right one at least 460 px so the squad sheet has room for names. */
 @media (min-width: 1200px) {
-  .pl-page .pl-top, .pl-page .planner-row { grid-template-columns: minmax(0, 1fr) 460px; gap: 24px; }
+  .pl-page .pl-top, .pl-page .planner-row { grid-template-columns: minmax(0, 2fr) minmax(460px, 1fr); gap: 24px; }
   .pl-page .squad-sheet { padding-left: 16px; padding-right: 16px; }
   .pl-page .squad-sheet > .card-head:first-child { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
@@ -2084,6 +2087,7 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 }
 /* Phones: five small tiles across, the totals as three tiles under them. */
 @media (max-width: 560px) {
+  .bc-page.pl-page { padding: 16px 12px 96px; }
   .pl-weeks { gap: 6px; padding: 12px; }
   .week-card { height: 76px; padding: 8px 4px; grid-template-rows: 14px 1fr 16px; gap: 2px; text-align: center; justify-items: center; }
   /* The chip tag moves under the xP; an empty third row keeps every tile the same. */
