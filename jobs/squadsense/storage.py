@@ -5,6 +5,7 @@ one it's using. Local files are handy for trying things on your Mac
 before Supabase is set up; Postgres is what the scheduled job uses.
 """
 
+import gzip
 import json
 import logging
 import os
@@ -76,6 +77,20 @@ def cache_names_to_prune(names, current_gameweek, today, keep_team_ids=()):
     """
     keep = set(keep_team_ids)
     return [name for name in names if is_prunable(name, current_gameweek, today, keep)]
+
+
+def compress_json(data):
+    """The data as gzip-compressed JSON bytes, about a sixth of the plain JSON's size.
+
+    Supabase's free plan allows about 5 GB of data read out a month, and
+    every sync reads every player's history, so those are kept compressed.
+    """
+    return gzip.compress(json.dumps(data).encode())
+
+
+def decompress_json(blob):
+    """The data from compress_json's bytes."""
+    return json.loads(gzip.decompress(blob))
 
 
 def raw_name_from_file(stem):
@@ -167,6 +182,14 @@ class FileStorage:
         for path in (self.folder / "history").glob("*.json"):
             histories[int(path.stem)] = json.loads(path.read_text())
         return histories
+
+    def player_history_ids(self):
+        """Ids of every player with a saved history, without reading the histories."""
+        return {int(path.stem) for path in (self.folder / "history").glob("*.json")}
+
+    def player_past_ids(self):
+        """Ids of every player with saved past seasons, without reading them."""
+        return {int(path.stem) for path in (self.folder / "career").glob("*.json")}
 
     def save_player_past(self, player_id, seasons):
         """Saves a player's past-season totals (element-summary `history_past`)."""
@@ -277,28 +300,62 @@ class PostgresStorage:
             return [row[0] for row in cursor.fetchall()]
 
     def save_player_history(self, player_id, rows):
-        self._execute(
-            """insert into player_history (player_id, rows, fetched_at) values (%s, %s, now())
-               on conflict (player_id) do update set rows = excluded.rows, fetched_at = now()""",
-            (player_id, json.dumps(rows)),
-        )
+        """Saves a player's match history, as JSON for SQL checks and compressed for the sync to read."""
+        self._save_player_rows("player_history", "rows", player_id, rows)
 
     def load_player_histories(self):
-        with self.connection.cursor() as cursor:
-            cursor.execute("select player_id, rows from player_history")
-            return {player_id: rows for player_id, rows in cursor.fetchall()}
+        """Returns {player_id: history rows} for every player saved so far."""
+        return self._load_player_rows("player_history", "rows")
+
+    def player_history_ids(self):
+        """Ids of every player with a saved history, without reading the histories."""
+        return self._player_ids("player_history")
 
     def save_player_past(self, player_id, seasons):
-        self._execute(
-            """insert into player_past (player_id, seasons, fetched_at) values (%s, %s, now())
-               on conflict (player_id) do update set seasons = excluded.seasons, fetched_at = now()""",
-            (player_id, json.dumps(seasons)),
-        )
+        """Saves a player's past-season totals, as JSON for SQL checks and compressed for the sync to read."""
+        self._save_player_rows("player_past", "seasons", player_id, seasons)
 
     def load_player_pasts(self):
+        """Returns {player_id: past-season rows} for every player saved so far."""
+        return self._load_player_rows("player_past", "seasons")
+
+    def player_past_ids(self):
+        """Ids of every player with saved past seasons, without reading them."""
+        return self._player_ids("player_past")
+
+    def _save_player_rows(self, table, column, player_id, data):
+        """Writes one player's row to player_history or player_past, in both the JSON and the compressed column."""
+        self._execute(
+            f"""insert into {table} (player_id, {column}, {column}_gz, fetched_at) values (%s, %s, %s, now())
+                on conflict (player_id) do update
+                set {column} = excluded.{column}, {column}_gz = excluded.{column}_gz, fetched_at = now()""",
+            (player_id, json.dumps(data), compress_json(data)),
+        )
+
+    def _load_player_rows(self, table, column):
+        """Every player's data from player_history or player_past, read from the compressed column.
+
+        Rows saved before the compressed column existed are read as JSON
+        once and given their compressed copy straight away, so the next
+        run reads only compressed data.
+        """
         with self.connection.cursor() as cursor:
-            cursor.execute("select player_id, seasons from player_past")
-            return {player_id: seasons for player_id, seasons in cursor.fetchall()}
+            cursor.execute(f"select player_id, {column}_gz, case when {column}_gz is null then {column} end from {table}")
+            fetched = cursor.fetchall()
+        loaded = {}
+        for player_id, blob, plain in fetched:
+            if blob is None:
+                self._execute(f"update {table} set {column}_gz = %s where player_id = %s", (compress_json(plain), player_id))
+                loaded[player_id] = plain
+            else:
+                loaded[player_id] = decompress_json(blob)
+        return loaded
+
+    def _player_ids(self, table):
+        """The player ids saved in player_history or player_past."""
+        with self.connection.cursor() as cursor:
+            cursor.execute(f"select player_id from {table}")
+            return {row[0] for row in cursor.fetchall()}
 
     def save_predictions(self, expected_points, model_version):
         """Saves every xP in one batch (about 3,400 rows), rather than one round trip each."""

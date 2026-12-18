@@ -10,10 +10,13 @@ create table if not exists api_cache (
   fetched_at timestamptz not null default now()
 );
 
--- Match-by-match history for each player (from element-summary).
+-- Match-by-match history for each player (from element-summary). rows_gz holds
+-- the same rows as gzip-compressed JSON, which the sync reads to save on data
+-- out of Supabase (db/compressed-histories.sql). player_past does the same.
 create table if not exists player_history (
   player_id integer primary key,
   rows jsonb not null,
+  rows_gz bytea,
   fetched_at timestamptz not null default now()
 );
 
@@ -21,6 +24,7 @@ create table if not exists player_history (
 create table if not exists player_past (
   player_id integer primary key,
   seasons jsonb not null,
+  seasons_gz bytea,
   fetched_at timestamptz not null default now()
 );
 

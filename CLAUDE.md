@@ -190,6 +190,7 @@ On 26 November 2026 the rebuilt squad was compared with FPL's own Transfers page
 
 ## Things to watch out for
 
+- Supabase's free plan allows about 5 GB of data read out per billing cycle, and on 17 December 2026 the project went over it (database size was only 76 MB). Most of it was the sync reading every player's history in full twice per run. Since 18 December the first read takes ids only, histories and past seasons are read from gzip columns (`rows_gz`, `seasons_gz`, `db/compressed-histories.sql`), and pages reuse the snapshot for 10 minutes (`PAGE_CACHE_SECONDS`). Check `extensions.pg_stat_statements` (calls times row size) before adding any read that runs on every sync or page load.
 - Prices are stored in tenths of a million everywhere (145 means £14.5m). Only `web/lib/format.ts` turns them into "£14.5m".
 - Rules exist twice, in `jobs/squadsense/rules.py` and `planner.py` and in `web/lib/planning.ts`. Change both together.
 - The snapshot's shape is defined by `jobs/squadsense/snapshot.py` and typed in `web/lib/types.ts`. Change both together.

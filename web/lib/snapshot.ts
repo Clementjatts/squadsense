@@ -54,9 +54,10 @@ async function loadLocalFile(): Promise<LoadedFile> {
 
 // How long a page snapshot from Supabase is reused before asking again.
 // The sync writes a new one every 2 hours (or about 5 minutes after "Done
-// on FPL"), so a minute's delay is never noticed, while moving between
-// pages no longer waits for the database each time.
-const PAGE_CACHE_SECONDS = 60;
+// on FPL"). Each read sends about 760 KB out of Supabase, whose free plan
+// allows about 5 GB a month, so pages reuse one copy for 10 minutes. A new
+// snapshot can take up to 10 minutes longer to show.
+const PAGE_CACHE_SECONDS = 600;
 
 interface SupabaseSetup {
   supabase: SupabaseClient;
