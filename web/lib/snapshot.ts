@@ -129,7 +129,7 @@ async function snapshotPart<T>(key: "playerDetails" | "livePicks", path: string)
   return (part as T | undefined) ?? null;
 }
 
-// The signed-in team's picks for the week being played, and its leagues', or null if the sync hasn't saved any.
+// The signed-in team's picks for the week being played, and the top managers' ownership, or null if the sync hasn't saved any.
 export async function getLivePicks(): Promise<LivePicks | null> {
   return snapshotPart<LivePicks>("livePicks", "body->livePicks");
 }

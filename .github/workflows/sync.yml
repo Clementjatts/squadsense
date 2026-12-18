@@ -2,8 +2,7 @@
 # db/sync-schedule.sql): GitHub's own schedule skipped most runs, but it
 # starts a run straight away when asked through its API.
 # Needs two repository secrets: DATABASE_URL (Supabase connection string)
-# and FPL_TEAM_ID. SQUADSENSE_LEAGUES and the alert secrets are optional
-# (see the README).
+# and FPL_TEAM_ID. The alert secrets are optional (see the README).
 #
 # The repository is public (since 24 November 2026), so Actions minutes are
 # free and unlimited. The schedule is 12 runs a day plus a nightly refresh
@@ -46,8 +45,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    # The first sync after each deadline reads about 400 rivals' picks (one
-    # request a second), so it can take 15 minutes longer than the others.
+    # A nightly run after a full matchday downloads up to 13 minutes of
+    # player histories on top of the usual work.
     timeout-minutes: 45
     defaults:
       run:
@@ -64,7 +63,6 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           FPL_TEAM_ID: ${{ secrets.FPL_TEAM_ID }}
-          SQUADSENSE_LEAGUES: ${{ secrets.SQUADSENSE_LEAGUES }}
           # Alerts (all optional; without them nothing is sent). See the README.
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}

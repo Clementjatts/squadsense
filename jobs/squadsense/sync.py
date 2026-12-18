@@ -23,8 +23,9 @@ import os
 import sys
 from pathlib import Path
 
-from . import alerts, briefs, changes, leagues, minutes, model_check, odds, review, rules, week_stats
+from . import alerts, briefs, changes, minutes, model_check, odds, review, rules, top_managers, week_stats
 from .fpl_client import FplApiError, FplClient
+from .team_picks import cached_picks, final_picks
 from .model import played_histories, set_piece_record
 from .planner import best_lineup
 from .price_forecast import forecast_record
@@ -184,7 +185,7 @@ def review_inputs(client, storage, team_id, team_entry, bootstrap, is_public):
     Returns ({gameweek: picks}, {gameweek: forecast}); both are empty if no
     week has finished or the squad isn't public yet. Picks for a finished
     week only change once, when FPL makes the automatic subs, so each one is
-    fetched again once the week is checked (leagues.final_picks) and then
+    fetched again once the week is checked (team_picks.final_picks) and then
     read from the cache. A missing forecast (from before the sync ran) is
     simply left out.
     """
@@ -192,7 +193,7 @@ def review_inputs(client, storage, team_id, team_entry, bootstrap, is_public):
     if event is None or not is_public:
         return {}, {}
     weeks = range(team_entry["started_event"], event["id"] + 1)
-    picks = {week: leagues.final_picks(client, storage, team_id, week) for week in weeks}
+    picks = {week: final_picks(client, storage, team_id, week) for week in weeks}
     forecasts = {week: storage.load_raw(review.forecast_name(team_id, week)) for week in weeks}
     return ({week: found for week, found in picks.items() if found},
             {week: found for week, found in forecasts.items() if found})
@@ -209,24 +210,23 @@ def finished_week_stats(client, storage, bootstrap, weeks):
     return {week: stats for week, stats in loaded.items() if stats is not None}
 
 
-def live_picks(storage, client, team_id, current_week, is_public, league_data, bootstrap):
-    """Every team's picks for the gameweek being played, for the Live page.
+def live_picks(storage, client, team_id, current_week, is_public, top, bootstrap):
+    """Your picks for the gameweek being played, and the top managers' ownership, for the Live page.
 
     The website adds up live points from these, so it needs the
-    multipliers (captain, bench), each team's total before the week (FPL
-    has already taken this week's hits off it) and your own hits. `elements` gives every player's club and position, which
-    the automatic substitutions need, and his short name for the ownership list.
-    Big leagues send only their sample of picks, tagged as the leaders and
-    the teams around you.
+    multipliers (captain, bench) and your own hits. `elements` gives every
+    player's club and position, which the automatic substitutions need,
+    and his short name for the ownership list. `top` is each tier's
+    effective ownership this week (top_managers.live_ownership), empty
+    until this week's top managers have been read.
     """
-    mine = leagues.cached_picks(client, storage, team_id, current_week) if is_public else None
+    mine = cached_picks(client, storage, team_id, current_week) if is_public else None
     hits = lambda picks: ((picks or {}).get("entry_history") or {}).get("event_transfers_cost", 0)
     return {
         "gameweek": current_week,
         "elements": {str(player["id"]): [player["team"], player["element_type"], player["web_name"]] for player in bootstrap["elements"]},
         "mine": {"picks": mine["picks"], "active_chip": mine.get("active_chip"), "hits": hits(mine)} if mine else None,
-        # Small leagues send every team; big ones their sample of leaders and neighbours (leagues.live_league).
-        "leagues": [leagues.live_league(league, team_id, mine) for league in league_data],
+        "top": top_managers.live_ownership(top, current_week),
     }
 
 
@@ -381,11 +381,10 @@ def team_squad(storage, shared, team_id, start, entry_history, transfers):
 
 
 def run_team(client, storage, shared, member, start=None, web_snapshot_path=None):
-    """Syncs one member's team on the shared data: squad, marks, plan, leagues, review, snapshot and alerts.
+    """Syncs one member's team on the shared data: squad, marks, plan, top managers, review, snapshot and alerts.
 
     `start` is the team's entry and picks when the caller already read them.
-    SQUADSENSE_LEAGUES only narrows the owner's leagues; members get every
-    private league they're in. Returns the snapshot.
+    Returns the snapshot.
     """
     team_started = datetime.now(timezone.utc)
     team_id = member["teamId"]
@@ -395,8 +394,7 @@ def run_team(client, storage, shared, member, start=None, web_snapshot_path=None
     transfers = client.entry_transfers(team_id) if is_public else []
     squad_state, made_moves, mismatches = team_squad(storage, shared, team_id, start, entry_history, transfers)
 
-    chosen_leagues = leagues.league_ids_from_env() if member["role"] == "owner" else None
-    league_data = leagues.fetch_leagues(client, storage, team_entry, shared.current_week, chosen_leagues)
+    top = top_managers.load_latest(storage, shared.current_week)
     picks_by_week, forecasts_by_week = review_inputs(client, storage, team_id, team_entry, shared.bootstrap, is_public)
     reviewed = review.last_finished_week(shared.bootstrap)
     reviewed_week = reviewed["id"] if reviewed else None
@@ -406,13 +404,13 @@ def run_team(client, storage, shared, member, start=None, web_snapshot_path=None
     snapshot = build_snapshot(
         shared.bootstrap, shared.fixtures, shared.histories, shared.model_results, squad_state, team_entry,
         extras=SnapshotExtras(
-            league_data=league_data,
+            top_managers=top,
             review=review.build_review(
                 shared.bootstrap, shared.histories, entry_history, picks_by_week.get(reviewed_week), forecasts_by_week.get(reviewed_week),
                 picks_by_week, forecasts_by_week, stats_by_week=stats_by_week, transfers=transfers, model_forecasts=model_forecasts,
                 fpl_forecasts=model_check.load_fpl_forecasts(storage),
             ),
-            live_picks=live_picks(storage, client, team_id, shared.current_week, is_public, league_data, shared.bootstrap),
+            live_picks=live_picks(storage, client, team_id, shared.current_week, is_public, top, shared.bootstrap),
             storage=storage,
         ),
     )

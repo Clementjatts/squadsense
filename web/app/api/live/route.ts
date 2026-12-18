@@ -1,21 +1,21 @@
-// GET /api/live: live points for your team and every team in your
-// mini-leagues, for the gameweek being played. A big league only has its
-// sample, so it comes as two groups (its leaders and the teams around you),
-// each with its own live table and effective ownership. FPL's live data is cached
+// GET /api/live: live points for your team in the gameweek being played,
+// and against the overall top 1k and 5k: each tier's live average and the
+// players whose ownership differs most from yours. FPL's live data is cached
 // for a minute, so however many tabs are open we ask FPL at most twice a
 // minute (live points plus fixtures).
 
 import { NextResponse } from "next/server";
-import { leagueGroups, leagueOwnership, playerLivePoints, teamLivePoints, type LiveElement, type LiveFixture } from "@/lib/live";
+import { playerLivePoints, teamLivePoints, type LiveElement, type LiveFixture } from "@/lib/live";
 import { livePitch } from "@/lib/livePitch";
 import { getLivePicks, getSnapshot } from "@/lib/snapshot";
+import { topLiveAverage, topOwnership } from "@/lib/topManagers";
 
 export const dynamic = "force-dynamic";
 
 const FPL_API = "https://fantasy.premierleague.com/api";
 const CACHE_SECONDS = 60;
 const BOOTSTRAP_CACHE_SECONDS = 300; // the average and highest score change a few times a day at most
-const OWNERSHIP_SHOWN = 8; // players listed per league, biggest exposure first
+const OWNERSHIP_SHOWN = 8; // players listed per tier, biggest difference first
 
 // Fetches one FPL endpoint through Next's cache. Throws with the status on failure.
 async function fetchFpl<T>(path: string, cacheSeconds = CACHE_SECONDS): Promise<T> {
@@ -66,6 +66,8 @@ export async function GET() {
   const players = playerLivePoints(live.elements, fixtures, livePicks.elements);
   const mine = livePicks.mine ? teamLivePoints(livePicks.mine, players, livePicks.elements) : null;
   const { snapshot } = await getSnapshot();
+  const livePoints = (element: number) => players.get(element)?.points ?? 0;
+  const myMultipliers = new Map((mine?.lineup ?? []).map((line) => [line.element, line.multiplier]));
   const clubNames = new Map(snapshot.fixtureTicker.teams.map((team) => [team.id, team.name]));
 
   return NextResponse.json({
@@ -80,34 +82,17 @@ export async function GET() {
       // All 15 players for the pitch, with the automatic subs already swapped in.
       pitch: livePitch(livePicks.mine!, mine, players, livePicks.elements, clubNames, playerNames(snapshot.players)),
     },
-    leagues: livePicks.leagues.map((league) => ({
-      id: league.id,
-      name: league.name,
-      kind: league.kind ?? "full",
-      size: league.size ?? league.teams.length,
-      groups: leagueGroups(league).map((group) => {
-        const results = group.teams.map((team) => ({
-          team,
-          result: team.picks.length > 0 ? teamLivePoints({ picks: team.picks, active_chip: team.chip }, players, livePicks.elements) : null,
-        }));
-        const rivals = results.filter(({ team, result }) => team.entry !== snapshot.team.id && result !== null).map(({ result }) => result!);
-        return {
-          key: group.key,
-          label: group.label,
-          rows: results
-            .map(({ team, result }) => {
-              // totalBefore already has this week's hits taken off, so add the score before hits.
-              const livePoints = result?.points ?? 0;
-              return { entry: team.entry, teamName: team.teamName, before: team.totalBefore, live: livePoints, total: team.totalBefore + livePoints, chip: team.chip, playersLeft: result?.playersLeft ?? 0 };
-            })
-            .sort((a, b) => b.total - a.total),
-          ownership: leagueOwnership(rivals, mine, players, OWNERSHIP_SHOWN).map((line) => ({
-            ...line,
-            // The sync stores every player's short name; older snapshots only have the players they mention.
-            name: livePicks.elements[String(line.element)]?.[2] ?? snapshot.players[String(line.element)]?.name ?? `#${line.element}`,
-          })),
-        };
-      }),
+    // Each tier's live average from its ownership at the deadline, and the players
+    // whose ownership differs most from your lineup after automatic subs.
+    top: (livePicks.top ?? []).map((tier) => ({
+      key: tier.key,
+      label: tier.label,
+      teams: tier.teams,
+      average: topLiveAverage(tier.eo, livePoints, tier.hits),
+      ownership: topOwnership(tier.eo, myMultipliers, livePoints, OWNERSHIP_SHOWN).map((line) => ({
+        ...line,
+        name: livePicks.elements[String(line.element)]?.[2] ?? snapshot.players[String(line.element)]?.name ?? `#${line.element}`,
+      })),
     })),
     fixtures: fixtures.map((fixture) => ({
       id: fixture.id,

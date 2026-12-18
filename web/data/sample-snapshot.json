@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T06:37:45.461944+00:00",
+ "generatedAt": "2026-12-18T13:00:29.379700+00:00",
  "modelVersion": "v6",
  "team": {
   "id": 11304359,
@@ -949,6 +949,120 @@
    "fplXp": 3.2,
    "seasonPoints": 30
   },
+  "41": {
+   "id": 41,
+   "name": "NEW MID 4",
+   "team": "NEW",
+   "teamId": 3,
+   "position": "MID",
+   "price": 67,
+   "sellingPrice": 67,
+   "ownership": 18.3,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 0,
+   "netTransfersToday": 8878,
+   "xp": {
+    "13": 4.12,
+    "14": 4.04,
+    "15": 3.93,
+    "16": 0.0,
+    "17": 3.72
+   },
+   "windowXp": 15.81,
+   "form": [
+    4,
+    2,
+    4,
+    0,
+    4,
+    4
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 3.4,
+   "seasonPoints": 41
+  },
+  "43": {
+   "id": 43,
+   "name": "Wissa",
+   "team": "NEW",
+   "teamId": 3,
+   "position": "FWD",
+   "price": 74,
+   "sellingPrice": 74,
+   "ownership": 14.4,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 1,
+   "netTransfersToday": 6646,
+   "xp": {
+    "13": 2.35,
+    "14": 2.29,
+    "15": 2.21,
+    "16": 0.0,
+    "17": 2.13
+   },
+   "windowXp": 8.98,
+   "form": [
+    3,
+    6,
+    4,
+    3,
+    4,
+    0
+   ],
+   "setPieces": {
+    "penalties": 1,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 3.7,
+   "seasonPoints": 43
+  },
+  "44": {
+   "id": 44,
+   "name": "NEW FWD 2",
+   "team": "NEW",
+   "teamId": 3,
+   "position": "FWD",
+   "price": 54,
+   "sellingPrice": 54,
+   "ownership": 29.2,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 3,
+   "netTransfersToday": 4048,
+   "xp": {
+    "13": 3.75,
+    "14": 3.66,
+    "15": 3.53,
+    "16": 0.0,
+    "17": 3.4
+   },
+   "windowXp": 14.34,
+   "form": [
+    4,
+    4,
+    2,
+    2,
+    3,
+    4
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 2.7,
+   "seasonPoints": 44
+  },
   "46": {
    "id": 46,
    "name": "S\u00e1nchez",
@@ -1024,6 +1138,82 @@
    },
    "fplXp": 2.9,
    "seasonPoints": 19
+  },
+  "48": {
+   "id": 48,
+   "name": "CHE DEF 1",
+   "team": "CHE",
+   "teamId": 4,
+   "position": "DEF",
+   "price": 67,
+   "sellingPrice": 67,
+   "ownership": 19.5,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 1,
+   "netTransfersToday": 15664,
+   "xp": {
+    "13": 3.21,
+    "14": 3.4,
+    "15": 3.02,
+    "16": 3.16,
+    "17": 2.59
+   },
+   "windowXp": 15.38,
+   "form": [
+    2,
+    0,
+    3,
+    0,
+    3,
+    3
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 3.4,
+   "seasonPoints": 26
+  },
+  "51": {
+   "id": 51,
+   "name": "CHE DEF 4",
+   "team": "CHE",
+   "teamId": 4,
+   "position": "DEF",
+   "price": 63,
+   "sellingPrice": 63,
+   "ownership": 27.1,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 3,
+   "netTransfersToday": 24307,
+   "xp": {
+    "13": 3.32,
+    "14": 3.53,
+    "15": 3.12,
+    "16": 3.27,
+    "17": 2.64
+   },
+   "windowXp": 15.88,
+   "form": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 3.1,
+   "seasonPoints": 26
   },
   "53": {
    "id": 53,
@@ -1937,6 +2127,44 @@
    "fplXp": 3.0,
    "seasonPoints": 30
   },
+  "99": {
+   "id": 99,
+   "name": "LIV MID 2",
+   "team": "LIV",
+   "teamId": 7,
+   "position": "MID",
+   "price": 71,
+   "sellingPrice": 71,
+   "ownership": 7.6,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 0,
+   "netTransfersToday": 2017,
+   "xp": {
+    "13": 3.91,
+    "14": 3.56,
+    "15": 3.82,
+    "16": 0.0,
+    "17": 4.1
+   },
+   "windowXp": 15.39,
+   "form": [
+    4,
+    3,
+    0,
+    4,
+    4,
+    3
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 3.5,
+   "seasonPoints": 35
+  },
   "103": {
    "id": 103,
    "name": "Isak",
@@ -2088,6 +2316,44 @@
    },
    "fplXp": 2.4,
    "seasonPoints": 25
+  },
+  "109": {
+   "id": 109,
+   "name": "MUN DEF 2",
+   "team": "MUN",
+   "teamId": 8,
+   "position": "DEF",
+   "price": 46,
+   "sellingPrice": 46,
+   "ownership": 7.9,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 2,
+   "netTransfersToday": -30852,
+   "xp": {
+    "13": 2.64,
+    "14": 3.5,
+    "15": 3.15,
+    "16": 2.98,
+    "17": 3.49
+   },
+   "windowXp": 15.76,
+   "form": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 2.3,
+   "seasonPoints": 30
   },
   "110": {
    "id": 110,
@@ -3875,6 +4141,44 @@
    "fplXp": 2.5,
    "seasonPoints": 18
   },
+  "228": {
+   "id": 228,
+   "name": "WHU DEF 1",
+   "team": "WHU",
+   "teamId": 16,
+   "position": "DEF",
+   "price": 54,
+   "sellingPrice": 54,
+   "ownership": 22.4,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 3,
+   "netTransfersToday": -24380,
+   "xp": {
+    "13": 3.3,
+    "14": 3.29,
+    "15": 3.14,
+    "16": 2.72,
+    "17": 2.98
+   },
+   "windowXp": 15.43,
+   "form": [
+    3,
+    2,
+    3,
+    2,
+    3,
+    3
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 2.7,
+   "seasonPoints": 32
+  },
   "231": {
    "id": 231,
    "name": "WHU DEF 4",
@@ -3912,6 +4216,44 @@
    },
    "fplXp": 3.1,
    "seasonPoints": 22
+  },
+  "232": {
+   "id": 232,
+   "name": "WHU DEF 5",
+   "team": "WHU",
+   "teamId": 16,
+   "position": "DEF",
+   "price": 44,
+   "sellingPrice": 44,
+   "ownership": 0.6,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 2,
+   "netTransfersToday": 2184,
+   "xp": {
+    "13": 3.22,
+    "14": 3.22,
+    "15": 3.09,
+    "16": 2.67,
+    "17": 2.93
+   },
+   "windowXp": 15.13,
+   "form": [
+    3,
+    1,
+    3,
+    2,
+    2,
+    3
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 2.2,
+   "seasonPoints": 28
   },
   "239": {
    "id": 239,
@@ -4103,6 +4445,44 @@
    "fplXp": 3.2,
    "seasonPoints": 27
   },
+  "245": {
+   "id": 245,
+   "name": "LEE DEF 3",
+   "team": "LEE",
+   "teamId": 17,
+   "position": "DEF",
+   "price": 67,
+   "sellingPrice": 67,
+   "ownership": 13.1,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 0,
+   "netTransfersToday": -8006,
+   "xp": {
+    "13": 3.48,
+    "14": 2.81,
+    "15": 2.77,
+    "16": 2.58,
+    "17": 2.94
+   },
+   "windowXp": 14.58,
+   "form": [
+    2,
+    3,
+    2,
+    2,
+    2,
+    2
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 3.4,
+   "seasonPoints": 26
+  },
   "249": {
    "id": 249,
    "name": "LEE MID 2",
@@ -4254,6 +4634,44 @@
    },
    "fplXp": 2.4,
    "seasonPoints": 21
+  },
+  "258": {
+   "id": 258,
+   "name": "WOL DEF 1",
+   "team": "WOL",
+   "teamId": 18,
+   "position": "DEF",
+   "price": 46,
+   "sellingPrice": 46,
+   "ownership": 19.3,
+   "chance": null,
+   "news": "",
+   "newsAdded": null,
+   "yellowCards": 1,
+   "netTransfersToday": 20718,
+   "xp": {
+    "13": 3.12,
+    "14": 3.25,
+    "15": 2.81,
+    "16": 3.08,
+    "17": 3.15
+   },
+   "windowXp": 15.41,
+   "form": [
+    2,
+    3,
+    2,
+    2,
+    2,
+    2
+   ],
+   "setPieces": {
+    "penalties": null,
+    "corners": null,
+    "freeKicks": null
+   },
+   "fplXp": 2.3,
+   "seasonPoints": 25
   },
   "262": {
    "id": 262,
@@ -5626,7 +6044,7 @@
    "ready": true,
    "live": false,
    "historyDays": 9,
-   "madeAt": "2026-12-12T06:32:43.268477+00:00"
+   "madeAt": "2026-12-18T12:53:34.997094+00:00"
   },
   "atRisk": [
    46
@@ -6252,7 +6670,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 0.05,
+     "nights": 0.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -6260,7 +6678,7 @@
       0.0
      ],
      "fall": [
-      0.974,
+      0.972,
       0.998,
       1.0
      ]
@@ -6282,7 +6700,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.05,
+     "nights": 0.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -6290,7 +6708,7 @@
       0.0
      ],
      "fall": [
-      0.974,
+      0.972,
       0.998,
       1.0
      ]
@@ -6312,10 +6730,10 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.06,
+     "nights": 0.09,
      "direction": 1,
      "rise": [
-      0.974,
+      0.972,
       0.998,
       1.0
      ],
@@ -6342,7 +6760,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.12,
+     "nights": 0.18,
      "direction": -1,
      "rise": [
       0.0,
@@ -6350,7 +6768,7 @@
       0.0
      ],
      "fall": [
-      0.969,
+      0.964,
       0.997,
       1.0
      ]
@@ -6372,7 +6790,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.12,
+     "nights": 0.19,
      "direction": -1,
      "rise": [
       0.0,
@@ -6380,7 +6798,7 @@
       0.0
      ],
      "fall": [
-      0.969,
+      0.963,
       0.997,
       1.0
      ]
@@ -6402,10 +6820,10 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 0.14,
+     "nights": 0.23,
      "direction": 1,
      "rise": [
-      0.967,
+      0.96,
       0.997,
       1.0
      ],
@@ -6432,10 +6850,10 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.15,
+     "nights": 0.23,
      "direction": 1,
      "rise": [
-      0.967,
+      0.96,
       0.997,
       1.0
      ],
@@ -6462,7 +6880,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.21,
+     "nights": 0.33,
      "direction": -1,
      "rise": [
       0.0,
@@ -6470,8 +6888,8 @@
       0.0
      ],
      "fall": [
-      0.962,
-      0.997,
+      0.949,
+      0.996,
       1.0
      ]
     }
@@ -6492,11 +6910,11 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.23,
+     "nights": 0.36,
      "direction": 1,
      "rise": [
-      0.96,
-      0.997,
+      0.946,
+      0.995,
       1.0
      ],
      "fall": [
@@ -6522,11 +6940,11 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.23,
+     "nights": 0.36,
      "direction": 1,
      "rise": [
-      0.96,
-      0.997,
+      0.945,
+      0.995,
       1.0
      ],
      "fall": [
@@ -6552,11 +6970,11 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.27,
+     "nights": 0.42,
      "direction": 1,
      "rise": [
-      0.956,
-      0.996,
+      0.937,
+      0.995,
       1.0
      ],
      "fall": [
@@ -6582,11 +7000,11 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 0.28,
+     "nights": 0.44,
      "direction": 1,
      "rise": [
-      0.955,
-      0.996,
+      0.934,
+      0.994,
       1.0
      ],
      "fall": [
@@ -6612,7 +7030,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.31,
+     "nights": 0.49,
      "direction": -1,
      "rise": [
       0.0,
@@ -6620,9 +7038,9 @@
       0.0
      ],
      "fall": [
-      0.951,
-      0.996,
-      1.0
+      0.926,
+      0.993,
+      0.999
      ]
     }
    },
@@ -6642,12 +7060,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.41,
+     "nights": 0.64,
      "direction": 1,
      "rise": [
-      0.939,
-      0.995,
-      1.0
+      0.896,
+      0.991,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6672,12 +7090,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.41,
+     "nights": 0.64,
      "direction": 1,
      "rise": [
-      0.938,
-      0.995,
-      1.0
+      0.895,
+      0.99,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6702,7 +7120,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.42,
+     "nights": 0.67,
      "direction": -1,
      "rise": [
       0.0,
@@ -6710,9 +7128,9 @@
       0.0
      ],
      "fall": [
-      0.936,
-      0.994,
-      1.0
+      0.889,
+      0.99,
+      0.999
      ]
     }
    },
@@ -6732,12 +7150,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.45,
+     "nights": 0.7,
      "direction": 1,
      "rise": [
-      0.933,
-      0.994,
-      1.0
+      0.88,
+      0.989,
+      0.999
      ],
      "fall": [
       0.0,
@@ -6762,7 +7180,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.46,
+     "nights": 0.72,
      "direction": -1,
      "rise": [
       0.0,
@@ -6770,9 +7188,9 @@
       0.0
      ],
      "fall": [
-      0.932,
-      0.994,
-      1.0
+      0.877,
+      0.989,
+      0.999
      ]
     }
    },
@@ -6792,7 +7210,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.48,
+     "nights": 0.75,
      "direction": -1,
      "rise": [
       0.0,
@@ -6800,8 +7218,8 @@
       0.0
      ],
      "fall": [
-      0.928,
-      0.994,
+      0.867,
+      0.988,
       0.999
      ]
     }
@@ -6822,7 +7240,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.56,
+     "nights": 0.88,
      "direction": -1,
      "rise": [
       0.0,
@@ -6830,8 +7248,8 @@
       0.0
      ],
      "fall": [
-      0.913,
-      0.992,
+      0.825,
+      0.983,
       0.999
      ]
     }
@@ -6852,7 +7270,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.58,
+     "nights": 0.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -6860,9 +7278,9 @@
       0.0
      ],
      "fall": [
-      0.908,
-      0.992,
-      0.999
+      0.811,
+      0.981,
+      0.998
      ]
     }
    },
@@ -6882,7 +7300,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.58,
+     "nights": 0.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -6890,9 +7308,9 @@
       0.0
      ],
      "fall": [
-      0.908,
-      0.992,
-      0.999
+      0.811,
+      0.981,
+      0.998
      ]
     }
    },
@@ -6912,12 +7330,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.63,
+     "nights": 0.99,
      "direction": 1,
      "rise": [
-      0.897,
-      0.991,
-      0.999
+      0.78,
+      0.977,
+      0.998
      ],
      "fall": [
       0.0,
@@ -6942,7 +7360,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.63,
+     "nights": 0.99,
      "direction": -1,
      "rise": [
       0.0,
@@ -6950,9 +7368,9 @@
       0.0
      ],
      "fall": [
-      0.897,
-      0.991,
-      0.999
+      0.78,
+      0.977,
+      0.998
      ]
     }
    },
@@ -6972,12 +7390,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.65,
+     "nights": 1.01,
      "direction": 1,
      "rise": [
-      0.894,
-      0.99,
-      0.999
+      0.774,
+      0.977,
+      0.998
      ],
      "fall": [
       0.0,
@@ -7002,12 +7420,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.68,
+     "nights": 1.03,
      "direction": 1,
      "rise": [
-      0.885,
-      0.989,
-      0.999
+      0.762,
+      0.975,
+      0.998
      ],
      "fall": [
       0.0,
@@ -7032,12 +7450,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.71,
+     "nights": 1.06,
      "direction": 1,
      "rise": [
-      0.878,
-      0.989,
-      0.999
+      0.752,
+      0.974,
+      0.998
      ],
      "fall": [
       0.0,
@@ -7062,7 +7480,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.71,
+     "nights": 1.06,
      "direction": -1,
      "rise": [
       0.0,
@@ -7070,9 +7488,9 @@
       0.0
      ],
      "fall": [
-      0.878,
-      0.989,
-      0.999
+      0.752,
+      0.974,
+      0.998
      ]
     }
    },
@@ -7092,7 +7510,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.75,
+     "nights": 1.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -7100,9 +7518,9 @@
       0.0
      ],
      "fall": [
-      0.867,
-      0.988,
-      0.999
+      0.74,
+      0.972,
+      0.998
      ]
     }
    },
@@ -7122,7 +7540,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.77,
+     "nights": 1.1,
      "direction": -1,
      "rise": [
       0.0,
@@ -7130,9 +7548,9 @@
       0.0
      ],
      "fall": [
-      0.862,
-      0.987,
-      0.999
+      0.733,
+      0.971,
+      0.998
      ]
     }
    },
@@ -7152,12 +7570,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.78,
+     "nights": 1.1,
      "direction": 1,
      "rise": [
-      0.858,
-      0.987,
-      0.999
+      0.729,
+      0.97,
+      0.998
      ],
      "fall": [
       0.0,
@@ -7182,12 +7600,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.79,
+     "nights": 1.11,
      "direction": 1,
      "rise": [
-      0.854,
-      0.986,
-      0.999
+      0.724,
+      0.97,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7212,12 +7630,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.81,
+     "nights": 1.12,
      "direction": 1,
      "rise": [
-      0.85,
-      0.986,
-      0.999
+      0.719,
+      0.969,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7242,12 +7660,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.85,
+     "nights": 1.16,
      "direction": 1,
      "rise": [
-      0.835,
-      0.984,
-      0.999
+      0.703,
+      0.966,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7272,12 +7690,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 0.86,
+     "nights": 1.17,
      "direction": 1,
      "rise": [
-      0.831,
-      0.984,
-      0.999
+      0.698,
+      0.966,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7302,12 +7720,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.86,
+     "nights": 1.17,
      "direction": 1,
      "rise": [
-      0.831,
-      0.984,
-      0.999
+      0.698,
+      0.966,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7332,12 +7750,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.87,
+     "nights": 1.17,
      "direction": 1,
      "rise": [
-      0.827,
-      0.983,
-      0.999
+      0.694,
+      0.965,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7362,12 +7780,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 0.88,
+     "nights": 1.18,
      "direction": 1,
      "rise": [
-      0.823,
-      0.983,
-      0.999
+      0.69,
+      0.964,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7392,7 +7810,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.92,
+     "nights": 1.2,
      "direction": -1,
      "rise": [
       0.0,
@@ -7400,9 +7818,9 @@
       0.0
      ],
      "fall": [
-      0.812,
-      0.981,
-      0.998
+      0.678,
+      0.962,
+      0.997
      ]
     }
    },
@@ -7422,12 +7840,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.95,
+     "nights": 1.23,
      "direction": 1,
      "rise": [
-      0.8,
-      0.98,
-      0.998
+      0.665,
+      0.96,
+      0.997
      ],
      "fall": [
       0.0,
@@ -7452,7 +7870,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 0.99,
+     "nights": 1.25,
      "direction": -1,
      "rise": [
       0.0,
@@ -7460,9 +7878,9 @@
       0.0
      ],
      "fall": [
-      0.783,
-      0.978,
-      0.998
+      0.649,
+      0.957,
+      0.996
      ]
     }
    },
@@ -7482,12 +7900,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.01,
+     "nights": 1.27,
      "direction": 1,
      "rise": [
-      0.775,
-      0.977,
-      0.998
+      0.64,
+      0.956,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7512,7 +7930,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.01,
+     "nights": 1.28,
      "direction": -1,
      "rise": [
       0.0,
@@ -7520,9 +7938,9 @@
       0.0
      ],
      "fall": [
-      0.772,
-      0.976,
-      0.998
+      0.636,
+      0.955,
+      0.996
      ]
     }
    },
@@ -7542,12 +7960,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.01,
+     "nights": 1.28,
      "direction": 1,
      "rise": [
-      0.772,
-      0.976,
-      0.998
+      0.636,
+      0.955,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7572,7 +7990,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.03,
+     "nights": 1.3,
      "direction": -1,
      "rise": [
       0.0,
@@ -7580,9 +7998,9 @@
       0.0
      ],
      "fall": [
-      0.763,
-      0.975,
-      0.998
+      0.625,
+      0.953,
+      0.996
      ]
     }
    },
@@ -7602,12 +8020,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.04,
+     "nights": 1.31,
      "direction": 1,
      "rise": [
-      0.759,
-      0.975,
-      0.998
+      0.619,
+      0.952,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7632,12 +8050,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.06,
+     "nights": 1.32,
      "direction": 1,
      "rise": [
-      0.75,
-      0.973,
-      0.998
+      0.608,
+      0.95,
+      0.996
      ],
      "fall": [
       0.0,
@@ -7662,12 +8080,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.08,
+     "nights": 1.34,
      "direction": 1,
      "rise": [
-      0.742,
-      0.972,
-      0.998
+      0.597,
+      0.948,
+      0.995
      ],
      "fall": [
       0.0,
@@ -7692,12 +8110,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.09,
+     "nights": 1.35,
      "direction": 1,
      "rise": [
-      0.736,
-      0.971,
-      0.998
+      0.59,
+      0.946,
+      0.995
      ],
      "fall": [
       0.0,
@@ -7722,12 +8140,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.17,
+     "nights": 1.43,
      "direction": 1,
      "rise": [
-      0.697,
-      0.966,
-      0.997
+      0.543,
+      0.935,
+      0.994
      ],
      "fall": [
       0.0,
@@ -7752,7 +8170,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.17,
+     "nights": 1.44,
      "direction": -1,
      "rise": [
       0.0,
@@ -7760,9 +8178,9 @@
       0.0
      ],
      "fall": [
-      0.694,
-      0.965,
-      0.997
+      0.54,
+      0.935,
+      0.994
      ]
     }
    },
@@ -7782,12 +8200,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.22,
+     "nights": 1.49,
      "direction": 1,
      "rise": [
-      0.667,
-      0.961,
-      0.997
+      0.508,
+      0.926,
+      0.994
      ],
      "fall": [
       0.0,
@@ -7812,12 +8230,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.26,
+     "nights": 1.52,
      "direction": 1,
      "rise": [
-      0.646,
-      0.957,
-      0.996
+      0.485,
+      0.92,
+      0.993
      ],
      "fall": [
       0.0,
@@ -7842,7 +8260,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.29,
+     "nights": 1.55,
      "direction": -1,
      "rise": [
       0.0,
@@ -7850,9 +8268,9 @@
       0.0
      ],
      "fall": [
-      0.631,
-      0.954,
-      0.996
+      0.469,
+      0.915,
+      0.992
      ]
     }
    },
@@ -7872,12 +8290,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.33,
+     "nights": 1.59,
      "direction": 1,
      "rise": [
-      0.607,
-      0.95,
-      0.996
+      0.444,
+      0.907,
+      0.992
      ],
      "fall": [
       0.0,
@@ -7902,12 +8320,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.34,
+     "nights": 1.6,
      "direction": 1,
      "rise": [
-      0.601,
-      0.948,
-      0.996
+      0.438,
+      0.905,
+      0.991
      ],
      "fall": [
       0.0,
@@ -7932,12 +8350,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.35,
+     "nights": 1.61,
      "direction": 1,
      "rise": [
-      0.594,
-      0.947,
-      0.995
+      0.43,
+      0.902,
+      0.991
      ],
      "fall": [
       0.0,
@@ -7962,7 +8380,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.36,
+     "nights": 1.62,
      "direction": -1,
      "rise": [
       0.0,
@@ -7970,9 +8388,9 @@
       0.0
      ],
      "fall": [
-      0.589,
-      0.946,
-      0.995
+      0.425,
+      0.9,
+      0.991
      ]
     }
    },
@@ -7992,12 +8410,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.36,
+     "nights": 1.62,
      "direction": 1,
      "rise": [
-      0.587,
-      0.945,
-      0.995
+      0.423,
+      0.899,
+      0.991
      ],
      "fall": [
       0.0,
@@ -8022,7 +8440,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.39,
+     "nights": 1.66,
      "direction": -1,
      "rise": [
       0.0,
@@ -8030,9 +8448,9 @@
       0.0
      ],
      "fall": [
-      0.567,
-      0.941,
-      0.995
+      0.403,
+      0.892,
+      0.99
      ]
     }
    },
@@ -8052,7 +8470,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.39,
+     "nights": 1.66,
      "direction": -1,
      "rise": [
       0.0,
@@ -8060,9 +8478,9 @@
       0.0
      ],
      "fall": [
-      0.567,
-      0.941,
-      0.995
+      0.403,
+      0.892,
+      0.99
      ]
     }
    },
@@ -8082,12 +8500,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.4,
+     "nights": 1.66,
      "direction": 1,
      "rise": [
-      0.563,
-      0.94,
-      0.995
+      0.4,
+      0.89,
+      0.99
      ],
      "fall": [
       0.0,
@@ -8112,7 +8530,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.4,
+     "nights": 1.67,
      "direction": -1,
      "rise": [
       0.0,
@@ -8120,9 +8538,9 @@
       0.0
      ],
      "fall": [
-      0.56,
-      0.939,
-      0.995
+      0.397,
+      0.889,
+      0.99
      ]
     }
    },
@@ -8142,7 +8560,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.42,
+     "nights": 1.69,
      "direction": -1,
      "rise": [
       0.0,
@@ -8150,9 +8568,9 @@
       0.0
      ],
      "fall": [
-      0.55,
-      0.937,
-      0.995
+      0.386,
+      0.885,
+      0.989
      ]
     }
    },
@@ -8172,12 +8590,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.43,
+     "nights": 1.69,
      "direction": 1,
      "rise": [
-      0.546,
-      0.936,
-      0.994
+      0.383,
+      0.883,
+      0.989
      ],
      "fall": [
       0.0,
@@ -8202,12 +8620,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.45,
+     "nights": 1.72,
      "direction": 1,
      "rise": [
-      0.53,
-      0.932,
-      0.994
+      0.368,
+      0.876,
+      0.989
      ],
      "fall": [
       0.0,
@@ -8232,12 +8650,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.46,
+     "nights": 1.72,
      "direction": 1,
      "rise": [
-      0.527,
-      0.931,
-      0.994
+      0.365,
+      0.875,
+      0.988
      ],
      "fall": [
       0.0,
@@ -8262,12 +8680,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.49,
+     "nights": 1.76,
      "direction": 1,
      "rise": [
-      0.505,
-      0.925,
-      0.993
+      0.345,
+      0.865,
+      0.987
      ],
      "fall": [
       0.0,
@@ -8292,7 +8710,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.5,
+     "nights": 1.77,
      "direction": -1,
      "rise": [
       0.0,
@@ -8300,9 +8718,9 @@
       0.0
      ],
      "fall": [
-      0.499,
-      0.924,
-      0.993
+      0.34,
+      0.863,
+      0.987
      ]
     }
    },
@@ -8322,7 +8740,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.54,
+     "nights": 1.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -8330,9 +8748,9 @@
       0.0
      ],
      "fall": [
-      0.473,
-      0.916,
-      0.993
+      0.316,
+      0.849,
+      0.986
      ]
     }
    },
@@ -8352,7 +8770,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.54,
+     "nights": 1.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -8360,9 +8778,9 @@
       0.0
      ],
      "fall": [
-      0.473,
-      0.916,
-      0.993
+      0.316,
+      0.849,
+      0.986
      ]
     }
    },
@@ -8382,7 +8800,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.56,
+     "nights": 1.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -8390,9 +8808,9 @@
       0.0
      ],
      "fall": [
-      0.462,
-      0.913,
-      0.992
+      0.307,
+      0.844,
+      0.985
      ]
     }
    },
@@ -8412,7 +8830,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.57,
+     "nights": 1.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -8420,9 +8838,9 @@
       0.0
      ],
      "fall": [
-      0.458,
-      0.911,
-      0.992
+      0.304,
+      0.842,
+      0.985
      ]
     }
    },
@@ -8442,7 +8860,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.58,
+     "nights": 1.84,
      "direction": -1,
      "rise": [
       0.0,
@@ -8450,9 +8868,9 @@
       0.0
      ],
      "fall": [
-      0.451,
-      0.909,
-      0.992
+      0.298,
+      0.838,
+      0.984
      ]
     }
    },
@@ -8472,7 +8890,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.58,
+     "nights": 1.85,
      "direction": -1,
      "rise": [
       0.0,
@@ -8480,9 +8898,9 @@
       0.0
      ],
      "fall": [
-      0.448,
-      0.908,
-      0.992
+      0.296,
+      0.836,
+      0.984
      ]
     }
    },
@@ -8502,7 +8920,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.59,
+     "nights": 1.85,
      "direction": -1,
      "rise": [
       0.0,
@@ -8510,9 +8928,9 @@
       0.0
      ],
      "fall": [
-      0.444,
-      0.907,
-      0.992
+      0.292,
+      0.834,
+      0.984
      ]
     }
    },
@@ -8532,12 +8950,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.6,
+     "nights": 1.87,
      "direction": 1,
      "rise": [
-      0.436,
-      0.904,
-      0.991
+      0.285,
+      0.829,
+      0.983
      ],
      "fall": [
       0.0,
@@ -8562,7 +8980,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.6,
+     "nights": 1.87,
      "direction": -1,
      "rise": [
       0.0,
@@ -8570,9 +8988,9 @@
       0.0
      ],
      "fall": [
-      0.436,
-      0.904,
-      0.991
+      0.285,
+      0.829,
+      0.983
      ]
     }
    },
@@ -8592,12 +9010,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.62,
+     "nights": 1.88,
      "direction": 1,
      "rise": [
-      0.426,
-      0.9,
-      0.991
+      0.277,
+      0.823,
+      0.983
      ],
      "fall": [
       0.0,
@@ -8622,12 +9040,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.62,
+     "nights": 1.89,
      "direction": 1,
      "rise": [
-      0.424,
-      0.9,
-      0.991
+      0.276,
+      0.823,
+      0.983
      ],
      "fall": [
       0.0,
@@ -8652,7 +9070,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.63,
+     "nights": 1.89,
      "direction": -1,
      "rise": [
       0.0,
@@ -8660,9 +9078,9 @@
       0.0
      ],
      "fall": [
-      0.42,
-      0.898,
-      0.991
+      0.272,
+      0.82,
+      0.982
      ]
     }
    },
@@ -8682,7 +9100,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.64,
+     "nights": 1.9,
      "direction": -1,
      "rise": [
       0.0,
@@ -8690,9 +9108,9 @@
       0.0
      ],
      "fall": [
-      0.413,
-      0.896,
-      0.991
+      0.267,
+      0.816,
+      0.982
      ]
     }
    },
@@ -8712,7 +9130,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.66,
+     "nights": 1.93,
      "direction": -1,
      "rise": [
       0.0,
@@ -8720,9 +9138,9 @@
       0.0
      ],
      "fall": [
-      0.399,
-      0.89,
-      0.99
+      0.255,
+      0.807,
+      0.981
      ]
     }
    },
@@ -8742,7 +9160,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.71,
+     "nights": 1.97,
      "direction": -1,
      "rise": [
       0.0,
@@ -8750,9 +9168,9 @@
       0.0
      ],
      "fall": [
-      0.374,
-      0.879,
-      0.989
+      0.236,
+      0.79,
+      0.979
      ]
     }
    },
@@ -8772,7 +9190,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.72,
+     "nights": 1.98,
      "direction": -1,
      "rise": [
       0.0,
@@ -8780,9 +9198,9 @@
       0.0
      ],
      "fall": [
-      0.369,
-      0.877,
-      0.989
+      0.232,
+      0.786,
+      0.978
      ]
     }
    },
@@ -8802,12 +9220,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.74,
+     "nights": 2.01,
      "direction": 1,
      "rise": [
-      0.352,
-      0.868,
-      0.988
+      0.219,
+      0.773,
+      0.976
      ],
      "fall": [
       0.0,
@@ -8832,12 +9250,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.76,
+     "nights": 2.02,
      "direction": 1,
      "rise": [
-      0.343,
-      0.864,
-      0.987
+      0.212,
+      0.766,
+      0.976
      ],
      "fall": [
       0.0,
@@ -8862,12 +9280,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.76,
+     "nights": 2.03,
      "direction": 1,
      "rise": [
-      0.342,
-      0.864,
-      0.987
+      0.211,
+      0.766,
+      0.975
      ],
      "fall": [
       0.0,
@@ -8892,12 +9310,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.78,
+     "nights": 2.04,
      "direction": 1,
      "rise": [
-      0.334,
-      0.86,
-      0.987
+      0.206,
+      0.76,
+      0.975
      ],
      "fall": [
       0.0,
@@ -8922,12 +9340,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.78,
+     "nights": 2.05,
      "direction": 1,
      "rise": [
-      0.331,
-      0.857,
-      0.987
+      0.203,
+      0.756,
+      0.974
      ],
      "fall": [
       0.0,
@@ -8952,7 +9370,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.79,
+     "nights": 2.05,
      "direction": -1,
      "rise": [
       0.0,
@@ -8960,9 +9378,9 @@
       0.0
      ],
      "fall": [
-      0.328,
-      0.856,
-      0.986
+      0.201,
+      0.754,
+      0.974
      ]
     }
    },
@@ -8982,12 +9400,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.79,
+     "nights": 2.05,
      "direction": 1,
      "rise": [
-      0.328,
-      0.856,
-      0.986
+      0.201,
+      0.754,
+      0.974
      ],
      "fall": [
       0.0,
@@ -9012,7 +9430,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.83,
+     "nights": 2.09,
      "direction": -1,
      "rise": [
       0.0,
@@ -9020,9 +9438,9 @@
       0.0
      ],
      "fall": [
-      0.305,
-      0.842,
-      0.985
+      0.185,
+      0.734,
+      0.971
      ]
     }
    },
@@ -9042,12 +9460,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.84,
+     "nights": 2.1,
      "direction": 1,
      "rise": [
-      0.301,
-      0.84,
-      0.985
+      0.182,
+      0.73,
+      0.971
      ],
      "fall": [
       0.0,
@@ -9072,7 +9490,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 1.96,
+     "nights": 2.23,
      "direction": -1,
      "rise": [
       0.0,
@@ -9080,9 +9498,9 @@
       0.0
      ],
      "fall": [
-      0.238,
-      0.792,
-      0.979
+      0.139,
+      0.663,
+      0.96
      ]
     }
    },
@@ -9102,12 +9520,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.01,
+     "nights": 2.28,
      "direction": 1,
      "rise": [
-      0.218,
-      0.772,
-      0.976
+      0.126,
+      0.637,
+      0.955
      ],
      "fall": [
       0.0,
@@ -9132,12 +9550,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.03,
+     "nights": 2.29,
      "direction": 1,
      "rise": [
-      0.211,
-      0.765,
-      0.975
+      0.121,
+      0.627,
+      0.953
      ],
      "fall": [
       0.0,
@@ -9162,12 +9580,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.1,
+     "nights": 2.37,
      "direction": 1,
      "rise": [
-      0.182,
-      0.73,
-      0.971
+      0.103,
+      0.583,
+      0.944
      ],
      "fall": [
       0.0,
@@ -9192,12 +9610,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.12,
+     "nights": 2.38,
      "direction": 1,
      "rise": [
-      0.175,
-      0.721,
-      0.969
+      0.099,
+      0.572,
+      0.942
      ],
      "fall": [
       0.0,
@@ -9222,12 +9640,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.14,
+     "nights": 2.41,
      "direction": 1,
      "rise": [
-      0.166,
-      0.708,
-      0.967
+      0.093,
+      0.556,
+      0.939
      ],
      "fall": [
       0.0,
@@ -9252,12 +9670,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.15,
+     "nights": 2.41,
      "direction": 1,
      "rise": [
-      0.165,
-      0.707,
-      0.967
+      0.093,
+      0.555,
+      0.938
      ],
      "fall": [
       0.0,
@@ -9282,12 +9700,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.18,
+     "nights": 2.44,
      "direction": 1,
      "rise": [
-      0.155,
-      0.691,
-      0.965
+      0.087,
+      0.536,
+      0.934
      ],
      "fall": [
       0.0,
@@ -9312,7 +9730,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.19,
+     "nights": 2.45,
      "direction": -1,
      "rise": [
       0.0,
@@ -9320,9 +9738,9 @@
       0.0
      ],
      "fall": [
-      0.152,
-      0.686,
-      0.964
+      0.085,
+      0.53,
+      0.932
      ]
     }
    },
@@ -9342,7 +9760,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.19,
+     "nights": 2.45,
      "direction": -1,
      "rise": [
       0.0,
@@ -9350,9 +9768,9 @@
       0.0
      ],
      "fall": [
-      0.152,
-      0.686,
-      0.964
+      0.085,
+      0.53,
+      0.932
      ]
     }
    },
@@ -9372,7 +9790,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.2,
+     "nights": 2.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -9380,9 +9798,9 @@
       0.0
      ],
      "fall": [
-      0.147,
-      0.678,
-      0.962
+      0.082,
+      0.521,
+      0.93
      ]
     }
    },
@@ -9402,7 +9820,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.21,
+     "nights": 2.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -9410,9 +9828,9 @@
       0.0
      ],
      "fall": [
-      0.145,
-      0.674,
-      0.962
+      0.08,
+      0.516,
+      0.928
      ]
     }
    },
@@ -9432,12 +9850,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.24,
+     "nights": 2.51,
      "direction": 1,
      "rise": [
-      0.134,
-      0.654,
-      0.958
+      0.074,
+      0.494,
+      0.922
      ],
      "fall": [
       0.0,
@@ -9462,7 +9880,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.26,
+     "nights": 2.53,
      "direction": -1,
      "rise": [
       0.0,
@@ -9470,9 +9888,9 @@
       0.0
      ],
      "fall": [
-      0.13,
-      0.645,
-      0.957
+      0.071,
+      0.484,
+      0.919
      ]
     }
    },
@@ -9492,12 +9910,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.26,
+     "nights": 2.53,
      "direction": 1,
      "rise": [
-      0.13,
-      0.645,
-      0.957
+      0.071,
+      0.484,
+      0.919
      ],
      "fall": [
       0.0,
@@ -9522,12 +9940,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.32,
+     "nights": 2.59,
      "direction": 1,
      "rise": [
-      0.113,
-      0.608,
-      0.95
+      0.062,
+      0.445,
+      0.907
      ],
      "fall": [
       0.0,
@@ -9552,12 +9970,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.33,
+     "nights": 2.6,
      "direction": 1,
      "rise": [
-      0.111,
-      0.602,
-      0.949
+      0.06,
+      0.439,
+      0.905
      ],
      "fall": [
       0.0,
@@ -9582,7 +10000,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.33,
+     "nights": 2.6,
      "direction": -1,
      "rise": [
       0.0,
@@ -9590,9 +10008,9 @@
       0.0
      ],
      "fall": [
-      0.111,
-      0.602,
-      0.949
+      0.06,
+      0.439,
+      0.905
      ]
     }
    },
@@ -9612,12 +10030,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.37,
+     "nights": 2.63,
      "direction": 1,
      "rise": [
-      0.102,
-      0.581,
-      0.944
+      0.055,
+      0.417,
+      0.897
      ],
      "fall": [
       0.0,
@@ -9642,12 +10060,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.44,
+     "nights": 2.7,
      "direction": 1,
      "rise": [
-      0.087,
-      0.538,
-      0.934
+      0.047,
+      0.375,
+      0.88
      ],
      "fall": [
       0.0,
@@ -9672,7 +10090,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.44,
+     "nights": 2.7,
      "direction": -1,
      "rise": [
       0.0,
@@ -9680,9 +10098,9 @@
       0.0
      ],
      "fall": [
-      0.087,
-      0.538,
-      0.934
+      0.047,
+      0.375,
+      0.88
      ]
     }
    },
@@ -9702,12 +10120,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 2.49,
+     "nights": 2.76,
      "direction": 1,
      "rise": [
-      0.077,
-      0.504,
-      0.925
+      0.041,
+      0.344,
+      0.865
      ],
      "fall": [
       0.0,
@@ -9732,7 +10150,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.55,
+     "nights": 2.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -9740,9 +10158,9 @@
       0.0
      ],
      "fall": [
-      0.067,
-      0.468,
-      0.915
+      0.036,
+      0.313,
+      0.847
      ]
     }
    },
@@ -9762,7 +10180,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.56,
+     "nights": 2.83,
      "direction": -1,
      "rise": [
       0.0,
@@ -9770,9 +10188,9 @@
       0.0
      ],
      "fall": [
-      0.066,
-      0.462,
-      0.913
+      0.035,
+      0.307,
+      0.844
      ]
     }
    },
@@ -9792,12 +10210,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.6,
+     "nights": 2.86,
      "direction": 1,
      "rise": [
-      0.061,
-      0.44,
-      0.906
+      0.032,
+      0.289,
+      0.832
      ],
      "fall": [
       0.0,
@@ -9822,12 +10240,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.63,
+     "nights": 2.9,
      "direction": 1,
      "rise": [
-      0.056,
-      0.418,
-      0.898
+      0.03,
+      0.271,
+      0.819
      ],
      "fall": [
       0.0,
@@ -9852,7 +10270,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.63,
+     "nights": 2.9,
      "direction": -1,
      "rise": [
       0.0,
@@ -9860,9 +10278,9 @@
       0.0
      ],
      "fall": [
-      0.056,
-      0.418,
-      0.897
+      0.029,
+      0.27,
+      0.819
      ]
     }
    },
@@ -9882,7 +10300,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.76,
+     "nights": 3.03,
      "direction": -1,
      "rise": [
       0.0,
@@ -9890,9 +10308,9 @@
       0.0
      ],
      "fall": [
-      0.041,
-      0.342,
-      0.864
+      0.022,
+      0.212,
+      0.766
      ]
     }
    },
@@ -9912,12 +10330,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.78,
+     "nights": 3.05,
      "direction": 1,
      "rise": [
-      0.039,
-      0.33,
-      0.857
+      0.02,
+      0.203,
+      0.756
      ],
      "fall": [
       0.0,
@@ -9942,7 +10360,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.81,
+     "nights": 3.07,
      "direction": -1,
      "rise": [
       0.0,
@@ -9950,9 +10368,9 @@
       0.0
      ],
      "fall": [
-      0.037,
-      0.318,
-      0.85
+      0.019,
+      0.194,
+      0.745
      ]
     }
    },
@@ -9972,12 +10390,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.84,
+     "nights": 3.1,
      "direction": 1,
      "rise": [
-      0.034,
-      0.301,
-      0.84
+      0.018,
+      0.182,
+      0.73
      ],
      "fall": [
       0.0,
@@ -10002,7 +10420,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.86,
+     "nights": 3.12,
      "direction": -1,
      "rise": [
       0.0,
@@ -10010,9 +10428,9 @@
       0.0
      ],
      "fall": [
-      0.033,
-      0.291,
-      0.833
+      0.017,
+      0.175,
+      0.721
      ]
     }
    },
@@ -10032,7 +10450,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.87,
+     "nights": 3.14,
      "direction": -1,
      "rise": [
       0.0,
@@ -10040,9 +10458,9 @@
       0.0
      ],
      "fall": [
-      0.031,
-      0.283,
-      0.828
+      0.016,
+      0.169,
+      0.712
      ]
     }
    },
@@ -10062,12 +10480,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.87,
+     "nights": 3.14,
      "direction": 1,
      "rise": [
-      0.031,
-      0.283,
-      0.828
+      0.016,
+      0.169,
+      0.712
      ],
      "fall": [
       0.0,
@@ -10092,12 +10510,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.87,
+     "nights": 3.14,
      "direction": 1,
      "rise": [
-      0.031,
-      0.282,
-      0.827
+      0.016,
+      0.169,
+      0.712
      ],
      "fall": [
       0.0,
@@ -10122,12 +10540,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 2.97,
+     "nights": 3.23,
      "direction": 1,
      "rise": [
-      0.025,
-      0.236,
-      0.79
+      0.013,
+      0.138,
+      0.66
      ],
      "fall": [
       0.0,
@@ -10152,7 +10570,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.04,
+     "nights": 3.3,
      "direction": -1,
      "rise": [
       0.0,
@@ -10160,9 +10578,9 @@
       0.0
      ],
      "fall": [
-      0.021,
-      0.207,
-      0.761
+      0.011,
+      0.119,
+      0.621
      ]
     }
    },
@@ -10182,12 +10600,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.05,
+     "nights": 3.32,
      "direction": 1,
      "rise": [
-      0.02,
-      0.201,
-      0.754
+      0.011,
+      0.115,
+      0.612
      ],
      "fall": [
       0.0,
@@ -10212,7 +10630,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.09,
+     "nights": 3.36,
      "direction": -1,
      "rise": [
       0.0,
@@ -10220,9 +10638,9 @@
       0.0
      ],
      "fall": [
-      0.018,
-      0.185,
-      0.735
+      0.01,
+      0.105,
+      0.589
      ]
     }
    },
@@ -10242,12 +10660,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.12,
+     "nights": 3.38,
      "direction": 1,
      "rise": [
-      0.017,
-      0.177,
-      0.724
+      0.009,
+      0.1,
+      0.575
      ],
      "fall": [
       0.0,
@@ -10272,12 +10690,12 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 3.24,
+     "nights": 3.51,
      "direction": 1,
      "rise": [
-      0.013,
-      0.135,
-      0.655
+      0.007,
+      0.074,
+      0.495
      ],
      "fall": [
       0.0,
@@ -10302,7 +10720,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.29,
+     "nights": 3.55,
      "direction": -1,
      "rise": [
       0.0,
@@ -10310,9 +10728,9 @@
       0.0
      ],
      "fall": [
-      0.011,
-      0.122,
-      0.629
+      0.006,
+      0.067,
+      0.467
      ]
     }
    },
@@ -10332,7 +10750,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.33,
+     "nights": 3.59,
      "direction": -1,
      "rise": [
       0.0,
@@ -10340,9 +10758,9 @@
       0.0
      ],
      "fall": [
-      0.01,
-      0.112,
-      0.607
+      0.005,
+      0.061,
+      0.443
      ]
     }
    },
@@ -10362,7 +10780,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.36,
+     "nights": 3.62,
      "direction": -1,
      "rise": [
       0.0,
@@ -10370,9 +10788,9 @@
       0.0
      ],
      "fall": [
-      0.009,
-      0.105,
-      0.587
+      0.005,
+      0.057,
+      0.424
      ]
     }
    },
@@ -10392,7 +10810,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.37,
+     "nights": 3.64,
      "direction": -1,
      "rise": [
       0.0,
@@ -10400,9 +10818,9 @@
       0.0
      ],
      "fall": [
-      0.009,
-      0.101,
-      0.579
+      0.005,
+      0.055,
+      0.415
      ]
     }
    },
@@ -10422,7 +10840,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.39,
+     "nights": 3.65,
      "direction": -1,
      "rise": [
       0.0,
@@ -10430,9 +10848,9 @@
       0.0
      ],
      "fall": [
-      0.009,
-      0.098,
-      0.57
+      0.005,
+      0.053,
+      0.406
      ]
     }
    },
@@ -10452,7 +10870,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.39,
+     "nights": 3.66,
      "direction": -1,
      "rise": [
       0.0,
@@ -10460,9 +10878,9 @@
       0.0
      ],
      "fall": [
-      0.009,
-      0.097,
-      0.568
+      0.005,
+      0.053,
+      0.404
      ]
     }
    },
@@ -10482,7 +10900,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.44,
+     "nights": 3.7,
      "direction": -1,
      "rise": [
       0.0,
@@ -10490,9 +10908,9 @@
       0.0
      ],
      "fall": [
-      0.008,
-      0.087,
-      0.537
+      0.004,
+      0.047,
+      0.375
      ]
     }
    },
@@ -10512,12 +10930,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.44,
+     "nights": 3.7,
      "direction": 1,
      "rise": [
-      0.008,
-      0.087,
-      0.537
+      0.004,
+      0.047,
+      0.375
      ],
      "fall": [
       0.0,
@@ -10542,7 +10960,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.44,
+     "nights": 3.71,
      "direction": -1,
      "rise": [
       0.0,
@@ -10550,9 +10968,9 @@
       0.0
      ],
      "fall": [
-      0.008,
-      0.086,
-      0.535
+      0.004,
+      0.047,
+      0.373
      ]
     }
    },
@@ -10572,7 +10990,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.48,
+     "nights": 3.74,
      "direction": -1,
      "rise": [
       0.0,
@@ -10580,9 +10998,9 @@
       0.0
      ],
      "fall": [
-      0.007,
-      0.08,
-      0.515
+      0.004,
+      0.043,
+      0.354
      ]
     }
    },
@@ -10602,7 +11020,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.49,
+     "nights": 3.75,
      "direction": -1,
      "rise": [
       0.0,
@@ -10610,9 +11028,9 @@
       0.0
      ],
      "fall": [
-      0.007,
-      0.078,
-      0.509
+      0.004,
+      0.042,
+      0.348
      ]
     }
    },
@@ -10632,12 +11050,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.52,
+     "nights": 3.78,
      "direction": 1,
      "rise": [
-      0.006,
-      0.073,
-      0.488
+      0.003,
+      0.039,
+      0.33
      ],
      "fall": [
       0.0,
@@ -10662,7 +11080,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.55,
+     "nights": 3.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -10670,9 +11088,9 @@
       0.0
      ],
      "fall": [
-      0.006,
-      0.068,
-      0.469
+      0.003,
+      0.036,
+      0.313
      ]
     }
    },
@@ -10692,7 +11110,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.58,
+     "nights": 3.84,
      "direction": -1,
      "rise": [
       0.0,
@@ -10700,9 +11118,9 @@
       0.0
      ],
      "fall": [
-      0.006,
-      0.063,
-      0.452
+      0.003,
+      0.034,
+      0.298
      ]
     }
    },
@@ -10722,7 +11140,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.59,
+     "nights": 3.86,
      "direction": -1,
      "rise": [
       0.0,
@@ -10730,9 +11148,9 @@
       0.0
      ],
      "fall": [
-      0.005,
-      0.061,
-      0.441
+      0.003,
+      0.032,
+      0.29
      ]
     }
    },
@@ -10752,12 +11170,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.63,
+     "nights": 3.89,
      "direction": 1,
      "rise": [
-      0.005,
-      0.056,
-      0.422
+      0.003,
+      0.03,
+      0.273
      ],
      "fall": [
       0.0,
@@ -10782,7 +11200,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.67,
+     "nights": 3.94,
      "direction": -1,
      "rise": [
       0.0,
@@ -10790,9 +11208,9 @@
       0.0
      ],
      "fall": [
-      0.004,
-      0.051,
-      0.394
+      0.002,
+      0.027,
+      0.251
      ]
     }
    },
@@ -10812,7 +11230,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.72,
+     "nights": 3.99,
      "direction": -1,
      "rise": [
       0.0,
@@ -10820,9 +11238,9 @@
       0.0
      ],
      "fall": [
-      0.004,
-      0.045,
-      0.364
+      0.002,
+      0.024,
+      0.228
      ]
     }
    },
@@ -10842,12 +11260,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.73,
+     "nights": 4.0,
      "direction": 1,
      "rise": [
-      0.004,
-      0.044,
-      0.358
+      0.002,
+      0.023,
+      0.223
      ],
      "fall": [
       0.0,
@@ -10872,12 +11290,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.75,
+     "nights": 4.02,
      "direction": 1,
      "rise": [
-      0.004,
-      0.042,
-      0.348
+      0.002,
+      0.022,
+      0.216
      ],
      "fall": [
       0.0,
@@ -10902,12 +11320,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.79,
+     "nights": 4.05,
      "direction": 1,
      "rise": [
-      0.003,
-      0.039,
-      0.329
+      0.002,
+      0.02,
+      0.202
      ],
      "fall": [
       0.0,
@@ -10932,12 +11350,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.79,
+     "nights": 4.05,
      "direction": 1,
      "rise": [
-      0.003,
-      0.039,
-      0.329
+      0.002,
+      0.02,
+      0.202
      ],
      "fall": [
       0.0,
@@ -10962,7 +11380,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.82,
+     "nights": 4.09,
      "direction": -1,
      "rise": [
       0.0,
@@ -10970,9 +11388,9 @@
       0.0
      ],
      "fall": [
-      0.003,
-      0.035,
-      0.309
+      0.002,
+      0.019,
+      0.187
      ]
     }
    },
@@ -10992,7 +11410,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.93,
+     "nights": 4.19,
      "direction": -1,
      "rise": [
       0.0,
@@ -11000,9 +11418,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.028,
-      0.256
+      0.001,
+      0.014,
+      0.151
      ]
     }
    },
@@ -11022,7 +11440,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.96,
+     "nights": 4.22,
      "direction": -1,
      "rise": [
       0.0,
@@ -11030,9 +11448,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.025,
-      0.242
+      0.001,
+      0.013,
+      0.141
      ]
     }
    },
@@ -11052,12 +11470,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.97,
+     "nights": 4.23,
      "direction": 1,
      "rise": [
-      0.002,
-      0.025,
-      0.236
+      0.001,
+      0.013,
+      0.137
      ],
      "fall": [
       0.0,
@@ -11082,7 +11500,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.99,
+     "nights": 4.26,
      "direction": -1,
      "rise": [
       0.0,
@@ -11090,9 +11508,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.023,
-      0.225
+      0.001,
+      0.012,
+      0.13
      ]
     }
    },
@@ -11112,7 +11530,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 3.99,
+     "nights": 4.26,
      "direction": -1,
      "rise": [
       0.0,
@@ -11120,9 +11538,9 @@
       0.0
      ],
      "fall": [
-      0.002,
-      0.023,
-      0.225
+      0.001,
+      0.012,
+      0.13
      ]
     }
    },
@@ -11142,7 +11560,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.23,
+     "nights": 4.49,
      "direction": -1,
      "rise": [
       0.0,
@@ -11151,8 +11569,8 @@
      ],
      "fall": [
       0.001,
-      0.013,
-      0.14
+      0.007,
+      0.078
      ]
     }
    },
@@ -11172,12 +11590,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.3,
+     "nights": 4.57,
      "direction": 1,
      "rise": [
-      0.001,
-      0.011,
-      0.118
+      0.0,
+      0.006,
+      0.065
      ],
      "fall": [
       0.0,
@@ -11202,7 +11620,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.32,
+     "nights": 4.58,
      "direction": -1,
      "rise": [
       0.0,
@@ -11210,9 +11628,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.011,
-      0.115
+      0.0,
+      0.005,
+      0.063
      ]
     }
    },
@@ -11232,7 +11650,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.34,
+     "nights": 4.6,
      "direction": -1,
      "rise": [
       0.0,
@@ -11240,9 +11658,9 @@
       0.0
      ],
      "fall": [
-      0.001,
-      0.01,
-      0.11
+      0.0,
+      0.005,
+      0.06
      ]
     }
    },
@@ -11262,12 +11680,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.39,
+     "nights": 4.65,
      "direction": 1,
      "rise": [
-      0.001,
-      0.009,
-      0.098
+      0.0,
+      0.005,
+      0.053
      ],
      "fall": [
       0.0,
@@ -11292,7 +11710,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.93,
+     "nights": 5.2,
      "direction": -1,
      "rise": [
       0.0,
@@ -11301,8 +11719,8 @@
      ],
      "fall": [
       0.0,
-      0.002,
-      0.027
+      0.001,
+      0.014
      ]
     }
    },
@@ -11322,12 +11740,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.93,
+     "nights": 5.2,
      "direction": 1,
      "rise": [
       0.0,
-      0.002,
-      0.027
+      0.001,
+      0.014
      ],
      "fall": [
       0.0,
@@ -11352,7 +11770,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 4.95,
+     "nights": 5.21,
      "direction": -1,
      "rise": [
       0.0,
@@ -11361,8 +11779,8 @@
      ],
      "fall": [
       0.0,
-      0.002,
-      0.026
+      0.001,
+      0.014
      ]
     }
    },
@@ -11382,12 +11800,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.02,
+     "nights": 5.29,
      "direction": 1,
      "rise": [
       0.0,
-      0.002,
-      0.022
+      0.001,
+      0.011
      ],
      "fall": [
       0.0,
@@ -11412,12 +11830,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.21,
+     "nights": 5.47,
      "direction": 1,
      "rise": [
       0.0,
       0.001,
-      0.014
+      0.007
      ],
      "fall": [
       0.0,
@@ -11442,12 +11860,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.21,
+     "nights": 5.47,
      "direction": 1,
      "rise": [
       0.0,
       0.001,
-      0.014
+      0.007
      ],
      "fall": [
       0.0,
@@ -11472,7 +11890,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.42,
+     "nights": 5.69,
      "direction": -1,
      "rise": [
       0.0,
@@ -11481,8 +11899,8 @@
      ],
      "fall": [
       0.0,
-      0.001,
-      0.008
+      0.0,
+      0.004
      ]
     }
    },
@@ -11502,7 +11920,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.53,
+     "nights": 5.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -11511,8 +11929,8 @@
      ],
      "fall": [
       0.0,
-      0.001,
-      0.006
+      0.0,
+      0.003
      ]
     }
    },
@@ -11532,7 +11950,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.56,
+     "nights": 5.82,
      "direction": -1,
      "rise": [
       0.0,
@@ -11542,7 +11960,7 @@
      "fall": [
       0.0,
       0.0,
-      0.006
+      0.003
      ]
     }
    },
@@ -11562,7 +11980,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.66,
+     "nights": 5.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -11572,7 +11990,7 @@
      "fall": [
       0.0,
       0.0,
-      0.005
+      0.002
      ]
     }
    },
@@ -11592,7 +12010,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.77,
+     "nights": 6.04,
      "direction": -1,
      "rise": [
       0.0,
@@ -11602,7 +12020,7 @@
      "fall": [
       0.0,
       0.0,
-      0.003
+      0.002
      ]
     }
    },
@@ -11622,12 +12040,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.85,
+     "nights": 6.11,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.003
+      0.001
      ],
      "fall": [
       0.0,
@@ -11652,12 +12070,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 5.96,
+     "nights": 6.23,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.002
+      0.001
      ],
      "fall": [
       0.0,
@@ -11682,7 +12100,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.03,
+     "nights": 6.3,
      "direction": -1,
      "rise": [
       0.0,
@@ -11692,7 +12110,7 @@
      "fall": [
       0.0,
       0.0,
-      0.002
+      0.001
      ]
     }
    },
@@ -11712,12 +12130,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.05,
+     "nights": 6.32,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.002
+      0.001
      ],
      "fall": [
       0.0,
@@ -11742,7 +12160,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.2,
+     "nights": 6.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -11772,7 +12190,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.24,
+     "nights": 6.5,
      "direction": -1,
      "rise": [
       0.0,
@@ -11802,7 +12220,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.26,
+     "nights": 6.52,
      "direction": 1,
      "rise": [
       0.0,
@@ -11832,7 +12250,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.37,
+     "nights": 6.63,
      "direction": -1,
      "rise": [
       0.0,
@@ -11842,7 +12260,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.0
      ]
     }
    },
@@ -11862,12 +12280,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.37,
+     "nights": 6.63,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.001
+      0.0
      ],
      "fall": [
       0.0,
@@ -11892,12 +12310,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.45,
+     "nights": 6.72,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.001
+      0.0
      ],
      "fall": [
       0.0,
@@ -11922,12 +12340,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.45,
+     "nights": 6.72,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.001
+      0.0
      ],
      "fall": [
       0.0,
@@ -11952,12 +12370,12 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.51,
+     "nights": 6.78,
      "direction": 1,
      "rise": [
       0.0,
       0.0,
-      0.001
+      0.0
      ],
      "fall": [
       0.0,
@@ -11982,7 +12400,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.5,
+     "nights": 6.77,
      "direction": -1,
      "rise": [
       0.0,
@@ -11992,7 +12410,7 @@
      "fall": [
       0.0,
       0.0,
-      0.001
+      0.0
      ]
     }
    },
@@ -12012,7 +12430,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 6.93,
+     "nights": 7.19,
      "direction": 1,
      "rise": [
       0.0,
@@ -12042,7 +12460,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.04,
+     "nights": 7.3,
      "direction": -1,
      "rise": [
       0.0,
@@ -12072,7 +12490,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.27,
+     "nights": 7.54,
      "direction": 1,
      "rise": [
       0.0,
@@ -12102,7 +12520,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.52,
+     "nights": 7.79,
      "direction": 1,
      "rise": [
       0.0,
@@ -12132,7 +12550,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.66,
+     "nights": 7.93,
      "direction": -1,
      "rise": [
       0.0,
@@ -12162,7 +12580,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.65,
+     "nights": 7.91,
      "direction": 1,
      "rise": [
       0.0,
@@ -12192,7 +12610,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.65,
+     "nights": 7.91,
      "direction": 1,
      "rise": [
       0.0,
@@ -12222,7 +12640,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.9,
+     "nights": 8.16,
      "direction": 1,
      "rise": [
       0.0,
@@ -12252,7 +12670,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 7.9,
+     "nights": 8.16,
      "direction": -1,
      "rise": [
       0.0,
@@ -12282,7 +12700,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.01,
+     "nights": 8.27,
      "direction": 1,
      "rise": [
       0.0,
@@ -12312,7 +12730,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.1,
+     "nights": 8.37,
      "direction": -1,
      "rise": [
       0.0,
@@ -12342,7 +12760,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.21,
+     "nights": 8.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -12372,7 +12790,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.26,
+     "nights": 8.53,
      "direction": -1,
      "rise": [
       0.0,
@@ -12402,7 +12820,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.36,
+     "nights": 8.62,
      "direction": 1,
      "rise": [
       0.0,
@@ -12432,7 +12850,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.43,
+     "nights": 8.69,
      "direction": -1,
      "rise": [
       0.0,
@@ -12462,7 +12880,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 8.97,
+     "nights": 9.23,
      "direction": 1,
      "rise": [
       0.0,
@@ -12492,7 +12910,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.16,
+     "nights": 9.42,
      "direction": -1,
      "rise": [
       0.0,
@@ -12522,7 +12940,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.3,
+     "nights": 9.56,
      "direction": 1,
      "rise": [
       0.0,
@@ -12552,7 +12970,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 9.9,
+     "nights": 10.17,
      "direction": 1,
      "rise": [
       0.0,
@@ -12582,7 +13000,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 10.54,
+     "nights": 10.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -12612,7 +13030,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 10.54,
+     "nights": 10.81,
      "direction": 1,
      "rise": [
       0.0,
@@ -12642,7 +13060,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 10.64,
+     "nights": 10.9,
      "direction": 1,
      "rise": [
       0.0,
@@ -12672,7 +13090,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.11,
+     "nights": 11.37,
      "direction": -1,
      "rise": [
       0.0,
@@ -12702,7 +13120,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.32,
+     "nights": 11.58,
      "direction": -1,
      "rise": [
       0.0,
@@ -12732,7 +13150,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.52,
+     "nights": 11.78,
      "direction": 1,
      "rise": [
       0.0,
@@ -12762,7 +13180,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.69,
+     "nights": 11.96,
      "direction": 1,
      "rise": [
       0.0,
@@ -12792,7 +13210,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 11.69,
+     "nights": 11.96,
      "direction": -1,
      "rise": [
       0.0,
@@ -12822,7 +13240,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 12.42,
+     "nights": 12.69,
      "direction": -1,
      "rise": [
       0.0,
@@ -12852,7 +13270,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 12.72,
+     "nights": 12.98,
      "direction": 1,
      "rise": [
       0.0,
@@ -12882,7 +13300,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.12,
+     "nights": 13.39,
      "direction": 1,
      "rise": [
       0.0,
@@ -12912,7 +13330,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.41,
+     "nights": 13.67,
      "direction": -1,
      "rise": [
       0.0,
@@ -12942,7 +13360,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.44,
+     "nights": 13.7,
      "direction": -1,
      "rise": [
       0.0,
@@ -12972,7 +13390,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 13.87,
+     "nights": 14.13,
      "direction": -1,
      "rise": [
       0.0,
@@ -13002,7 +13420,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.27,
+     "nights": 14.54,
      "direction": 1,
      "rise": [
       0.0,
@@ -13032,7 +13450,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.27,
+     "nights": 14.54,
      "direction": 1,
      "rise": [
       0.0,
@@ -13062,7 +13480,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.27,
+     "nights": 14.54,
      "direction": 1,
      "rise": [
       0.0,
@@ -13092,7 +13510,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.41,
+     "nights": 14.67,
      "direction": -1,
      "rise": [
       0.0,
@@ -13122,7 +13540,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 14.53,
+     "nights": 14.79,
      "direction": -1,
      "rise": [
       0.0,
@@ -13152,7 +13570,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.52,
+     "nights": 14.78,
      "direction": -1,
      "rise": [
       0.0,
@@ -13182,7 +13600,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.92,
+     "nights": 15.19,
      "direction": 1,
      "rise": [
       0.0,
@@ -13212,7 +13630,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 14.96,
+     "nights": 15.22,
      "direction": -1,
      "rise": [
       0.0,
@@ -13242,7 +13660,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.38,
+     "nights": 15.65,
      "direction": 1,
      "rise": [
       0.0,
@@ -13272,7 +13690,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.5,
+     "nights": 15.77,
      "direction": -1,
      "rise": [
       0.0,
@@ -13302,7 +13720,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 15.86,
+     "nights": 16.13,
      "direction": -1,
      "rise": [
       0.0,
@@ -13332,7 +13750,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 16.35,
+     "nights": 16.61,
      "direction": -1,
      "rise": [
       0.0,
@@ -13362,7 +13780,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 16.76,
+     "nights": 17.02,
      "direction": 1,
      "rise": [
       0.0,
@@ -13392,7 +13810,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 16.81,
+     "nights": 17.07,
      "direction": -1,
      "rise": [
       0.0,
@@ -13422,7 +13840,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 17.82,
+     "nights": 18.09,
      "direction": -1,
      "rise": [
       0.0,
@@ -13452,7 +13870,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 18.55,
+     "nights": 18.81,
      "direction": 1,
      "rise": [
       0.0,
@@ -13482,7 +13900,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 19.11,
+     "nights": 19.37,
      "direction": 1,
      "rise": [
       0.0,
@@ -13512,7 +13930,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 19.81,
+     "nights": 20.08,
      "direction": -1,
      "rise": [
       0.0,
@@ -13542,7 +13960,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 20.74,
+     "nights": 21.0,
      "direction": 1,
      "rise": [
       0.0,
@@ -13572,7 +13990,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 21.7,
+     "nights": 21.97,
      "direction": 1,
      "rise": [
       0.0,
@@ -13602,7 +14020,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 22.48,
+     "nights": 22.74,
      "direction": -1,
      "rise": [
       0.0,
@@ -13632,7 +14050,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 23.19,
+     "nights": 23.45,
      "direction": -1,
      "rise": [
       0.0,
@@ -13662,7 +14080,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 24.88,
+     "nights": 25.14,
      "direction": 1,
      "rise": [
       0.0,
@@ -13692,7 +14110,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 26.02,
+     "nights": 26.29,
      "direction": 1,
      "rise": [
       0.0,
@@ -13722,7 +14140,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 26.02,
+     "nights": 26.29,
      "direction": 1,
      "rise": [
       0.0,
@@ -13752,7 +14170,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 26.08,
+     "nights": 26.34,
      "direction": 1,
      "rise": [
       0.0,
@@ -13782,7 +14200,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 27.34,
+     "nights": 27.6,
      "direction": -1,
      "rise": [
       0.0,
@@ -13812,7 +14230,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 27.66,
+     "nights": 27.92,
      "direction": 1,
      "rise": [
       0.0,
@@ -13842,7 +14260,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 28.13,
+     "nights": 28.4,
      "direction": 1,
      "rise": [
       0.0,
@@ -13872,7 +14290,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 28.13,
+     "nights": 28.4,
      "direction": 1,
      "rise": [
       0.0,
@@ -13902,7 +14320,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 29.66,
+     "nights": 29.92,
      "direction": -1,
      "rise": [
       0.0,
@@ -13932,7 +14350,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 29.66,
+     "nights": 29.92,
      "direction": 1,
      "rise": [
       0.0,
@@ -13962,7 +14380,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 34.55,
+     "nights": 34.81,
      "direction": -1,
      "rise": [
       0.0,
@@ -13992,7 +14410,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 34.55,
+     "nights": 34.81,
      "direction": 1,
      "rise": [
       0.0,
@@ -14022,7 +14440,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 37.77,
+     "nights": 38.03,
      "direction": 1,
      "rise": [
       0.0,
@@ -14052,7 +14470,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 39.94,
+     "nights": 40.2,
      "direction": 1,
      "rise": [
       0.0,
@@ -14082,7 +14500,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 42.93,
+     "nights": 43.2,
      "direction": 1,
      "rise": [
       0.0,
@@ -14112,7 +14530,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 44.8,
+     "nights": 45.07,
      "direction": -1,
      "rise": [
       0.0,
@@ -14142,7 +14560,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 45.31,
+     "nights": 45.57,
      "direction": -1,
      "rise": [
       0.0,
@@ -14172,7 +14590,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 45.31,
+     "nights": 45.57,
      "direction": 1,
      "rise": [
       0.0,
@@ -14202,7 +14620,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 53.51,
+     "nights": 53.77,
      "direction": -1,
      "rise": [
       0.0,
@@ -14232,7 +14650,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 53.88,
+     "nights": 54.15,
      "direction": 1,
      "rise": [
       0.0,
@@ -14262,7 +14680,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 58.21,
+     "nights": 58.47,
      "direction": -1,
      "rise": [
       0.0,
@@ -14292,7 +14710,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 62.83,
+     "nights": 63.09,
      "direction": -1,
      "rise": [
       0.0,
@@ -14322,7 +14740,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 62.45,
+     "nights": 62.72,
      "direction": -1,
      "rise": [
       0.0,
@@ -14352,7 +14770,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 67.2,
+     "nights": 67.46,
      "direction": -1,
      "rise": [
       0.0,
@@ -14382,7 +14800,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 91.85,
+     "nights": 92.11,
      "direction": 1,
      "rise": [
       0.0,
@@ -14412,7 +14830,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 97.92,
+     "nights": 98.18,
      "direction": -1,
      "rise": [
       0.0,
@@ -14442,7 +14860,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 125.55,
+     "nights": 125.81,
      "direction": 1,
      "rise": [
       0.0,
@@ -14472,7 +14890,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 135.04,
+     "nights": 135.3,
      "direction": 1,
      "rise": [
       0.0,
@@ -14502,7 +14920,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 135.04,
+     "nights": 135.3,
      "direction": 1,
      "rise": [
       0.0,
@@ -14532,7 +14950,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 181.41,
+     "nights": 181.67,
      "direction": 1,
      "rise": [
       0.0,
@@ -14562,7 +14980,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 239.57,
+     "nights": 239.84,
      "direction": -1,
      "rise": [
       0.0,
@@ -14592,7 +15010,7 @@
     "changedThisWeek": 0,
     "inSquad": true,
     "forecast": {
-     "nights": 284.73,
+     "nights": 284.99,
      "direction": -1,
      "rise": [
       0.0,
@@ -14622,7 +15040,7 @@
     "changedThisWeek": 0,
     "inSquad": false,
     "forecast": {
-     "nights": 761.87,
+     "nights": 762.13,
      "direction": 1,
      "rise": [
       0.0,
@@ -15122,56 +15540,7 @@
      ]
     }
    ]
-  },
-  "rivals": [
-   {
-    "id": 555,
-    "name": "Family League",
-    "rivals": 3,
-    "holding": {
-     "bboost": 3,
-     "3xc": 1,
-     "freehit": 3,
-     "wildcard": 3
-    },
-    "rows": [
-     {
-      "entry": 1001,
-      "teamName": "Rival United",
-      "rank": 1,
-      "total": 610,
-      "chipsLeft": [
-       "bboost",
-       "freehit",
-       "wildcard"
-      ]
-     },
-     {
-      "entry": 1002,
-      "teamName": "Bench Boosters",
-      "rank": 3,
-      "total": 595,
-      "chipsLeft": [
-       "bboost",
-       "freehit",
-       "wildcard"
-      ]
-     },
-     {
-      "entry": 1003,
-      "teamName": "Late Risers",
-      "rank": 4,
-      "total": 580,
-      "chipsLeft": [
-       "bboost",
-       "3xc",
-       "freehit",
-       "wildcard"
-      ]
-     }
-    ]
-   }
-  ]
+  }
  },
  "roadmap": {
   "weeks": [
@@ -58779,331 +59148,691 @@
    "pricePrediction": "Possible"
   }
  },
- "leagues": [
-  {
-   "id": 555,
-   "name": "Family League",
-   "kind": "full",
-   "picksFrom": "all",
-   "standing": {
-    "leaderGap": 10,
-    "above": {
-     "teamName": "Rival United",
-     "gap": 10
-    },
-    "below": {
-     "teamName": "Bench Boosters",
-     "gap": 5
-    }
-   },
-   "size": 4,
-   "rivalsWithPicks": 3,
-   "myRank": 2,
-   "myLastRank": 3,
-   "table": [
-    {
-     "entry": 11304359,
-     "teamName": "Clement's XI",
-     "manager": "Clement Adegbenro",
-     "rank": 2,
-     "position": 2,
-     "lastRank": 3,
-     "total": 600,
-     "eventPoints": 62,
-     "chip": null,
-     "captain": null,
-     "chipsLeft": null
-    },
-    {
-     "entry": 1001,
-     "teamName": "Rival United",
-     "manager": "Rival 1",
-     "rank": 1,
-     "position": 1,
-     "lastRank": 1,
-     "total": 610,
-     "eventPoints": 55,
-     "chip": null,
-     "captain": 83,
-     "chipsLeft": [
-      "bboost",
-      "freehit",
-      "wildcard"
-     ]
-    },
-    {
-     "entry": 1002,
-     "teamName": "Bench Boosters",
-     "manager": "Rival 2",
-     "rank": 3,
-     "position": 3,
-     "lastRank": 2,
-     "total": 595,
-     "eventPoints": 56,
-     "chip": "bboost",
-     "captain": 113,
-     "chipsLeft": [
-      "bboost",
-      "freehit",
-      "wildcard"
-     ]
-    },
-    {
-     "entry": 1003,
-     "teamName": "Late Risers",
-     "manager": "Rival 3",
-     "rank": 4,
-     "position": 4,
-     "lastRank": 3,
-     "total": 580,
-     "eventPoints": 57,
-     "chip": null,
-     "captain": 53,
-     "chipsLeft": [
-      "bboost",
-      "3xc",
-      "freehit",
-      "wildcard"
-     ]
-    }
-   ],
-   "mySquad": [
-    {
-     "playerId": 1,
-     "share": 1.0,
-     "xp": 1.34,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 3,
-     "share": 1.0,
-     "xp": 4.52,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 103,
-     "share": 1.0,
-     "xp": 3.98,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 8,
-     "share": 0.0,
-     "xp": 5.22,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 46,
-     "share": 1.0,
-     "xp": 3.01,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 78,
-     "share": 1.0,
-     "xp": 2.88,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 79,
-     "share": 1.0,
-     "xp": 1.2,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 113,
-     "share": 1.0,
-     "xp": 4.1,
-     "captainShare": 0.333
-    },
-    {
-     "playerId": 18,
-     "share": 0.0,
-     "xp": 4.24,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 83,
-     "share": 1.0,
-     "xp": 3.51,
-     "captainShare": 0.333
-    },
-    {
-     "playerId": 114,
-     "share": 1.0,
-     "xp": 3.87,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 213,
-     "share": 1.0,
-     "xp": 3.47,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 53,
-     "share": 1.0,
-     "xp": 5.27,
-     "captainShare": 0.333
-    },
-    {
-     "playerId": 28,
-     "share": 1.0,
-     "xp": 5.28,
-     "captainShare": 0.0
-    },
-    {
-     "playerId": 253,
-     "share": 1.0,
-     "xp": 2.02,
-     "captainShare": 0.0
-    }
-   ],
-   "exposure": {
-    "picksWeek": 12,
-    "groups": [
+ "topManagers": {
+  "gameweek": 12,
+  "fetchedAt": "2026-12-18T12:53:34.995844+00:00",
+  "tiers": [
+   {
+    "key": "1k",
+    "label": "Top 1k",
+    "teams": 40,
+    "cutoff": 1012,
+    "hits": 0.4,
+    "swing": 11.9,
+    "costing": [
      {
-      "key": "all",
-      "label": "Everyone",
-      "rivals": 3,
-      "swing": 15.3,
-      "costing": [
-       {
-        "playerId": 83,
-        "owned": 1.0,
-        "captained": 0.333,
-        "eo": 1.333,
-        "mine": 0,
-        "xp": 3.51,
-        "swing": -4.68
-       },
-       {
-        "playerId": 46,
-        "owned": 1.0,
-        "captained": 0.0,
-        "eo": 1.0,
-        "mine": 0,
-        "xp": 3.01,
-        "swing": -3.01
-       },
-       {
-        "playerId": 78,
-        "owned": 1.0,
-        "captained": 0.0,
-        "eo": 1.0,
-        "mine": 0,
-        "xp": 2.88,
-        "swing": -2.88
-       },
-       {
-        "playerId": 53,
-        "owned": 1.0,
-        "captained": 0.333,
-        "eo": 1.333,
-        "mine": 1,
-        "xp": 5.27,
-        "swing": -1.76
-       },
-       {
-        "playerId": 113,
-        "owned": 1.0,
-        "captained": 0.333,
-        "eo": 1.333,
-        "mine": 1,
-        "xp": 4.1,
-        "swing": -1.37
-       },
-       {
-        "playerId": 1,
-        "owned": 1.0,
-        "captained": 0.0,
-        "eo": 1.0,
-        "mine": 0,
-        "xp": 1.34,
-        "swing": -1.34
-       }
-      ],
-      "gaining": [
-       {
-        "playerId": 23,
-        "owned": 0.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 2,
-        "xp": 5.85,
-        "swing": 11.7
-       },
-       {
-        "playerId": 28,
-        "owned": 1.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 1,
-        "xp": 5.28,
-        "swing": 5.28
-       },
-       {
-        "playerId": 8,
-        "owned": 0.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 1,
-        "xp": 5.22,
-        "swing": 5.22
-       },
-       {
-        "playerId": 18,
-        "owned": 0.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 1,
-        "xp": 4.24,
-        "swing": 4.24
-       },
-       {
-        "playerId": 103,
-        "owned": 1.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 1,
-        "xp": 3.98,
-        "swing": 3.98
-       },
-       {
-        "playerId": 62,
-        "owned": 0.0,
-        "captained": 0.0,
-        "eo": 0.0,
-        "mine": 1,
-        "xp": 3.39,
-        "swing": 3.39
-       }
-      ]
+      "playerId": 192,
+      "owned": 0.103,
+      "captained": 0.051,
+      "eo": 0.154,
+      "mine": 0,
+      "xp": 4.37,
+      "swing": -0.67
+     },
+     {
+      "playerId": 217,
+      "owned": 0.179,
+      "captained": 0.0,
+      "eo": 0.179,
+      "mine": 0,
+      "xp": 3.69,
+      "swing": -0.66
+     },
+     {
+      "playerId": 41,
+      "owned": 0.154,
+      "captained": 0.0,
+      "eo": 0.154,
+      "mine": 0,
+      "xp": 4.12,
+      "swing": -0.63
+     },
+     {
+      "playerId": 12,
+      "owned": 0.128,
+      "captained": 0.026,
+      "eo": 0.128,
+      "mine": 0,
+      "xp": 4.51,
+      "swing": -0.58
+     },
+     {
+      "playerId": 232,
+      "owned": 0.179,
+      "captained": 0.0,
+      "eo": 0.179,
+      "mine": 0,
+      "xp": 3.22,
+      "swing": -0.58
+     },
+     {
+      "playerId": 244,
+      "owned": 0.128,
+      "captained": 0.0,
+      "eo": 0.128,
+      "mine": 0,
+      "xp": 4.34,
+      "swing": -0.56
+     }
+    ],
+    "gaining": [
+     {
+      "playerId": 23,
+      "owned": 0.308,
+      "captained": 0.231,
+      "eo": 0.538,
+      "mine": 2,
+      "xp": 5.85,
+      "swing": 8.55
+     },
+     {
+      "playerId": 8,
+      "owned": 0.051,
+      "captained": 0.051,
+      "eo": 0.103,
+      "mine": 1,
+      "xp": 5.22,
+      "swing": 4.68
+     },
+     {
+      "playerId": 18,
+      "owned": 0.051,
+      "captained": 0.0,
+      "eo": 0.051,
+      "mine": 1,
+      "xp": 4.24,
+      "swing": 4.02
+     },
+     {
+      "playerId": 10,
+      "owned": 0.103,
+      "captained": 0.026,
+      "eo": 0.128,
+      "mine": 1,
+      "xp": 4.55,
+      "swing": 3.97
+     },
+     {
+      "playerId": 113,
+      "owned": 0.051,
+      "captained": 0.0,
+      "eo": 0.051,
+      "mine": 1,
+      "xp": 4.1,
+      "swing": 3.89
+     },
+     {
+      "playerId": 53,
+      "owned": 0.154,
+      "captained": 0.128,
+      "eo": 0.282,
+      "mine": 1,
+      "xp": 5.27,
+      "swing": 3.78
+     }
+    ],
+    "owned": [
+     {
+      "playerId": 23,
+      "share": 0.3,
+      "mine": 2
+     },
+     {
+      "playerId": 28,
+      "share": 0.25,
+      "mine": 1
+     },
+     {
+      "playerId": 3,
+      "share": 0.2,
+      "mine": 1
+     },
+     {
+      "playerId": 217,
+      "share": 0.175,
+      "mine": 0
+     },
+     {
+      "playerId": 232,
+      "share": 0.175,
+      "mine": 0
+     },
+     {
+      "playerId": 41,
+      "share": 0.15,
+      "mine": 0
+     },
+     {
+      "playerId": 51,
+      "share": 0.15,
+      "mine": 0
+     },
+     {
+      "playerId": 53,
+      "share": 0.15,
+      "mine": 1
+     },
+     {
+      "playerId": 103,
+      "share": 0.15,
+      "mine": 1
+     },
+     {
+      "playerId": 12,
+      "share": 0.125,
+      "mine": 0
+     },
+     {
+      "playerId": 48,
+      "share": 0.125,
+      "mine": 0
+     },
+     {
+      "playerId": 95,
+      "share": 0.125,
+      "mine": 0
+     },
+     {
+      "playerId": 99,
+      "share": 0.125,
+      "mine": 0
+     }
+    ],
+    "captains": [
+     {
+      "playerId": 23,
+      "share": 0.225,
+      "mine": 2
+     },
+     {
+      "playerId": 28,
+      "share": 0.175,
+      "mine": 1
+     },
+     {
+      "playerId": 53,
+      "share": 0.125,
+      "mine": 1
+     },
+     {
+      "playerId": 103,
+      "share": 0.1,
+      "mine": 1
+     },
+     {
+      "playerId": 8,
+      "share": 0.05,
+      "mine": 1
+     },
+     {
+      "playerId": 43,
+      "share": 0.05,
+      "mine": 0
+     },
+     {
+      "playerId": 192,
+      "share": 0.05,
+      "mine": 0
+     },
+     {
+      "playerId": 240,
+      "share": 0.05,
+      "mine": 0
+     }
+    ],
+    "chips": {
+     "3xc": 0.125,
+     "bboost": 0.075,
+     "freehit": 0.025
+    },
+    "transferTeams": 39,
+    "transfersIn": [
+     {
+      "playerId": 23,
+      "share": 0.256,
+      "mine": 2
+     },
+     {
+      "playerId": 3,
+      "share": 0.205,
+      "mine": 1
+     },
+     {
+      "playerId": 28,
+      "share": 0.205,
+      "mine": 1
+     },
+     {
+      "playerId": 217,
+      "share": 0.179,
+      "mine": 0
+     },
+     {
+      "playerId": 232,
+      "share": 0.179,
+      "mine": 0
+     },
+     {
+      "playerId": 53,
+      "share": 0.154,
+      "mine": 1
+     },
+     {
+      "playerId": 103,
+      "share": 0.154,
+      "mine": 1
+     },
+     {
+      "playerId": 41,
+      "share": 0.128,
+      "mine": 0
+     },
+     {
+      "playerId": 48,
+      "share": 0.128,
+      "mine": 0
+     },
+     {
+      "playerId": 51,
+      "share": 0.128,
+      "mine": 0
+     }
+    ],
+    "transfersOut": [
+     {
+      "playerId": 109,
+      "share": 0.256,
+      "mine": 0
+     },
+     {
+      "playerId": 78,
+      "share": 0.205,
+      "mine": 0
+     },
+     {
+      "playerId": 169,
+      "share": 0.179,
+      "mine": 0
+     },
+     {
+      "playerId": 239,
+      "share": 0.179,
+      "mine": 0
+     },
+     {
+      "playerId": 3,
+      "share": 0.154,
+      "mine": 1
+     },
+     {
+      "playerId": 68,
+      "share": 0.154,
+      "mine": 0
+     },
+     {
+      "playerId": 142,
+      "share": 0.154,
+      "mine": 0
+     },
+     {
+      "playerId": 156,
+      "share": 0.154,
+      "mine": 0
+     },
+     {
+      "playerId": 1,
+      "share": 0.128,
+      "mine": 0
+     },
+     {
+      "playerId": 23,
+      "share": 0.128,
+      "mine": 2
      }
     ]
    },
-   "topCaptains": [
-    {
-     "playerId": 53,
-     "share": 1.0,
-     "xp": 5.27,
-     "captainShare": 0.333
+   {
+    "key": "5k",
+    "label": "Top 5k",
+    "teams": 200,
+    "cutoff": 968,
+    "hits": 0.44,
+    "swing": 12.8,
+    "costing": [
+     {
+      "playerId": 217,
+      "owned": 0.149,
+      "captained": 0.0,
+      "eo": 0.149,
+      "mine": 0,
+      "xp": 3.69,
+      "swing": -0.55
+     },
+     {
+      "playerId": 68,
+      "owned": 0.119,
+      "captained": 0.031,
+      "eo": 0.134,
+      "mine": 0,
+      "xp": 3.89,
+      "swing": -0.52
+     },
+     {
+      "playerId": 60,
+      "owned": 0.103,
+      "captained": 0.026,
+      "eo": 0.119,
+      "mine": 0,
+      "xp": 4.33,
+      "swing": -0.51
+     },
+     {
+      "playerId": 44,
+      "owned": 0.103,
+      "captained": 0.036,
+      "eo": 0.134,
+      "mine": 0,
+      "xp": 3.75,
+      "swing": -0.5
+     },
+     {
+      "playerId": 245,
+      "owned": 0.155,
+      "captained": 0.0,
+      "eo": 0.144,
+      "mine": 0,
+      "xp": 3.48,
+      "swing": -0.5
+     },
+     {
+      "playerId": 12,
+      "owned": 0.108,
+      "captained": 0.026,
+      "eo": 0.108,
+      "mine": 0,
+      "xp": 4.51,
+      "swing": -0.49
+     }
+    ],
+    "gaining": [
+     {
+      "playerId": 23,
+      "owned": 0.232,
+      "captained": 0.186,
+      "eo": 0.418,
+      "mine": 2,
+      "xp": 5.85,
+      "swing": 9.26
+     },
+     {
+      "playerId": 8,
+      "owned": 0.119,
+      "captained": 0.057,
+      "eo": 0.165,
+      "mine": 1,
+      "xp": 5.22,
+      "swing": 4.36
+     },
+     {
+      "playerId": 53,
+      "owned": 0.124,
+      "captained": 0.093,
+      "eo": 0.211,
+      "mine": 1,
+      "xp": 5.27,
+      "swing": 4.16
+     },
+     {
+      "playerId": 10,
+      "owned": 0.098,
+      "captained": 0.01,
+      "eo": 0.108,
+      "mine": 1,
+      "xp": 4.55,
+      "swing": 4.06
+     },
+     {
+      "playerId": 28,
+      "owned": 0.149,
+      "captained": 0.113,
+      "eo": 0.253,
+      "mine": 1,
+      "xp": 5.28,
+      "swing": 3.95
+     },
+     {
+      "playerId": 18,
+      "owned": 0.077,
+      "captained": 0.0,
+      "eo": 0.077,
+      "mine": 1,
+      "xp": 4.24,
+      "swing": 3.91
+     }
+    ],
+    "owned": [
+     {
+      "playerId": 23,
+      "share": 0.225,
+      "mine": 2
+     },
+     {
+      "playerId": 245,
+      "share": 0.15,
+      "mine": 0
+     },
+     {
+      "playerId": 3,
+      "share": 0.145,
+      "mine": 1
+     },
+     {
+      "playerId": 28,
+      "share": 0.145,
+      "mine": 1
+     },
+     {
+      "playerId": 217,
+      "share": 0.145,
+      "mine": 0
+     },
+     {
+      "playerId": 53,
+      "share": 0.12,
+      "mine": 1
+     },
+     {
+      "playerId": 8,
+      "share": 0.115,
+      "mine": 1
+     },
+     {
+      "playerId": 68,
+      "share": 0.115,
+      "mine": 0
+     },
+     {
+      "playerId": 95,
+      "share": 0.115,
+      "mine": 0
+     },
+     {
+      "playerId": 103,
+      "share": 0.11,
+      "mine": 1
+     },
+     {
+      "playerId": 228,
+      "share": 0.11,
+      "mine": 0
+     },
+     {
+      "playerId": 258,
+      "share": 0.11,
+      "mine": 0
+     },
+     {
+      "playerId": 7,
+      "share": 0.105,
+      "mine": 0
+     }
+    ],
+    "captains": [
+     {
+      "playerId": 23,
+      "share": 0.18,
+      "mine": 2
+     },
+     {
+      "playerId": 28,
+      "share": 0.11,
+      "mine": 1
+     },
+     {
+      "playerId": 53,
+      "share": 0.09,
+      "mine": 1
+     },
+     {
+      "playerId": 103,
+      "share": 0.06,
+      "mine": 1
+     },
+     {
+      "playerId": 8,
+      "share": 0.055,
+      "mine": 1
+     },
+     {
+      "playerId": 44,
+      "share": 0.035,
+      "mine": 0
+     },
+     {
+      "playerId": 68,
+      "share": 0.03,
+      "mine": 0
+     },
+     {
+      "playerId": 12,
+      "share": 0.025,
+      "mine": 0
+     }
+    ],
+    "chips": {
+     "3xc": 0.14,
+     "bboost": 0.065,
+     "freehit": 0.03,
+     "wildcard": 0.02
     },
-    {
-     "playerId": 113,
-     "share": 1.0,
-     "xp": 4.1,
-     "captainShare": 0.333
-    },
-    {
-     "playerId": 83,
-     "share": 1.0,
-     "xp": 3.51,
-     "captainShare": 0.333
-    }
-   ]
-  }
- ],
+    "transferTeams": 194,
+    "transfersIn": [
+     {
+      "playerId": 23,
+      "share": 0.206,
+      "mine": 2
+     },
+     {
+      "playerId": 217,
+      "share": 0.149,
+      "mine": 0
+     },
+     {
+      "playerId": 245,
+      "share": 0.144,
+      "mine": 0
+     },
+     {
+      "playerId": 3,
+      "share": 0.124,
+      "mine": 1
+     },
+     {
+      "playerId": 28,
+      "share": 0.113,
+      "mine": 1
+     },
+     {
+      "playerId": 103,
+      "share": 0.108,
+      "mine": 1
+     },
+     {
+      "playerId": 44,
+      "share": 0.103,
+      "mine": 0
+     },
+     {
+      "playerId": 60,
+      "share": 0.103,
+      "mine": 0
+     },
+     {
+      "playerId": 68,
+      "share": 0.103,
+      "mine": 0
+     },
+     {
+      "playerId": 228,
+      "share": 0.103,
+      "mine": 0
+     }
+    ],
+    "transfersOut": [
+     {
+      "playerId": 3,
+      "share": 0.165,
+      "mine": 1
+     },
+     {
+      "playerId": 169,
+      "share": 0.165,
+      "mine": 0
+     },
+     {
+      "playerId": 23,
+      "share": 0.129,
+      "mine": 2
+     },
+     {
+      "playerId": 78,
+      "share": 0.119,
+      "mine": 0
+     },
+     {
+      "playerId": 109,
+      "share": 0.119,
+      "mine": 0
+     },
+     {
+      "playerId": 28,
+      "share": 0.113,
+      "mine": 1
+     },
+     {
+      "playerId": 58,
+      "share": 0.113,
+      "mine": 0
+     },
+     {
+      "playerId": 8,
+      "share": 0.103,
+      "mine": 1
+     },
+     {
+      "playerId": 80,
+      "share": 0.103,
+      "mine": 0
+     },
+     {
+      "playerId": 217,
+      "share": 0.103,
+      "mine": 0
+     }
+    ]
+   }
+  ]
+ },
  "review": {
   "gameweek": 12,
   "average": 55,
@@ -61081,470 +61810,460 @@
    "active_chip": null,
    "hits": 0
   },
-  "leagues": [
+  "top": [
    {
-    "id": 555,
-    "name": "Family League",
-    "kind": "full",
-    "size": 4,
-    "teams": [
-     {
-      "entry": 11304359,
-      "teamName": "Clement's XI",
-      "rank": 2,
-      "totalBefore": 538,
-      "picks": [
-       {
-        "element": 1,
-        "position": 1,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 46,
-        "position": 2,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 3,
-        "position": 3,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 18,
-        "position": 4,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 78,
-        "position": 5,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 79,
-        "position": 6,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 213,
-        "position": 7,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 8,
-        "position": 8,
-        "is_captain": false,
-        "is_vice_captain": true,
-        "multiplier": 1
-       },
-       {
-        "element": 53,
-        "position": 9,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 113,
-        "position": 10,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 83,
-        "position": 11,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 114,
-        "position": 12,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 28,
-        "position": 13,
-        "is_captain": true,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 103,
-        "position": 14,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 253,
-        "position": 15,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       }
-      ],
-      "chip": null
-     },
-     {
-      "entry": 1001,
-      "teamName": "Rival United",
-      "rank": 1,
-      "totalBefore": 555,
-      "picks": [
-       {
-        "element": 1,
-        "position": 1,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 46,
-        "position": 2,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 3,
-        "position": 3,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 4,
-        "position": 4,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 78,
-        "position": 5,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 79,
-        "position": 6,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 213,
-        "position": 7,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 9,
-        "position": 8,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 53,
-        "position": 9,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 113,
-        "position": 10,
-        "is_captain": false,
-        "is_vice_captain": true,
-        "multiplier": 1
-       },
-       {
-        "element": 83,
-        "position": 11,
-        "is_captain": true,
-        "is_vice_captain": false,
-        "multiplier": 2
-       },
-       {
-        "element": 114,
-        "position": 12,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 28,
-        "position": 13,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 103,
-        "position": 14,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 253,
-        "position": 15,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       }
-      ],
-      "chip": null
-     },
-     {
-      "entry": 1002,
-      "teamName": "Bench Boosters",
-      "rank": 3,
-      "totalBefore": 539,
-      "picks": [
-       {
-        "element": 1,
-        "position": 1,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 46,
-        "position": 2,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 3,
-        "position": 3,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 5,
-        "position": 4,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 78,
-        "position": 5,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 79,
-        "position": 6,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 213,
-        "position": 7,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 10,
-        "position": 8,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 53,
-        "position": 9,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 113,
-        "position": 10,
-        "is_captain": true,
-        "is_vice_captain": true,
-        "multiplier": 2
-       },
-       {
-        "element": 83,
-        "position": 11,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 114,
-        "position": 12,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 28,
-        "position": 13,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 103,
-        "position": 14,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 253,
-        "position": 15,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       }
-      ],
-      "chip": "bboost"
-     },
-     {
-      "entry": 1003,
-      "teamName": "Late Risers",
-      "rank": 4,
-      "totalBefore": 523,
-      "picks": [
-       {
-        "element": 1,
-        "position": 1,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 46,
-        "position": 2,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 3,
-        "position": 3,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 6,
-        "position": 4,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 78,
-        "position": 5,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 79,
-        "position": 6,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 213,
-        "position": 7,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 11,
-        "position": 8,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 53,
-        "position": 9,
-        "is_captain": true,
-        "is_vice_captain": false,
-        "multiplier": 2
-       },
-       {
-        "element": 113,
-        "position": 10,
-        "is_captain": false,
-        "is_vice_captain": true,
-        "multiplier": 1
-       },
-       {
-        "element": 83,
-        "position": 11,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 1
-       },
-       {
-        "element": 114,
-        "position": 12,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 28,
-        "position": 13,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 103,
-        "position": 14,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       },
-       {
-        "element": 253,
-        "position": 15,
-        "is_captain": false,
-        "is_vice_captain": false,
-        "multiplier": 0
-       }
-      ],
-      "chip": null
-     }
-    ]
+    "key": "1k",
+    "label": "Top 1k",
+    "teams": 40,
+    "hits": 0.4,
+    "eo": {
+     "167": 0.125,
+     "48": 0.1,
+     "275": 0.1,
+     "142": 0.075,
+     "171": 0.1,
+     "23": 0.525,
+     "143": 0.1,
+     "188": 0.05,
+     "69": 0.05,
+     "28": 0.45,
+     "253": 0.025,
+     "235": 0.025,
+     "209": 0.025,
+     "137": 0.125,
+     "141": 0.05,
+     "201": 0.05,
+     "246": 0.1,
+     "153": 0.1,
+     "68": 0.05,
+     "192": 0.175,
+     "114": 0.05,
+     "297": 0.075,
+     "210": 0.05,
+     "59": 0.025,
+     "89": 0.025,
+     "78": 0.1,
+     "7": 0.1,
+     "232": 0.175,
+     "111": 0.05,
+     "220": 0.1,
+     "294": 0.075,
+     "72": 0.05,
+     "60": 0.05,
+     "287": 0.075,
+     "186": 0.025,
+     "76": 0.05,
+     "110": 0.1,
+     "244": 0.125,
+     "260": 0.1,
+     "52": 0.025,
+     "53": 0.275,
+     "190": 0.05,
+     "264": 0.025,
+     "239": 0.025,
+     "90": 0.025,
+     "257": 0.025,
+     "37": 0.075,
+     "245": 0.1,
+     "67": 0.025,
+     "49": 0.025,
+     "41": 0.15,
+     "266": 0.075,
+     "282": 0.1,
+     "176": 0.025,
+     "14": 0.05,
+     "219": 0.025,
+     "3": 0.2,
+     "80": 0.1,
+     "51": 0.15,
+     "12": 0.15,
+     "39": 0.025,
+     "113": 0.05,
+     "86": 0.05,
+     "103": 0.275,
+     "179": 0.05,
+     "183": 0.075,
+     "182": 0.05,
+     "228": 0.125,
+     "95": 0.125,
+     "140": 0.1,
+     "278": 0.125,
+     "205": 0.025,
+     "218": 0.075,
+     "284": 0.075,
+     "292": 0.05,
+     "158": 0.025,
+     "10": 0.125,
+     "251": 0.025,
+     "148": 0.05,
+     "175": 0.05,
+     "271": 0.1,
+     "213": 0.05,
+     "174": 0.05,
+     "280": 0.1,
+     "71": 0.05,
+     "43": 0.15,
+     "255": 0.025,
+     "124": 0.075,
+     "91": 0.05,
+     "258": 0.05,
+     "127": 0.025,
+     "4": 0.025,
+     "206": 0.1,
+     "70": 0.025,
+     "161": 0.075,
+     "135": 0.1,
+     "242": 0.05,
+     "291": 0.025,
+     "13": 0.025,
+     "197": 0.025,
+     "217": 0.175,
+     "177": 0.05,
+     "84": 0.025,
+     "204": 0.1,
+     "240": 0.15,
+     "105": 0.075,
+     "202": 0.125,
+     "295": 0.075,
+     "147": 0.025,
+     "46": 0.025,
+     "35": 0.05,
+     "75": 0.1,
+     "164": 0.025,
+     "92": 0.025,
+     "129": 0.025,
+     "223": 0.025,
+     "156": 0.05,
+     "99": 0.125,
+     "160": 0.05,
+     "152": 0.025,
+     "237": 0.025,
+     "33": 0.05,
+     "85": 0.025,
+     "203": 0.025,
+     "193": 0.1,
+     "29": 0.05,
+     "247": 0.05,
+     "281": 0.05,
+     "229": 0.075,
+     "289": 0.05,
+     "215": 0.025,
+     "178": 0.05,
+     "21": 0.025,
+     "163": 0.025,
+     "172": 0.025,
+     "40": 0.05,
+     "44": 0.1,
+     "216": 0.05,
+     "226": 0.1,
+     "261": 0.05,
+     "233": 0.025,
+     "207": 0.075,
+     "11": 0.025,
+     "55": 0.075,
+     "107": 0.025,
+     "101": 0.075,
+     "194": 0.025,
+     "288": 0.05,
+     "54": 0.075,
+     "128": 0.05,
+     "300": 0.075,
+     "16": 0.025,
+     "262": 0.025,
+     "112": 0.075,
+     "293": 0.025,
+     "267": 0.025,
+     "18": 0.05,
+     "58": 0.05,
+     "32": 0.075,
+     "169": 0.05,
+     "109": 0.075,
+     "285": 0.075,
+     "118": 0.025,
+     "106": 0.025,
+     "191": 0.05,
+     "165": 0.05,
+     "96": 0.05,
+     "254": 0.05,
+     "62": 0.05,
+     "248": 0.025,
+     "299": 0.025,
+     "38": 0.025,
+     "249": 0.025,
+     "42": 0.025,
+     "8": 0.125,
+     "115": 0.025,
+     "180": 0.05,
+     "121": 0.025,
+     "83": 0.025,
+     "27": 0.025,
+     "5": 0.025,
+     "88": 0.025
+    }
+   },
+   {
+    "key": "5k",
+    "label": "Top 5k",
+    "teams": 200,
+    "hits": 0.44,
+    "eo": {
+     "167": 0.085,
+     "48": 0.09,
+     "275": 0.08,
+     "142": 0.075,
+     "171": 0.05,
+     "23": 0.43,
+     "143": 0.04,
+     "188": 0.03,
+     "69": 0.025,
+     "28": 0.27,
+     "253": 0.01,
+     "136": 0.02,
+     "139": 0.01,
+     "235": 0.015,
+     "209": 0.02,
+     "137": 0.095,
+     "141": 0.07,
+     "201": 0.06,
+     "246": 0.055,
+     "153": 0.04,
+     "68": 0.145,
+     "192": 0.09,
+     "114": 0.065,
+     "297": 0.045,
+     "210": 0.045,
+     "59": 0.01,
+     "2": 0.02,
+     "126": 0.005,
+     "252": 0.005,
+     "89": 0.015,
+     "78": 0.075,
+     "7": 0.105,
+     "232": 0.095,
+     "111": 0.05,
+     "220": 0.095,
+     "294": 0.04,
+     "72": 0.035,
+     "60": 0.125,
+     "287": 0.07,
+     "186": 0.01,
+     "24": 0.005,
+     "15": 0.055,
+     "76": 0.06,
+     "110": 0.095,
+     "244": 0.065,
+     "260": 0.07,
+     "52": 0.025,
+     "53": 0.22,
+     "190": 0.06,
+     "264": 0.05,
+     "239": 0.07,
+     "90": 0.015,
+     "296": 0.01,
+     "73": 0.015,
+     "257": 0.005,
+     "37": 0.085,
+     "245": 0.145,
+     "67": 0.025,
+     "49": 0.015,
+     "41": 0.075,
+     "266": 0.065,
+     "282": 0.095,
+     "176": 0.06,
+     "14": 0.085,
+     "219": 0.03,
+     "119": 0.01,
+     "3": 0.145,
+     "80": 0.095,
+     "51": 0.075,
+     "12": 0.13,
+     "39": 0.055,
+     "113": 0.075,
+     "86": 0.055,
+     "103": 0.175,
+     "179": 0.075,
+     "256": 0.01,
+     "183": 0.065,
+     "56": 0.005,
+     "30": 0.035,
+     "182": 0.015,
+     "228": 0.11,
+     "95": 0.115,
+     "140": 0.08,
+     "278": 0.035,
+     "205": 0.03,
+     "218": 0.025,
+     "284": 0.035,
+     "1": 0.01,
+     "292": 0.065,
+     "158": 0.005,
+     "208": 0.02,
+     "10": 0.105,
+     "251": 0.02,
+     "148": 0.045,
+     "175": 0.02,
+     "271": 0.07,
+     "213": 0.045,
+     "174": 0.07,
+     "280": 0.05,
+     "71": 0.04,
+     "43": 0.085,
+     "255": 0.01,
+     "124": 0.045,
+     "87": 0.03,
+     "91": 0.06,
+     "258": 0.11,
+     "127": 0.045,
+     "4": 0.055,
+     "206": 0.095,
+     "70": 0.035,
+     "161": 0.035,
+     "135": 0.08,
+     "242": 0.035,
+     "291": 0.025,
+     "13": 0.045,
+     "197": 0.01,
+     "217": 0.145,
+     "177": 0.085,
+     "84": 0.025,
+     "204": 0.04,
+     "240": 0.08,
+     "105": 0.075,
+     "202": 0.07,
+     "295": 0.05,
+     "286": 0.015,
+     "147": 0.03,
+     "46": 0.02,
+     "35": 0.09,
+     "75": 0.095,
+     "164": 0.01,
+     "92": 0.02,
+     "129": 0.02,
+     "223": 0.005,
+     "156": 0.045,
+     "99": 0.07,
+     "160": 0.02,
+     "152": 0.005,
+     "237": 0.005,
+     "33": 0.06,
+     "85": 0.11,
+     "203": 0.065,
+     "193": 0.05,
+     "29": 0.015,
+     "247": 0.055,
+     "281": 0.07,
+     "270": 0.01,
+     "229": 0.065,
+     "289": 0.045,
+     "215": 0.04,
+     "178": 0.07,
+     "21": 0.015,
+     "159": 0.02,
+     "163": 0.005,
+     "172": 0.05,
+     "40": 0.045,
+     "44": 0.14,
+     "216": 0.035,
+     "226": 0.05,
+     "261": 0.03,
+     "233": 0.055,
+     "207": 0.05,
+     "222": 0.005,
+     "11": 0.055,
+     "55": 0.05,
+     "107": 0.03,
+     "45": 0.075,
+     "101": 0.05,
+     "194": 0.01,
+     "276": 0.03,
+     "145": 0.01,
+     "104": 0.005,
+     "288": 0.1,
+     "54": 0.085,
+     "128": 0.06,
+     "300": 0.12,
+     "16": 0.035,
+     "262": 0.01,
+     "112": 0.08,
+     "293": 0.02,
+     "267": 0.015,
+     "154": 0.01,
+     "18": 0.075,
+     "58": 0.08,
+     "241": 0.015,
+     "32": 0.035,
+     "169": 0.09,
+     "109": 0.08,
+     "285": 0.06,
+     "118": 0.03,
+     "106": 0.005,
+     "191": 0.07,
+     "165": 0.025,
+     "96": 0.045,
+     "254": 0.045,
+     "62": 0.045,
+     "248": 0.05,
+     "299": 0.065,
+     "181": 0.01,
+     "38": 0.045,
+     "243": 0.01,
+     "265": 0.02,
+     "74": 0.035,
+     "249": 0.03,
+     "42": 0.035,
+     "8": 0.19,
+     "115": 0.035,
+     "180": 0.12,
+     "66": 0.025,
+     "236": 0.025,
+     "212": 0.04,
+     "121": 0.03,
+     "83": 0.045,
+     "162": 0.01,
+     "27": 0.065,
+     "5": 0.07,
+     "88": 0.005,
+     "290": 0.03,
+     "94": 0.005,
+     "195": 0.015,
+     "17": 0.01,
+     "196": 0.025,
+     "234": 0.035,
+     "279": 0.01,
+     "211": 0.01,
+     "6": 0.03,
+     "100": 0.02,
+     "64": 0.025,
+     "108": 0.05,
+     "269": 0.005,
+     "98": 0.005,
+     "166": 0.045,
+     "130": 0.035,
+     "116": 0.03,
+     "26": 0.02,
+     "185": 0.005,
+     "31": 0.04,
+     "298": 0.015,
+     "77": 0.005,
+     "57": 0.005,
+     "283": 0.015,
+     "231": 0.04,
+     "150": 0.005,
+     "170": 0.015,
+     "272": 0.01,
+     "263": 0.015,
+     "146": 0.005,
+     "224": 0.005,
+     "63": 0.005,
+     "134": 0.005,
+     "25": 0.03,
+     "120": 0.01,
+     "9": 0.02,
+     "268": 0.01,
+     "274": 0.005,
+     "155": 0.005,
+     "187": 0.01
+    }
    }
   ]
  },

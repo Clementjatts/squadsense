@@ -1,0 +1,52 @@
+# Reads what the overall top 1k and 5k FPL managers own, captain, chip and
+# transfer, once per gameweek (jobs/squadsense/top_managers.py).
+#
+# It reads about 5,100 pages from FPL at one request a second, so it has
+# its own workflow and takes about 100 minutes. It starts every 2 hours; a
+# run for a gameweek already saved stops after one request, so only the
+# first run after each deadline does the work. The next regular sync puts
+# the totals on the website. GitHub's schedule skips some runs, which only
+# delays the read by a couple of hours.
+#
+# Needs the DATABASE_URL secret, like the sync.
+
+name: Top managers
+
+on:
+  schedule:
+    - cron: "40 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Read this gameweek again, even if it's already saved"
+        type: boolean
+        default: false
+
+concurrency:
+  group: top-managers
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: jobs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: jobs/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Read the top managers
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python -m squadsense.top_managers --force
+          else
+            python -m squadsense.top_managers
+          fi

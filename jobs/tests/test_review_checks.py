@@ -260,22 +260,22 @@ class PicksClient:
 
 
 def test_final_picks_replace_a_copy_saved_at_the_deadline(tmp_path):
-    from squadsense import leagues
+    from squadsense import team_picks
     from squadsense.storage import FileStorage
 
     storage = FileStorage(tmp_path)
     # Saved straight after the deadline, before FPL made the automatic subs.
     storage.save_raw("picks/1001/13", {"picks": [], "automatic_subs": []})
     PicksClient.calls = 0
-    first = leagues.final_picks(PicksClient(), storage, 1001, 13)
-    second = leagues.final_picks(PicksClient(), storage, 1001, 13)
+    first = team_picks.final_picks(PicksClient(), storage, 1001, 13)
+    second = team_picks.final_picks(PicksClient(), storage, 1001, 13)
     assert first["automatic_subs"] == [{"element_in": 183, "element_out": 31}]
     assert second == first
     assert PicksClient.calls == 1
 
 
 def test_final_picks_keep_the_saved_copy_when_fpl_fails(tmp_path):
-    from squadsense import leagues
+    from squadsense import team_picks
     from squadsense.fpl_client import FplApiError
     from squadsense.storage import FileStorage
 
@@ -285,7 +285,7 @@ def test_final_picks_keep_the_saved_copy_when_fpl_fails(tmp_path):
 
     storage = FileStorage(tmp_path)
     storage.save_raw("picks/1001/13", {"picks": [], "automatic_subs": []})
-    assert leagues.final_picks(FailingClient(), storage, 1001, 13) == {"picks": [], "automatic_subs": []}
+    assert team_picks.final_picks(FailingClient(), storage, 1001, 13) == {"picks": [], "automatic_subs": []}
 
 
 def test_model_forecast_keeps_fpls_own_xp_beside_ours(tmp_path):

@@ -14,8 +14,6 @@ TEAM_CODES = ["ARS", "MCI", "NEW", "CHE", "BHA", "AVL", "LIV", "MUN", "CRY", "BO
 CURRENT_WEEK = 12
 LAST_SCHEDULED_WEEK = 38
 TEAM_ID = 11304359
-LEAGUE_ID = 555
-RIVALS = [(1001, "Rival United"), (1002, "Bench Boosters"), (1003, "Late Risers")]
 
 # (name, club, position, price in tenths, how attacking he is 0-1, extras)
 NAMED_PLAYERS = [
@@ -256,30 +254,6 @@ def make_picks(squad_ids, captain_id, vice_id):
     ]
 
 
-def add_league(responses, players, squad_ids):
-    """One private league: your team plus the rivals, each with picks for the current week.
-
-    Rivals keep most of your squad but swap a few players, so
-    the exposure card has something to find.
-    """
-    rows = [{"entry": TEAM_ID, "entry_name": "Clement's XI", "player_name": "Clement Adegbenro",
-             "rank": 2, "last_rank": 3, "total": 600, "event_total": 62}]
-    outsiders = [player["id"] for player in players if player["id"] not in squad_ids]
-    for index, (entry, team_name) in enumerate(RIVALS):
-        rows.append({"entry": entry, "entry_name": team_name, "player_name": f"Rival {index + 1}",
-                     "rank": 1 if index == 0 else index + 2, "last_rank": index + 1, "total": 610 - index * 15, "event_total": 55 + index})
-        rival_squad = list(squad_ids)
-        for slot in (3, 7):  # swap a defender and a midfielder for outsiders in the same position
-            same_position = [p for p in outsiders if players[p - 1]["element_type"] == players[rival_squad[slot] - 1]["element_type"]]
-            rival_squad[slot] = same_position[index]
-        responses[f"entry/{entry}/event/{CURRENT_WEEK}/picks/"] = {
-            "active_chip": "bboost" if index == 1 else None,
-            "picks": make_picks(rival_squad, rival_squad[10 - index], rival_squad[9]),
-        }
-        responses[f"entry/{entry}/history/"] = {"current": [], "chips": [{"name": "3xc", "event": 4 + index}] if index < 2 else []}
-    responses[f"leagues-classic/{LEAGUE_ID}/standings/"] = {"standings": {"has_next": False, "page": 1, "results": rows}}
-
-
 def make_live(responses, players, week):
     """FPL's event/{gw}/live/ answer for one finished week, read from each player's invented history."""
     elements = []
@@ -322,7 +296,6 @@ def build_sample(seed=7):
     responses[f"entry/{TEAM_ID}/"] = {
         "id": TEAM_ID, "name": "Clement's XI", "player_first_name": "Clement", "player_last_name": "Adegbenro", "started_event": 1,
         "leagues": {"classic": [
-            {"id": LEAGUE_ID, "name": "Family League", "league_type": "x", "rank_count": len(RIVALS) + 1},
             {"id": 314, "name": "Overall", "league_type": "s", "rank_count": 11000000},
         ]},
     }
@@ -343,7 +316,6 @@ def build_sample(seed=7):
         "entry_history": {"event": CURRENT_WEEK, "bank": 14, "value": 1001, "event_transfers": 1},
         "picks": make_picks(squad_ids, by_name["Haaland"], by_name["Saka"]),
     }
-    add_league(responses, players, squad_ids)
     responses[f"event/{CURRENT_WEEK}/live/"] = make_live(responses, players, CURRENT_WEEK)
     # Strip the helper field so responses look like the real API.
     for player in players:
