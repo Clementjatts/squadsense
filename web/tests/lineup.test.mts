@@ -5,7 +5,7 @@
 // Run with: npm test
 
 import { readFileSync } from "node:fs";
-import { cleanDraftName, draftForSnapshot, isEmptyDraft } from "../lib/drafts.ts";
+import { draftForSnapshot, isEmptyDraft } from "../lib/drafts.ts";
 import { bestLineup, carryChoiceThroughMoves, setArmband, simulatePlan, swapInLineup, type LineupChoice } from "../lib/planning.ts";
 import type { Snapshot } from "../lib/types.ts";
 
@@ -95,7 +95,6 @@ check("a saved draft keeps this week's move", fitted.moves.length === 1 && fitte
 check("a saved draft drops past weeks' chips and captains", fitted.chips[pastWeek] === undefined && fitted.chips[week] === "bboost" && fitted.captains[pastWeek] === undefined);
 check("a saved draft keeps its lineups", fitted.lineups[week]?.captain === chosen.captain);
 check("an empty draft is recognized", isEmptyDraft(draftForSnapshot({}, snapshot)) && !isEmptyDraft(fitted));
-check("draft names are trimmed and shortened", cleanDraftName("   Roll   GW12   ") === "Roll GW12" && cleanDraftName("x".repeat(50)).length === 30 && cleanDraftName("   ") === "");
 
 // A move marked "Done on FPL" is in the squad once the sync has run, so a saved draft drops it.
 {

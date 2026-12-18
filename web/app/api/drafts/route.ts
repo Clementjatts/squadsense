@@ -1,8 +1,7 @@
 // /api/drafts keeps your Transfer Planner drafts in Supabase, so the Mac
-// and the phone see the same ones. GET lists them, PUT {name, draft} saves
-// one and DELETE {name} removes one. "current" is the draft saved as you
-// plan; up to MAX_NAMED_DRAFTS more are named scenarios. Signing in is
-// required, like every API route (see proxy.ts).
+// and the phone see the same one. GET lists them and PUT {name, draft}
+// saves one. Only "current", the draft saved as you plan, is accepted.
+// Signing in is required, like every API route (see proxy.ts).
 //
 // When Supabase isn't set up (501) or the planner_drafts table hasn't been
 // created yet (503), the Planner saves drafts in the browser instead.
@@ -10,7 +9,7 @@
 import { NextResponse } from "next/server";
 import { serverDatabase } from "@/lib/accounts";
 import { currentTeam } from "@/lib/currentTeam";
-import { CURRENT_DRAFT, MAX_NAMED_DRAFTS, cleanDraftName, draftSaveProblem, type PlannerDraft } from "@/lib/drafts";
+import { CURRENT_DRAFT, draftSaveProblem, type PlannerDraft } from "@/lib/drafts";
 
 export const dynamic = "force-dynamic";
 
@@ -45,32 +44,12 @@ export async function PUT(request: Request) {
   const setup = await database();
   if (!setup) return NextResponse.json({ error: NOT_SET_UP }, { status: 501 });
   const body = (await request.json()) as { name?: string; draft?: unknown };
-  const name = cleanDraftName(body.name ?? "");
-  if (!name || !body.draft) return NextResponse.json({ error: "A draft needs a name and its plan." }, { status: 400 });
+  if (body.name !== CURRENT_DRAFT || !body.draft) return NextResponse.json({ error: `Only the "${CURRENT_DRAFT}" draft and its plan can be saved.` }, { status: 400 });
   // A page opened before drafts had a version is refused, so it can't overwrite today's draft.
   const outOfDate = draftSaveProblem(body.draft as Partial<PlannerDraft>);
   if (outOfDate) return NextResponse.json({ error: outOfDate }, { status: 409 });
 
-  // A new named scenario only fits while there are fewer than MAX_NAMED_DRAFTS.
-  if (name !== CURRENT_DRAFT) {
-    const { data, error } = await setup.db.from(TABLE).select("name").eq("team_id", setup.teamId).neq("name", CURRENT_DRAFT);
-    if (error) return failure("check", error);
-    const others = data.filter((row) => row.name !== name);
-    if (others.length >= MAX_NAMED_DRAFTS) {
-      return NextResponse.json({ error: `You can keep ${MAX_NAMED_DRAFTS} scenarios. Delete one first.` }, { status: 409 });
-    }
-  }
-  const { error } = await setup.db.from(TABLE).upsert({ team_id: setup.teamId, name, draft: body.draft, updated_at: new Date().toISOString() });
+  const { error } = await setup.db.from(TABLE).upsert({ team_id: setup.teamId, name: CURRENT_DRAFT, draft: body.draft, updated_at: new Date().toISOString() });
   if (error) return failure("save", error);
-  return NextResponse.json({ saved: name });
-}
-
-export async function DELETE(request: Request) {
-  const setup = await database();
-  if (!setup) return NextResponse.json({ error: NOT_SET_UP }, { status: 501 });
-  const name = cleanDraftName(((await request.json()) as { name?: string }).name ?? "");
-  if (!name) return NextResponse.json({ error: "No draft name sent." }, { status: 400 });
-  const { error } = await setup.db.from(TABLE).delete().eq("team_id", setup.teamId).eq("name", name);
-  if (error) return failure("delete", error);
-  return NextResponse.json({ removed: name });
+  return NextResponse.json({ saved: CURRENT_DRAFT });
 }

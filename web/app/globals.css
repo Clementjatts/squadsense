@@ -703,11 +703,8 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .lineup-row .grow { flex-direction: row; align-items: center; gap: 8px; }
 .lineup-armband { flex: none; height: 18px; font-size: 11px; }
 
-/* Planner scenarios: a name box with Save, then one row per saved plan. */
-.scenario-save { display: flex; gap: 8px; }
-.scenario-save .bc-select { flex: 1; max-width: none; height: 40px; }
-.scenario-row { flex-wrap: wrap; }
-.scenario-meta { display: block; margin-top: 2px; }
+/* Planner: a failed draft save, or drafts kept only in this browser. */
+.planner-save-note { margin: 0 0 12px; }
 
 /* Review: season totals and the points-per-week chart. Bars over the FPL
    average are lime; the white tick marks the average. */
@@ -2055,7 +2052,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .summary-grid .muted { font-size: 11px; }
 .pl-page .planner-captain b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0; text-transform: none; }
 .pl-page .chip-picker .bc-select { height: 36px; border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
-.pl-page .scenario-save .bc-select { border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
 
 /* Five-week plan: mono gameweeks, the chip as a small mint tag. */
 .pl-page .solver-week { border-bottom-color: var(--ds-line-soft); }
