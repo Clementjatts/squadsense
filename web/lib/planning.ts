@@ -325,15 +325,6 @@ export function planScore(plans: WeekPlan[]): number {
   );
 }
 
-// Players who could replace `outId`: same position, not already in the
-// squad, best first over the planning window.
-export function replacementOptions(snapshot: Snapshot, squad: number[], outId: number): Player[] {
-  const outPlayer = snapshot.players[outId];
-  return Object.values(snapshot.players)
-    .filter((player) => player.position === outPlayer.position && !squad.includes(player.id))
-    .sort((a, b) => b.windowXp - a.windowXp);
-}
-
 // What a link from the player panel asks the Planner to do: ?buy=, ?sell=
 // or ?captain= with a player id.
 export type PlannerRequest = { kind: "buy" | "sell" | "captain"; playerId: number };

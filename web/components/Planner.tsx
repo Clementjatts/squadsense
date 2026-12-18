@@ -5,7 +5,6 @@
 // Nothing here talks to FPL: it's a sandbox for testing ideas. Phones hide
 // the pitch and use the "Pick who to sell" list (SellList) instead.
 
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedNumber } from "./AnimatedNumber";
 import { ApplyToFpl } from "./ApplyToFpl";
@@ -14,16 +13,15 @@ import { LineupEditor } from "./LineupEditor";
 import { usePlannerDrafts } from "./PlannerDrafts";
 import { SegmentedControl } from "./SegmentedControl";
 import { SellList } from "./SellList";
-import { TopScorers } from "./TopScorers";
+import { PlayersDrawer, type DrawerView } from "./PlayersDrawer";
 import { WeekMovesCard } from "./WeekMovesCard";
 import { formatFreeTransfers, formatGain, formatPrice, formatXp } from "@/lib/format";
 import {
-  MAX_PER_CLUB, planScore, plannerRequest, replacementOptions, setArmband, simulatePlan, swapInLineup,
+  planScore, plannerRequest, setArmband, simulatePlan, swapInLineup,
   type FreeHitSquads, type LineupChoice, type PlannedCaptains, type PlannedChips, type PlannedLineups, type PlannedMove, type PlannerChip, type WeekPlan,
 } from "@/lib/planning";
 import { pitchNote } from "@/lib/dashboard";
 import { freeHitSquadsFrom } from "@/lib/plannedWeek";
-import { rankScorers, seasonPoints } from "@/lib/topScorers";
 import { DRAFT_VERSION, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
 import type { Player, SolverPlan, Snapshot, Suggestion } from "@/lib/types";
 
@@ -63,8 +61,6 @@ function freeHitMoves(squad: number[], freeHitSquad: number[], players: Record<s
     });
 }
 
-const OPTIONS_SHOWN = 12;
-
 // `markedOuts`: players already marked "Done on FPL" as sold in the coming week (their moves show as made).
 export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOuts: number[] }) {
   const { players, weeks } = snapshot;
@@ -78,11 +74,10 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   const [pitchMode, setPitchMode] = useState<"transfers" | "lineup">("transfers");
   const [lineupPick, setLineupPick] = useState<number | null>(null); // player waiting for a swap or armband
   const [lineupMessage, setLineupMessage] = useState<string | null>(null);
-  const [replaceSort, setReplaceSort] = useState<"xp" | "points">("xp"); // how the replacement table is ordered
+  const [browsing, setBrowsing] = useState(false); // the Players drawer is open to browse, with nobody picked
+  const [bringInFromBrowse, setBringInFromBrowse] = useState(false); // the player waiting to come in was picked in the drawer's list
+  const [drawerMinimized, setDrawerMinimized] = useState(false);
   const [planBase, setPlanBase] = useState<string | undefined>(undefined); // planKey of the plan these moves were copied from
-  const replaceCardRef = useRef<HTMLElement>(null);
-  // Where to scroll the replacement card once it appears: set by a click, so opening the page with ?sell= doesn't jump.
-  const pendingScroll = useRef<ScrollLogicalPosition | null>(null);
   const sellListRef = useRef<HTMLElement>(null);
 
   // Links from the player panel (?buy=, ?sell= or ?captain=) start the
@@ -162,7 +157,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
 
   function chooseWeek(week: number) {
     setSelectedWeek(week);
-    setSwapOutId(null);
+    closeDrawer();
     setLineupPick(null);
     setLineupMessage(null);
   }
@@ -215,44 +210,43 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     setLineupMessage(null);
   }
 
-  // Adds a move this week and closes whichever picker led to it.
+  // Adds a move this week and closes the Players drawer that led to it.
   function addMove(outId: number, inId: number) {
     setMoves([...moves, { week: selectedWeek, outId, inId }]);
-    setSwapOutId(null);
-    setBringInId(null);
+    closeDrawer();
   }
 
-  // A pitch click (or Sell on a phone) starts a normal "replace this player"
-  // search, and drops any player waiting to be brought in. The replacement
-  // list sits under the pitch (above the sell list on phones), so the page
-  // scrolls just far enough to show it.
+  // A pitch click (or Sell on a phone) opens the Players drawer on who
+  // could replace him. A player waiting to come in is dropped.
   function pickPlayerToReplace(id: number) {
     setBringInId(null);
     setSwapOutId(id);
-    pendingScroll.current = window.matchMedia(PHONE_QUERY).matches ? "start" : "nearest";
+    setDrawerMinimized(false);
   }
 
-  // "Bring in" from the top scorers list: the same step as the player
-  // panel's "Add to plan", so the card above now asks who he replaces.
+  // "Bring in" in the drawer's list: the drawer now asks who he replaces,
+  // with a way back to the list.
   function pickPlayerToBringIn(id: number) {
     setSwapOutId(null);
     setBringInId(id);
-    pendingScroll.current = "start";
+    setBringInFromBrowse(true);
   }
 
-  // The replacement card only exists while a player is picked, so scroll to it after it renders.
-  useEffect(() => {
-    if (pendingScroll.current === null) return;
-    replaceCardRef.current?.scrollIntoView({ behavior: "smooth", block: pendingScroll.current });
-    pendingScroll.current = null;
-  }, [swapOutId, bringInId]);
+  // "Browse players": the drawer with nobody picked, ranked by season points.
+  function openBrowse() {
+    setSwapOutId(null);
+    setBringInId(null);
+    setBrowsing(true);
+    setDrawerMinimized(false);
+  }
 
-  // Why selling `outId` for `inId` this week isn't allowed, or null if it is.
-  function blockedReason(outId: number, inId: number): string | null {
-    const incoming = players[inId];
-    if (incoming.price > bankBeforeWeek + players[outId].sellingPrice) return "Too expensive";
-    const clubCount = weekPlan.squad.filter((id) => id !== outId && players[id].team === incoming.team).length;
-    return clubCount >= MAX_PER_CLUB ? `Already ${MAX_PER_CLUB} from ${incoming.team}` : null;
+  // Closes the drawer and forgets whoever was picked in it.
+  function closeDrawer() {
+    setSwapOutId(null);
+    setBringInId(null);
+    setBringInFromBrowse(false);
+    setBrowsing(false);
+    setDrawerMinimized(false);
   }
 
   // Removing a move also removes any later move that sold the player it
@@ -265,19 +259,13 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     );
   }
 
-  const outPlayer = swapOutId !== null ? players[swapOutId] : null;
-  const inPlayer = bringInId !== null ? players[bringInId] : null;
-  // Your players he could replace this week, weakest first.
-  const sellOptions = inPlayer
-    ? weekPlan.squad.filter((id) => players[id].position === inPlayer.position).sort((a, b) => players[a].windowXp - players[b].windowXp)
-    : [];
-  // Replacements in his position, best xP first, or most season points first.
-  const options =
-    swapOutId !== null
-      ? rankScorers(replacementOptions(snapshot, weekPlan.squad, swapOutId), "ALL", replaceSort)
-          .slice(0, OPTIONS_SHOWN)
-          .map((row) => row.player)
-      : [];
+  // What the Players drawer shows, if anything: a player to replace wins,
+  // then a player waiting to come in, then the plain list.
+  const drawerView: DrawerView | null =
+    swapOutId !== null ? { kind: "replace", outId: swapOutId }
+    : bringInId !== null ? { kind: "bringIn", inId: bringInId, fromBrowse: bringInFromBrowse }
+    : browsing ? { kind: "browse" }
+    : null;
   const incomingIds = weekMoves.map((move) => move.inId);
 
   const totalHits = plans.reduce((sum, plan) => sum + plan.hitPoints, 0);
@@ -376,17 +364,20 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
       <div className="row planner-row">
         {/* Hidden on phones, where the "Pick who to sell" list replaces the pitch. */}
         <div className="col-wide planner-pitch-col" style={{ flex: "1.25 1 660px" }}>
-          <SegmentedControl
-            label="What a click on the pitch does"
-            layoutGroup="planner-pitch-mode"
-            options={[{ value: "transfers", label: "Transfers" }, { value: "lineup", label: "Lineup" }]}
-            value={pitchMode}
-            onChange={(mode) => {
-              setPitchMode(mode);
-              setLineupPick(null);
-              setLineupMessage(null);
-            }}
-          />
+          <div className="planner-pitch-bar">
+            <SegmentedControl
+              label="What a click on the pitch does"
+              layoutGroup="planner-pitch-mode"
+              options={[{ value: "transfers", label: "Transfers" }, { value: "lineup", label: "Lineup" }]}
+              value={pitchMode}
+              onChange={(mode) => {
+                setPitchMode(mode);
+                setLineupPick(null);
+                setLineupMessage(null);
+              }}
+            />
+            <button type="button" className="btn" onClick={openBrowse}>Browse players</button>
+          </div>
           <BroadcastPitch
             title={`GW${selectedWeek} SQUAD`}
             hint={pitchMode === "transfers" ? "Click a player to replace him" : "Click two players to swap them"}
@@ -532,105 +523,22 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
 
       </div>
 
-      {/* Shown only while a player is picked to replace or bring in. The
-          table can run long, so it gets the full width under the pitch. */}
-      {(outPlayer || inPlayer) && (
-      <section className="card" ref={replaceCardRef}>
-        {/* Crossfade between "Suggested moves" and "Replace ...": the old
-            view fades out before the new one fades in. */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={outPlayer ? `replace-${outPlayer.id}` : `bring-${inPlayer!.id}`}
-            className="card-body"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {outPlayer ? (
-              <>
-                <div className="card-head">
-                  <h2>Replace {outPlayer.name}</h2>
-                  <button type="button" className="btn" onClick={() => setSwapOutId(null)}>
-                    Cancel
-                  </button>
-                </div>
-                <div className="replace-toolbar">
-                  <p className="muted" style={{ margin: 0 }}>
-                    You can spend up to {formatPrice(bankBeforeWeek + outPlayer.sellingPrice)} on a {outPlayer.position}.
-                  </p>
-                  <SegmentedControl
-                    label="Sort replacements by"
-                    layoutGroup="replace-sort"
-                    options={[
-                      { value: "xp", label: `xP next ${weeks.length}` },
-                      { value: "points", label: "Season points" },
-                    ]}
-                    value={replaceSort}
-                    onChange={setReplaceSort}
-                  />
-                </div>
-                <div className="table-wrap">
-                  <table className="planner-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Player</th>
-                        <th scope="col" className="right">Price</th>
-                        <th scope="col" className="right">Owned</th>
-                        <th scope="col" className="right"><span className="desktop-only">Season pts</span><span className="phone-only">Pts</span></th>
-                        <th scope="col" className="right">xP next {weeks.length}</th>
-                        <th scope="col" className="right">Gain</th>
-                        <th scope="col"><span className="visually-hidden">Add</span></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {options.map((option) => {
-                        const blocked = blockedReason(outPlayer.id, option.id);
-                        return (
-                          <tr key={option.id} style={{ opacity: blocked ? 0.5 : 1 }}>
-                            <td><strong>{option.name}</strong> <span className="muted">{option.team}</span></td>
-                            <td className="right">{formatPrice(option.price)}</td>
-                            <td className="right muted">{option.ownership.toFixed(1)}%</td>
-                            <td className="right">{seasonPoints(option)}</td>
-                            <td className="right"><b>{formatXp(option.windowXp)}</b></td>
-                            <td className={gainClass(option.windowXp - outPlayer.windowXp)}>{formatGain(option.windowXp - outPlayer.windowXp)}</td>
-                            <td>
-                              <button
-                                type="button"
-                                className="btn"
-                                disabled={blocked !== null}
-                                title={blocked ?? undefined}
-                                onClick={() => addMove(outPlayer.id, option.id)}
-                                aria-label={`Bring in ${option.name}`}
-                              >
-                                Add
-                              </button>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            ) : inPlayer && (
-              <BringInView
-                inPlayer={inPlayer}
-                sellOptions={sellOptions}
-                alreadyOwned={weekPlan.squad.includes(inPlayer.id)}
-                week={selectedWeek}
-                windowLength={weeks.length}
-                players={players}
-                blockedReason={blockedReason}
-                onSell={(outId) => addMove(outId, inPlayer.id)}
-                onCancel={() => setBringInId(null)}
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </section>
+      {drawerView && (
+        <PlayersDrawer
+          view={drawerView}
+          minimized={drawerMinimized}
+          players={players}
+          squad={weekPlan.squad}
+          bank={bankBeforeWeek}
+          week={selectedWeek}
+          windowLength={weeks.length}
+          onAdd={addMove}
+          onBringIn={pickPlayerToBringIn}
+          onBack={() => setBringInId(null)}
+          onMinimize={setDrawerMinimized}
+          onClose={closeDrawer}
+        />
       )}
-      <TopScorers players={players} squad={weekPlan.squad} week={selectedWeek} windowLength={weeks.length} onBringIn={pickPlayerToBringIn} />
       <SellList
         ref={sellListRef}
         squad={weekPlan.squad}
@@ -639,6 +547,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
         sellingIds={weekMoves.map((move) => move.outId)}
         selectedId={swapOutId}
         onSell={pickPlayerToReplace}
+        onBrowse={openBrowse}
       />
       {/* Phones: always here, listing all 15 (the pitch is hidden there). */}
       <LineupEditor
@@ -778,77 +687,3 @@ function SolverPlanCard({ plan, snapshot, onApply }: { plan: SolverPlan; snapsho
   );
 }
 
-// Green for a gain, grey for no gain or a loss, so a minus never looks good.
-function gainClass(gain: number): string {
-  return gain > 0 ? "right gain" : "right muted";
-}
-
-interface BringInViewProps {
-  inPlayer: Player;
-  sellOptions: number[];
-  alreadyOwned: boolean;
-  week: number;
-  windowLength: number;
-  players: Record<string, Player>;
-  blockedReason: (outId: number, inId: number) => string | null;
-  onSell: (outId: number) => void;
-  onCancel: () => void;
-}
-
-// "Bring in X": your players in his position, weakest first, each with a
-// Sell button. Opened by "Add to plan" in the player panel.
-function BringInView({ inPlayer, sellOptions, alreadyOwned, week, windowLength, players, blockedReason, onSell, onCancel }: BringInViewProps) {
-  return (
-    <>
-      <div className="card-head">
-        <h2>Bring in {inPlayer.name}</h2>
-        <button type="button" className="btn" onClick={onCancel}>Cancel</button>
-      </div>
-      <p className="muted" style={{ margin: 0 }}>
-        {inPlayer.team} {inPlayer.position}, {formatPrice(inPlayer.price)}, {formatXp(inPlayer.windowXp)} xP over the next {windowLength} weeks.
-        {alreadyOwned ? ` He is already in your GW${week} squad.` : ` Pick who he replaces in GW${week}.`}
-      </p>
-      {!alreadyOwned && (
-        <div className="table-wrap">
-          <table className="planner-table">
-            <thead>
-              <tr>
-                <th scope="col">Player</th>
-                <th scope="col" className="right">Sells for</th>
-                <th scope="col" className="right">xP next {windowLength}</th>
-                <th scope="col" className="right">Gain</th>
-                <th scope="col"><span className="visually-hidden">Sell</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {sellOptions.map((id) => {
-                const player = players[id];
-                const blocked = blockedReason(id, inPlayer.id);
-                return (
-                  <tr key={id} style={{ opacity: blocked ? 0.5 : 1 }}>
-                    <td><strong>{player.name}</strong> <span className="muted">{player.team}</span></td>
-                    <td className="right">{formatPrice(player.sellingPrice)}</td>
-                    <td className="right"><b>{formatXp(player.windowXp)}</b></td>
-                    <td className={gainClass(inPlayer.windowXp - player.windowXp)}>{formatGain(inPlayer.windowXp - player.windowXp)}</td>
-                    <td>
-                      <button
-                        type="button"
-                        className="btn"
-                        disabled={blocked !== null}
-                        title={blocked ?? undefined}
-                        onClick={() => onSell(id)}
-                        aria-label={`Sell ${player.name} for ${inPlayer.name}`}
-                      >
-                        Sell
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </>
-  );
-}
