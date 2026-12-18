@@ -25,15 +25,15 @@ export default async function ReviewPage() {
   if (!review) {
     return (
       <div className="bc-page">
-        <PageHero eyebrow="NO GAMEWEEK FINISHED YET" title="GAMEWEEK REVIEW" subtitle="The review appears once the first gameweek's points are final." />
+        <PageHero eyebrow="No gameweek finished yet" title="Gameweek review" subtitle="The review appears once the first gameweek's points are final." />
       </div>
     );
   }
   return (
     <div className="bc-page">
       <PageHero
-        eyebrow={`GW${review.gameweek} · POINTS FINAL`}
-        title="GAMEWEEK REVIEW"
+        eyebrow={`GW${review.gameweek} · points final`}
+        title="Gameweek review"
         subtitle="How your week went, and how close the model's expected points came."
         figures={heroFigures(review)}
       />

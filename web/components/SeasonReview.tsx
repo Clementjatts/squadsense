@@ -13,7 +13,7 @@ export function SeasonReview({ season }: { season: SeasonData }) {
       <div className="bc-section-head">
         <span className="bc-section-slash" aria-hidden="true" />
         <div>
-          <h2 className="bc-section-title">SEASON SO FAR</h2>
+          <h2 className="bc-section-title">Season so far</h2>
           <p className="bc-note">Every finished week since your team started</p>
         </div>
       </div>

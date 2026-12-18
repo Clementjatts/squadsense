@@ -22,15 +22,15 @@ export default async function ChipsPage() {
   const { snapshot } = await getSnapshot();
   const plan = snapshot.chipPlan;
   const roadmap = snapshot.roadmap ?? null;
-  const half = plan.halfStart === 1 ? "first-half" : "second-half";
+  const half = plan.halfStart === 1 ? "First-half" : "Second-half";
   // The week where the second set of chips starts, from FPL's chip windows.
   const gapWeek = plan.halfStart === 1 ? plan.halfStop + 1 : plan.halfStart;
   const laterHalves = (roadmap?.halves ?? []).filter((entry) => entry.start > plan.halfStop);
   return (
     <div className="bc-page">
       <PageHero
-        eyebrow={`${half.toUpperCase()} CHIPS EXPIRE ${formatWindowDeadline(plan.halfDeadline).toUpperCase()}`}
-        title="CHIP PLANNER"
+        eyebrow={`${half} chips expire ${formatWindowDeadline(plan.halfDeadline)}`}
+        title="Chip planner"
         subtitle={plan.source === "plan"
           ? "Decided together with your five-week transfer plan: a chip is played now only if it beats saving it for later. Later weeks are valued on the squad you're likely to have by then."
           : "Estimate only: there's no transfer plan for this squad yet, so each chip's best week is judged on its own."}
@@ -51,7 +51,7 @@ export default async function ChipsPage() {
           <div className="bc-section-head" id="roadmap">
             <span className="bc-section-slash" aria-hidden="true" />
             <div>
-              <h2 className="bc-section-title">ROAD TO GW38</h2>
+              <h2 className="bc-section-title">Road to GW38</h2>
               <p className="bc-note">The squad to aim for in each block of five weeks, against the squad you have and the one you&apos;re likely to have</p>
             </div>
           </div>

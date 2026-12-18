@@ -16,7 +16,7 @@ export default async function SignupPage() {
   if (await readSession((await cookies()).get(SESSION_COOKIE)?.value)) redirect("/");
   const open = accountsEnabled() && Boolean(process.env.INVITE_CODE) && sessionSecretConfigured();
   return (
-    <AccountStage eyebrow="JOIN WITH AN INVITE" title="CREATE ACCOUNT" text="Your own SquadSense for your own FPL team. You need the invite code Clement gave you.">
+    <AccountStage eyebrow="Join with an invite" title="Create account" text="Your own SquadSense for your own FPL team. You need the invite code Clement gave you.">
       {open ? <SignupForm /> : <p className="signin-error" role="alert">Sign-up is closed.</p>}
       <div className="signin-links">
         <Link href="/login">Already have an account? Sign in</Link>

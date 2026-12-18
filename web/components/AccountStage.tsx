@@ -24,7 +24,7 @@ export function AccountStage({ eyebrow, title, text, children }: AccountStagePro
         <span className="signin-stripe" aria-hidden="true" />
         <div className="signin-brand">
           <BrandMark size={40} />
-          <span className="signin-wordmark">SQUADSENSE</span>
+          <span className="signin-wordmark">SquadSense</span>
         </div>
         <div className="signin-heading">
           <span className="signin-eyebrow">{eyebrow}</span>
