@@ -1323,8 +1323,12 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .pd-club { flex: none; font-size: 12px; }
 .pd-points { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; color: var(--accent); }
 .pd-up { color: var(--accent); font-weight: 600; }
-.pd-owned td, .pd-blocked td { opacity: 0.5; }
+.pd-blocked td { opacity: 0.5; }
+.pd-owned td { opacity: 0.7; }
 .pd-owned td:last-child, .pd-blocked td:last-child { opacity: 1; }
+/* The player being replaced: a mint wash and tag, so he's easy to find in the ranking. */
+.pd-going-out td { background: rgba(52, 227, 160, 0.07); }
+.pd-going-out .pd-yours { border-color: rgba(52, 227, 160, 0.45); color: var(--accent); }
 /* Add, Yours and the blocked reason share one fixed slot. */
 .bc-page .pd-slot { width: 88px; height: 32px; min-height: 32px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pd-yours { border: 1px solid var(--ds-line); color: var(--muted); }

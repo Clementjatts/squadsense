@@ -26,7 +26,7 @@ The Planner had three player lists that do one job: "Replace X" (under the pitch
 
 ## How it behaves
 
-- Three states: replacing a player (position tabs held to his position, sorted by xP, players you own left out, rows you can't afford or that break the 3-per-club limit dimmed with the reason in place of Add), browsing (All by default, sorted by season points, your own players tagged Yours, Bring in on the rest) and bringing in (your players in his position, weakest first, each with Sell).
+- Three states: replacing a player (position tabs held to his position, sorted by xP, your own players kept in and tagged Yours so you can see where they rank (the one going out is lit and tagged Going out; the first version left them out until Clement asked for them back), rows you can't afford or that break the 3-per-club limit dimmed with the reason in place of Add), browsing (All by default, sorted by season points, your own players tagged Yours, Bring in on the rest) and bringing in (your players in his position, weakest first, each with Sell).
 - Sorts in every state: xP next N weeks, season points, points per £m. 15 rows, Show more up to 60.
 - Adding a move closes the drawer, and so do changing the gameweek, Escape and a click outside it. Clicks on a pitch player or a button that opens the drawer switch what it shows instead.
 - No page dimming on a Mac, so the pitch stays clickable. On a phone it is a tall sheet over a dimmed strip; tapping the strip closes it.

@@ -43,14 +43,14 @@ export function blockedReason(players: Record<string, Player>, squad: number[], 
   return null;
 }
 
-// The drawer's rows. Replacing: players in his position you don't own, each
-// with his gain and either Add or the reason he's blocked. Browsing: everyone
-// in the position tab, your own players marked as yours.
+// The drawer's rows. Replacing: everyone in his position, each with his gain
+// and either Add or the reason he's blocked. Browsing: everyone in the
+// position tab. Your own players stay in both, marked as yours, so you can
+// see where they rank.
 export function drawerRows({ players, squad, bank, outId, position, sort }: DrawerQuery): DrawerRow[] {
   const outPlayer = outId !== null ? players[outId] : null;
-  const pool = Object.values(players).filter((player) => !outPlayer || !squad.includes(player.id));
   const tab = outPlayer ? outPlayer.position : position;
-  return rankScorers(pool, tab, sort).map((row) => ({
+  return rankScorers(Object.values(players), tab, sort).map((row) => ({
     ...row,
     gain: outPlayer ? row.player.windowXp - outPlayer.windowXp : null,
     action: rowAction(players, squad, bank, outPlayer, row.player),

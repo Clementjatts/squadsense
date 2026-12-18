@@ -204,6 +204,7 @@ function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onB
                 key={row.player.id}
                 row={row}
                 showGain={outPlayer !== null}
+                goingOut={row.player.id === outPlayer?.id}
                 onAdd={() => (outPlayer ? onAdd(outPlayer.id, row.player.id) : onBringIn(row.player.id))}
                 addLabel={outPlayer ? "Add" : "Bring in"}
                 week={week}
@@ -222,10 +223,13 @@ function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onB
 }
 
 // One player's row: shirt, name and club, the numbers, then Add (or Bring
-// in), Yours, or the reason he can't come in, all in one fixed-width slot.
-function PlayerRow({ row, showGain, onAdd, addLabel, week }: { row: DrawerRow; showGain: boolean; onAdd: () => void; addLabel: string; week: number }) {
+// in), Yours, Going out, or the reason he can't come in, all in one
+// fixed-width slot. The player being replaced is lit so you can find him.
+function PlayerRow({ row, showGain, goingOut, onAdd, addLabel, week }: {
+  row: DrawerRow; showGain: boolean; goingOut: boolean; onAdd: () => void; addLabel: string; week: number;
+}) {
   const { rank, player, points, pointsPerMillion, gain, action } = row;
-  const rowClass = action.kind === "owned" ? "pd-owned" : action.kind === "blocked" ? "pd-blocked" : undefined;
+  const rowClass = goingOut ? "pd-going-out" : action.kind === "owned" ? "pd-owned" : action.kind === "blocked" ? "pd-blocked" : undefined;
   return (
     <tr className={rowClass}>
       <td className="right muted pd-rank">{rank}</td>
@@ -245,7 +249,7 @@ function PlayerRow({ row, showGain, onAdd, addLabel, week }: { row: DrawerRow; s
       <td className="right"><b>{formatXp(player.windowXp)}</b></td>
       {showGain && gain !== null && <td className={gain > 0 ? "right pd-gain pd-up" : "right pd-gain muted"}>{formatGain(gain)}</td>}
       <td className="right">
-        {action.kind === "owned" && <span className="pd-slot pd-yours">Yours</span>}
+        {action.kind === "owned" && <span className="pd-slot pd-yours">{goingOut ? "Going out" : "Yours"}</span>}
         {action.kind === "blocked" && (
           <span className="pd-slot pd-reason" title={action.block.detail}>
             {action.block.label}
