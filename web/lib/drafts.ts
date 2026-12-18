@@ -3,15 +3,12 @@
 // off. Drafts go to Supabase through /api/drafts; when that isn't
 // available they're kept in this browser instead, and the Planner says so.
 //
-// "current" is saved as you plan. Up to MAX_NAMED_DRAFTS more are named
-// scenarios, such as "Roll GW12" against "Wildcard GW12", to compare.
+// One draft, "current", is saved as you plan.
 
 import type { LineupChoice, PlannedCaptains, PlannedChips, PlannedLineups, PlannedMove } from "./planning";
 import type { Snapshot } from "./types";
 
 export const CURRENT_DRAFT = "current";
-export const MAX_NAMED_DRAFTS = 3;
-const NAME_LENGTH = 30;
 const BROWSER_KEY = "squadsense.plannerDrafts";
 // Every draft today's Planner saves carries this. A draft without it came
 // from a page opened before 29 November 2026, which can't tell a copy of
@@ -42,11 +39,6 @@ export interface SavedDraft {
 export interface DraftStore {
   where: "shared" | "browser";
   reason: string | null;
-}
-
-/** A draft name with spaces trimmed and cut to NAME_LENGTH characters, or "" if nothing is left. */
-export function cleanDraftName(name: string): string {
-  return name.trim().replace(/\s+/g, " ").slice(0, NAME_LENGTH);
 }
 
 // Keeps only the entries of a gameweek-keyed record whose week is still being planned.
@@ -210,7 +202,7 @@ function writeBrowserDrafts(drafts: Record<string, SavedDraft>): void {
 
 // Calls /api/drafts. Returns the JSON body, or throws an Error carrying the
 // route's own explanation, so callers can show it and fall back.
-async function callDrafts(method: "GET" | "PUT" | "DELETE", body?: object): Promise<Record<string, unknown>> {
+async function callDrafts(method: "GET" | "PUT", body?: object): Promise<Record<string, unknown>> {
   const response = await fetch("/api/drafts", {
     method,
     cache: "no-store",
@@ -244,7 +236,7 @@ export async function loadDrafts(): Promise<{ store: DraftStore; drafts: SavedDr
 /**
  * Saves one draft where drafts are being kept, falling back to the
  * browser if Supabase fails. Returns the store actually used. A refusal
- * (too many scenarios, say) is thrown for the Planner to show.
+ * (a page that's out of date) is thrown for the Planner to show.
  */
 export async function saveDraft(name: string, draft: PlannerDraft, store: DraftStore): Promise<DraftStore> {
   if (store.where === "shared") {
@@ -258,8 +250,6 @@ export async function saveDraft(name: string, draft: PlannerDraft, store: DraftS
       return { where: "browser", reason: (error as Error).message };
     }
   }
-  const named = Object.keys(browserDrafts()).filter((each) => each !== CURRENT_DRAFT && each !== name);
-  if (name !== CURRENT_DRAFT && named.length >= MAX_NAMED_DRAFTS) throw new Error(`You can keep ${MAX_NAMED_DRAFTS} scenarios. Delete one first.`);
   saveInBrowser(name, draft);
   return store;
 }
@@ -267,15 +257,4 @@ export async function saveDraft(name: string, draft: PlannerDraft, store: DraftS
 // Stores one draft in this browser under its name.
 function saveInBrowser(name: string, draft: PlannerDraft): void {
   writeBrowserDrafts({ ...browserDrafts(), [name]: { name, draft, updatedAt: new Date().toISOString() } });
-}
-
-/** Deletes one draft from wherever drafts are being kept. Errors are thrown for the Planner to show. */
-export async function deleteDraft(name: string, store: DraftStore): Promise<void> {
-  if (store.where === "shared") {
-    await callDrafts("DELETE", { name });
-    return;
-  }
-  const drafts = browserDrafts();
-  delete drafts[name];
-  writeBrowserDrafts(drafts);
 }

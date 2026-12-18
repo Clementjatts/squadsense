@@ -11,7 +11,7 @@ import { AnimatedNumber } from "./AnimatedNumber";
 import { ApplyToFpl } from "./ApplyToFpl";
 import { BroadcastPitch } from "./BroadcastPitch";
 import { LineupEditor } from "./LineupEditor";
-import { ScenariosCard, usePlannerDrafts } from "./PlannerDrafts";
+import { usePlannerDrafts } from "./PlannerDrafts";
 import { SegmentedControl } from "./SegmentedControl";
 import { SellList } from "./SellList";
 import { TopScorers } from "./TopScorers";
@@ -152,18 +152,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     setPlanBase(next.planKey);
   }, [currentDraft, snapshot]);
 
-  // Swaps the whole plan for a saved scenario.
-  function loadScenario(draft: PlannerDraft) {
-    setMoves(draft.moves);
-    setChips(draft.chips);
-    setCaptains(draft.captains);
-    setLineups(draft.lineups);
-    setPlanBase(undefined); // a scenario you chose is yours, so a newer plan never swaps it out
-    setSwapOutId(null);
-    setBringInId(null);
-    setLineupPick(null);
-    setLineupMessage(null);
-  }
   const totalScore = planScore(plans);
   const weekPlan = plans.find((plan) => plan.week === selectedWeek) ?? plans[0];
   const weekMoves = moves.filter((move) => move.week === selectedWeek);
@@ -363,6 +351,13 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
           </div>
         </section>
       </div>
+
+      {/* A failed save, or drafts kept only in this browser, is said here rather than lost quietly. */}
+      {(drafts.error || drafts.store.where === "browser") && (
+        <p className={drafts.error ? "bc-warn small planner-save-note" : "muted small planner-save-note"} role={drafts.error ? "alert" : undefined}>
+          {drafts.error ?? drafts.store.reason ?? "Your plan is saved in this browser only."}
+        </p>
+      )}
 
       {/* Your own changes were made on a plan that has since changed: offer the new one, never replace yours silently. */}
       {planChangedSince(currentDraft, snapshot) && (
@@ -636,7 +631,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
       </section>
       )}
       <TopScorers players={players} squad={weekPlan.squad} week={selectedWeek} windowLength={weeks.length} onBringIn={pickPlayerToBringIn} />
-      <ScenariosCard drafts={drafts} snapshot={snapshot} freeHitSquads={freeHitSquads} currentScore={totalScore} onLoad={loadScenario} />
       <SellList
         ref={sellListRef}
         squad={weekPlan.squad}
