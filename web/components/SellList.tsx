@@ -19,10 +19,11 @@ interface SellListProps {
   sellingIds: number[]; // players already sold this week
   selectedId: number | null; // the player whose replacement list is open
   onSell: (id: number) => void;
+  onBrowse: () => void; // opens the Players drawer with nobody picked
 }
 
 export const SellList = forwardRef<HTMLElement, SellListProps>(function SellList(
-  { squad, players, captain, sellingIds, selectedId, onSell },
+  { squad, players, captain, sellingIds, selectedId, onSell, onBrowse },
   ref,
 ) {
   const [position, setPosition] = useState<Position>("MID");
@@ -35,6 +36,7 @@ export const SellList = forwardRef<HTMLElement, SellListProps>(function SellList
     <section className="card sell-list phone-only" ref={ref} id="pick-who-to-sell" aria-label="Pick who to sell">
       <div className="card-head">
         <h2>Pick who to sell</h2>
+        <button type="button" className="btn" onClick={onBrowse}>Browse players</button>
       </div>
       <SegmentedControl
         label="Position"
