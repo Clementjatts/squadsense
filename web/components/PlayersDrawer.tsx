@@ -8,11 +8,12 @@
 // - browse: every player ranked by season points, points per £m or xP, with
 //   Bring in, which switches to the next view;
 // - bring in: your players in his position, weakest first, each with Sell.
-// The page isn't dimmed on a Mac, so the pitch stays clickable and a click
-// on another player switches who you're replacing. Minimize shrinks it to a
-// small card in the corner; phones get a full-height sheet.
+// A click anywhere outside it closes it, except on a pitch player or a
+// button that opens it, which switch what it shows instead. The page isn't
+// dimmed on a Mac, so the pitch stays clickable; phones get a tall sheet
+// over a dimmed page, and a tap on the dimmed part closes it.
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ClubKit } from "./ClubKit";
 import { PlayerLink } from "./PlayerPanel";
@@ -41,7 +42,6 @@ export type DrawerView =
 
 interface PlayersDrawerProps {
   view: DrawerView;
-  minimized: boolean;
   players: Record<string, Player>;
   squad: number[]; // the selected week's 15, after that week's planned moves
   bank: number; // money in the bank before this week's moves
@@ -50,56 +50,65 @@ interface PlayersDrawerProps {
   onAdd: (outId: number, inId: number) => void;
   onBringIn: (inId: number) => void;
   onBack: () => void; // from bring-in back to the list
-  onMinimize: (minimized: boolean) => void;
   onClose: () => void;
 }
 
-export function PlayersDrawer(props: PlayersDrawerProps) {
-  const { view, minimized, onClose } = props;
+// Clicks inside these don't close the drawer: the drawer itself, the player
+// panel it opens, and the pitch players and buttons that open it (they
+// switch what it shows instead of closing it and opening it again).
+const KEEPS_DRAWER_OPEN = ".pd, .player-panel, .panel-backdrop, .pt-field button, [data-opens-drawer]";
 
-  // Escape closes the drawer, unless the player panel is open on top of it (that closes first).
+export function PlayersDrawer(props: PlayersDrawerProps) {
+  const { view, onClose } = props;
+  const drawerRef = useRef<HTMLElement>(null);
+
+  // Escape closes the drawer, unless the player panel is open on top of it
+  // (that closes first). A click outside closes it too.
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape" && !document.querySelector(".player-panel")) onClose();
     }
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Element | null;
+      if (target && !target.closest(KEEPS_DRAWER_OPEN)) onClose();
+    }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [onClose]);
 
+  // Move keyboard focus into the drawer when it opens, so Tab starts there.
+  useEffect(() => drawerRef.current?.focus({ preventScroll: true }), []);
+
   return (
-    <AnimatePresence initial={false} mode="wait">
-      {minimized ? (
-        <MinimizedCard key="min" {...props} />
-      ) : (
-        <motion.aside
-          key="open"
-          className="pd"
-          aria-label="Players"
-          initial={{ x: 48, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 48, opacity: 0 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {view.kind === "bringIn" ? (
-            <BringInView key={`bring-${view.inId}`} {...props} view={view} />
-          ) : (
-            // A new player to replace, or switching to browse, starts the list afresh.
-            <PlayerList key={view.kind === "replace" ? `replace-${view.outId}` : "browse"} {...props} />
-          )}
-        </motion.aside>
-      )}
-    </AnimatePresence>
+    <>
+      <div className="pd-backdrop" aria-hidden="true" />
+      <motion.aside
+        ref={drawerRef}
+        tabIndex={-1}
+        className="pd"
+        aria-label="Players"
+        initial={{ x: 48, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {view.kind === "bringIn" ? (
+          <BringInView key={`bring-${view.inId}`} {...props} view={view} />
+        ) : (
+          // A new player to replace, or switching to browse, starts the list afresh.
+          <PlayerList key={view.kind === "replace" ? `replace-${view.outId}` : "browse"} {...props} />
+        )}
+      </motion.aside>
+    </>
   );
 }
 
-// The drawer's heading: a mono eyebrow, a shirt and name, and a short note, with minimize and close.
-function DrawerHead({ eyebrow, player, note, onMinimize, onClose, onBack }: {
-  eyebrow: string; player: Player | null; note: string; onMinimize: () => void; onClose: () => void; onBack?: () => void;
-}) {
-  // Focus the drawer's first button when it opens, so the keyboard starts there.
-  const firstButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => firstButton.current?.focus({ preventScroll: true }), []);
-
+// The drawer's heading: a mono eyebrow, a shirt and name, and a short note,
+// with a Back button in the bring-in view when it came from the list.
+function DrawerHead({ eyebrow, player, note, onBack }: { eyebrow: string; player: Player | null; note: string; onBack?: () => void }) {
   return (
     <div className="pd-head">
       <div className="pd-title">
@@ -113,20 +122,12 @@ function DrawerHead({ eyebrow, player, note, onMinimize, onClose, onBack }: {
         {player && <b className="pd-name">{player.name}</b>}
         <span className="pd-note">{note}</span>
       </div>
-      <div className="pd-actions">
-        <button ref={firstButton} type="button" className="btn pd-icon" onClick={onMinimize} aria-label="Minimize">
-          –
-        </button>
-        <button type="button" className="btn pd-icon" onClick={onClose} aria-label="Close">
-          ×
-        </button>
-      </div>
     </div>
   );
 }
 
 // The replace and browse views: tabs, sorts and the ranked rows.
-function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onBringIn, onMinimize, onClose }: PlayersDrawerProps) {
+function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onBringIn }: PlayersDrawerProps) {
   const outPlayer = view.kind === "replace" ? players[view.outId] : null;
   const [position, setPosition] = useState<ScorerPosition>("ALL");
   const [sort, setSort] = useState<ScorerSort>(outPlayer ? "xp" : "points");
@@ -152,8 +153,6 @@ function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onB
         eyebrow={outPlayer ? "Replacing" : "Players"}
         player={outPlayer}
         note={outPlayer ? `${outPlayer.position} · up to ${formatPrice(bank + outPlayer.sellingPrice)}` : `Bring one in for GW${week}`}
-        onMinimize={() => onMinimize(true)}
-        onClose={onClose}
       />
       <div className="pd-toolbar">
         {/* Replacing keeps to his position, so the tabs only show while browsing. */}
@@ -205,6 +204,7 @@ function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onB
                 key={row.player.id}
                 row={row}
                 showGain={outPlayer !== null}
+                goingOut={row.player.id === outPlayer?.id}
                 onAdd={() => (outPlayer ? onAdd(outPlayer.id, row.player.id) : onBringIn(row.player.id))}
                 addLabel={outPlayer ? "Add" : "Bring in"}
                 week={week}
@@ -223,10 +223,13 @@ function PlayerList({ view, players, squad, bank, week, windowLength, onAdd, onB
 }
 
 // One player's row: shirt, name and club, the numbers, then Add (or Bring
-// in), Yours, or the reason he can't come in, all in one fixed-width slot.
-function PlayerRow({ row, showGain, onAdd, addLabel, week }: { row: DrawerRow; showGain: boolean; onAdd: () => void; addLabel: string; week: number }) {
+// in), Yours, Going out, or the reason he can't come in, all in one
+// fixed-width slot. The player being replaced is lit so you can find him.
+function PlayerRow({ row, showGain, goingOut, onAdd, addLabel, week }: {
+  row: DrawerRow; showGain: boolean; goingOut: boolean; onAdd: () => void; addLabel: string; week: number;
+}) {
   const { rank, player, points, pointsPerMillion, gain, action } = row;
-  const rowClass = action.kind === "owned" ? "pd-owned" : action.kind === "blocked" ? "pd-blocked" : undefined;
+  const rowClass = goingOut ? "pd-going-out" : action.kind === "owned" ? "pd-owned" : action.kind === "blocked" ? "pd-blocked" : undefined;
   return (
     <tr className={rowClass}>
       <td className="right muted pd-rank">{rank}</td>
@@ -246,7 +249,7 @@ function PlayerRow({ row, showGain, onAdd, addLabel, week }: { row: DrawerRow; s
       <td className="right"><b>{formatXp(player.windowXp)}</b></td>
       {showGain && gain !== null && <td className={gain > 0 ? "right pd-gain pd-up" : "right pd-gain muted"}>{formatGain(gain)}</td>}
       <td className="right">
-        {action.kind === "owned" && <span className="pd-slot pd-yours">Yours</span>}
+        {action.kind === "owned" && <span className="pd-slot pd-yours">{goingOut ? "Going out" : "Yours"}</span>}
         {action.kind === "blocked" && (
           <span className="pd-slot pd-reason" title={action.block.detail}>
             {action.block.label}
@@ -263,7 +266,7 @@ function PlayerRow({ row, showGain, onAdd, addLabel, week }: { row: DrawerRow; s
 }
 
 // "Bring in X": your players in his position, weakest first, each with Sell.
-function BringInView({ view, players, squad, bank, week, windowLength, onAdd, onBack, onMinimize, onClose }: PlayersDrawerProps & { view: { kind: "bringIn"; inId: number; fromBrowse: boolean } }) {
+function BringInView({ view, players, squad, bank, week, windowLength, onAdd, onBack }: PlayersDrawerProps & { view: { kind: "bringIn"; inId: number; fromBrowse: boolean } }) {
   const inPlayer = players[view.inId];
   const owned = squad.includes(inPlayer.id);
   return (
@@ -272,8 +275,6 @@ function BringInView({ view, players, squad, bank, week, windowLength, onAdd, on
         eyebrow="Bring in"
         player={inPlayer}
         note={`${inPlayer.position} · ${formatPrice(inPlayer.price)}`}
-        onMinimize={() => onMinimize(true)}
-        onClose={onClose}
         onBack={view.fromBrowse ? onBack : undefined}
       />
       <div className="pd-body">
@@ -335,34 +336,5 @@ function BringInView({ view, players, squad, bank, week, windowLength, onAdd, on
         )}
       </div>
     </>
-  );
-}
-
-// The minimized drawer: who you're replacing (or bringing in) and the budget, with Open and Close.
-function MinimizedCard({ view, players, bank, onMinimize, onClose }: PlayersDrawerProps) {
-  const player = view.kind === "replace" ? players[view.outId] : view.kind === "bringIn" ? players[view.inId] : null;
-  const eyebrow = view.kind === "replace" ? "Replacing" : view.kind === "bringIn" ? "Bring in" : "Players";
-  const note = view.kind === "replace" && player ? `${player.position} · up to ${formatPrice(bank + player.sellingPrice)}` : null;
-  return (
-    <motion.div
-      className="pd-min"
-      role="region"
-      aria-label="Players, minimized"
-      initial={{ y: 24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 24, opacity: 0 }}
-      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <span className="pd-eyebrow">{eyebrow}</span>
-      {player && <ClubKit clubCode={player.team} isGoalkeeper={player.position === "GK"} width={20} />}
-      {player && <b className="pd-name">{player.name}</b>}
-      {note && <span className="pd-note">{note}</span>}
-      <button type="button" className="btn primary" onClick={() => onMinimize(false)}>
-        Open list
-      </button>
-      <button type="button" className="btn pd-icon" onClick={onClose} aria-label="Close">
-        ×
-      </button>
-    </motion.div>
   );
 }

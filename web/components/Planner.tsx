@@ -76,7 +76,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   const [lineupMessage, setLineupMessage] = useState<string | null>(null);
   const [browsing, setBrowsing] = useState(false); // the Players drawer is open to browse, with nobody picked
   const [bringInFromBrowse, setBringInFromBrowse] = useState(false); // the player waiting to come in was picked in the drawer's list
-  const [drawerMinimized, setDrawerMinimized] = useState(false);
   const [planBase, setPlanBase] = useState<string | undefined>(undefined); // planKey of the plan these moves were copied from
   const sellListRef = useRef<HTMLElement>(null);
 
@@ -221,7 +220,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   function pickPlayerToReplace(id: number) {
     setBringInId(null);
     setSwapOutId(id);
-    setDrawerMinimized(false);
   }
 
   // "Bring in" in the drawer's list: the drawer now asks who he replaces,
@@ -237,7 +235,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     setSwapOutId(null);
     setBringInId(null);
     setBrowsing(true);
-    setDrawerMinimized(false);
   }
 
   // Closes the drawer and forgets whoever was picked in it.
@@ -246,7 +243,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     setBringInId(null);
     setBringInFromBrowse(false);
     setBrowsing(false);
-    setDrawerMinimized(false);
   }
 
   // Removing a move also removes any later move that sold the player it
@@ -376,7 +372,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
                 setLineupMessage(null);
               }}
             />
-            <button type="button" className="btn" onClick={openBrowse}>Browse players</button>
+            <button type="button" className="btn" data-opens-drawer onClick={openBrowse}>Browse players</button>
           </div>
           <BroadcastPitch
             title={`GW${selectedWeek} SQUAD`}
@@ -526,7 +522,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
       {drawerView && (
         <PlayersDrawer
           view={drawerView}
-          minimized={drawerMinimized}
           players={players}
           squad={weekPlan.squad}
           bank={bankBeforeWeek}
@@ -535,7 +530,6 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
           onAdd={addMove}
           onBringIn={pickPlayerToBringIn}
           onBack={() => setBringInId(null)}
-          onMinimize={setDrawerMinimized}
           onClose={closeDrawer}
         />
       )}

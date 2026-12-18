@@ -38,12 +38,12 @@ check("an affordable player from another club is allowed", blockedReason(players
 
 const replacing = drawerRows({ players, squad, bank, outId: 8, position: "ALL", sort: "xp" });
 check("replacing keeps only his position", replacing.every((row) => row.player.position === "MID"));
-check("replacing leaves your own players out", replacing.every((row) => !squad.includes(row.player.id)));
-check("replacing sorts by xP", replacing.map((row) => row.player.id).join() === "5,4,6");
+check("replacing sorts by xP, your own players included", replacing.map((row) => row.player.id).join() === "5,4,6,1,3,2,8");
+check("your own players are marked as yours", replacing.filter((row) => row.action.kind === "owned").map((row) => row.player.id).join() === "1,3,2,8");
 check("gain is xP over the player going out", replacing[0].gain === 20);
 check("a blocked row carries its reason", replacing[0].action.kind === "blocked" && replacing[1].action.kind === "blocked");
 check("an allowed row can be added", replacing[2].action.kind === "add");
-check("ranks count from 1 after filtering", replacing.map((row) => row.rank).join() === "1,2,3");
+check("ranks count from 1 after filtering", replacing.map((row) => row.rank).join() === "1,2,3,4,5,6,7");
 
 const browsing = drawerRows({ players, squad, bank, outId: null, position: "ALL", sort: "points" });
 check("browsing lists every position", browsing.length === list.length);
