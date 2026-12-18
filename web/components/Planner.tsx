@@ -671,9 +671,9 @@ function SolverPlanCard({ plan, snapshot, onApply }: { plan: SolverPlan; snapsho
       </ol>
       <a href="/plan" className="btn">See the full plan and why</a>
       <div className="solver-actions">
-        <button type="button" className="btn primary" onClick={onApply}>Load into planner</button>
+        <button type="button" className="btn primary" onClick={onApply}>Reset to the plan</button>
         <span className="muted">
-          Replaces everything you&apos;ve planned so far.
+          Undoes your own changes and puts the plan back.
           {!plan.finishedSearch && " The solver hit its time limit, so a slightly better plan may exist."}
         </span>
       </div>
