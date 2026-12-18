@@ -160,16 +160,17 @@ def clubs_that_played_recently(fixtures, now=None):
     return clubs
 
 
-def histories_to_fetch(bootstrap, cached, cached_pasts, priority_ids, full_refresh, fixtures=()):
+def histories_to_fetch(bootstrap, history_ids, past_ids, priority_ids, full_refresh, fixtures=()):
     """Player ids whose match history needs downloading this run.
 
     Always: the priority players (the squad) and anyone whose history or
-    past seasons we don't have. A full refresh adds every player whose
+    past seasons we don't have (`history_ids` and `past_ids` are the saved
+    players' ids). A full refresh adds every player whose
     club played in the last RECENT_MATCH_HOURS, which is everyone after a
     full matchday and almost nobody on a quiet night, so the nightly run
     only spends time when there's something new.
     """
-    missing = [player["id"] for player in bootstrap["elements"] if player["id"] not in cached or player["id"] not in cached_pasts]
+    missing = [player["id"] for player in bootstrap["elements"] if player["id"] not in history_ids or player["id"] not in past_ids]
     recent = []
     if full_refresh:
         clubs = clubs_that_played_recently(fixtures)
@@ -334,7 +335,7 @@ def apply_rules(bootstrap):
 
 def refresh_shared_histories(client, storage, bootstrap, fixtures, priority_ids, full_refresh):
     """Downloads the player histories this run needs (see histories_to_fetch)."""
-    to_fetch = histories_to_fetch(bootstrap, storage.load_player_histories(), storage.load_player_pasts(), priority_ids, full_refresh, fixtures)
+    to_fetch = histories_to_fetch(bootstrap, storage.player_history_ids(), storage.player_past_ids(), priority_ids, full_refresh, fixtures)
     log.info("Refreshing %d player histories", len(to_fetch))
     refresh_histories(client, storage, to_fetch)
 
