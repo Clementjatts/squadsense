@@ -80,7 +80,7 @@ export function SignupForm() {
       <PasswordField name="confirm" placeholder="Password again" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} />
       {error && <p className="signin-error" role="alert">{error}</p>}
       <button type="submit" className="signin-submit" disabled={sending}>
-        <span>{sending ? "CREATING..." : "CREATE ACCOUNT"}</span>
+        <span>{sending ? "Creating..." : "Create account"}</span>
         <SubmitArrow />
       </button>
     </form>

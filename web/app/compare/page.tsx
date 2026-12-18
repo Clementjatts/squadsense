@@ -12,8 +12,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   return (
     <div className="bc-page">
       <PageHero
-        eyebrow="UP TO THREE PLAYERS"
-        title="COMPARE PLAYERS"
+        eyebrow="Up to three players"
+        title="Compare players"
         subtitle="Side by side on price, expected points, this season's numbers and the fixtures ahead. The best value in each row is lit up."
       />
       <CompareView initialIds={initialIds} />

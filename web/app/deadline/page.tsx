@@ -30,8 +30,8 @@ export default async function DeadlineRoomPage() {
       {isDemo && <div className="demo-banner">Demo mode. These are made-up numbers. Run the sync job to see real FPL data.</div>}
       {saved.error && <div className="demo-banner">{saved.error}</div>}
       <PageHero
-        eyebrow={`GW${snapshot.gameweek} DEADLINE`}
-        title="DEADLINE ROOM"
+        eyebrow={`GW${snapshot.gameweek} deadline`}
+        title="Deadline room"
         subtitle="What to check before the deadline. The plan itself is on the Planner."
         figures={[
           { label: "Deadline", value: formatDeadline(snapshot.deadline), accent: true },

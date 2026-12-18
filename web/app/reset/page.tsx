@@ -21,7 +21,7 @@ export default async function ResetPage({ searchParams }: { searchParams: Promis
   const { token_hash: tokenHash, error } = await searchParams;
   const message = error ? ERRORS[error] ?? ERRORS.failed : tokenHash ? null : ERRORS.expired;
   return (
-    <AccountStage eyebrow="NEW PASSWORD" title="CHOOSE ONE" text={`Pick a new password of at least ${MIN_PASSWORD_LENGTH} characters. You'll be signed in straight after.`}>
+    <AccountStage eyebrow="New password" title="Choose one" text={`Pick a new password of at least ${MIN_PASSWORD_LENGTH} characters. You'll be signed in straight after.`}>
       {tokenHash && (
         <form className="signin-form" method="post" action="/api/reset">
           <input type="hidden" name="token_hash" value={tokenHash} />
@@ -29,7 +29,7 @@ export default async function ResetPage({ searchParams }: { searchParams: Promis
           <PasswordField name="confirm" placeholder="New password again" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} />
           {message && <p className="signin-error" role="alert">{message}</p>}
           <button type="submit" className="signin-submit">
-            <span>SAVE AND SIGN IN</span>
+            <span>Save and sign in</span>
             <SubmitArrow />
           </button>
         </form>

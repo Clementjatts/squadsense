@@ -25,7 +25,7 @@ export default async function PlanPage() {
   if (!plan) {
     return (
       <div className="bc-page">
-        <PageHero eyebrow="FIVE-WEEK PLAN" title="YOUR PLAN EXPLAINED" subtitle="There's no transfer plan yet: it needs your real squad, which shows once your first deadline has passed." />
+        <PageHero eyebrow="Five-week plan" title="Your plan explained" subtitle="There's no transfer plan yet: it needs your real squad, which shows once your first deadline has passed." />
       </div>
     );
   }
@@ -35,8 +35,8 @@ export default async function PlanPage() {
   return (
     <div className="bc-page">
       <PageHero
-        eyebrow={`GW${weeks[0]} TO GW${weeks[weeks.length - 1]}`}
-        title="YOUR PLAN EXPLAINED"
+        eyebrow={`GW${weeks[0]} to GW${weeks[weeks.length - 1]}`}
+        title="Your plan explained"
         subtitle="What the plan does, why, and what you'd get instead. Later weeks count 10% less each, because they're less certain."
         figures={[
           { label: "vs making no moves", value: `${formatGain(plan.gain)} xP`, accent: true },

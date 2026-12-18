@@ -19,8 +19,8 @@ export default async function LeaguesPage({ searchParams }: { searchParams: Prom
   return (
     <div className="bc-page">
       <PageHero
-        eyebrow={`RIVAL PICKS FROM GW${snapshot.gameweek - 1}`}
-        title="MINI-LEAGUES"
+        eyebrow={`Rival picks from GW${snapshot.gameweek - 1}`}
+        title="Mini-leagues"
         subtitle="What your rivals own and captain. Owning what they own keeps you level; owning what they don't is how you gain ground."
         figures={[
           { label: "Private leagues", value: leagues.length, accent: true },

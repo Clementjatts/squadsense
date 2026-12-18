@@ -1993,8 +1993,8 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
    shapes, Space Grotesk numbers and mono labels in place of the slanted,
    condensed ones. Layout and content stay as they were. */
 
-/* The page spans the window like the Dashboard's, with no 1440 px cap. */
-.bc-page.pl-page { max-width: none; margin: 0; padding: 24px 32px 40px; }
+/* Every page spans the window like the Dashboard's, with no 1440 px cap. */
+.bc-page { max-width: none; margin: 0; padding: 24px 32px 40px; }
 
 /* Gameweeks: five equal tiles, each 124 px tall whatever it holds. */
 .pl-top { align-items: stretch; }
@@ -2014,43 +2014,45 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .week-card-meta { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pl-tiles { flex: 1; align-content: center; padding: 20px 24px; }
 
+/* Buttons, tags, switches and tables below apply to every page and the
+   player panel, not only the Planner. */
 /* Buttons: the Dashboard's rounded shapes. Main actions are filled mint. */
-.pl-page .btn { height: 36px; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); color: var(--ink);
+:is(.bc-page, .player-panel) .btn { height: 36px; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); color: var(--ink);
   font: 600 13px Inter, sans-serif; letter-spacing: 0; text-transform: none; transform: none; white-space: nowrap; }
-.pl-page .btn:hover:not(:disabled) { border-color: rgba(52, 227, 160, 0.5); background: rgba(52, 227, 160, 0.06); }
-.pl-page .btn:active:not(:disabled), .pl-page .btn.primary:hover:not(:disabled) { transform: none; }
-.pl-page .btn.primary { border: 0; background: var(--accent); color: #062018; font-weight: 700; box-shadow: 0 0 24px -6px rgba(52, 227, 160, 0.6); }
-.pl-page .btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
-.pl-page .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:is(.bc-page, .player-panel) .btn:hover:not(:disabled) { border-color: rgba(52, 227, 160, 0.5); background: rgba(52, 227, 160, 0.06); }
+:is(.bc-page, .player-panel) .btn:active:not(:disabled), :is(.bc-page, .player-panel) .btn.primary:hover:not(:disabled) { transform: none; }
+:is(.bc-page, .player-panel) .btn.primary { border: 0; background: var(--accent); color: #062018; font-weight: 700; box-shadow: 0 0 24px -6px rgba(52, 227, 160, 0.6); }
+:is(.bc-page, .player-panel) .btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+:is(.bc-page, .player-panel) .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Tags: small outlined labels like the Dashboard's statuses. */
-.pl-page .chip { height: 20px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--ds-line); background: transparent; color: var(--muted);
+:is(.bc-page, .player-panel) .chip { height: 20px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--ds-line); background: transparent; color: var(--muted);
   display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.02em; text-transform: none; transform: none; }
-.pl-page .chip.good { color: var(--accent); border-color: rgba(52, 227, 160, 0.4); background: rgba(52, 227, 160, 0.08); }
-.pl-page .chip.bad, .pl-page .chip.warn { color: var(--warn); border-color: rgba(255, 162, 76, 0.4); background: rgba(255, 162, 76, 0.08); }
-.pl-page .bc-tag { height: 20px; padding: 0 7px; border-radius: 6px; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 0; transform: none; color: #062018; }
+:is(.bc-page, .player-panel) .chip.good { color: var(--accent); border-color: rgba(52, 227, 160, 0.4); background: rgba(52, 227, 160, 0.08); }
+:is(.bc-page, .player-panel) .chip.bad, :is(.bc-page, .player-panel) .chip.warn { color: var(--warn); border-color: rgba(255, 162, 76, 0.4); background: rgba(255, 162, 76, 0.08); }
+:is(.bc-page, .player-panel) .bc-tag { height: 20px; padding: 0 7px; border-radius: 6px; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 0; transform: none; color: #062018; }
 .pl-page .sell-list-tag { align-self: flex-start; }
-.pl-page .bc-set-tag { height: 18px; padding: 0 6px; border-radius: 4px; border-color: var(--ds-line); display: inline-flex; align-items: center; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: 0.04em; vertical-align: 1px; }
+:is(.bc-page, .player-panel) .bc-set-tag { height: 18px; padding: 0 6px; border-radius: 4px; border-color: var(--ds-line); display: inline-flex; align-items: center; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: 0.04em; vertical-align: 1px; }
 
 /* Switches: a rounded track with the mint pill sliding inside. */
-.pl-page .segmented { padding: 3px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); }
-.pl-page .segmented .segmented-btn { min-height: 32px; padding: 0 14px; border-radius: 8px; font: 600 13px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
-.pl-page .segmented-pill { border-radius: 8px; transform: none; box-shadow: 0 0 18px -6px rgba(52, 227, 160, 0.6); }
-.pl-page .segmented-btn[aria-pressed="true"] .segmented-label { color: #062018; }
+:is(.bc-page, .player-panel) .segmented { padding: 3px; border-radius: 10px; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); }
+:is(.bc-page, .player-panel) .segmented .segmented-btn { min-height: 32px; padding: 0 14px; border-radius: 8px; font: 600 13px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
+:is(.bc-page, .player-panel) .segmented-pill { border-radius: 8px; transform: none; box-shadow: 0 0 18px -6px rgba(52, 227, 160, 0.6); }
+:is(.bc-page, .player-panel) .segmented-btn[aria-pressed="true"] .segmented-label { color: #062018; }
 
 /* Tables: mono headers, one line per row, Space Grotesk for the main figures. */
-.pl-page th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.pl-page td { border-top-color: var(--ds-line-soft); }
+:is(.bc-page, .player-panel) th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+:is(.bc-page, .player-panel) td { border-top-color: var(--ds-line-soft); }
 .pl-page .ts-points { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; }
 .pl-page .ts-btn, .pl-page .ts-owned-tag { width: 104px; height: 32px; min-height: 32px; font-size: 12px; justify-content: center; }
 .pl-page .ts-owned-tag { border-color: var(--ds-line); border-radius: 10px; font-family: Inter, sans-serif; font-weight: 500; }
 .pl-page .planner-table .btn { height: 32px; min-height: 32px; }
 
-/* Check card: figures and the captain in the Dashboard's type. */
-.pl-page .summary-grid b, .pl-page .summary-grid b .num { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 24px; line-height: 28px; }
-.pl-page .summary-grid { gap: 10px; }
-.pl-page .summary-grid > div { padding: 12px 10px; }
-.pl-page .summary-grid .muted { font-size: 11px; }
+/* Figure tiles (the Planner's check card and the other pages' summaries) in the Dashboard's type. */
+.summary-grid b, .summary-grid b .num { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 24px; line-height: 28px; }
+.summary-grid { gap: 10px; }
+.summary-grid > div { padding: 12px 10px; }
+.summary-grid .muted { font-size: 11px; }
 .pl-page .planner-captain b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0; text-transform: none; }
 .pl-page .chip-picker .bc-select { height: 36px; border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
 .pl-page .scenario-save .bc-select { border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
@@ -2087,7 +2089,7 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 }
 /* Phones: five small tiles across, the totals as three tiles under them. */
 @media (max-width: 560px) {
-  .bc-page.pl-page { padding: 16px 12px 96px; }
+  .bc-page { padding: 16px 12px 96px; }
   .pl-weeks { gap: 6px; padding: 12px; }
   .week-card { height: 76px; padding: 8px 4px; grid-template-rows: 14px 1fr 16px; gap: 2px; text-align: center; justify-items: center; }
   /* The chip tag moves under the xP; an empty third row keeps every tile the same. */
@@ -2101,4 +2103,95 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .pl-page .ts-btn, .pl-page .ts-owned-tag { width: 68px; padding: 0 4px; }
   .pl-tiles { padding: 12px; }
   .pl-page .segmented .segmented-btn { padding: 0 10px; }
+}
+
+/* ===== The other pages in the December 2026 design =====
+   Plan explained, Chips, Leagues, Review, Compare and the Deadline room
+   follow the Planner's restyle: the same layout and content, in the
+   Dashboard's rounded shapes, Space Grotesk figures and mono labels. The
+   buttons, tags, switches and tables above already apply to every page. */
+
+/* Top card: the page's name in the header strip, a sentence or two on the
+   left and the page's own figures in fixed 124 px tiles on the right. */
+.page-top-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 20px 24px; }
+.page-top-text-only { grid-template-columns: minmax(0, 1fr); }
+.page-top-text { margin: 0; max-width: 720px; color: var(--muted); font-size: 14px; line-height: 22px; }
+.page-top-tiles { width: min(660px, 52vw); display: grid; gap: 12px; }
+.page-top-tiles .ds-tile-value { font-size: 28px; line-height: 32px; }
+@media (max-width: 900px) {
+  .page-top-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .page-top-tiles { width: 100%; }
+}
+@media (max-width: 560px) {
+  .page-top-body { padding: 14px 16px 16px; }
+  .page-top-text { font-size: 13px; line-height: 20px; }
+  .page-top-tiles { gap: 8px; }
+  .page-top-tiles .ds-tile { height: 96px; padding: 10px 8px; grid-template-rows: 28px 1fr 0; }
+  .page-top-tiles .ds-label { font-size: 10px; line-height: 14px; letter-spacing: 0.04em; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .page-top-tiles .ds-tile-value { font-size: 18px; line-height: 22px; }
+  .page-top-tiles .ds-tile-note { display: none; }
+}
+
+/* Figures in Space Grotesk, the Dashboard's number face. */
+:is(.plan-move-value, .chip-card-stats, .roadmap-xp, .exposure-swing, .stand-list, .team-tile, .review-gap-row, .review-transfer-row, .model-check-row, .panel-tile) b,
+.bc-cell-num, .review-decision-verdict, .review-decision-headline, .season-chart-value {
+  font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.plan-move-value b, .exposure-swing b { font-size: 24px; line-height: 28px; }
+.chip-card-stats b { font-size: 26px; line-height: 30px; }
+.roadmap-xp b, .panel-tile b { font-size: 22px; line-height: 26px; }
+.review-decision-verdict, .review-decision-headline { font-size: 20px; line-height: 24px; }
+.team-tile b { font-size: 18px; }
+.stand-list b, .review-gap-row b, .review-transfer-row b, .model-check-row b, .bc-cell-num { font-size: 15px; }
+
+/* Small labels, week numbers and fixtures in the mono face. */
+.chip-week-box, .chip-week span, .chip-bar-label, .chip-fixture-note, .season-chart-label, .bc-cell-pos, .recent-points, .lineup-slot {
+  font-family: var(--mono); font-style: normal; font-weight: 500; letter-spacing: 0.02em; }
+.chip-week-box { font-size: 11px; font-weight: 600; border-radius: 6px; }
+.chip-week span, .season-chart-label { font-size: 10px; }
+.bc-cell-pos { font-size: 11px; letter-spacing: 0.06em; color: var(--muted); }
+.bc-table th { height: 44px; background: #0f1a2c; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.bc-table td { border-top-color: var(--ds-line-soft); }
+.bc-page .bc-fixture, .player-panel .fixture { border-radius: 6px; transform: none; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 0.02em; }
+
+/* Card headings that weren't in the Dashboard's type yet. */
+.plan-table-head h2, .exposure-list-head h3 { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 16px; line-height: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+.plan-table-head { padding: 0 24px; min-height: 56px; justify-content: center; border-bottom: 1px solid var(--ds-line-soft); }
+.plan-table-head .muted { font-size: 12px; line-height: 16px; }
+
+/* Section headings: no slanted bar, the Dashboard's card-title size. */
+.bc-section-slash { display: none; }
+.bc-section-head { padding-top: 8px; }
+.bc-section-title { font-size: 24px; line-height: 30px; text-transform: none; }
+
+/* Bars: square ends in place of the slant. */
+.review-gap-bar, .model-check-bar, .season-chart-bar { transform: none; border-radius: 3px; }
+.season-chart-bar { border-radius: 3px 3px 0 0; }
+
+/* Player panel: the Dashboard's tiles and a plain round close button. */
+.player-panel { background: var(--ds-card); border-left-color: var(--ds-line); }
+.panel-tile { border-top-width: 1px; border-color: var(--ds-line); }
+.panel-tile b .num { font-family: inherit; font-size: inherit; }
+.panel-close { border-radius: 10px; transform: none; border: 1px solid var(--ds-line); background: rgba(7, 13, 24, 0.55); }
+.panel-close:hover { border-color: rgba(52, 227, 160, 0.5); }
+.panel-seasons th { font-family: var(--mono); font-weight: 500; letter-spacing: 0.06em; }
+.panel-seasons th, .panel-seasons td { border-bottom-color: var(--ds-line-soft); }
+
+/* Summary tile labels in the Dashboard's mono, outside the Planner's check card. */
+.bc-page:not(.pl-page) .summary-grid .muted { font-family: var(--mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel-tile > .muted:first-child { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Sign-in and account pages: the same glass card, with the Dashboard's
+   type and a rounded mint button in place of the slanted one. */
+.signin-stripe { left: 0; width: 100%; height: 2px; transform: none; opacity: 0.8; background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent); }
+.signin-wordmark { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.signin-eyebrow { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.signin-heading h1 { font-family: "Space Grotesk", Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 34px; line-height: 40px; letter-spacing: -0.02em; }
+.signin-submit { height: 52px; border-radius: 12px; clip-path: none; color: #062018; font-family: Inter, sans-serif; font-style: normal; font-weight: 700; font-size: 16px; letter-spacing: 0;
+  box-shadow: 0 0 24px -6px rgba(52, 227, 160, 0.6); }
+.signin-submit:hover { background: var(--accent); filter: brightness(1.08); }
+.signin-submit svg { width: 20px; height: 20px; }
+.account-name { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0; }
+@media (max-width: 560px) {
+  .panel-tile { padding: 10px 8px; }
+  .panel-tile b { font-size: 17px; line-height: 22px; }
 }

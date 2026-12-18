@@ -1,7 +1,9 @@
-// The banner at the top of each page in the Broadcast style: slanted lime
-// light, a big italic title and a one-line subtitle. The right side holds
-// only figures that belong to this page; the deadline is already in the
-// header and the squad's money is on the Dashboard, so neither repeats.
+// The card at the top of each page, in the Dashboard's style. Its header
+// strip names the page with a short line beside it, the body explains the
+// page in a sentence or two, and the right side holds only figures that
+// belong to this page, each in a fixed tile. The deadline is already in
+// the site header and the squad's money is on the Dashboard, so neither
+// repeats here.
 
 import type { ReactNode } from "react";
 
@@ -9,37 +11,38 @@ export interface HeroFigure {
   label: string;
   value: ReactNode;
   accent?: boolean;
+  note?: string; // one short line under the value
 }
 
 interface PageHeroProps {
-  eyebrow: string;
+  eyebrow: string; // the short line beside the title, such as "GW13 to GW17"
   title: string;
   subtitle: string;
   figures?: HeroFigure[];
-  children?: ReactNode; // anything else for the right side, such as a countdown
 }
 
-export function PageHero({ eyebrow, title, subtitle, figures = [], children }: PageHeroProps) {
+export function PageHero({ eyebrow, title, subtitle, figures = [] }: PageHeroProps) {
   return (
-    <section className="bc-card bc-hero bc-page-hero">
-      <span className="bc-slash bc-slash-wide" aria-hidden="true" />
-      <span className="bc-slash bc-slash-thin" aria-hidden="true" />
-      <div className="bc-page-hero-text">
-        <span className="bc-eyebrow bc-accent">{eyebrow}</span>
-        <h1 className="bc-page-title">{title}</h1>
-        <p className="bc-note">{subtitle}</p>
+    <section className="ds-card page-top">
+      <div className="ds-card-head">
+        <h1 className="ds-title">
+          {title} <span className="ds-title-meta">{eyebrow}</span>
+        </h1>
       </div>
-      {(figures.length > 0 || children) && (
-        <div className="bc-page-hero-side">
-          {figures.map((figure) => (
-            <div key={figure.label} className="bc-hero-figure">
-              <span className="bc-stat-label">{figure.label}</span>
-              <span className={figure.accent ? "bc-hero-figure-value bc-accent" : "bc-hero-figure-value"}>{figure.value}</span>
-            </div>
-          ))}
-          {children}
-        </div>
-      )}
+      <div className={figures.length > 0 ? "page-top-body" : "page-top-body page-top-text-only"}>
+        <p className="page-top-text">{subtitle}</p>
+        {figures.length > 0 && (
+          <div className="page-top-tiles" style={{ gridTemplateColumns: `repeat(${figures.length}, minmax(0, 1fr))` }}>
+            {figures.map((figure) => (
+              <div key={figure.label} className="ds-tile">
+                <span className="ds-label">{figure.label}</span>
+                <span className={figure.accent ? "ds-tile-value bc-accent" : "ds-tile-value"}>{figure.value}</span>
+                <span className="ds-tile-note">{figure.note ?? ""}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
