@@ -1,15 +1,16 @@
 "use client";
 
 // The Live page body. Asks /api/live for fresh numbers every minute while
-// the tab is open. Three rows, each two cards that end on one line: your
-// live score beside a summary of where your players stand, your team on
-// the shared pitch (or as a list) beside this week's matches, then the
-// live league table beside effective ownership in that league.
+// the tab is open. Two rows of two cards that end on one line: your live
+// score beside a summary of where your players stand, then your team on
+// the shared pitch (or as a list) beside this week's matches. Once the
+// week's top managers have been read, a full-width card follows with the
+// players whose ownership in the top 1k and 5k differs most from yours.
 
 import { useEffect, useState } from "react";
-import type { OwnershipLine } from "@/lib/live";
 import { liveNote, liveTag, type LivePitch, type LivePitchLine } from "@/lib/livePitch";
-import { kickoffLabel, listSections, liveSummary, ordinal, tableMoves } from "@/lib/liveSummary";
+import { kickoffLabel, listSections, liveSummary } from "@/lib/liveSummary";
+import { signedPoints, type TopOwnershipLine } from "@/lib/topManagers";
 import { BroadcastPitch } from "./BroadcastPitch";
 import { ClubKit } from "./ClubKit";
 import { PlayerLink, useOpenPlayer } from "./PlayerPanel";
@@ -41,40 +42,22 @@ interface LiveFixtureRow {
   status: "done" | "playing" | "waiting";
 }
 
-interface LiveLeague {
-  id: number;
-  name: string;
-  kind: "full" | "sample"; // a big league only has its sample: its leaders and the teams around you
-  size: number;
-  groups: LeagueGroupLive[];
+// One top-manager tier live: its average score so far and the players whose ownership differs most from yours.
+interface LiveTop {
+  key: "1k" | "5k";
+  label: string;
+  teams: number;
+  average: number; // before automatic subs, after the tier's average hits
+  ownership: (TopOwnershipLine & { name: string })[];
 }
 
 interface LiveResponse {
   gameweek: number;
   fetchedAt: string;
-  myEntry?: number; // missing from answers made before the redesign
   fplWeek?: { average: number; highest: number } | null; // FPL's average and highest score so far, once FPL publishes them
   mine: Mine | null;
-  leagues: LiveLeague[];
+  top?: LiveTop[]; // empty until this week's top managers have been read; missing from answers before 18 December 2026
   fixtures: LiveFixtureRow[];
-}
-
-interface LeagueRow {
-  entry: number;
-  teamName: string;
-  before?: number; // total before this week
-  live: number;
-  total: number;
-  chip: string | null;
-  playersLeft: number;
-}
-
-// One part of a league with its own live table and ownership list: everyone, "Top 10" or "Around you".
-interface LeagueGroupLive {
-  key: "all" | "top" | "around";
-  label: string;
-  rows: LeagueRow[];
-  ownership: (OwnershipLine & { name: string })[];
 }
 
 type LoadState = { kind: "loading" } | { kind: "error"; message: string } | { kind: "ready"; data: LiveResponse };
@@ -107,8 +90,6 @@ function useLiveData(): LoadState {
 
 export function LiveView() {
   const state = useLiveData();
-  const [leagueId, setLeagueId] = useState<number | null>(null);
-  const [groupKey, setGroupKey] = useState<LeagueGroupLive["key"]>("top");
   if (state.kind !== "ready") {
     return (
       <section className="ds-card">
@@ -118,9 +99,7 @@ export function LiveView() {
     );
   }
   const { data } = state;
-  const league = data.leagues.find((candidate) => candidate.id === leagueId) ?? data.leagues[0];
-  // A big league shows one of its groups at a time; a small league has just the one.
-  const group = league ? league.groups.find((candidate) => candidate.key === groupKey) ?? league.groups[0] : undefined;
+  const top = data.top ?? [];
   return (
     <>
       <div className="ds-grid lv-grid-even">
@@ -136,19 +115,7 @@ export function LiveView() {
         )}
         <MatchesCard fixtures={data.fixtures} />
       </div>
-      {league && group && (
-        <div className="ds-grid lv-grid-even">
-          <LiveTables
-            leagues={data.leagues}
-            league={league}
-            group={group}
-            myEntry={data.myEntry}
-            onLeague={(id) => setLeagueId(id)}
-            onGroup={setGroupKey}
-          />
-          <OwnershipCard group={group} league={league} />
-        </div>
-      )}
+      {top.length > 0 && <TopOwnershipCard tiers={top} />}
     </>
   );
 }
@@ -158,36 +125,10 @@ function updatedAt(fetchedAt: string): string {
   return new Date(fetchedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
 }
 
-// The arrow and number for a move in a table: up in green, down in orange, a dash for no change.
-function MoveMark({ move }: { move: number }) {
-  if (move === 0) return <span className="lv-move lv-move-same" aria-label="no change">-</span>;
-  const up = move > 0;
-  return (
-    <span className={`lv-move ${up ? "lv-move-up" : "lv-move-down"}`} aria-label={`${up ? "up" : "down"} ${Math.abs(move)}`}>
-      <span aria-hidden="true">{up ? "▲" : "▼"}</span>{Math.abs(move)}
-    </span>
-  );
-}
-
-// Your place in your smallest full league, live, and how far you've moved since the deadline.
-// Only a full league has every team's live total, so a big league's sample isn't used here.
-function leaguePlace(data: LiveResponse): { name: string; place: number; size: number; move: number } | null {
-  if (data.myEntry === undefined) return null;
-  for (const league of data.leagues) {
-    if (league.kind !== "full") continue;
-    const rows = league.groups[0]?.rows ?? [];
-    const index = rows.findIndex((row) => row.entry === data.myEntry);
-    if (index < 0 || rows.some((row) => row.before === undefined)) continue;
-    const moves = tableMoves(rows.map((row) => ({ entry: row.entry, before: row.before!, total: row.total })));
-    return { name: league.name, place: index + 1, size: rows.length, move: moves.get(data.myEntry) ?? 0 };
-  }
-  return null;
-}
-
-// The live score after hits, with your live place in your league on the right.
+// The live score after hits, with the top 5k's live average and your gap to it on the right.
 function ScoreCard({ data }: { data: LiveResponse }) {
   const mine = data.mine;
-  const place = leaguePlace(data);
+  const tier = (data.top ?? []).find((candidate) => candidate.key === "5k") ?? data.top?.[0];
   const finished = data.fixtures.filter((fixture) => fixture.status === "done").length;
   return (
     <section className="ds-card">
@@ -202,12 +143,17 @@ function ScoreCard({ data }: { data: LiveResponse }) {
           <span className="lv-score-note">{mine && mine.hits > 0 ? `${mine.points} before the ${mine.hits}-point hit` : "No hits this week"}</span>
         </div>
         <div className="lv-score-side">
-          {place ? (
+          {tier && mine ? (
             <>
-              <span className="ds-label">League position</span>
-              <span className="lv-place">{ordinal(place.place)}<small>of {place.size}</small></span>
-              <span className="lv-score-note lv-place-move">{place.move === 0 ? "No change since the deadline" : <><MoveMark move={place.move} /> since the deadline</>}</span>
-              <span className="lv-score-note lv-league-name">{place.name}</span>
+              <span className="ds-label">{tier.label} average</span>
+              <span className="lv-place">{tier.average.toFixed(0)}<small>pts</small></span>
+              <span className="lv-score-note lv-score-gap">
+                <b className={mine.points - mine.hits > tier.average ? "bc-accent" : mine.points - mine.hits < tier.average ? "ds-warn" : undefined}>
+                  {signedPoints(mine.points - mine.hits - tier.average)}
+                </b>
+                <span>against them so far</span>
+              </span>
+              <span className="lv-score-note">From their deadline lineups</span>
             </>
           ) : (
             <>
@@ -458,113 +404,48 @@ function MatchesCard({ fixtures }: { fixtures: LiveFixtureRow[] }) {
   );
 }
 
-const CHIP_TAGS: Record<string, string> = { bboost: "BB", "3xc": "TC", freehit: "FH", wildcard: "WC", manager: "AM" };
-
-interface LiveTablesProps {
-  leagues: LiveLeague[];
-  league: LiveLeague;
-  group: LeagueGroupLive;
-  myEntry?: number;
-  onLeague: (id: number) => void;
-  onGroup: (key: LeagueGroupLive["key"]) => void;
-}
-
-// Live mini-league tables, one league at a time. Each row moves up or down
-// from where it stood at the deadline; your row is lit.
-function LiveTables({ leagues, league, group, myEntry, onLeague, onGroup }: LiveTablesProps) {
-  const hasBefore = group.rows.every((row) => row.before !== undefined);
-  const moves = hasBefore ? tableMoves(group.rows.map((row) => ({ entry: row.entry, before: row.before!, total: row.total }))) : null;
-  return (
-    <section className="ds-card">
-      <div className="ds-card-head">
-        <h2 className="ds-title">Live tables</h2>
-        {league.groups.length > 1 && (
-          <SegmentedControl
-            label="Compare with"
-            options={league.groups.map((item) => ({ value: item.key, label: item.label }))}
-            value={group.key}
-            onChange={onGroup}
-            layoutGroup="live-group"
-          />
-        )}
-      </div>
-      <div className="lv-table-bar">
-        {leagues.length > 1 ? (
-          <select className="bc-select" aria-label="League" value={league.id} onChange={(event) => onLeague(Number(event.target.value))}>
-            {leagues.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
-        ) : (
-          <span className="lv-league">{league.name}</span>
-        )}
-        <span className="ds-head-note">
-          {league.kind === "sample" ? `A sample of ${league.size.toLocaleString("en-GB")} teams; moves are within it` : `${league.size} teams`}
-        </span>
-      </div>
-      <div className="lv-row lv-row-head" aria-hidden="true">
-        <span>Pos</span>
-        <span>Team</span>
-        <span>Left</span>
-        <span>GW pts</span>
-        <span>Total</span>
-      </div>
-      <ol className="lv-rows">
-        {group.rows.map((row, index) => (
-          <li key={row.entry} className={`lv-row${row.entry === myEntry ? " lv-row-me" : ""}`}>
-            <span className="lv-pos">{index + 1}{moves && <MoveMark move={moves.get(row.entry) ?? 0} />}</span>
-            <span className="lv-team">
-              <span className="lv-team-name">{row.teamName}{row.entry === myEntry && " (you)"}</span>
-              {row.chip && <span className="bc-set-tag">{CHIP_TAGS[row.chip] ?? row.chip}</span>}
-            </span>
-            <span className="lv-num lv-muted" title="Starters whose matches haven't finished">{row.playersLeft}</span>
-            <span className="lv-num">{row.live}</span>
-            <b className="lv-num">{row.total.toLocaleString("en-GB")}</b>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 // Formats an effective ownership as a percentage, so 1.4 reads "140%".
 function percent(value: number): string {
   return `${Math.round(value * 100)}%`;
 }
 
-// The players that matter most in this league right now: effective
-// ownership among your rivals against yours, and what each has gained or
-// cost you so far. "So far" is positive when you own him more than they do.
-function OwnershipCard({ group, league }: { group: LeagueGroupLive; league: LiveLeague }) {
+// The players that matter most against the top managers right now, one
+// column per tier: their effective ownership at the deadline against
+// yours after automatic subs, and what each has gained or cost you so far.
+function TopOwnershipCard({ tiers }: { tiers: LiveTop[] }) {
   return (
     <section className="ds-card lv-eo-card">
       <div className="ds-card-head">
-        <h2 className="ds-title">Effective ownership</h2>
-        <span className="ds-head-note">{league.groups.length > 1 ? `${league.name}, ${group.label}` : league.name}</span>
+        <h2 className="ds-title">Against the top managers</h2>
+        <a className="ds-head-link" href="/top">Top managers</a>
       </div>
-      {group.ownership.length === 0 ? (
-        <p className="lv-message">No rival lineups to compare with in this league yet.</p>
-      ) : (
-        <>
-          <div className="lv-eo lv-row-head" aria-hidden="true">
-            <span>Player</span>
-            <span>Rivals</span>
-            <span>You</span>
-            <span>So far</span>
+      <div className="lv-eo-tiers">
+        {tiers.map((tier) => (
+          <div key={tier.key} className="lv-eo-tier">
+            <div className="lv-eo lv-row-head" aria-hidden="true">
+              <span>{tier.label}</span>
+              <span>Them</span>
+              <span>You</span>
+              <span>So far</span>
+            </div>
+            {tier.ownership.length === 0 ? (
+              <p className="lv-message">Your lineup matches theirs.</p>
+            ) : (
+              <ul className="lv-rows lv-eo-list">
+                {tier.ownership.map((line) => (
+                  <li key={line.element} className="lv-eo">
+                    <span className="lv-team-name"><PlayerLink id={line.element} name={line.name} /></span>
+                    <span className="lv-num lv-muted">{percent(line.eo)}</span>
+                    <span className="lv-num">{percent(line.mine)}</span>
+                    <b className={`lv-num ${line.swing > 0 ? "bc-accent" : line.swing < 0 ? "ds-warn" : "lv-muted"}`}>{signedPoints(line.swing)}</b>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          <ul className="lv-rows lv-eo-list">
-            {group.ownership.map((line) => (
-              <li key={line.element} className="lv-eo">
-                <span className="lv-team-name"><PlayerLink id={line.element} name={line.name} /></span>
-                <span className="lv-num lv-muted">{percent(line.eo)}</span>
-                <span className="lv-num">{percent(line.mine)}</span>
-                <b className={`lv-num ${line.swing > 0 ? "bc-accent" : line.swing < 0 ? "ds-warn" : "lv-muted"}`}>
-                  {line.swing > 0 ? "+" : ""}{line.swing.toFixed(1)}
-                </b>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <p className="lv-foot">Captains count twice. A player your rivals own more than you costs you ground every time he scores.</p>
+        ))}
+      </div>
+      <p className="lv-foot">Captains count twice and Triple Captains three times. A player they own more than you costs you ground every time he scores.</p>
     </section>
   );
 }

@@ -23,7 +23,10 @@ PRICE_PREDICTION_DAYS_KEPT = 366  # a year, so price_audit.py can check the whol
 WEEKLY_NAME = re.compile(r"^(picks|history|strategy|brief|forecast)/(\d+)/(\d+)$")
 OWN_TEAM_PREFIXES = ("picks", "forecast")  # a member's own rows feed the season review, so they stay
 PRICE_DAY_NAME = re.compile(r"^price_predictions/(\d{4}-\d{2}-\d{2})$")
-PRUNABLE_PATTERNS = ["picks/%", "history/%", "strategy/%", "brief/%", "forecast/%", "price_predictions/%"]
+TOP_PICKS_NAME = re.compile(r"^top_picks/(\d+)$")  # top managers' pick lists, read only by the next week's run
+TOP_PICKS_WEEKS_KEPT = 1
+RETIRED_PREFIXES = ("standings/",)  # mini-league tables, no longer read since 18 December 2026
+PRUNABLE_PATTERNS = ["picks/%", "history/%", "strategy/%", "brief/%", "forecast/%", "price_predictions/%", "top_picks/%", "standings/%"]
 
 
 def _now():
@@ -61,6 +64,11 @@ def is_prunable(name, current_gameweek, today, keep_team_ids):
         if prefix in OWN_TEAM_PREFIXES and team_or_entry in keep_team_ids:
             return False
         return gameweek < current_gameweek - GAMEWEEKS_KEPT
+    top_picks = TOP_PICKS_NAME.match(name)
+    if top_picks:
+        return int(top_picks.group(1)) < current_gameweek - TOP_PICKS_WEEKS_KEPT
+    if name.startswith(RETIRED_PREFIXES):
+        return True
     price_day = PRICE_DAY_NAME.match(name)
     if price_day:
         return date.fromisoformat(price_day.group(1)) < today - timedelta(days=PRICE_PREDICTION_DAYS_KEPT)
@@ -70,10 +78,12 @@ def is_prunable(name, current_gameweek, today, keep_team_ids):
 def cache_names_to_prune(names, current_gameweek, today, keep_team_ids=()):
     """The cache names from `names` that the nightly clean-up deletes.
 
-    Rivals' picks and histories, plans (strategy), briefs and forecasts are
-    keyed by gameweek, and only recent weeks are read. Price predictions
-    are keyed by day. A member's own picks and forecasts are kept, since
-    the season review reads every week since their team started.
+    Other teams' picks and histories, plans (strategy), briefs and
+    forecasts are keyed by gameweek, and only recent weeks are read. The
+    top managers' pick lists are only read the week after. Price
+    predictions are keyed by day, and mini-league tables aren't read at
+    all. A member's own picks and forecasts are kept, since the season
+    review reads every week since their team started.
     """
     keep = set(keep_team_ids)
     return [name for name in names if is_prunable(name, current_gameweek, today, keep)]
@@ -97,9 +107,10 @@ def raw_name_from_file(stem):
     """The cache name a FileStorage file was saved under ("raw_picks_1001_12" is "picks/1001/12").
 
     Saving turns "/" into "_", so names are rebuilt by turning them back;
-    "price_predictions" is the one prunable name that has a "_" of its own.
+    "price_predictions" and "top_picks" are the prunable names that have a "_" of their own.
     """
-    return stem.removeprefix("raw_").replace("_", "/").replace("price/predictions/", "price_predictions/", 1)
+    name = stem.removeprefix("raw_").replace("_", "/")
+    return name.replace("price/predictions/", "price_predictions/", 1).replace("top/picks/", "top_picks/", 1)
 
 
 def price_snapshot_row(player, taken_at):

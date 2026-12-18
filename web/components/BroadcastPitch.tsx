@@ -1,7 +1,7 @@
 "use client";
 
-// The shared pitch, used by the Dashboard, the Planner, Live, the Review and
-// a rival's team panel. The turf tilts back like a TV camera behind your
+// The shared pitch, used by the Dashboard, the Planner, Live and the
+// Review. The turf tilts back like a TV camera behind your
 // goal, and each player stands on it as a fixed-size card: shirt, name,
 // position, a value tag and a one-line note. Long names are cut short, so a
 // card never changes size. The tag shows this week's xP unless the page
@@ -23,7 +23,7 @@ interface BroadcastPitchProps {
   bench: number[];
   captain: number;
   viceCaptain: number; // takes the captain's double points if the captain doesn't play
-  players: Record<string, PitchPlayer>; // your own players, or a rival's (TeamPanel)
+  players: Record<string, PitchPlayer>; // the players on this pitch
   week: number;
   onPlayerClick: (playerId: number) => void;
   selectedId?: number | null; // Planner: the player being replaced

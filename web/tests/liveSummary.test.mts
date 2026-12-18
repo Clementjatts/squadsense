@@ -1,10 +1,9 @@
 // Checks for lib/liveSummary.ts: player counts by match status, the
-// armband passing to the vice-captain, bench points, moves in a live
-// table, ordinals and kick-off labels.
+// armband passing to the vice-captain, bench points and kick-off labels.
 // Run with: npm test
 
 import type { LivePitch, LivePitchLine } from "../lib/livePitch.ts";
-import { kickoffLabel, listSections, liveSummary, ordinal, tableMoves } from "../lib/liveSummary.ts";
+import { kickoffLabel, listSections, liveSummary } from "../lib/liveSummary.ts";
 
 // Prints PASS or FAIL for one check, and makes the run fail if any check fails.
 const check = (label: string, cond: boolean) => {
@@ -49,18 +48,6 @@ boost.benchCounts = true;
 const boosted = liveSummary(boost);
 check("Bench Boost counts 15", boosted.counted === 15 && boosted.benchPoints === 0);
 
-// Team 3 passes teams 1 and 2; team 4 stays last.
-const moves = tableMoves([
-  { entry: 3, before: 800, total: 860 },
-  { entry: 1, before: 840, total: 850 },
-  { entry: 2, before: 820, total: 830 },
-  { entry: 4, before: 700, total: 710 },
-]);
-check("team 3 up two", moves.get(3) === 2);
-check("teams 1 and 2 down one", moves.get(1) === -1 && moves.get(2) === -1);
-check("team 4 unchanged", moves.get(4) === 0);
-
-check("ordinals", ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "102nd"].join() === [1, 2, 3, 4, 11, 12, 13, 21, 102].map(ordinal).join());
 check("kick-off in UK time (winter)", kickoffLabel("2026-12-12T15:00:00Z") === "Sat 15:00");
 check("kick-off in UK time (summer)", kickoffLabel("2026-08-22T11:30:00Z") === "Sat 12:30");
 check("no kick-off time", kickoffLabel(null) === "");

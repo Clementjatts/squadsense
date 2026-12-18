@@ -32,7 +32,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const errorKey = error === "wrong" && !accounts ? "wrongPassword" : error;
   const message = !sessionSecretConfigured() ? ERRORS.setup : errorKey ? ERRORS[errorKey] ?? ERRORS.failed : null;
   return (
-    <AccountStage eyebrow="Private dashboard" title="Welcome back" text="Sign in to see your squad, plans and mini-leagues.">
+    <AccountStage eyebrow="Private dashboard" title="Welcome back" text="Sign in to see your squad, plans and what the top managers are doing.">
       <form className="signin-form" method="post" action="/api/login">
         {accounts && <AccountField icon="mail" name="email" type="email" autoComplete="email" placeholder="Email" autoFocus required />}
         <PasswordField autoFocus={!accounts} />

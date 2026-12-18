@@ -4,13 +4,13 @@ A personal Fantasy Premier League planner. It pulls your team from the public FP
 
 Built so far, all on real FPL data:
 
-- Dashboard, Transfer Planner (with a five-week plan of transfers and chips from a solver, explained in full on "Your plan explained"), Fixture Ticker, Price Watch and Chip Planner (risk, known blanks and doubles, and your rivals' chips).
+- Dashboard, Transfer Planner (with a five-week plan of transfers and chips from a solver, explained in full on "Your plan explained"), Fixture Ticker, Price Watch and Chip Planner (risk, known blanks and doubles, and the chips the top managers played).
 - How sure each move is: the plan is worked out again 15 times with every player's expected points nudged at random, and each move shows how often it came back. Moves affected by tonight's likely price changes say so ("buy now: likely to rise £0.1m tonight").
 - What changed: after each sync the Dashboard lists what moved since earlier syncs, such as a player's expected points, injury news, prices, the plan's moves and chip decisions.
 - One chip strategy for every page: chips are planned together with your transfers, measured against the free transfers you'd make anyway, and played only when they beat saving them for later in the half. A Wildcard also needs a 5-point margin, and anything within 2 points is shown as a close call.
-- Leagues: your mini-league tables, what rivals own and captain, threats and differentials.
+- Top managers: what the overall top 1k and 5k own, captain, chip and buy, and where your plan differs from them.
 - Review: last gameweek's points next to the model's expected points, and your captain against the best one you had.
-- Live: points during a gameweek, with provisional bonus, automatic subs and live league tables, refreshed every minute.
+- Live: points during a gameweek, with provisional bonus, automatic subs and the top 5k's live average, refreshed every minute.
 - Compare: up to three players side by side. Press ⌘K on any page to search for a player.
 
 Alerts reach your phone and email; the separate Alerts settings page from the design isn't built.
@@ -108,7 +108,7 @@ Alerts arrive by email and as phone or browser notifications. Each gameweek has 
 
 ## Friends and family (member accounts)
 
-Anyone you give the invite code to can use SquadSense for their own FPL team. They open the site, choose "Create an account", and enter the invite code, their FPL team ID (the form shows their team's name so they can check it), their name, their email and a password of their own. About 5 minutes later their dashboard, plan, leagues and alerts are ready; until then the site says it's setting up their team. Each person sees only their own team.
+Anyone you give the invite code to can use SquadSense for their own FPL team. They open the site, choose "Create an account", and enter the invite code, their FPL team ID (the form shows their team's name so they can check it), their name, their email and a password of their own. About 5 minutes later their dashboard, plan and alerts are ready; until then the site says it's setting up their team. Each person sees only their own team.
 
 - The invite code is the Vercel setting `INVITE_CODE`. Change it (then redeploy) to stop new sign-ups; people who already joined aren't affected. Up to 20 people can join.
 - You sign up with team `FPL_TEAM_ID` and become the owner automatically, so sign up before you share the code. Apply to FPL and the "FPL changed its rules" alert stay yours only.
@@ -165,13 +165,11 @@ mkdir -p .data/odds; for s in 1920 2021 2122 2223 2324 2425 2526 2627; do curl -
 - Chip timing was backtested on six past half-seasons with a stand-in squad (see `docs/backtest-results.md`). The "play now" rule beat a random week but not "play Bench Boost in the first double gameweek".
 - Captain "chance of 10+" comes from a simulation, corrected against 560 past captain options (see `docs/backtest-results.md`). It's a weak signal: read it as steady against boom-or-bust.
 - The live page's automatic subs follow FPL's main rules (keeper for keeper, formation stays legal, bench order). Rare cases may differ until FPL settles the week.
-- Mini-league totals before the current week are worked out as the league total minus this week's points. That matches FPL's standings once a week is over.
+- The Live page's top 1k and 5k average uses their lineups as picked at the deadline, so it doesn't follow their automatic subs.
 
-## Mini-leagues
+## Top managers
 
-The sync lists every private league you're in. To choose your own, set `SQUADSENSE_LEAGUES` to their ids, for example `SQUADSENSE_LEAGUES=1242405,1586906`. For leagues of up to 100 teams it reads every rival's picks; for bigger ones, the top 10 and the 10 teams either side of you. Each rival's picks are fetched once per gameweek and then cached, so a new gameweek costs about one second per rival. Tables show 20 teams a page, and every league has a "Where you stand" card with the gaps to the leader and the teams either side of you.
-
-Rival team and manager names come from FPL's public standings. They're saved in the snapshot, so anyone who can open your website can see them. Keep that in mind before putting the site on a public address.
+Once per gameweek, a couple of hours after the deadline, the "Top managers" workflow (`.github/workflows/top-managers.yml`) reads the first 5,000 teams in FPL's overall league and each team's picks: about 5,100 requests at one a second, so roughly 100 minutes. Only the totals are saved: for the top 1,000 and the top 5,000, how many own, start and captain each player, chips played, average hits and the most popular transfers. Transfers come from comparing each team with its own squad the week before, so they start in the second gameweek read. The next sync puts them on the website. The workflow starts every 2 hours and stops at once when the gameweek is already saved; to read it again, run it by hand with "Read this gameweek again".
 
 ## Next build
 

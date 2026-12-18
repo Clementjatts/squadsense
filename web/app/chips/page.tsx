@@ -8,7 +8,7 @@
 // the server.
 
 import { PageHero } from "@/components/PageHero";
-import { RivalChipsCard } from "@/components/RivalChipsCard";
+import { TopChipsCard } from "@/components/top/TopChipsCard";
 import { HalfCard, WindowCard } from "@/components/chips/RoadmapCards";
 import { SeasonStrip } from "@/components/chips/SeasonStrip";
 import { seasonStrip } from "@/lib/chipStrip";
@@ -62,7 +62,7 @@ export default async function ChipsPage() {
           </section>
         </>
       )}
-      {plan.rivals.length > 0 && <RivalChipsCard rivals={plan.rivals} />}
+      {snapshot.topManagers && snapshot.topManagers.tiers.length > 0 && <TopChipsCard top={snapshot.topManagers} />}
       <p className="bc-note">
         How the strategy decides: chips are planned with your transfers over the next five gameweeks, and every value is measured against
         the free transfers you&apos;d make anyway. A chip is played inside those five weeks only if it beats 90% of its best week later in

@@ -5,7 +5,7 @@ import type { PriceForecast } from "./prices";
 
 export type Position = "GK" | "DEF" | "MID" | "FWD";
 
-/** What the shared pitch (BroadcastPitch) needs from a player: your own players, or a rival's from FPL's picks. */
+/** What the shared pitch (BroadcastPitch) needs from a player. */
 export type PitchPlayer = Pick<Player, "id" | "name" | "team" | "position" | "xp"> & { setPieces?: Player["setPieces"] };
 
 export interface Player {
@@ -269,14 +269,6 @@ export interface ChipCard {
   byWeek: { gameweek: number; gain: number }[]; // value in each week, against normal transfers
 }
 
-export interface RivalChips {
-  id: number;
-  name: string;
-  rivals: number;
-  holding: Record<ChipCode, number>; // how many rivals still have each chip
-  rows: { entry: number; teamName: string; rank: number; total: number; chipsLeft: ChipCode[] }[];
-}
-
 export interface FixtureWarnings {
   unscheduled: string[]; // postponed matches with no gameweek yet
   provisional: { gameweek: number; match: string }[];
@@ -294,7 +286,6 @@ export interface ChipPlan {
   source: "plan" | "estimate";
   timeline: { gameweek: number; used: string[]; recommended: string[]; saved: string[]; quality: "near" | "far" | null }[];
   fixtureWarnings: FixtureWarnings;
-  rivals: RivalChips[];
 }
 
 // The season roadmap (jobs/squadsense/roadmap.py): chip weeks and squad
@@ -376,7 +367,7 @@ export interface Snapshot {
   players: Record<string, Player>;
   lineups: Record<string, Lineup>; // your own squad's best eleven per week, before any planned moves
   // The coming week's eleven as the plan plays it (Free Hit squad or squad after its moves).
-  // The alerts, the review and the Leagues exposure card use it. Missing before 5 December 2026.
+  // The alerts, the review and the Top managers page use it. Missing before 5 December 2026.
   plannedLineup?: Lineup;
   // From the plan's eleven, best first.
   // haulChance: chance of 10+ points of his own; blankChance: 2 or fewer. Both from a simulation.
@@ -386,7 +377,9 @@ export interface Snapshot {
   captainOptions: { playerId: number; xp: number; safety: string; chance60: number; haulChance: number; blankChance: number }[];
   suggestions: Suggestion[];
   solverPlan: SolverPlan | null; // null for a squad the model picked
-  leagues: League[];
+  // What the overall top 1k and 5k did at the last deadline, against your plan. Null before the first
+  // weekly read; missing in snapshots made before 18 December 2026.
+  topManagers?: TopManagers | null;
   review: GameweekReview | null;
   changes?: { at: string; changes: string[] }[]; // the "What changed" feed, newest first
   // Whether the plan brief email went out for this gameweek, and what moved in the plan since. Missing before 7 December 2026.
@@ -408,79 +401,46 @@ export interface Snapshot {
   chipsUsed: { name: string; gameweek: number }[];
 }
 
-// Mini-leagues. Shares are the fraction of rivals (not counting you) who own or captain him.
-export interface LeaguePlayerLine {
-  playerId: number;
-  share: number;
-  captainShare: number;
-  xp: number; // next gameweek
+// The overall top managers (jobs/squadsense/top_managers.py): one tier is the
+// first 1,000 or 5,000 teams of FPL's overall table at the last deadline.
+export interface TopManagers {
+  gameweek: number; // the deadline their picks are from
+  fetchedAt: string;
+  tiers: TopTier[]; // Top 1k, then Top 5k
 }
 
-// "This week's exposure": rivals' last lineups against your planned team.
-export interface LeagueExposure {
-  picksWeek: number; // the gameweek of the rivals' lineups (their new ones are hidden until the deadline)
-  groups: ExposureGroup[]; // "Everyone" in a small league; "Top 10" and "Around you" in a big one
-}
-
-export interface ExposureGroup {
-  key: "all" | "top" | "around";
+export interface TopTier {
+  key: "1k" | "5k";
   label: string;
-  rivals: number;
-  swing: number; // points your planned team is expected to gain (+) or lose (-) against the average rival
-  costing: ExposureLine[]; // rivals own him more than you, biggest expected loss first
-  gaining: ExposureLine[]; // you own him more than rivals, biggest expected gain first
+  teams: number; // teams whose picks FPL sent
+  cutoff: number | null; // overall points of the last team in the tier
+  hits: number; // average points spent on hits this week
+  swing: number; // points your planned team is expected to gain (+) or lose (-) against the average top manager
+  costing: ExposureLine[]; // they own him more than you, biggest expected loss first
+  gaining: ExposureLine[]; // you own him more than they do, biggest expected gain first
+  owned: TopShare[]; // most owned
+  captains: TopShare[]; // most captained
+  chips: Partial<Record<ChipCode, number>>; // share of teams that played each chip this week
+  transferTeams: number; // teams whose transfers could be read (0 in the first week read)
+  transfersIn: TopShare[]; // share of those teams who bought him
+  transfersOut: TopShare[]; // share of those teams who sold him
+}
+
+// One player in a top-managers list. `mine` is your planned multiplier for the coming week: 0, 1 starting, 2 captain.
+export interface TopShare {
+  playerId: number;
+  share: number; // 0 to 1
+  mine: number;
 }
 
 export interface ExposureLine {
   playerId: number;
-  owned: number; // share of rivals who own him, 0 to 1
-  captained: number; // share of rivals who captain him
-  eo: number; // effective ownership: 1.4 means 140% (captains twice, bench not at all)
+  owned: number; // share of teams who own him, 0 to 1
+  captained: number; // share of teams who captain him
+  eo: number; // effective ownership in a normal week: 1.4 means 140% (captains twice, bench not at all)
   mine: number; // your planned multiplier: 0, 1 starting, 2 captain
   xp: number; // his xP for the coming week
   swing: number; // (mine - eo) x xp
-}
-
-export interface LeagueRow {
-  entry: number;
-  teamName: string;
-  manager: string;
-  rank: number; // tied teams share a rank, so ranks can skip (11, 11, 13)
-  position?: number; // FPL's rank_sort: counts on without gaps; missing before 22 November 2026
-  lastRank: number;
-  total: number;
-  eventPoints: number;
-  chip: string | null;
-  captain: number | null;
-  chipsLeft: ChipCode[] | null;
-}
-
-// "full": every rival's picks were read (leagues of up to 100 teams).
-// "table": a bigger league with only its top 50 and the 50 around you; its
-// exposure and captains come from a sample of rivals.
-export interface League {
-  id: number;
-  name: string;
-  kind?: "full" | "table"; // missing in snapshots saved before 22 November 2026
-  size: number; // teams in the whole league, not just the rows in `table`
-  rivalsWithPicks: number;
-  myRank: number | null;
-  myLastRank: number | null;
-  table: LeagueRow[];
-  mySquad: LeaguePlayerLine[];
-  topCaptains: LeaguePlayerLine[];
-  exposure?: LeagueExposure; // missing in snapshots saved before 26 November 2026
-  // Whose picks the lists come from: every rival, or a big league's
-  // top 10 and the 10 either side of you. Missing in older snapshots.
-  picksFrom?: "all" | "sample";
-  standing?: LeagueStanding | null; // null when you aren't in the table
-}
-
-// Where you stand in a league: points behind the leader and the gaps to your neighbours.
-export interface LeagueStanding {
-  leaderGap: number;
-  above: { teamName: string; gap: number } | null;
-  below: { teamName: string; gap: number } | null;
 }
 
 // One player in your reviewed week. `minutes` and `reason` are missing in
@@ -639,24 +599,15 @@ export interface LivePicks {
   gameweek: number;
   elements: Record<string, [number, number, string?]>; // player id -> [club id, position 1-4, short name (missing before 22 November 2026)]
   mine: LiveTeamPicks | null;
-  leagues: LiveLeaguePicks[];
+  // Each top-manager tier's effective ownership this week (real multipliers, Triple Captain and Bench Boost
+  // included), only once that week has been read. Missing before 18 December 2026.
+  top?: LiveTopTier[];
 }
 
-/** One league for the Live page. A big league ("sample") sends only its leaders and the teams around you. */
-export interface LiveLeaguePicks {
-  id: number;
-  name: string;
-  kind?: "full" | "sample"; // missing before 26 November 2026, when only small leagues were sent
-  size?: number; // teams in the whole league
-  teams: LiveLeagueTeam[];
-}
-
-export interface LiveLeagueTeam {
-  entry: number;
-  teamName: string;
-  totalBefore: number;
-  picks: LivePick[];
-  chip: string | null;
-  rank?: number; // league rank before this week
-  groups?: ("top" | "around")[]; // big leagues only: the leaders, the teams around you, or both
+export interface LiveTopTier {
+  key: "1k" | "5k";
+  label: string;
+  teams: number;
+  hits: number; // average hits this week
+  eo: Record<string, number>; // player id -> effective ownership, 1.4 means 140%
 }

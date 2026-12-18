@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 const MORE_PAGES = [
   { label: "Deadline room", href: "/deadline", note: "What to check before the deadline" },
   { label: "Chips", href: "/chips", note: "When to play each chip" },
-  { label: "Leagues", href: "/leagues", note: "Mini-leagues, exposure and captains" },
+  { label: "Top managers", href: "/top", note: "What the top 1k and 5k own, captain and buy" },
   { label: "Review", href: "/review", note: "Last week against the forecast" },
   { label: "Live", href: "/live", note: "Points during the gameweek" },
   { label: "Compare", href: "/compare", note: "Up to three players side by side" },

@@ -10,7 +10,7 @@
 //
 // Pure functions only, so the API route and the page can share them.
 
-import type { LiveLeaguePicks, LiveLeagueTeam, LivePick, LivePicks, LiveTeamPicks } from "./types";
+import type { LivePick, LivePicks, LiveTeamPicks } from "./types";
 
 export interface LiveFixture {
   id: number;
@@ -163,60 +163,4 @@ function liveMultiplier(element: number, picks: LivePick[], didNotPlay: (id: num
   const pick = picks.find((candidate) => candidate.element === element);
   if (pick?.is_captain) return didNotPlay(element) ? 0 : captainMultiplier;
   return 1;
-}
-
-export interface OwnershipLine {
-  element: number;
-  eo: number; // effective ownership among rivals: 1.4 means 140% (captains count twice)
-  mine: number; // your own multiplier: 0 benched or not owned, 1 starting, 2 captain, 3 triple captain
-  net: number; // mine minus eo: how many of his points you gain on the average rival
-  swing: number; // his live points times net: what he has gained (or cost) you so far
-}
-
-/**
- * Effective ownership in one mini-league: for every player in anyone's live
- * lineup, the average multiplier across your rivals, next to your own.
- * Uses the lineups after automatic subs, so a benched player who comes on
- * counts. The lines with the biggest net exposure come first.
- */
-export function leagueOwnership(rivals: TeamLive[], mine: TeamLive | null, players: Map<number, PlayerLive>, shown: number): OwnershipLine[] {
-  if (rivals.length === 0) return [];
-  const rivalTotals = new Map<number, number>();
-  for (const rival of rivals) {
-    for (const line of rival.lineup) rivalTotals.set(line.element, (rivalTotals.get(line.element) ?? 0) + line.multiplier);
-  }
-  const myMultipliers = new Map((mine?.lineup ?? []).map((line) => [line.element, line.multiplier]));
-  const elements = new Set([...rivalTotals.keys(), ...myMultipliers.keys()]);
-  return [...elements]
-    .map((element) => {
-      const eo = (rivalTotals.get(element) ?? 0) / rivals.length;
-      const own = myMultipliers.get(element) ?? 0;
-      const net = own - eo;
-      return { element, eo, mine: own, net, swing: net * (players.get(element)?.points ?? 0) };
-    })
-    .filter((line) => Math.abs(line.net) > 0.001)
-    .sort((a, b) => Math.abs(b.net) - Math.abs(a.net) || Math.abs(b.swing) - Math.abs(a.swing))
-    .slice(0, shown);
-}
-
-/** A part of a league the Live page shows on its own: everyone, or a big league's leaders or neighbours. */
-export interface LeagueGroup {
-  key: "all" | "top" | "around";
-  label: string;
-  teams: LiveLeagueTeam[];
-}
-
-/**
- * The groups a league is shown in. A small league is one group of every
- * team. A big league's sample splits into "Top 10" (its leaders) and
- * "Around you" (the teams either side of you); you're in both, and a
- * group with no teams is left out.
- */
-export function leagueGroups(league: Pick<LiveLeaguePicks, "kind" | "teams">): LeagueGroup[] {
-  if (league.kind !== "sample") return [{ key: "all", label: "Everyone", teams: league.teams }];
-  const groups: LeagueGroup[] = [
-    { key: "top", label: "Top 10", teams: league.teams.filter((team) => team.groups?.includes("top")) },
-    { key: "around", label: "Around you", teams: league.teams.filter((team) => team.groups?.includes("around")) },
-  ];
-  return groups.filter((group) => group.teams.length > 0);
 }

@@ -363,13 +363,12 @@ def chip_context(bootstrap, fixtures, model_results, squad_state):
     )
 
 
-def build_chip_plan(bootstrap, fixtures, squad_state, values, decisions, source, schedule, rival_chips=None):
+def build_chip_plan(bootstrap, fixtures, squad_state, values, decisions, source, schedule):
     """Everything the Chip Planner page needs, ready for the snapshot.
 
     `values` and `decisions` come from strategy.plan_and_chips(), the one
     place chip decisions are made, so this page always agrees with the
     Planner and the Dashboard. `source` is "plan" or "estimate".
-    `rival_chips` is what the mini-league rivals have left (see leagues.py).
     """
     first_week = squad_state.gameweek
     start, stop = current_half(bootstrap, first_week)
@@ -389,5 +388,4 @@ def build_chip_plan(bootstrap, fixtures, squad_state, values, decisions, source,
         "cards": [chip_card(chip, used[chip], decisions.get(chip), values, stop, first_week, source) for chip in CARD_ORDER],
         "timeline": season_timeline(squad_state.chips_used, decisions, first_week),
         "fixtureWarnings": fixture_warnings(fixtures, schedule, teams_by_id, weeks),
-        "rivals": rival_chips or [],
     }

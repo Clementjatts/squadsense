@@ -9,7 +9,7 @@ checks, which have to run in the browser as you click).
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from . import flags, leagues, planner, review, rules
+from . import flags, planner, review, rules, top_managers
 from .captaincy import outcome_chances
 from .chips import build_chip_plan, current_half
 from .fixtures import FixtureModel, fixtures_by_team_and_week, team_ratings
@@ -68,11 +68,11 @@ def run_model(bootstrap, fixtures, histories, first_week, pasts=None, market=Non
 
 @dataclass
 class SnapshotExtras:
-    """Inputs the sync reads beyond the model: leagues, last week's review and live picks."""
+    """Inputs the sync reads beyond the model: last week's review, live picks and the top managers."""
 
-    league_data: list  # from leagues.fetch_leagues()
     review: dict | None  # from review.build_review()
-    live_picks: dict | None  # every team's picks for the week being played
+    live_picks: dict | None  # your picks for the week being played, and the top managers' ownership
+    top_managers: dict | None = None  # the newest saved totals (top_managers.load_latest), None before the first run
     storage: object = None  # where the transfer plan is saved between runs (see strategy.py)
 
 
@@ -217,10 +217,10 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
     """Builds the full snapshot the website reads.
 
     `model_results` is what run_model() returned for the same first week.
-    `extras` is optional; without it the Leagues, Review and Live pages
+    `extras` is optional; without it the Top managers, Review and Live pages
     have nothing to show.
     """
-    extras = extras or SnapshotExtras(league_data=[], review=None, live_picks=None)
+    extras = extras or SnapshotExtras(review=None, live_picks=None)
     first_week = squad_state.gameweek
     weeks = list(range(first_week, first_week + PLANNING_WINDOW))
     expected_points = model_results.expected_points
@@ -252,14 +252,13 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
             included_ids.update(week["freeHitSquad"] or [])
     for squad in (solver_plan or {}).get("freeHitSquads", {}).values():
         included_ids.update(squad)
-    half = current_half(bootstrap, first_week)
     align_plan_captains(solver_plan, players_by_id, expected_points)
     # The coming week's eleven as the plan plays it. Every page, the alerts
     # and the review use this one, so they all name the Planner's captain.
     planned = planned_lineup(solver_plan, squad_ids, players_by_id, expected_points, first_week)
     my_multipliers = {player_id: 2 if player_id == planned["captain"] else 1 for player_id in planned["starters"]}
-    league_summaries = leagues.build_leagues(extras.league_data, squad_state.team_id, squad_ids, my_multipliers, expected_points, first_week, half)
-    included_ids.update(leagues.players_mentioned(league_summaries))
+    top = top_managers.summary(extras.top_managers, my_multipliers, lambda player: expected_points.get(player, {}).get(first_week, 0.0))
+    included_ids.update(top_managers.players_mentioned(top) & set(players_by_id))  # a player FPL has since removed is left nameless
     included_ids.update(review.players_mentioned(extras.review))
 
     players = {
@@ -328,7 +327,6 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
         "chipPlan": build_chip_plan(
             bootstrap, fixtures, squad_state, chip_values, chip_decisions, chip_source,
             fixtures_by_team_and_week(fixtures, first_week, current_half(bootstrap, first_week)[1]),
-            rival_chips=leagues.rival_chip_summary(league_summaries),
         ),
         # Chip weeks and squad targets to GW38 (roadmap.py), for the Chips page.
         "roadmap": roadmap_page,
@@ -338,7 +336,7 @@ def build_snapshot(bootstrap, fixtures, histories, model_results, squad_state, t
         "playerDetails": build_player_details(
             bootstrap, histories, model_results, squad_state, ticker, price_watch, rules.POSITION_NAMES
         ),
-        "leagues": league_summaries,
+        "topManagers": top,
         "review": extras.review,
         # Not sent with pages either; only the Live page's API route reads it.
         "livePicks": extras.live_picks,
