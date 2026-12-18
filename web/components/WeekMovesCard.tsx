@@ -147,7 +147,7 @@ function KeptRow({ player, windowLength, selected, readOnly, onReplace }: KeptPr
       </span>
       <span className="squad-sheet-actions">
         {!readOnly && (
-          <button type="button" className="squad-sheet-link" onClick={onReplace} aria-pressed={selected}>
+          <button type="button" className="squad-sheet-link" data-opens-drawer onClick={onReplace} aria-pressed={selected}>
             Replace
           </button>
         )}

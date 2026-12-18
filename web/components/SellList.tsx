@@ -36,7 +36,7 @@ export const SellList = forwardRef<HTMLElement, SellListProps>(function SellList
     <section className="card sell-list phone-only" ref={ref} id="pick-who-to-sell" aria-label="Pick who to sell">
       <div className="card-head">
         <h2>Pick who to sell</h2>
-        <button type="button" className="btn" onClick={onBrowse}>Browse players</button>
+        <button type="button" className="btn" data-opens-drawer onClick={onBrowse}>Browse players</button>
       </div>
       <SegmentedControl
         label="Position"
@@ -60,7 +60,7 @@ export const SellList = forwardRef<HTMLElement, SellListProps>(function SellList
               {sellingIds.includes(id) ? (
                 <span className="bc-tag bc-tag-warn">OUT</span>
               ) : (
-                <button type="button" className="btn" aria-pressed={selectedId === id} onClick={() => onSell(id)} aria-label={`Sell ${player.name}`}>
+                <button type="button" className="btn" data-opens-drawer aria-pressed={selectedId === id} onClick={() => onSell(id)} aria-label={`Sell ${player.name}`}>
                   Sell
                 </button>
               )}
