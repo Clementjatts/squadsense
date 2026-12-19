@@ -58,7 +58,7 @@ export default async function PlanPage() {
       <Alternative plan={plan} snapshot={snapshot} />
       <HowSure plan={plan} snapshot={snapshot} />
       <div className="plan-actions">
-        <Link href="/planner" className="btn primary">Open in the Planner</Link>
+        <Link href="/" className="btn primary">Open in the Planner</Link>
         <span className="muted">The Planner opens on these moves and chips, and you can change anything before applying.</span>
       </div>
     </div>

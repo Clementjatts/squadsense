@@ -1,51 +1,33 @@
-// Dashboard: this week's projection and money, the pitch beside the three
-// decisions for the deadline, then the squad table with what to keep an
-// eye on and what changed since earlier syncs. Each fact appears in one
-// place only. The projection, pitch and decisions follow the plan as the
-// Transfer Planner shows it (lib/plannedWeek.ts).
+// Home page: the Transfer Planner with the Dashboard folded in (19 December
+// 2026). The top row and the week's decisions come from the Planner's live
+// plan, which is what you follow, so nothing here can disagree with it. The
+// squad table, "Keep an eye on" and "What changed" only read the snapshot,
+// so they render here on the server and stay out of the browser's copy.
+// The Planner gets the snapshot without the parts it never shows (lib/slim.ts).
 
+import { Planner } from "@/components/Planner";
 import { KeepAnEye } from "@/components/dashboard/KeepAnEye";
-import { LineupBoard } from "@/components/dashboard/LineupBoard";
-import { ProjectionCard } from "@/components/dashboard/ProjectionCard";
-import { SquadCard } from "@/components/dashboard/SquadCard";
 import { SquadTable } from "@/components/dashboard/SquadTable";
-import { ThisWeekCard } from "@/components/dashboard/ThisWeekCard";
 import { WhatChanged } from "@/components/dashboard/WhatChanged";
-import { pitchNote, type CardNote } from "@/lib/dashboard";
-import { madeMovesForPage } from "@/lib/madeMoves";
-import { plannedWeeks } from "@/lib/plannedWeek";
-import { loadSavedDraft } from "@/lib/savedDraft";
+import { alreadyMadeLine, madeMovesForPage } from "@/lib/madeMoves";
+import { forOnePage } from "@/lib/slim";
 import { getSnapshot } from "@/lib/snapshot";
 
 export const dynamic = "force-dynamic"; // always read the latest snapshot
 
-export default async function DashboardPage() {
+export default async function HomePage() {
   const { snapshot, isDemo } = await getSnapshot();
-  const saved = await loadSavedDraft();
-  const planned = plannedWeeks(snapshot, saved.draft);
-  const week = planned.weeks[0];
-  // Each pitch card's last line, worked out here so the browser only gets the text.
-  const notes: Record<string, CardNote> = Object.fromEntries(
-    [...week.starters, ...week.bench].map((id) => [String(id), pitchNote(snapshot, id, week.week, week.captain)]),
-  );
+  // Moves already marked "Done on FPL" for the coming week, so their buttons show them as made.
+  const marks = await madeMovesForPage(snapshot.weeks[0]);
+  const madeLine = alreadyMadeLine(snapshot.madeMoves, (id) => snapshot.players[String(id)]?.name ?? `#${id}`);
 
   return (
-    <div className="ds-page">
+    <div className="bc-page pl-page">
       {isDemo && <div className="demo-banner">Demo mode. These are made-up numbers. Run the sync job to see real FPL data.</div>}
-      {saved.error && <div className="demo-banner">{saved.error}</div>}
-
-      <div className="ds-grid">
-        <ProjectionCard snapshot={snapshot} plan={planned.weeks} />
-        <SquadCard snapshot={snapshot} week={week} />
-      </div>
-
-      <div className="ds-grid">
-        <LineupBoard lineup={week} players={snapshot.players} week={snapshot.gameweek} notes={notes} />
-        <ThisWeekCard snapshot={snapshot} planned={planned} marks={await madeMovesForPage(snapshot.gameweek)} />
-      </div>
+      <Planner snapshot={forOnePage(snapshot)} markedOuts={[...marks.marked]} markError={marks.error} madeLine={madeLine} />
 
       {/* The squad table sets the row's height; the two lists beside it share that height and scroll inside. */}
-      <div className="ds-grid ds-grid-analysis">
+      <div className="ds-grid ds-grid-analysis pl-analysis">
         <SquadTable snapshot={snapshot} />
         <div className="ds-side-stack">
           <KeepAnEye snapshot={snapshot} />

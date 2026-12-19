@@ -16,8 +16,7 @@ import { AccountMenu } from "./AccountMenu";
 import { SearchPalette } from "./SearchPalette";
 
 const PAGES = [
-  { label: "Dashboard", href: "/" },
-  { label: "Planner", href: "/planner" },
+  { label: "Planner", href: "/" },
   { label: "Fixtures", href: "/fixtures" },
   { label: "Prices", href: "/prices" },
   { label: "Chips", href: "/chips" },

@@ -40,7 +40,7 @@ export function PriceSummaryCard({ atRisk, rising, tonight, watched, watchedSpli
       </div>
       <div className="ds-finances-foot">
         <span className="ds-head-note">Plan a sale before a fall, or a buy before a rise</span>
-        <Link href="/planner" className="ds-button">Open Planner</Link>
+        <Link href="/" className="ds-button">Open Planner</Link>
       </div>
     </section>
   );

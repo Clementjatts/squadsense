@@ -1,6 +1,6 @@
 // The plan as the Transfer Planner shows it, for every other page. The
-// Planner is what Clement follows, so the Dashboard reads its pitch,
-// captain, transfers and chip from here instead of working them out again.
+// Planner is what Clement follows, so the Deadline room reads its moves,
+// captain, lineup and chip from here instead of working them out again.
 // Both run openingDraft and simulatePlan on the same inputs, so they can't
 // disagree.
 
