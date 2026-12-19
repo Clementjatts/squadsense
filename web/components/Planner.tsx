@@ -15,6 +15,9 @@ import { SegmentedControl } from "./SegmentedControl";
 import { SellList } from "./SellList";
 import { PlayersDrawer, type DrawerView } from "./PlayersDrawer";
 import { WeekMovesCard } from "./WeekMovesCard";
+import { PLANNER_CHIP_LABELS } from "./planner/chipLabels";
+import { PlannerTopRow } from "./planner/PlannerTopRow";
+import { WeekDecisionsCard } from "./planner/WeekDecisionsCard";
 import { formatFreeTransfers, formatGain, formatPrice, formatXp } from "@/lib/format";
 import {
   planScore, plannerRequest, setArmband, simulatePlan, swapInLineup,
@@ -22,7 +25,7 @@ import {
 } from "@/lib/planning";
 import { pitchNote } from "@/lib/dashboard";
 import { freeHitSquadsFrom } from "@/lib/plannedWeek";
-import { DRAFT_VERSION, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
+import { DRAFT_VERSION, isPlanCopy, newerPlan, planChangedSince, planWildcardMoves, recommendedDraft, type PlannerDraft } from "@/lib/drafts";
 import type { Player, SolverPlan, Snapshot, Suggestion } from "@/lib/types";
 
 // The same width the phone CSS uses, so the scrolling below only happens on phones.
@@ -34,9 +37,6 @@ function scrollIntoViewOnPhone(element: HTMLElement | null) {
   if (element && window.matchMedia(PHONE_QUERY).matches) element.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-const PLANNER_CHIP_LABELS: Record<PlannerChip, string> = { bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit", wildcard: "Wildcard" };
-// FPL's own short names, for the gameweek tiles on phones where the full name doesn't fit.
-const PLANNER_CHIP_SHORT: Record<PlannerChip, string> = { bboost: "BB", "3xc": "TC", freehit: "FH", wildcard: "WC" };
 
 // Chips you can still try in the sandbox: available this half, in weeks up to the half's last one.
 // Free Hit needs a one-week squad, so it's only offered in weeks the plan built one for.
@@ -61,8 +61,14 @@ function freeHitMoves(squad: number[], freeHitSquad: number[], players: Record<s
     });
 }
 
-// `markedOuts`: players already marked "Done on FPL" as sold in the coming week (their moves show as made).
-export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOuts: number[] }) {
+interface PlannerProps {
+  snapshot: Snapshot;
+  markedOuts: number[]; // players already marked "Done on FPL" as sold in the coming week (their moves show as made)
+  markError: string | null; // why those marks couldn't be read, if they couldn't
+  madeLine: string | null; // "Already made on FPL: ..." for the coming week, worked out on the server
+}
+
+export function Planner({ snapshot, markedOuts, markError, madeLine }: PlannerProps) {
   const { players, weeks } = snapshot;
   const [moves, setMoves] = useState<PlannedMove[]>([]);
   const [chips, setChips] = useState<PlannedChips>({});
@@ -88,7 +94,7 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
     if (request.kind === "sell") setSwapOutId(request.playerId);
     if (request.kind === "buy") setBringInId(request.playerId);
     if (request.kind === "captain") setCaptains({ [snapshot.weeks[0]]: request.playerId });
-    window.history.replaceState(null, "", "/planner");
+    window.history.replaceState(null, "", "/");
   }, [snapshot]);
 
   // Recalculate the whole plan whenever a move, chip, captain or lineup changes.
@@ -147,6 +153,8 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
   }, [currentDraft, snapshot]);
 
   const totalScore = planScore(plans);
+  // True once the plan on screen differs from the sync's, so the decisions card says so.
+  const yourOwn = Boolean(snapshot.solverPlan) && !isPlanCopy(currentDraft, snapshot);
   const weekPlan = plans.find((plan) => plan.week === selectedWeek) ?? plans[0];
   const weekMoves = moves.filter((move) => move.week === selectedWeek);
 
@@ -268,73 +276,15 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
 
   return (
     <>
-      {/* Top row: the five gameweeks of the plan beside its headline
-          numbers. Both update as you add or undo moves. */}
-      <div className="ds-grid pl-top">
-        <section className="ds-card" aria-label="Plan by gameweek">
-          <div className="ds-card-head">
-            <h1 className="ds-title">
-              Transfer planner <span className="ds-title-meta">GW{weeks[0]} to GW{weeks[weeks.length - 1]}</span>
-            </h1>
-            <span className="ds-head-note">
-              {snapshot.squadSource === "model"
-                ? "Model-picked squad until your picks go public. Nothing changes on FPL until you make it there."
-                : "Test moves before you make them. Nothing changes on FPL until you make it there."}
-            </span>
-          </div>
-          <div className="pl-weeks">
-            {plans.map((plan) => (
-              <button key={plan.week} type="button" className="week-card" aria-pressed={plan.week === selectedWeek} onClick={() => chooseWeek(plan.week)}>
-                <span className="week-card-top">
-                  <span className="week-card-gw">GW{plan.week}</span>
-                  {plan.chip ? (
-                    <span className="chip good" title={PLANNER_CHIP_LABELS[plan.chip]}>
-                      <span className="week-chip-long">{PLANNER_CHIP_LABELS[plan.chip]}</span>
-                      <span className="week-chip-short" aria-hidden="true">{PLANNER_CHIP_SHORT[plan.chip]}</span>
-                    </span>
-                  ) : (
-                    snapshot.doubles[String(plan.week)]?.length > 0 && <span className="chip good">Double</span>
-                  )}
-                </span>
-                <span className="week-card-xp">
-                  <AnimatedNumber value={plan.expectedPoints} format={formatXp} />
-                  <span className="week-card-unit">xP</span>
-                </span>
-                <span className="week-card-meta">
-                  {plan.transfersMade === 0 ? "No transfers" : `${plan.transfersMade} transfer${plan.transfersMade > 1 ? "s" : ""}`} · Free{" "}
-                  {formatFreeTransfers(plan.freeTransfersBefore)}
-                  {plan.hitPoints > 0 && <b className="bc-warn"> · -{plan.hitPoints}</b>}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-        <section className="ds-card" aria-label="Plan totals">
-          <div className="ds-card-head">
-            <h2 className="ds-title">This plan</h2>
-            <span className="ds-head-note">Updates as you plan</span>
-          </div>
-          <div className="ds-tiles pl-tiles">
-            <div className="ds-tile">
-              <span className="ds-label">Vs no moves</span>
-              <span className="ds-tile-value bc-accent">
-                <AnimatedNumber value={totalScore - baselineScore} format={(value) => `${formatGain(value)} xP`} />
-              </span>
-              <span className="ds-tile-note">Against keeping your squad</span>
-            </div>
-            <div className="ds-tile">
-              <span className="ds-label">Transfers</span>
-              <span className="ds-tile-value">{moves.length}</span>
-              <span className="ds-tile-note">Planned over {weeks.length} gameweeks</span>
-            </div>
-            <div className="ds-tile">
-              <span className="ds-label">Points hit</span>
-              <span className={totalHits === 0 ? "ds-tile-value" : "ds-tile-value bc-warn"}>{totalHits === 0 ? "0" : `-${totalHits}`}</span>
-              <span className="ds-tile-note">4 for each extra transfer</span>
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* Top row: the selected week's projection and the five gameweek
+          tiles, beside the money and the plan's totals. All update as you plan. */}
+      <PlannerTopRow
+        snapshot={snapshot}
+        plans={plans}
+        weekPlan={weekPlan}
+        gainOverNoMoves={totalScore - baselineScore}
+        onChooseWeek={chooseWeek}
+      />
 
       {/* A failed save, or drafts kept only in this browser, is said here rather than lost quietly. */}
       {(drafts.error || drafts.store.where === "browser") && (
@@ -401,83 +351,54 @@ export function Planner({ snapshot, markedOuts }: { snapshot: Snapshot; markedOu
         </div>
 
         <div className="col-narrow" style={{ flex: "1 1 460px" }}>
-          <section className="card planner-check">
-            <div className="card-head">
-              <h2>GW{selectedWeek} check</h2>
-            </div>
-            <div className="summary-grid">
-              <div>
-                <span className="muted">Bank after</span>
-                <b>
-                  {/* Prices are whole tenths, so round the in-between values before formatting. */}
-                  <AnimatedNumber value={weekPlan.bankAfter} format={(value) => formatPrice(Math.round(value))} />
-                </b>
-              </div>
-              <div>
-                <span className="muted">Free transfers used</span>
-                <b className="num">
-                  {/* "∞" when transfers are unlimited, as in a team's first week. */}
-                  {weekPlan.freeTransfersBefore === null
-                    ? `${weekPlan.transfersMade} / ∞`
-                    : `${Math.min(weekPlan.transfersMade, weekPlan.freeTransfersBefore)} / ${weekPlan.freeTransfersBefore}`}
-                </b>
-              </div>
-              <div>
-                <span className="muted">Points hit</span>
-                <b className="num">{weekPlan.hitPoints}</b>
-              </div>
-            </div>
-            <div className="planner-captain">
-              <span className="muted">Captain</span>
-              <b>{players[weekPlan.captain].name}</b>
-              <span className="muted">{weekPlan.captainChosen ? "your pick" : "highest xP"}</span>
-              {captains[selectedWeek] !== undefined && (
-                <button type="button" className="btn" onClick={() => setCaptains({ ...captains, [selectedWeek]: undefined })}>
-                  Use highest xP
-                </button>
-              )}
-            </div>
-            {weekPlan.captainNotStarting && (
-              <span className="chip warn planner-captain-note">
-                {players[captains[selectedWeek]!].name} isn&apos;t in this week&apos;s best eleven
-              </span>
-            )}
-            <ChipPicker
-              options={plannerChipsFor(snapshot, selectedWeek, freeHitSquads)}
-              chips={chips}
-              week={selectedWeek}
-              onChange={chooseChips}
-            />
-            {weekPlan.chip === "wildcard" && weekMoves.length === 0 && (
-              <span className="chip warn">Wildcard: transfers are free this week. Click a player to replace him.</span>
-            )}
-            {selectedWeek === weeks[0] && snapshot.squadSource === "fpl" && weekPlan.problems.length === 0 && (
-              <ApplyToFpl
-                plan={{
-                  gameweek: selectedWeek,
-                  moves: weekPlan.freeHitSquad
-                    ? freeHitMoves(weekPlan.squad, weekPlan.freeHitSquad, players)
-                    : weekMoves.map((move) => ({ outId: move.outId, inId: move.inId })),
-                  starters: weekPlan.starters,
-                  bench: weekPlan.bench,
-                  captain: weekPlan.captain,
-                  viceCaptain: weekPlan.viceCaptain,
-                  chip: weekPlan.chip,
-                }}
-              />
-            )}
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              {weekPlan.problems.length === 0 ? (
-                <span className="chip good">Budget and club limits OK</span>
-              ) : (
-                weekPlan.problems.map((problem) => (
-                  <span key={problem} className="chip bad">
-                    {problem}
-                  </span>
-                ))
-              )}
-            </div>
-          </section>
+          <WeekDecisionsCard
+            snapshot={snapshot}
+            weekPlan={weekPlan}
+            weekMoves={weekMoves}
+            isComingWeek={selectedWeek === weeks[0]}
+            yourOwn={yourOwn}
+            markedOuts={markedOuts}
+            markError={markError}
+            madeLine={madeLine}
+            chipOptions={plannerChipsFor(snapshot, selectedWeek, freeHitSquads)}
+            chips={chips}
+            onChangeChips={chooseChips}
+            onUseHighestXp={captains[selectedWeek] !== undefined ? () => setCaptains({ ...captains, [selectedWeek]: undefined }) : null}
+            pickedCaptainName={weekPlan.captainNotStarting ? players[captains[selectedWeek]!].name : null}
+            footer={
+              <>
+                {weekPlan.chip === "wildcard" && weekMoves.length === 0 && (
+                  <span className="chip warn">Wildcard: transfers are free this week. Click a player to replace him.</span>
+                )}
+                <div className="pl-checks">
+                  {weekPlan.problems.length === 0 ? (
+                    <span className="chip good">Budget and club limits OK</span>
+                  ) : (
+                    weekPlan.problems.map((problem) => (
+                      <span key={problem} className="chip bad">
+                        {problem}
+                      </span>
+                    ))
+                  )}
+                </div>
+                {selectedWeek === weeks[0] && snapshot.squadSource === "fpl" && weekPlan.problems.length === 0 && (
+                  <ApplyToFpl
+                    plan={{
+                      gameweek: selectedWeek,
+                      moves: weekPlan.freeHitSquad
+                        ? freeHitMoves(weekPlan.squad, weekPlan.freeHitSquad, players)
+                        : weekMoves.map((move) => ({ outId: move.outId, inId: move.inId })),
+                      starters: weekPlan.starters,
+                      bench: weekPlan.bench,
+                      captain: weekPlan.captain,
+                      viceCaptain: weekPlan.viceCaptain,
+                      chip: weekPlan.chip,
+                    }}
+                  />
+                )}
+              </>
+            }
+          />
           <MakeOrRollCard suggestion={matchingSuggestion(snapshot.suggestions, weekMoves, selectedWeek === weeks[0])} weeks={weeks} />
           {/* Lineup mode on a Mac: the editor sits beside the pitch. */}
           {pitchMode === "lineup" && (
@@ -607,35 +528,6 @@ function MakeOrRollCard({ suggestion, weeks }: { suggestion: Suggestion | null; 
           : `rolling is worth ${formatXp(-suggestion.net_gain)} xP more.`}
       </p>
     </section>
-  );
-}
-
-interface ChipPickerProps {
-  options: PlannerChip[];
-  chips: PlannedChips;
-  week: number;
-  onChange: (next: PlannedChips) => void;
-}
-
-// Pick a chip for the selected week. Choosing one moves it off any other week, since each chip plays once.
-function ChipPicker({ options, chips, week, onChange }: ChipPickerProps) {
-  if (options.length === 0) return null;
-  function choose(value: string) {
-    const next: PlannedChips = {};
-    for (const [otherWeek, chip] of Object.entries(chips)) {
-      if (Number(otherWeek) !== week && chip !== value) next[Number(otherWeek)] = chip;
-    }
-    if (value) next[week] = value as PlannerChip;
-    onChange(next);
-  }
-  return (
-    <label className="chip-picker">
-      <span className="muted">Chip this week</span>
-      <select className="bc-select" value={chips[week] ?? ""} onChange={(event) => choose(event.target.value)}>
-        <option value="">None</option>
-        {options.map((chip) => <option key={chip} value={chip}>{PLANNER_CHIP_LABELS[chip]}</option>)}
-      </select>
-    </label>
   );
 }
 

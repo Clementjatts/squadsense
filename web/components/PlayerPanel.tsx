@@ -209,11 +209,11 @@ function PanelBody({ detail }: { detail: PlayerDetail }) {
       <div className="panel-actions">
         {detail.sellingPrice !== null ? (
           <>
-            <a className="btn primary" href={`/planner?captain=${detail.id}`}>Make captain</a>
-            <a className="btn" href={`/planner?sell=${detail.id}`}>Replace in planner</a>
+            <a className="btn primary" href={`/?captain=${detail.id}`}>Make captain</a>
+            <a className="btn" href={`/?sell=${detail.id}`}>Replace in planner</a>
           </>
         ) : (
-          <a className="btn primary panel-actions-wide" href={`/planner?buy=${detail.id}`}>Add to plan</a>
+          <a className="btn primary panel-actions-wide" href={`/?buy=${detail.id}`}>Add to plan</a>
         )}
         <button
           type="button"

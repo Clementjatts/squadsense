@@ -70,7 +70,7 @@ export function MovesCard({ lines, players, gameweek, marked, markError }: { lin
     <RoomCard
       title="MOVES TO MAKE"
       count={lines.length === 0 ? "NONE" : `${left} LEFT`}
-      footer={<>Captain, vice and chip are on the <Link href="/planner" className="bc-accent">Planner</Link> · <Link href="/plan" className="bc-accent">why these moves</Link></>}
+      footer={<>Captain, vice and chip are on the <Link href="/" className="bc-accent">Planner</Link> · <Link href="/plan" className="bc-accent">why these moves</Link></>}
     >
       {lines.length === 0 && <Empty>No transfers this week. Roll the free transfer.</Empty>}
       {lines.map((line) => (
@@ -157,7 +157,7 @@ export function LineupCheckCard({ doubts, bench, players, benchBoost }: { doubts
     <RoomCard
       title="LINEUP CHECK"
       count={problems === 0 ? "ALL CLEAR" : `${problems} TO CHECK`}
-      footer={<>Change the eleven or bench order on the <Link href="/planner" className="bc-accent">Planner</Link>, then set it on FPL</>}
+      footer={<>Change the eleven or bench order on the <Link href="/" className="bc-accent">Planner</Link>, then set it on FPL</>}
     >
       <h3 className="dr-label">
         <span>Doubtful starters</span>

@@ -469,7 +469,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 /* Price Watch pages */
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pager .btn:disabled { opacity: 0.4; cursor: default; }
-.chip-picker { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
 .solver-chip { margin: 0 8px 0 0; color: var(--accent); border-color: var(--accent); }
 
 /* Chip Planner additions */
@@ -658,10 +657,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 
 /* Planner: who captains the selected week. Fixed height, so the button
    appearing or going doesn't move the cards below. */
-.planner-captain { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; }
-.planner-captain b { font-family: var(--condensed); font-weight: 800; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; }
-.planner-captain .btn { margin-left: auto; }
-.planner-captain-note { align-self: flex-start; }
 
 /* Phones. Cards get less padding, filters fill the width, and the pitch
    uses smaller player slots, so five players fit across a 360 px screen
@@ -808,7 +803,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   /* Phones hide the pitch; the five-week plan under it moves below the week's check and transfers. */
   .planner-pitch-col { order: 1; }
   .planner-pitch-col > :not(.solver-card) { display: none; }
-  .planner-check > .card-head { order: -2; }
   .planner-add-another { width: 100%; justify-content: center; }
   .planner-table th:nth-child(3), .planner-table td:nth-child(3) { display: none; }
   .planner-table th, .planner-table td { padding-left: 4px; padding-right: 4px; font-size: 13px; }
@@ -1475,9 +1469,7 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .ds-button:hover { filter: brightness(1.08); }
 .ds-button:focus-visible, .ds-head-link:focus-visible, .pt-player:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Projection: the big number on the left, the five-week line on the right. */
-.ds-projection-body { flex: 1; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px 24px 22px; }
-.ds-projection-figure { display: flex; flex-direction: column; gap: 6px; }
+/* Projection: the big number and its range. */
 .ds-giant { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 76px; line-height: 80px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-shadow: 0 0 36px rgba(52, 227, 160, 0.22); white-space: nowrap; }
 .ds-giant small { margin-left: 8px; font-size: 34px; letter-spacing: 0; color: var(--accent); }
 .ds-range { height: 18px; font-size: 13px; line-height: 18px; color: var(--muted); white-space: nowrap; }
@@ -1486,18 +1478,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .ds-facts div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .ds-facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ds-facts dd { margin: 0; font-family: var(--mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ds-chart { width: 100%; height: auto; display: block; overflow: visible; }
-.ds-chart-grid { stroke: rgba(154, 166, 191, 0.12); stroke-dasharray: 2 4; }
-.ds-chart-base { stroke: rgba(154, 166, 191, 0.22); }
-.ds-chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(52, 227, 160, 0.45)); }
-.ds-chart-point circle { fill: var(--ds-card); stroke: var(--accent); stroke-width: 2.5; }
-.ds-chart-now circle { fill: var(--accent); }
-.ds-chart-hit { fill: transparent; }
-.ds-chart-label-box { fill: #13233a; stroke: var(--ds-line); }
-.ds-chart-now .ds-chart-label-box { stroke: rgba(52, 227, 160, 0.5); }
-.ds-chart-label { fill: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 500; text-anchor: middle; }
-.ds-chart-axis { fill: var(--muted); font-family: var(--mono); font-size: 11px; text-anchor: middle; }
-.ds-chart-point:hover .ds-chart-label-box { stroke: var(--accent); }
 
 /* Finances: three equal tiles, then the note and the Planner button. */
 .ds-finances { justify-content: space-between; }
@@ -1531,7 +1511,8 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .ds-meter-valued { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 36px; }
 .ds-meter-valued .ds-meter-label { overflow: hidden; text-overflow: ellipsis; }
 .ds-meter-value { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.ds-shares { display: flex; flex-direction: column; gap: 6px; }
+.ds-shares { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ds-shares .ds-alt-role { overflow: hidden; text-overflow: ellipsis; }
 .ds-meter-fill { display: block; height: 100%; border-radius: 3px; background: var(--accent); box-shadow: 0 0 10px rgba(52, 227, 160, 0.5); }
 .ds-alternatives { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid var(--ds-line-soft); }
 .ds-alt { height: 20px; display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; align-items: center; gap: 8px; font-size: 13px; }
@@ -1648,14 +1629,12 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 }
 @media (max-width: 1100px) {
   .ds-grid { grid-template-columns: minmax(0, 1fr); }
-  .ds-projection-body { grid-template-columns: 220px minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .ds-page { padding: 16px 12px 96px; gap: 16px; }
   .ds-card-head { height: 48px; padding: 0 16px; }
   .ds-title { font-size: 14px; }
   .ds-card-head .ds-head-note { display: none; }
-  .ds-projection-body { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 12px; }
   .ds-giant { font-size: 60px; line-height: 64px; }
   .ds-giant small { font-size: 26px; }
   .ds-tiles { padding: 16px 16px 0; gap: 8px; }
@@ -1665,7 +1644,7 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .ds-finances-foot { padding: 14px 16px 16px; }
   .ds-decisions { padding: 12px; }
   .ds-decision-name { font-size: 19px; }
-  .ds-meter { grid-template-columns: 136px minmax(0, 1fr); }
+  .ds-meter:not(.ds-meter-valued) { grid-template-columns: 136px minmax(0, 1fr); }
   .ds-side-stack { flex-direction: column; gap: 16px; }
 }
 
@@ -2059,8 +2038,6 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
 .summary-grid { gap: 10px; }
 .summary-grid > div { padding: 12px 10px; }
 .summary-grid .muted { font-size: 11px; }
-.pl-page .planner-captain b { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0; text-transform: none; }
-.pl-page .chip-picker .bc-select { height: 36px; border-radius: 10px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
 
 /* Five-week plan: mono gameweeks, the chip as a small mint tag. */
 .pl-page .solver-week { border-bottom-color: var(--ds-line-soft); }
@@ -2251,4 +2228,36 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .tm-line-share { grid-template-columns: 18px minmax(0, 1fr) 40px 40px; }
   .tm-line-share .tm-bar-track { display: none; }
   .tm-line-exposure { grid-template-columns: minmax(0, 1fr) 44px 44px 52px; gap: 8px; }
+}
+
+/* Home page (Planner and Dashboard merged, 19 December 2026). The top row's
+   projection: the big number with its range on the left, the plan's totals
+   on the right, then the five gameweek tiles. The money card holds four
+   tiles in two rows. */
+.pl-projection { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; padding: 20px 24px 0; }
+.pl-projection-figure { min-width: 0; display: flex; align-items: center; gap: 20px; }
+.pl-projection-figure .ds-giant { font-size: 64px; line-height: 68px; }
+.pl-projection-figure .ds-giant small { font-size: 28px; }
+.pl-projection-sub { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pl-facts { margin: 0; padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--ds-line-soft); }
+.pl-page .pl-top .pl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* The week's decisions: the Dashboard's three blocks, the chip picker in the chip's row, then the checks and Apply. */
+.pl-decisions-card .ds-decision { flex: 0 0 auto; }
+.pl-decision-btn.btn { height: 26px; min-height: 26px; padding: 0 10px; margin-left: auto; font-size: 12px; }
+.pl-chip-select.bc-select { flex: none; width: 150px; height: 30px; margin-left: auto; border-radius: 8px; border-color: var(--ds-line); background: rgba(7, 13, 24, 0.55); }
+.pl-decisions-foot { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+.pl-decisions-foot:empty { display: none; }
+.pl-checks { display: flex; gap: 6px; flex-wrap: wrap; }
+.pl-analysis { margin-top: 24px; }
+
+@media (max-width: 1100px) {
+  .pl-projection { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pl-facts { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--ds-line-soft); }
+}
+@media (max-width: 560px) {
+  .pl-projection { padding: 16px 16px 0; }
+  .pl-projection-figure { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pl-projection-figure .ds-giant { font-size: 52px; line-height: 56px; }
+  .pl-analysis { margin-top: 16px; }
 }

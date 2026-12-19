@@ -1,6 +1,6 @@
 "use client";
 
-// The shared pitch, used by the Dashboard, the Planner, Live and the
+// The shared pitch, used by the Planner (the home page), Live and the
 // Review. The turf tilts back like a TV camera behind your
 // goal, and each player stands on it as a fixed-size card: shirt, name,
 // position, a value tag and a one-line note. Long names are cut short, so a

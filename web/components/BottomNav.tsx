@@ -1,7 +1,7 @@
 "use client";
 
 // The tab bar fixed to the bottom of the screen on phones. It holds the
-// four pages used most (Squad, Plan, Fixtures, Prices) and a More tab that
+// four pages used most (Plan, Fixtures, Prices, Live) and a More tab that
 // opens a short menu with the rest. On wider screens the CSS hides it and
 // the header's page links take over.
 
@@ -15,17 +15,16 @@ const MORE_PAGES = [
   { label: "Chips", href: "/chips", note: "When to play each chip" },
   { label: "Top managers", href: "/top", note: "What the top 1k and 5k own, captain and buy" },
   { label: "Review", href: "/review", note: "Last week against the forecast" },
-  { label: "Live", href: "/live", note: "Points during the gameweek" },
   { label: "Compare", href: "/compare", note: "Up to three players side by side" },
 ];
 
 // The four main tabs. `matches` lists every route that lights the tab up:
 // "Your plan explained" (/plan) belongs to the Plan tab.
 const MAIN_TABS = [
-  { label: "Squad", href: "/", matches: ["/"], icon: "M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z" },
-  { label: "Plan", href: "/planner", matches: ["/planner", "/plan"], icon: "M4 7h13l-3-3M20 17H7l3 3" },
+  { label: "Plan", href: "/", matches: ["/", "/plan"], icon: "M4 7h13l-3-3M20 17H7l3 3" },
   { label: "Fixtures", href: "/fixtures", matches: ["/fixtures"], icon: "M3 10h18M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" },
   { label: "Prices", href: "/prices", matches: ["/prices"], icon: "M4 17l6-6 4 4 6-7M15 8h5v5" },
+  { label: "Live", href: "/live", matches: ["/live"], icon: "M3 12h4l3-8 4 16 3-8h4" },
 ];
 
 export function BottomNav() {
