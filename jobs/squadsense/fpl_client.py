@@ -20,6 +20,15 @@ class FplApiError(Exception):
     """Raised when the FPL API gives us something we can't use."""
 
 
+class FplUpdating(FplApiError):
+    """Raised when FPL still answers 503 after every retry.
+
+    FPL takes its API offline for a while after each deadline while it
+    processes the gameweek. That isn't a fault on our side, so the sync
+    stops and the workflow tries again later (see sync.RETRY_LATER_EXIT_CODE).
+    """
+
+
 class FplClient:
     """Fetches JSON from the FPL API with rate limiting and retries."""
 
@@ -67,6 +76,8 @@ class FplClient:
             if response.status_code in RETRYABLE_STATUS_CODES and attempt < self.max_attempts:
                 time.sleep(2 ** attempt)
                 continue
+            if response.status_code == 503:
+                raise FplUpdating(f"{path} returned HTTP 503 (FPL is updating)")
             if response.status_code != 200:
                 raise FplApiError(f"{path} returned HTTP {response.status_code}")
 
