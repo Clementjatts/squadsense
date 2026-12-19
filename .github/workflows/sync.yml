@@ -11,6 +11,12 @@
 # Member teams (db/member-accounts.sql): a regular run syncs the owner's
 # team, then starts one run per member with the `team` input, so every
 # member's team runs on its own runner at the same time.
+#
+# FPL takes its API offline for a while after each deadline. When it still
+# answers 503 after the client's retries, the sync exits with code 75
+# (sync.RETRY_LATER_EXIT_CODE) and the run ends without a failure. The
+# retry job then waits 30 minutes and starts the same sync again, at most
+# MAX_RETRIES times; after that a 503 fails the run as usual.
 
 name: Sync FPL data
 
@@ -33,18 +39,27 @@ on:
         description: "Only sync this member's FPL team ID, on the data the last regular run saved (empty: every team)"
         type: string
         default: ""
+      retry:
+        description: "How many times this sync has already been retried because FPL was updating (set by the workflow itself)"
+        type: number
+        default: 0
 
-# A regular run that starts while another is going waits for it, and so
-# does a second run for the same member. A member's run has its own group,
-# so it doesn't wait behind a long regular sync; it only writes that
-# team's rows.
-concurrency:
-  group: sync-${{ inputs.team || 'all' }}
-  cancel-in-progress: false
+env:
+  MAX_RETRIES: 2
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # A regular run that starts while another is going waits for it, and so
+    # does a second run for the same member. A member's run has its own
+    # group, so it doesn't wait behind a long regular sync; it only writes
+    # that team's rows. The group is on this job, not the workflow, so a
+    # retry job waiting its 30 minutes doesn't hold up other syncs.
+    concurrency:
+      group: sync-${{ inputs.team || 'all' }}
+      cancel-in-progress: false
+    outputs:
+      retry_later: ${{ steps.sync.outputs.retry_later }}
     # A nightly run after a full matchday downloads up to 13 minutes of
     # player histories on top of the usual work.
     timeout-minutes: 45
@@ -60,6 +75,7 @@ jobs:
           cache-dependency-path: jobs/requirements.txt
       - run: pip install -r requirements.txt
       - name: Run sync
+        id: sync
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           FPL_TEAM_ID: ${{ secrets.FPL_TEAM_ID }}
@@ -71,16 +87,48 @@ jobs:
           VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
           SITE_URL: ${{ secrets.SITE_URL }}
           TEAM: ${{ inputs.team }}
+          RETRY: ${{ inputs.retry || 0 }}
         run: |
+          status=0
           if [ "${{ inputs.test_alert }}" = "true" ]; then
-            python -m squadsense.alerts --test
+            python -m squadsense.alerts --test || status=$?
           elif [ -n "$TEAM" ]; then
-            python -m squadsense.sync --member-team "$TEAM"
+            python -m squadsense.sync --member-team "$TEAM" || status=$?
           elif [ "${{ inputs.full }}" = "true" ]; then
-            python -m squadsense.sync --full
+            python -m squadsense.sync --full || status=$?
           else
-            python -m squadsense.sync
+            python -m squadsense.sync || status=$?
           fi
+          if [ "$status" = "75" ] && [ "$RETRY" -lt "$MAX_RETRIES" ]; then
+            echo "::warning::FPL is updating, so this sync will run again in 30 minutes (retry $((RETRY + 1)) of $MAX_RETRIES)"
+            echo "retry_later=true" >> "$GITHUB_OUTPUT"
+          elif [ "$status" = "75" ]; then
+            echo "::error::FPL was still updating after $MAX_RETRIES retries"
+            exit 1
+          else
+            exit "$status"
+          fi
+
+  # Starts the same sync again 30 minutes after FPL answered 503 (see the
+  # note at the top). The repository's own token may start workflow runs.
+  retry:
+    needs: sync
+    if: needs.sync.outputs.retry_later == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      actions: write
+    steps:
+      - name: Wait 30 minutes, then start the same sync again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FULL: ${{ inputs.full || false }}
+          TEAM: ${{ inputs.team }}
+          RETRY: ${{ inputs.retry || 0 }}
+        run: |
+          sleep 1800
+          gh workflow run sync.yml --ref "${{ github.ref_name }}" -f full="$FULL" -f team="$TEAM" -f retry="$((RETRY + 1))"
 
   test:
     runs-on: ubuntu-latest

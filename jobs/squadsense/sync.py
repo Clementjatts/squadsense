@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 from . import alerts, briefs, changes, minutes, model_check, odds, review, rules, top_managers, week_stats
-from .fpl_client import FplApiError, FplClient
+from .fpl_client import FplApiError, FplClient, FplUpdating
 from .team_picks import cached_picks, final_picks
 from .model import played_histories, set_piece_record
 from .planner import best_lineup
@@ -251,6 +251,12 @@ def market_expected_goals(storage, bootstrap, fixtures, first_week, odds_client=
     return market
 
 
+# Exit code for "FPL is updating, try again later" (EX_TEMPFAIL from
+# sysexits.h). The workflow reads it, skips the failure email and starts
+# the same sync again 30 minutes later (.github/workflows/sync.yml).
+RETRY_LATER_EXIT_CODE = 75
+
+
 class TeamSyncFailed(Exception):
     """One or more teams couldn't be synced. The others carried on; `team_ids` lists the ones that failed."""
 
@@ -438,14 +444,29 @@ def attempt(team_id, step, failed, action):
     """Runs one team's step. If it fails, logs the error with the team id, adds the team to `failed` and returns None.
 
     One team's problem (an FPL error, a squad that can't be read) never
-    stops the others; the run still fails at the end (TeamSyncFailed).
+    stops the others; the run still fails at the end (raise_if_failed).
+    `failed` collects (team id, error) pairs.
     """
     try:
         return action()
-    except Exception:
+    except Exception as error:
         log.exception("Team %d: %s failed", team_id, step)
-        failed.append(team_id)
+        failed.append((team_id, error))
         return None
+
+
+def raise_if_failed(failed):
+    """Ends a run whose teams failed, from attempt()'s (team id, error) pairs.
+
+    If every failure was FPL updating, raises FplUpdating so the workflow
+    tries again later instead of sending a failure email. Any other
+    failure raises TeamSyncFailed with every failed team.
+    """
+    if not failed:
+        return
+    if all(isinstance(error, FplUpdating) for _, error in failed):
+        raise FplUpdating(f"FPL is updating, so team {', '.join(str(team) for team, _ in failed)} wasn't synced")
+    raise TeamSyncFailed([team for team, _ in failed])
 
 
 def split_owner(members):
@@ -489,8 +510,7 @@ def run(team_id, full_refresh, local_folder, web_snapshot_path, client=None, odd
     if full_refresh:
         pruned = storage.prune_cache(current_week, run_started.date(), [member["teamId"] for member in members])
         log.info("Cleared %d old cache rows", pruned)
-    if failed:
-        raise TeamSyncFailed(failed)
+    raise_if_failed(failed)
     return snapshot
 
 
@@ -510,8 +530,7 @@ def run_member(team_id, local_folder, web_snapshot_path=None, client=None, odds_
     shared = load_shared(storage, odds_client)
     failed = []
     snapshot = attempt(team_id, "the sync", failed, lambda: run_team(client, storage, shared, member, web_snapshot_path=web_snapshot_path))
-    if failed:
-        raise TeamSyncFailed(failed)
+    raise_if_failed(failed)
     return snapshot
 
 
@@ -531,6 +550,9 @@ def main():
             run_member(args.member_team, args.local_folder, args.web_snapshot)
         else:
             run(int(args.team_id) if args.team_id else None, args.full, args.local_folder, args.web_snapshot)
+    except FplUpdating as error:
+        log.warning("FPL is updating, so this run stopped early: %s", error)
+        sys.exit(RETRY_LATER_EXIT_CODE)
     except FplApiError as error:
         log.error("FPL API problem: %s", error)
         sys.exit(1)
