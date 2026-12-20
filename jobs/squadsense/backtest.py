@@ -46,6 +46,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import crowd
 from . import fixtures as fixtures_module
 from . import model
 from .elo import club_ratings
@@ -68,6 +69,8 @@ class WeekContext:
     week: int
     fixture_model: FixtureModel
     past_histories: dict
+    # (ownership, transfers) at the week's deadline (crowd.history_signals), used while crowd.py's weights are set.
+    crowd_signals: tuple = ({}, {})
 
 
 @dataclass
@@ -129,7 +132,7 @@ def week_contexts(season, odds_folder=None, use_elo=False, use_market=False):
         elo = club_ratings(results, season.teams, kickoff) if results and kickoff else None
         market = market_goals(odds_rows, season.teams, season.fixtures, week, week) if odds_rows else {}
         fixture_model = FixtureModel(team_ratings(season.teams, past_fixtures, past_histories, elo), market)
-        contexts.append(WeekContext(week, fixture_model, past_histories))
+        contexts.append(WeekContext(week, fixture_model, past_histories, crowd.history_signals(season.histories, week)))
     return contexts
 
 
@@ -154,6 +157,7 @@ def starter_predictions(season, context, target_week=None):
         player = dict(season.players[player_id], team=row["team"], chance_of_playing_next_round=None)
         # Score him as a starter: the question is how many points he gets when he plays.
         rates = dataclasses.replace(model.player_rates(player, earlier, season.pasts.get(player_id)), chance_60_minutes=1.0, chance_under_60=0.0)
+        rates = model.with_crowd({player_id: rates}, context.crowd_signals)[player_id]
         matches = schedule[row["team"]].get(target_week, [])
         predicted = model.expected_points_for_week(player, rates, matches, fixture_model)
         predictions.append(Prediction(target_week, player["element_type"], predicted, row["total_points"], tiers.get(row["team"], 1)))
@@ -206,7 +210,7 @@ def league_rates(season, context):
         player = dict(season.players[player_id], team=earlier[-1]["team"], chance_of_playing_next_round=None)
         players.append(player)
         rates[player_id] = model.player_rates(player, earlier, season.pasts.get(player_id))
-    return model.apply_club_totals(players, context.past_histories, rates)
+    return model.with_crowd(model.apply_club_totals(players, context.past_histories, rates), context.crowd_signals)
 
 
 def expected_minutes(rates):
@@ -311,6 +315,8 @@ def evaluate(seasons_with_contexts, weeks_ahead=1, predict=None):
 # fixtures.py settings that are read when predicting, so they can change
 # without rebuilding the week contexts.
 FIXTURE_SETTINGS = ("MARKET_WEIGHT", "OWN_CLUB_WEIGHT")
+# crowd.py's weights. The backtests only have overall ownership, whatever OWNERSHIP_SOURCE says.
+CROWD_SETTINGS = ("OWNERSHIP_WEIGHT", "TRANSFER_WEIGHT")
 
 
 @contextmanager
@@ -327,6 +333,7 @@ def model_settings(**settings):
                                           "SAVES_FIXTURE_POWER", "SAVES_ROUNDED_DOWN", "CLUB_START_TOTALS", "CLUB_TOTAL_MATCHES", "CLUB_TOTAL_CAP",
                                           "MINUTES_SPLIT", "USUAL_MINUTES_PRIOR_MATCHES", "SET_PIECE_ROLES")}
     saved_fixture_settings = {name: getattr(fixtures_module, name) for name in FIXTURE_SETTINGS}
+    saved_crowd_settings = {name: getattr(crowd, name) for name in CROWD_SETTINGS}
     saved_priors = deepcopy(model.POSITION_PRIORS)
     try:
         for name, value in settings.items():
@@ -337,6 +344,8 @@ def model_settings(**settings):
                 setattr(model, name, value)
             elif name in FIXTURE_SETTINGS:
                 setattr(fixtures_module, name, value)
+            elif name in CROWD_SETTINGS:
+                setattr(crowd, name, value)
             else:
                 raise ValueError(f"Unknown model setting: {name}")
         yield
@@ -347,6 +356,8 @@ def model_settings(**settings):
         model.POSITION_PRIORS.update(saved_priors)
         for name, value in saved_fixture_settings.items():
             setattr(fixtures_module, name, value)
+        for name, value in saved_crowd_settings.items():
+            setattr(crowd, name, value)
 
 
 # The settings tuning tries, one at a time, with candidate values.

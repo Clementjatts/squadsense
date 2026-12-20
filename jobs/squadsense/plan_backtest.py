@@ -16,6 +16,8 @@ the real points his lineup got. The managers (MANAGERS) are:
 - hold: never transfers, never plays a chip
 - strategy+roadmap: the strategy with keep values from the season
   roadmap (roadmap.py) instead of today's squad
+- strategy+own0.02, strategy+tr0.02, strategy+crowd0.02: the strategy
+  with crowd.py's ownership, transfer or both weights at the number given
 
 By default the first five run; --managers picks others. --double-weight
 sets strategy.DOUBLE_WEIGHT for the run, and doubles only count as known
@@ -38,10 +40,10 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import rules, strategy, transfer_solver
+from . import crowd, rules, strategy, transfer_solver
 from .chip_backtest import DOUBLE_NOTICE_WEEKS, HALVES, SeasonForecaster, starting_squad
 from .fixtures import fixtures_by_team_and_week
-from .model import player_rates
+from .model import player_rates, with_crowd
 from .past_seasons import load_season
 from .planner import best_lineup, suggest_transfers
 from .snapshot import ModelResults
@@ -72,7 +74,9 @@ class Settings:
     BENCH_WEIGHT (FPL Review's defaults are tried as FPL_REVIEW_*).
     `roadmap` turns on strategy.ROADMAP_KEEP_VALUES, `margin_decay_weeks`
     sets strategy.CHIP_MARGIN_DECAY_WEEKS and `autosub_cover` turns on
-    strategy.AUTOSUB_COVER.
+    strategy.AUTOSUB_COVER. `ownership_weight` and `transfer_weight` set
+    crowd.py's weights (overall ownership, since past seasons have no
+    top-1,000 picks).
     """
 
     margins: dict | None = None
@@ -83,6 +87,8 @@ class Settings:
     roadmap: bool | None = None
     margin_decay_weeks: int | None = None
     autosub_cover: bool | None = None
+    ownership_weight: float | None = None
+    transfer_weight: float | None = None
 
 
 # Settings names in strategy.py and transfer_solver.py, by Settings field.
@@ -95,6 +101,8 @@ SETTING_TARGETS = {
     "roadmap": (strategy, "ROADMAP_KEEP_VALUES"),
     "margin_decay_weeks": (strategy, "CHIP_MARGIN_DECAY_WEEKS"),
     "autosub_cover": (strategy, "AUTOSUB_COVER"),
+    "ownership_weight": (crowd, "OWNERSHIP_WEIGHT"),
+    "transfer_weight": (crowd, "TRANSFER_WEIGHT"),
 }
 
 
@@ -163,7 +171,8 @@ def strategy_decision(forecaster, week, last_week, manager):
         "chips": CHIP_WINDOWS,
     }
     league_rates = forecaster.rates(week)
-    rates = {p: league_rates.get(p) or player_rates(players[p], context.past_histories.get(p, [])) for p in players}
+    rates = with_crowd({p: league_rates.get(p) or player_rates(players[p], context.past_histories.get(p, [])) for p in players},
+                       context.crowd_signals)
     schedule = fixtures_by_team_and_week(forecaster.season.fixtures, window[0], window[-1])
     results = ModelResults(forecast, schedule, rates, context.fixture_model, {})
     plan, _, _, _, _ = strategy.plan_and_chips(bootstrap, forecaster.season.fixtures, results, state, window)
@@ -212,6 +221,20 @@ MANAGERS = {
     "hold": (hold_decision, Settings()),
 }
 DEFAULT_MANAGERS = ("strategy", "margins", "margins+hits", "plan", "plan+hits")
+# Crowd managers are named by signal and weight, e.g. strategy+own0.02, strategy+tr0.05 or strategy+crowd0.1 (both).
+CROWD_PREFIXES = {"strategy+own": ("ownership_weight",), "strategy+tr": ("transfer_weight",),
+                  "strategy+crowd": ("ownership_weight", "transfer_weight")}
+
+
+def manager_spec(name):
+    """(decision function, settings) for a manager name, or None if the name is unknown."""
+    if name in MANAGERS:
+        return MANAGERS[name]
+    for prefix, fields in CROWD_PREFIXES.items():
+        weight = name[len(prefix):]
+        if name.startswith(prefix) and weight.replace(".", "", 1).isdigit():
+            return strategy_decision, Settings(**{field: float(weight) for field in fields})
+    return None
 
 
 def real_points(squad, chip, players, forecast, forecaster, week):
@@ -264,7 +287,7 @@ def replay_half(forecaster, start, stop, names=DEFAULT_MANAGERS):
     managers = {name: Manager(squad=list(squad), bank=rules.STARTING_BUDGET - sum(prices.values()), purchase_prices=dict(prices)) for name in names}
     for week in weeks:
         for name, manager in managers.items():
-            decider, settings = MANAGERS[name]
+            decider, settings = manager_spec(name)
             with using(settings):
                 moves, chip, free_hit_squad, players, forecast = decider(forecaster, week, weeks[-1], manager)
             apply_week(manager, moves, chip, free_hit_squad, players, forecast, forecaster, week)
@@ -275,11 +298,11 @@ def main():
     parser = argparse.ArgumentParser(description="Backtest the five-week plan and chip strategy on past seasons.")
     parser.add_argument("--past-folder", default=".data/past")
     parser.add_argument("--season", help="Only this season's folder, e.g. 2023-24")
-    parser.add_argument("--managers", default=",".join(DEFAULT_MANAGERS), help=f"Comma-separated, from: {', '.join(MANAGERS)}")
+    parser.add_argument("--managers", default=",".join(DEFAULT_MANAGERS), help=f"Comma-separated, from: {', '.join(MANAGERS)}, or strategy+own/tr/crowd plus a weight")
     parser.add_argument("--double-weight", type=float, default=strategy.DOUBLE_WEIGHT, help="strategy.DOUBLE_WEIGHT for this run")
     args = parser.parse_args()
     names = args.managers.split(",")
-    unknown = [name for name in names if name not in MANAGERS]
+    unknown = [name for name in names if manager_spec(name) is None]
     if unknown:
         parser.error(f"Unknown managers: {', '.join(unknown)}")
     # Faster settings than the live app: the backtest solves hundreds of plans.

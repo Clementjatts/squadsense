@@ -79,6 +79,8 @@ class SeasonForecaster:
         for player_id in player_ids:
             player = self.player_at(player_id, decision_week)
             rates = rates_by_player.get(player_id) or model.player_rates(player, context.past_histories.get(player_id, []))
+            # Applied here rather than cached, so plan_backtest's managers can try different weights on one forecaster.
+            rates = model.with_crowd({player_id: rates}, context.crowd_signals)[player_id]
             result[player_id] = {
                 week: model.expected_points_for_week(player, rates, self.schedule(week)[player["team"]].get(week, []), context.fixture_model)
                 for week in weeks

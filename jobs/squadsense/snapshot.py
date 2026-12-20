@@ -14,7 +14,7 @@ from .captaincy import outcome_chances
 from .chips import build_chip_plan, current_half
 from .fixtures import FixtureModel, fixtures_by_team_and_week, team_ratings
 from .lineups import build_lineups
-from .model import apply_club_totals, expected_points_for_week, player_rates
+from .model import apply_club_totals, expected_points_for_week, player_rates, with_crowd
 from .player_detail import build_player_details, recent_gameweeks
 from .price_watch import add_forecast_notes, add_price_timing, build_price_watch
 from .strategy import cached_plan_and_chips
@@ -35,14 +35,17 @@ class ModelResults:
     rates_by_player: dict  # {player_id: PlayerRates}
     fixture_model: FixtureModel
     pasts: dict  # {player_id: history_past rows}, as given to run_model()
+    crowd_signals: tuple = ({}, {})  # (ownership, transfers) from crowd.live_signals, saved with the forecast
 
 
-def run_model(bootstrap, fixtures, histories, first_week, pasts=None, market=None):
+def run_model(bootstrap, fixtures, histories, first_week, pasts=None, market=None, crowd_signals=({}, {})):
     """Works out xP for every player for the next PLANNING_WINDOW gameweeks.
 
     `pasts` is {player_id: history_past rows}, used as each player's
     starting point. `market` is expected goals from bookmaker odds (see
     odds.market_goals), blended in for the matches it covers.
+    `crowd_signals` is (ownership, transfers) from crowd.live_signals,
+    used only while crowd.py's weights are set.
     """
     pasts = pasts or {}
     last_week = first_week + PLANNING_WINDOW - 1
@@ -54,6 +57,7 @@ def run_model(bootstrap, fixtures, histories, first_week, pasts=None, market=Non
         for player in bootstrap["elements"]
     }
     rates_by_player = apply_club_totals(bootstrap["elements"], histories, rates_by_player)
+    rates_by_player = with_crowd(rates_by_player, crowd_signals)
     expected_points = {
         player["id"]: {
             week: expected_points_for_week(player, rates_by_player[player["id"]], schedule[player["team"]].get(week, []),
@@ -63,7 +67,7 @@ def run_model(bootstrap, fixtures, histories, first_week, pasts=None, market=Non
         for player in bootstrap["elements"]
     }
 
-    return ModelResults(expected_points, schedule, rates_by_player, fixture_model, pasts)
+    return ModelResults(expected_points, schedule, rates_by_player, fixture_model, pasts, crowd_signals)
 
 
 @dataclass

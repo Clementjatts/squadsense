@@ -10,7 +10,7 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass, replace
 
-from . import minutes, rules
+from . import crowd, minutes, rules
 from .availability import match_availability, next_week_chance
 from .fixtures import LEAGUE_AVERAGE_GOALS
 
@@ -169,6 +169,8 @@ class PlayerRates:
     # Minutes he usually plays when he starts and when he comes on (see MINUTES_SPLIT).
     minutes_when_starting: float = MINUTES_WHEN_STARTING
     minutes_when_subbed: float = MINUTES_WHEN_SUBBED_ON
+    # Multiplier from what other managers do (crowd.py); 1.0 while that's off.
+    crowd_factor: float = 1.0
 
 
 def _as_float(value):
@@ -671,4 +673,11 @@ def expected_points_for_week(player, rates, matches, fixture_model, later_week=F
         # underlying stats miss, such as a new penalty taker.
         recent_points = match_rates.recent_points_per_match * (match_rates.chance_60_minutes + match_rates.chance_under_60)
         total += (1 - RECENT_POINTS_WEIGHT) * model_points + RECENT_POINTS_WEIGHT * recent_points
-    return round(total, 2)
+    return round(total * rates.crowd_factor, 2)
+
+
+def with_crowd(rates_by_player, signals):
+    """The rates with each player's crowd multiplier set (crowd.factor), or as they were while the nudge is off."""
+    if not crowd.is_on():
+        return rates_by_player
+    return {player_id: replace(rates, crowd_factor=crowd.factor(player_id, signals)) for player_id, rates in rates_by_player.items()}

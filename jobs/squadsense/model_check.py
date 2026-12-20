@@ -7,7 +7,7 @@ and by position. Your own eleven is too few players to judge the model
 on; every player in the game gives several hundred a week.
 """
 
-from . import rules
+from . import crowd, rules
 
 # xP bands: (label, lowest xP, highest xP). The top bands hold the players
 # the planner buys and captains, so a bias there matters most.
@@ -21,17 +21,27 @@ def model_forecast_name(gameweek):
     return f"model_forecast/{gameweek}"
 
 
-def save_model_forecast(storage, gameweek, expected_points, fpl_xp=None):
+def save_model_forecast(storage, gameweek, expected_points, fpl_xp=None, crowd_signals=None):
     """Stores every player's xP for `gameweek`, overwriting earlier runs until the deadline.
 
     `fpl_xp` is FPL's own expected points for the same week ({player_id:
     ep_next}), kept beside ours so the two can be compared once the
-    week's points are in.
+    week's points are in. `crowd_signals` is (ownership, transfers) from
+    crowd.live_signals, kept with the multiplier in use so crowd_check
+    can score the nudge at any weight.
     """
     saved = {
         "gameweek": gameweek,
         "xp": {str(player_id): round(weeks[gameweek], 2) for player_id, weeks in expected_points.items() if gameweek in weeks},
     }
+    if crowd_signals and any(crowd_signals):
+        ownership, transfers = crowd_signals
+        saved["crowd"] = {
+            "ownershipSource": crowd.OWNERSHIP_SOURCE,
+            "weights": [crowd.OWNERSHIP_WEIGHT, crowd.TRANSFER_WEIGHT],
+            "players": {str(player_id): [round(ownership.get(player_id, 0.0), 3), round(transfers.get(player_id, 0.0), 3)]
+                        for player_id in set(ownership) | set(transfers)},
+        }
     if fpl_xp:
         saved["fplXp"] = {str(player_id): float(xp) for player_id, xp in fpl_xp.items() if xp not in (None, "")}
     storage.save_raw(model_forecast_name(gameweek), saved)

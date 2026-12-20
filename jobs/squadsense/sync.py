@@ -23,7 +23,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import alerts, briefs, changes, minutes, model_check, odds, review, rules, top_managers, week_stats
+from . import alerts, briefs, changes, crowd, minutes, model_check, odds, review, rules, top_managers, week_stats
 from .fpl_client import FplApiError, FplClient, FplUpdating
 from .team_picks import cached_picks, final_picks
 from .model import played_histories, set_piece_record
@@ -351,7 +351,8 @@ def build_shared(storage, bootstrap, fixtures, rule_changes, odds_client=None):
     current_week, next_week = find_gameweeks(bootstrap)
     histories = played_histories(storage.load_player_histories(), fixtures)
     market = market_expected_goals(storage, bootstrap, fixtures, next_week, odds_client)
-    model_results = run_model(bootstrap, fixtures, histories, next_week, storage.load_player_pasts(), market)
+    crowd_signals = crowd.live_signals(bootstrap, top_managers.load_latest(storage, current_week))
+    model_results = run_model(bootstrap, fixtures, histories, next_week, storage.load_player_pasts(), market, crowd_signals)
     return SharedData(bootstrap, fixtures, rule_changes, histories, model_results, current_week, next_week)
 
 
@@ -502,7 +503,8 @@ def run(team_id, full_refresh, local_folder, web_snapshot_path, client=None, odd
     shared = build_shared(storage, bootstrap, fixtures, rule_changes, odds_client)
     storage.save_predictions(shared.model_results.expected_points, MODEL_VERSION)
     fpl_xp = {player["id"]: player.get("ep_next") for player in bootstrap.get("elements", [])}
-    model_check.save_model_forecast(storage, shared.next_week, shared.model_results.expected_points, fpl_xp)
+    model_check.save_model_forecast(storage, shared.next_week, shared.model_results.expected_points, fpl_xp,
+                                    shared.model_results.crowd_signals)
 
     snapshot = attempt(owner["teamId"], "the sync", failed, lambda: run_team(client, storage, shared, owner, start, web_snapshot_path)) if start else None
     for member in others:
