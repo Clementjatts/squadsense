@@ -46,17 +46,48 @@ def save_forecast(storage, team_id, gameweek, lineup, squad_ids, expected_points
 
 
 def planned_week(snapshot, gameweek):
-    """The plan's moves, captain, chip and hits for `gameweek`, or None when the plan doesn't start there."""
+    """The plan's moves, captain, chip and hits for `gameweek`, or None when the plan doesn't start there.
+
+    Moves marked "Done on FPL" (the snapshot's `madeMoves`) come first. The
+    sync plans from the squad after them, so the plan itself no longer lists
+    them, and without them the review would say you strayed from the plan.
+    """
     plan = snapshot.get("solverPlan")
     first = plan["weeks"][0] if plan and plan["weeks"] else None
     if not first or first["gameweek"] != gameweek:
         return None
-    return {
+    return with_made_moves({
         "moves": [{"out": move["out"], "in": move["in"]} for move in first["moves"]],
         "captain": first["captain"],
         "chip": first["chip"],
         "hits": first["hits"],
-    }
+    }, snapshot.get("madeMoves") or [])
+
+
+def with_made_moves(plan, marks):
+    """`plan` with the moves marked done on FPL put first and listed under "made".
+
+    A plan that already has "made" (saved since this was added) is returned
+    as it is. Older saved plans get the marks from the made_moves table, so
+    their weeks are judged the same way. A mark the plan still lists isn't
+    counted twice.
+    """
+    if not plan or "made" in plan:
+        return plan
+    made = [{"out": mark["out"], "in": mark["in"]} for mark in marks]
+    remaining = [move for move in plan["moves"] if move not in made]
+    return {**plan, "moves": made + remaining, "made": made}
+
+
+def followed_moves(plan_moves, your_moves, plan_chip, your_chip):
+    """Whether you made the plan's moves: the same (out, in) pairs, or the same Free Hit.
+
+    A Free Hit's transfers are the one-week squad, which the saved plan
+    doesn't list as moves, so a Free Hit week compares the chip instead.
+    """
+    if plan_chip == "freehit" or your_chip == "freehit":
+        return plan_chip == your_chip
+    return sorted(plan_moves) == sorted(your_moves)
 
 
 def plan_captain(forecast):
@@ -252,8 +283,9 @@ def season_week(history_row, event, histories, picks, forecast, stats_by_week, t
         "followedPlan": None,
     }
     if plan:
-        your_moves = sorted((transfer["element_out"], transfer["element_in"]) for transfer in transfers if transfer["event"] == gameweek)
-        week["followedPlan"] = sorted((move["out"], move["in"]) for move in plan["moves"]) == your_moves
+        your_moves = [(transfer["element_out"], transfer["element_in"]) for transfer in transfers if transfer["event"] == gameweek]
+        plan_moves = [(move["out"], move["in"]) for move in plan["moves"]]
+        week["followedPlan"] = followed_moves(plan_moves, your_moves, plan.get("chip"), (picks or {}).get("active_chip"))
     if picks:
         points = points_for_week(stats_by_week, histories, gameweek)
         captain, best_captain, multiplier = captain_choice(picks, points)
@@ -292,8 +324,15 @@ def players_mentioned(review):
     ids = {line["playerId"] for line in review["topPlayers"]}
     if review["mostCaptained"]:
         ids.add(review["mostCaptained"]["playerId"])
-    if review["team"]:
-        ids.update(line["playerId"] for line in review["team"]["starters"] + review["team"].get("bench", []))
+    team = review["team"]
+    if team:
+        ids.update(line["playerId"] for line in team["starters"] + team.get("bench", []))
+        # Transfers name both players, Free Hit buys included, so the page never falls back to an id.
+        ids.update(player_id for line in team.get("transfers") or [] for player_id in (line["in"], line["out"]))
+        check = team.get("planCheck") or {}
+        ids.update(player_id for move in check.get("planMoves", []) for player_id in (move["out"], move["in"]))
+        if check.get("planCaptain"):
+            ids.add(check["planCaptain"]["playerId"])
     return ids
 
 
@@ -368,7 +407,7 @@ def plan_check(planned, your_transfers, captain, chip, points, your_hits=0):
     plan_net, your_net = moves_net(plan_moves, points), moves_net(your_moves, points)
     return {
         "planMoves": [{"out": sold, "in": bought} for sold, bought in plan_moves],
-        "followedMoves": sorted(plan_moves) == sorted(your_moves),
+        "followedMoves": followed_moves(plan_moves, your_moves, planned.get("chip"), chip),
         "planMovesNet": plan_net,
         "yourMovesNet": your_net,
         "planCaptain": {"playerId": plan_captain, "points": points.get(plan_captain, 0)} if plan_captain else None,
