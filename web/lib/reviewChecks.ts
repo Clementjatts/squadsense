@@ -1,4 +1,4 @@
-// Verdicts for the Review page's decision tiles and model check, kept here
+// Verdicts for the Gameweek page's decision tiles and model check, kept here
 // so they can be tested without rendering the page.
 
 import type { GameweekReview, ModelBand, TransferLine } from "./types";

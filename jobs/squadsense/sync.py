@@ -194,9 +194,21 @@ def review_inputs(client, storage, team_id, team_entry, bootstrap, is_public):
         return {}, {}
     weeks = range(team_entry["started_event"], event["id"] + 1)
     picks = {week: final_picks(client, storage, team_id, week) for week in weeks}
-    forecasts = {week: storage.load_raw(review.forecast_name(team_id, week)) for week in weeks}
+    forecasts = {week: saved_forecast(storage, team_id, week) for week in weeks}
     return ({week: found for week, found in picks.items() if found},
             {week: found for week, found in forecasts.items() if found})
+
+
+def saved_forecast(storage, team_id, week):
+    """The forecast saved before `week`, its plan including the moves marked done on FPL that week, or None.
+
+    Forecasts saved before the plan kept those moves (review.with_made_moves)
+    get them from the made_moves table here.
+    """
+    forecast = storage.load_raw(review.forecast_name(team_id, week))
+    if not forecast or not forecast.get("plan") or "made" in forecast["plan"]:
+        return forecast
+    return {**forecast, "plan": review.with_made_moves(forecast["plan"], storage.load_made_moves(team_id, week))}
 
 
 def finished_week_stats(client, storage, bootstrap, weeks):

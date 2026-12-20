@@ -1,7 +1,8 @@
-// The figures the Live page shows around the pitch, worked out from the
-// live pitch (lib/livePitch.ts): how many of the counted players are
-// playing, finished or still to kick off, the captain's points, the
-// bench's points and the kick-off time of a match that hasn't started.
+// The figures the Gameweek page's live view shows around the pitch, worked
+// out from the live pitch (lib/livePitch.ts): how many of the counted
+// players are playing, finished or still to kick off, the captain's points,
+// the bench's points, the automatic subs, the bonus so far and the kick-off
+// time of a match that hasn't started.
 //
 // Pure functions only, so tests/liveSummary.test.mts can check them.
 
@@ -15,6 +16,8 @@ export interface LiveSummary {
   waiting: number;
   captain: { name: string; points: number; multiplier: number; isVice: boolean } | null;
   benchPoints: number;
+  autoSubs: number; // bench players FPL's rules have brought on
+  bonus: number; // confirmed and provisional bonus of the players who count
 }
 
 /**
@@ -22,6 +25,7 @@ export interface LiveSummary {
  * or all fifteen with Bench Boost) by match status, and finds whoever wears
  * the armband now: the vice-captain once the captain has missed his match.
  * Bench points are the uncounted bench's own points, the points left on it.
+ * Bonus counts once per player, before the armband.
  */
 export function liveSummary(pitch: LivePitch): LiveSummary {
   const counted = pitch.benchCounts ? [...pitch.starters, ...pitch.bench] : pitch.starters;
@@ -41,6 +45,11 @@ export function liveSummary(pitch: LivePitch): LiveSummary {
       isVice: armbandId === pitch.viceCaptain,
     },
     benchPoints,
+    autoSubs: Object.values(pitch.lines).filter((line) => line.subbedOn).length,
+    bonus: counted.reduce((sum, id) => {
+      const line = pitch.lines[String(id)];
+      return sum + (line ? line.confirmedBonus + line.provisionalBonus : 0);
+    }, 0),
   };
 }
 
@@ -54,7 +63,7 @@ export function kickoffLabel(isoTime: string | null | undefined): string {
   return `${day} ${time}`;
 }
 
-/** One block of the Live page's list view: a position's starters, or the bench. */
+/** One block of the live list view: a position's starters, or the bench. */
 export interface ListSection {
   key: string;
   label: string;

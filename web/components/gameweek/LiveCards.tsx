@@ -1,24 +1,24 @@
 "use client";
 
-// The Live page body. Asks /api/live for fresh numbers every minute while
-// the tab is open. Two rows of two cards that end on one line: your live
-// score beside a summary of where your players stand, then your team on
-// the shared pitch (or as a list) beside this week's matches. Once the
-// week's top managers have been read, a full-width card follows with the
+// The Gameweek page's live cards, and the hook that asks /api/live for
+// fresh numbers every minute while the page is open: the live score, the
+// live summary, your team on the shared pitch (or as a list with minutes
+// and bonus), this week's matches, the week across FPL so far and the
 // players whose ownership in the top 1k and 5k differs most from yours.
+// GameweekView.tsx decides where each one goes.
 
 import { useEffect, useState } from "react";
 import { liveNote, liveTag, type LivePitch, type LivePitchLine } from "@/lib/livePitch";
 import { kickoffLabel, listSections, liveSummary } from "@/lib/liveSummary";
 import { signedPoints, type TopOwnershipLine } from "@/lib/topManagers";
-import { BroadcastPitch } from "./BroadcastPitch";
-import { ClubKit } from "./ClubKit";
-import { PlayerLink, useOpenPlayer } from "./PlayerPanel";
-import { SegmentedControl } from "./SegmentedControl";
+import { BroadcastPitch } from "../BroadcastPitch";
+import { ClubKit } from "../ClubKit";
+import { PlayerLink, useOpenPlayer } from "../PlayerPanel";
+import { SegmentedControl } from "../SegmentedControl";
 
 const REFRESH_MS = 60_000;
 
-interface LiveLine {
+export interface LiveLine {
   element: number;
   multiplier: number;
   subbedOn: boolean;
@@ -29,9 +29,9 @@ interface LiveLine {
   status: "done" | "playing" | "waiting";
 }
 
-type Mine = { points: number; hits: number; lineup: LiveLine[]; subs: { out: number; in: number }[]; playersLeft: number; pitch?: LivePitch }; // no pitch in answers from before 5 December 2026
+export type Mine = { points: number; hits: number; lineup: LiveLine[]; subs: { out: number; in: number }[]; playersLeft: number; pitch?: LivePitch }; // no pitch in answers from before 5 December 2026
 
-interface LiveFixtureRow {
+export interface LiveFixtureRow {
   id: number;
   home: string;
   away: string;
@@ -43,7 +43,7 @@ interface LiveFixtureRow {
 }
 
 // One top-manager tier live: its average score so far and the players whose ownership differs most from yours.
-interface LiveTop {
+export interface LiveTop {
   key: "1k" | "5k";
   label: string;
   teams: number;
@@ -51,20 +51,22 @@ interface LiveTop {
   ownership: (TopOwnershipLine & { name: string })[];
 }
 
-interface LiveResponse {
+export interface LiveResponse {
   gameweek: number;
   fetchedAt: string;
   fplWeek?: { average: number; highest: number } | null; // FPL's average and highest score so far, once FPL publishes them
   mine: Mine | null;
   top?: LiveTop[]; // empty until this week's top managers have been read; missing from answers before 18 December 2026
   fixtures: LiveFixtureRow[];
+  // FPL's most captained player and the top scorers so far; missing from answers before 20 December 2026
+  acrossFpl?: { mostCaptained: { id: number; name: string } | null; topPlayers: { id: number; name: string; team: string; points: number }[] };
 }
 
 type LoadState = { kind: "loading" } | { kind: "error"; message: string } | { kind: "ready"; data: LiveResponse };
 
 // Fetches /api/live now and then every REFRESH_MS. A failed refresh keeps
 // the last good numbers on screen and shows the error.
-function useLiveData(): LoadState {
+export function useLiveData(): LoadState {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   useEffect(() => {
     let cancelled = false;
@@ -88,45 +90,13 @@ function useLiveData(): LoadState {
   return state;
 }
 
-export function LiveView() {
-  const state = useLiveData();
-  if (state.kind !== "ready") {
-    return (
-      <section className="ds-card">
-        <div className="ds-card-head"><h2 className="ds-title">Live gameweek</h2></div>
-        <p className="lv-message">{state.kind === "loading" ? "Loading live points..." : `Couldn't load live points: ${state.message}`}</p>
-      </section>
-    );
-  }
-  const { data } = state;
-  const top = data.top ?? [];
-  return (
-    <>
-      <div className="ds-grid lv-grid-even">
-        <ScoreCard data={data} />
-        <SummaryCard data={data} />
-      </div>
-      <div className="ds-grid lv-grid-team">
-        {data.mine ? <MyTeam mine={data.mine} gameweek={data.gameweek} /> : (
-          <section className="ds-card">
-            <div className="ds-card-head"><h2 className="ds-title">Starting XI</h2></div>
-            <p className="lv-message">Your team has no picks for this gameweek yet.</p>
-          </section>
-        )}
-        <MatchesCard fixtures={data.fixtures} />
-      </div>
-      {top.length > 0 && <TopOwnershipCard tiers={top} />}
-    </>
-  );
-}
-
 // Formats a fetch time as "00:12" in UK time.
 function updatedAt(fetchedAt: string): string {
   return new Date(fetchedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
 }
 
 // The live score after hits, with the top 5k's live average and your gap to it on the right.
-function ScoreCard({ data }: { data: LiveResponse }) {
+export function ScoreCard({ data }: { data: LiveResponse }) {
   const mine = data.mine;
   const tier = (data.top ?? []).find((candidate) => candidate.key === "5k") ?? data.top?.[0];
   const finished = data.fixtures.filter((fixture) => fixture.status === "done").length;
@@ -167,8 +137,8 @@ function ScoreCard({ data }: { data: LiveResponse }) {
   );
 }
 
-// Where the players who count stand, the captain and bench in points, and FPL's own figures for the week.
-function SummaryCard({ data }: { data: LiveResponse }) {
+// Where the players who count stand, the captain, bench and bonus in points, and the automatic subs made.
+export function SummaryCard({ data }: { data: LiveResponse }) {
   const summary = data.mine?.pitch ? liveSummary(data.mine.pitch) : null;
   const finished = data.fixtures.filter((fixture) => fixture.status === "done").length;
   const captain = summary?.captain;
@@ -182,8 +152,8 @@ function SummaryCard({ data }: { data: LiveResponse }) {
       value: captain ? <><span className="lv-fact-name">{captain.name}</span>{captain.points}<span className="lv-times">×{captain.multiplier}</span></> : "-",
     },
     { label: data.mine?.pitch?.benchCounts ? "Bench (Bench Boost)" : "Left on the bench", value: summary ? (data.mine?.pitch?.benchCounts ? "Counted" : `${summary.benchPoints} pts`) : "-" },
-    { label: "FPL average", value: data.fplWeek ? data.fplWeek.average : "Not out yet" },
-    { label: "FPL highest", value: data.fplWeek?.highest ? data.fplWeek.highest : "Not out yet" },
+    { label: "Automatic subs", value: summary ? summary.autoSubs : "-" },
+    { label: "Bonus so far", value: summary ? `${summary.bonus} pts` : "-" },
   ];
   return (
     <section className="ds-card">
@@ -219,7 +189,9 @@ const FULL_MATCH_MINUTES = 90;
 type TeamView = "pitch" | "list";
 
 // Your team, on the pitch by default, or as the list with minutes and bonus.
-function MyTeam({ mine, gameweek }: { mine: Mine; gameweek: number }) {
+// A finished week passes `pitchView` to show its own pitch (points against
+// forecast) in place of the live one, with the same switch.
+export function MyTeam({ mine, gameweek, pitchView }: { mine: Mine; gameweek: number; pitchView?: (toggle: React.ReactNode) => React.ReactNode }) {
   const [view, setView] = useState<TeamView>("pitch");
   const toggle = (
     <SegmentedControl
@@ -239,6 +211,7 @@ function MyTeam({ mine, gameweek }: { mine: Mine; gameweek: number }) {
       </section>
     );
   }
+  if (view === "pitch" && pitchView) return <>{pitchView(toggle)}</>;
   return view === "pitch"
     ? <LivePitchCard pitch={mine.pitch} gameweek={gameweek} toggle={toggle} />
     : <LiveTeamList pitch={mine.pitch} subs={mine.subs} gameweek={gameweek} toggle={toggle} />;
@@ -379,7 +352,7 @@ function MatchStatus({ fixture }: { fixture: LiveFixtureRow }) {
 }
 
 // This week's matches with scores, each a fixed 52 px row with both clubs' shirts.
-function MatchesCard({ fixtures }: { fixtures: LiveFixtureRow[] }) {
+export function MatchesCard({ fixtures }: { fixtures: LiveFixtureRow[] }) {
   const playing = fixtures.filter((fixture) => fixture.status === "playing").length;
   const finished = fixtures.filter((fixture) => fixture.status === "done").length;
   return (
@@ -412,7 +385,7 @@ function percent(value: number): string {
 // The players that matter most against the top managers right now, one
 // column per tier: their effective ownership at the deadline against
 // yours after automatic subs, and what each has gained or cost you so far.
-function TopOwnershipCard({ tiers }: { tiers: LiveTop[] }) {
+export function TopOwnershipCard({ tiers }: { tiers: LiveTop[] }) {
   return (
     <section className="ds-card lv-eo-card">
       <div className="ds-card-head">

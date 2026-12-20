@@ -1,11 +1,11 @@
 "use client";
 
-// The shared pitch, used by the Planner (the home page), Live and the
-// Review. The turf tilts back like a TV camera behind your
+// The shared pitch, used by the Planner (the home page) and the Gameweek
+// page. The turf tilts back like a TV camera behind your
 // goal, and each player stands on it as a fixed-size card: shirt, name,
 // position, a value tag and a one-line note. Long names are cut short, so a
 // card never changes size. The tag shows this week's xP unless the page
-// gives another (the Review shows real points, Live shows points so far),
+// gives another (a finished week shows real points, a live one points so far),
 // and the captain's xP tag counts the armband, so the tags add up to the
 // week's total. What a click does is up to the page.
 
@@ -38,7 +38,7 @@ interface BroadcastPitchProps {
 
 /**
  * What a player's tag says, and its color: green when he beat his forecast,
- * orange when he fell short. The Live page uses "live" for a match being
+ * orange when he fell short. The Gameweek page's live view uses "live" for a match being
  * played and "waiting" for one not started yet.
  */
 export interface PlayerTag {
