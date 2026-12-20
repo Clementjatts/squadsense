@@ -234,7 +234,7 @@ def test_planned_week_keeps_the_plans_first_week_moves_captain_chip_and_hits():
         {"gameweek": 15, "moves": [{"out": 1, "in": 2, "priceNote": None, "value": 3.1}], "captain": 7, "chip": "3xc", "hits": 4},
         {"gameweek": 16, "moves": [], "captain": 7, "chip": None, "hits": 0},
     ]}}
-    assert review.planned_week(snapshot, 15) == {"moves": [{"out": 1, "in": 2}], "captain": 7, "chip": "3xc", "hits": 4}
+    assert review.planned_week(snapshot, 15) == {"moves": [{"out": 1, "in": 2}], "made": [], "captain": 7, "chip": "3xc", "hits": 4}
     assert review.planned_week(snapshot, 16) is None  # only the coming week is saved
     assert review.planned_week({"solverPlan": None}, 15) is None
 
@@ -302,3 +302,63 @@ def test_model_check_scores_fpls_xp_and_a_half_and_half_blend():
     weeks = {12: stats({1: 3, 2: 2})}
     check = model_check.calibration(forecasts, weeks, {1: 3, 2: 3}, fpl)
     assert check["versusFpl"] == {"count": 2, "ours": 0.5, "fpl": 0.5, "blend": 0.0}
+
+
+# Moves made before the deadline --------------------------------------------------------
+
+def test_planned_week_keeps_moves_already_marked_done_on_fpl():
+    # Once a move is marked done, the sync plans from the squad after it, so
+    # the plan's own first week no longer lists it. The saved plan must.
+    snapshot = {"madeMoves": [{"gameweek": 15, "out": 9, "in": 8, "priceIn": 50}], "solverPlan": {"weeks": [
+        {"gameweek": 15, "moves": [{"out": 3, "in": 4}], "captain": 7, "chip": None, "hits": 0},
+    ]}}
+    planned = review.planned_week(snapshot, 15)
+    assert planned["moves"] == [{"out": 9, "in": 8}, {"out": 3, "in": 4}]
+    assert planned["made"] == [{"out": 9, "in": 8}]
+
+
+def test_with_made_moves_fills_in_a_plan_saved_without_them():
+    saved = {"moves": [{"out": 3, "in": 4}], "captain": 7, "chip": None, "hits": 0}
+    marks = [{"gameweek": 15, "out": 9, "in": 8, "priceIn": 50}, {"gameweek": 15, "out": 3, "in": 4, "priceIn": 60}]
+    filled = review.with_made_moves(saved, marks)
+    assert filled["moves"] == [{"out": 9, "in": 8}, {"out": 3, "in": 4}]  # a mark the plan still lists isn't counted twice
+    assert filled["made"] == [{"out": 9, "in": 8}, {"out": 3, "in": 4}]
+
+
+def test_with_made_moves_leaves_a_plan_that_already_has_them():
+    saved = {"moves": [{"out": 9, "in": 8}], "made": [{"out": 9, "in": 8}], "captain": 7, "chip": None, "hits": 0}
+    assert review.with_made_moves(saved, [{"gameweek": 15, "out": 1, "in": 2, "priceIn": 50}]) == saved
+    assert review.with_made_moves(None, [{"gameweek": 15, "out": 1, "in": 2, "priceIn": 50}]) is None
+
+
+def test_a_free_hit_played_as_planned_counts_as_following_the_plan():
+    # The plan's Free Hit squad isn't saved as moves, and your Free Hit
+    # transfers are the one-week squad, so the chip is what's compared.
+    planned = {"moves": [], "made": [], "captain": 5, "chip": "freehit", "hits": 0}
+    yours = [{"event": 14, "element_in": 2, "element_out": 1}]
+    assert review.plan_check(planned, yours, captain=5, chip="freehit", points={})["followedMoves"] is True
+    assert review.plan_check(planned, yours, captain=5, chip=None, points={})["followedMoves"] is False
+    row = {"event": 14, "points": 50, "event_transfers_cost": 0, "points_on_bench": 0, "overall_rank": 1}
+    event = {"average_entry_score": 40}
+    week = review.season_week(row, event, {}, {"active_chip": "freehit", "picks": [{"element": 5, "position": 1, "is_captain": True, "multiplier": 2}]}, {"plan": planned, "expectedPoints": 50},
+                              {}, yours, [])
+    assert week["followedPlan"] is True
+
+
+def test_players_in_transfers_and_the_plan_check_are_included_in_the_snapshot_players():
+    team = {"starters": [], "bench": [], "transfers": [{"in": 656, "out": 4}],
+            "planCheck": {"planMoves": [{"out": 31, "in": 60}], "planCaptain": {"playerId": 411, "points": 6}}}
+    found = review.players_mentioned({"topPlayers": [], "mostCaptained": None, "team": team})
+    assert {656, 4, 31, 60, 411} <= found
+
+
+def test_saved_forecasts_get_the_moves_marked_done_that_week(tmp_path):
+    from squadsense import sync
+    from squadsense.storage import FileStorage
+    import json
+    storage = FileStorage(tmp_path)
+    (tmp_path / "made_moves.json").write_text(json.dumps([{"teamId": 7, "gameweek": 15, "out": 9, "in": 8, "priceIn": 50}]))
+    storage.save_raw(review.forecast_name(7, 15), {"plan": {"moves": [], "captain": 5, "chip": None, "hits": 0}})
+    forecast = sync.saved_forecast(storage, 7, 15)
+    assert forecast["plan"]["moves"] == [{"out": 9, "in": 8}]
+    assert sync.saved_forecast(storage, 7, 16) is None
