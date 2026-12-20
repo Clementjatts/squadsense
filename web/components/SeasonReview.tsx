@@ -1,4 +1,4 @@
-// "Season so far" on the Review page: totals for every finished week since
+// "Season so far" on the Gameweek page: totals for every finished week since
 // your team started, a slot for each of the 38 gameweeks (your points, with
 // the FPL average marked), and a table with rank, bench points and captain choice.
 // Server-rendered; nothing here is interactive.

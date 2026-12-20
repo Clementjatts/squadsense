@@ -116,7 +116,7 @@ export const getSnapshot = cache(async (): Promise<LoadedSnapshot> => {
   const { file, isDemo } = await loadLocalFile();
   const { playerDetails, livePicks, ...snapshot } = file;
   void playerDetails; // deliberately dropped
-  void livePicks; // only the Live page's API route needs these
+  void livePicks; // only the live API route needs these
   return { snapshot, isDemo };
 });
 

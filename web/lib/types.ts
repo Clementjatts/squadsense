@@ -580,7 +580,7 @@ export interface SeasonReview {
   };
 }
 
-// Every team's picks for the gameweek being played, for the Live page.
+// Every team's picks for the gameweek being played, for the Gameweek page's live view.
 export interface LivePick {
   element: number;
   position: number; // 1-11 start, 12-15 bench in order

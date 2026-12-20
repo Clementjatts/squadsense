@@ -1,4 +1,4 @@
-// The Review page's checks on your decisions and on the model: the plan's
+// The Gameweek page's review checks on your decisions and on the model: the plan's
 // first week against what you did, every transfer this season scored on
 // real points, and the model's xP against real points across all players.
 // Server-rendered; player names open the detail panel.

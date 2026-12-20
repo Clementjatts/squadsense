@@ -14,7 +14,6 @@ const MORE_PAGES = [
   { label: "Deadline room", href: "/deadline", note: "What to check before the deadline" },
   { label: "Chips", href: "/chips", note: "When to play each chip" },
   { label: "Top managers", href: "/top", note: "What the top 1k and 5k own, captain and buy" },
-  { label: "Review", href: "/review", note: "Last week against the forecast" },
   { label: "Compare", href: "/compare", note: "Up to three players side by side" },
 ];
 
@@ -24,7 +23,7 @@ const MAIN_TABS = [
   { label: "Plan", href: "/", matches: ["/", "/plan"], icon: "M4 7h13l-3-3M20 17H7l3 3" },
   { label: "Fixtures", href: "/fixtures", matches: ["/fixtures"], icon: "M3 10h18M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" },
   { label: "Prices", href: "/prices", matches: ["/prices"], icon: "M4 17l6-6 4 4 6-7M15 8h5v5" },
-  { label: "Live", href: "/live", matches: ["/live"], icon: "M3 12h4l3-8 4 16 3-8h4" },
+  { label: "Gameweek", href: "/gameweek", matches: ["/gameweek"], icon: "M3 12h4l3-8 4 16 3-8h4" },
 ];
 
 export function BottomNav() {
