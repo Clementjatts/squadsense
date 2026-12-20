@@ -1,6 +1,6 @@
 "use client";
 
-// The Review's pitch: last week's team on the shared Broadcast pitch, each
+// The finished week's pitch: your team on the shared Broadcast pitch, each
 // player tagged with the points he scored for you (captain doubled, or
 // tripled with Triple Captain). The tag is green when he beat the model's
 // forecast and orange when he fell short. Clicking opens his detail panel.
@@ -33,7 +33,8 @@ function noteFor(line: ReviewLine | undefined): PitchNote {
   return { text: `Forecast ${formatXp(line.xp)} xP`, tone: "plain" };
 }
 
-export function ReviewPitch({ review, players }: { review: GameweekReview; players: Record<string, Player> }) {
+// `headAction` puts a control in the card's header, such as the Pitch/List switch.
+export function ReviewPitch({ review, players, headAction }: { review: GameweekReview; players: Record<string, Player>; headAction?: React.ReactNode }) {
   const openPlayer = useOpenPlayer();
   const team = review.team!;
   const bench = team.bench ?? [];
@@ -42,6 +43,7 @@ export function ReviewPitch({ review, players }: { review: GameweekReview; playe
   return (
     <BroadcastPitch
       title={`YOUR TEAM IN GW${review.gameweek}`}
+      headAction={headAction}
       hint="Green beat his forecast, orange fell short"
       starters={team.starters.map((line) => line.playerId)}
       bench={bench.map((line) => line.playerId)}

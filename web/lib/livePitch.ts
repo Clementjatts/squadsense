@@ -1,4 +1,4 @@
-// Your live team as the Live page draws it on the shared pitch
+// Your live team as the Gameweek page draws it on the shared pitch
 // (components/BroadcastPitch.tsx). FPL's picks put the starters in slots 1
 // to 11 and the bench in 12 to 15. Once teamLivePoints in lib/live.ts has
 // made the automatic subs, a bench player who came on takes the slot of the

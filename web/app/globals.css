@@ -2261,3 +2261,24 @@ table.ticker td.score { font-family: var(--condensed); font-weight: 800; font-si
   .pl-projection-figure .ds-giant { font-size: 52px; line-height: 56px; }
   .pl-analysis { margin-top: 16px; }
 }
+
+/* Gameweek page (Live and Review in one, 20 December 2026). The tab switch
+   sits above the rows; a lone card in a two-column row takes the full width. */
+.gw-switch { display: flex; align-items: center; gap: 16px; min-height: 40px; }
+.gw-switch .ds-head-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gw-note { margin: 0; color: var(--muted); font-size: 13px; }
+.gw-grid-single { grid-template-columns: minmax(0, 1fr); }
+.gw-matches-row .lv-match-list { flex: none; overflow: visible; } /* the final scores set this row's height */
+@media (max-width: 560px) {
+  .gw-switch .ds-head-note { display: none; }
+  .gw-switch > * { flex: 1; }
+}
+
+/* Phones: the score card stacks, so its right-hand notes aren't cut off, and
+   the season table keeps room for its nine columns and scrolls sideways. */
+@media (max-width: 560px) {
+  .lv-score { grid-template-columns: minmax(0, 1fr); }
+  .lv-score-side { align-items: flex-start; text-align: left; padding-top: 12px; border-top: 1px solid var(--ds-line-soft); }
+  .lv-score-side .lv-score-note { justify-content: flex-start; }
+  .review-table.season-table { min-width: 760px; }
+}

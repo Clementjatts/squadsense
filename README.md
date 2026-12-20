@@ -165,7 +165,7 @@ mkdir -p .data/odds; for s in 1920 2021 2122 2223 2324 2425 2526 2627; do curl -
 - Chip timing was backtested on six past half-seasons with a stand-in squad (see `docs/backtest-results.md`). The "play now" rule beat a random week but not "play Bench Boost in the first double gameweek".
 - Captain "chance of 10+" comes from a simulation, corrected against 560 past captain options (see `docs/backtest-results.md`). It's a weak signal: read it as steady against boom-or-bust.
 - The live page's automatic subs follow FPL's main rules (keeper for keeper, formation stays legal, bench order). Rare cases may differ until FPL settles the week.
-- The Live page's top 1k and 5k average uses their lineups as picked at the deadline, so it doesn't follow their automatic subs.
+- The Gameweek page's top 1k and 5k average uses their lineups as picked at the deadline, so it doesn't follow their automatic subs.
 
 ## Top managers
 

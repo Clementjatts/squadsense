@@ -34,6 +34,19 @@ check("counts the eleven", summary.counted === 11);
 check("4 playing, 3 finished, 4 waiting", summary.playing === 4 && summary.finished === 3 && summary.waiting === 4);
 check("captain doubled", summary.captain?.name === "P10" && summary.captain.points === 4 && !summary.captain.isVice);
 check("bench points are the bench's own points", summary.benchPoints === 9);
+check("no automatic subs and no bonus yet", summary.autoSubs === 0 && summary.bonus === 0);
+
+// Player 7 didn't play and 12 came on; 1 has confirmed bonus and 2 a provisional guess.
+const subbed = basePitch();
+subbed.lines["12"] = { ...line(6, 1, "done"), subbedOn: true };
+subbed.lines["7"] = { ...line(0, 0, "done"), subbedOff: true };
+subbed.starters = subbed.starters.map((id) => (id === 7 ? 12 : id));
+subbed.bench = subbed.bench.map((id) => (id === 12 ? 7 : id));
+subbed.lines["1"] = { ...line(5, 1, "done"), confirmedBonus: 2 };
+subbed.lines["2"] = { ...line(4, 1, "done"), provisionalBonus: 1 };
+const subbedSummary = liveSummary(subbed);
+check("counts automatic subs", subbedSummary.autoSubs === 1);
+check("bonus adds confirmed and provisional", subbedSummary.bonus === 3);
 
 // The captain missed his match, so the vice-captain has the armband.
 const viceWeek = basePitch();

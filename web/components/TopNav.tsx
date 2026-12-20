@@ -21,8 +21,7 @@ const PAGES = [
   { label: "Prices", href: "/prices" },
   { label: "Chips", href: "/chips" },
   { label: "Top managers", href: "/top" },
-  { label: "Review", href: "/review" },
-  { label: "Live", href: "/live" },
+  { label: "Gameweek", href: "/gameweek" },
 ];
 
 interface TopNavProps {

@@ -1,89 +1,19 @@
-// Gameweek review: last week's result next to what the model expected.
-// Built in rows whose cards end on the same line: your team on the pitch
-// beside your decisions; expected against scored beside the week across
-// FPL; then the season so far at full width.
+// The finished week's cards on the Gameweek page: your decisions,
+// expected against scored, and the week across FPL. Rendered on the
+// server and handed to GameweekView, which places them.
 
-import { PageHero, type HeroFigure } from "@/components/PageHero";
 import { PlayerLink } from "@/components/PlayerPanel";
-import { SeasonReview } from "@/components/SeasonReview";
-import { ModelCheckCard, PlanVsYou, SeasonTransfers, signed } from "@/components/review/ReviewChecks";
-import { ReviewPitch } from "@/components/review/ReviewPitch";
+import { signed } from "@/components/review/ReviewChecks";
 import { formatXp } from "@/lib/format";
 import { captainVerdict, transferVerdict } from "@/lib/reviewChecks";
-import { getSnapshot } from "@/lib/snapshot";
 import type { GameweekReview, Snapshot } from "@/lib/types";
-
-export const dynamic = "force-dynamic";
 
 type ReviewTeam = NonNullable<GameweekReview["team"]>;
 
 const CHIP_NAMES: Record<string, string> = { bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit", wildcard: "Wildcard" };
 
-export default async function ReviewPage() {
-  const { snapshot } = await getSnapshot();
-  const review = snapshot.review;
-  if (!review) {
-    return (
-      <div className="bc-page">
-        <PageHero eyebrow="No gameweek finished yet" title="Gameweek review" subtitle="The review appears once the first gameweek's points are final." />
-      </div>
-    );
-  }
-  return (
-    <div className="bc-page">
-      <PageHero
-        eyebrow={`GW${review.gameweek} · points final`}
-        title="Gameweek review"
-        subtitle="How your week went, and how close the model's expected points came."
-        figures={heroFigures(review)}
-      />
-      {review.team ? (
-        <>
-          <div className="bc-row bc-row-wide">
-            <ReviewPitch review={review} players={snapshot.players} />
-            <Decisions review={review} team={review.team} snapshot={snapshot} />
-          </div>
-          <div className="bc-row bc-row-2">
-            <ExpectedVsScored team={review.team} snapshot={snapshot} />
-            <AcrossFpl review={review} snapshot={snapshot} />
-          </div>
-          <div className="bc-row bc-row-2">
-            <PlanVsYou check={review.team.planCheck} captainId={review.team.captain.playerId} gameweek={review.gameweek} snapshot={snapshot} />
-            <SeasonTransfers transfers={review.team.transfers} snapshot={snapshot} />
-          </div>
-        </>
-      ) : (
-        <div className="bc-row bc-row-2">
-          <NotStarted gameweek={review.gameweek} />
-          <AcrossFpl review={review} snapshot={snapshot} />
-        </div>
-      )}
-      <ModelCheckCard check={review.modelCheck} />
-      {review.season && <SeasonReview season={review.season} />}
-    </div>
-  );
-}
-
-// Your points after hits and the average, then your rank move (or your rank in your first week).
-function heroFigures(review: GameweekReview): HeroFigure[] {
-  const average = { label: "FPL average", value: review.average ?? "-" };
-  if (!review.team) return [average, { label: "Highest", value: review.highest ?? "-" }];
-  const team = review.team;
-  const rankMove = team.previousRank ? team.previousRank - team.overallRank : null;
-  const rankFigure = rankMove === null
-    ? { label: "Overall rank", value: shortRank(team.overallRank) }
-    : { label: "Rank move", value: `${rankMove >= 0 ? "▲" : "▼"} ${shortRank(Math.abs(rankMove))}` };
-  return [{ label: "Your points", value: team.points - team.transferCost, accent: true }, average, rankFigure];
-}
-
-// A rank short enough for a hero figure: 11,199,860 as "11.2M", 48,210 as "48.2K".
-function shortRank(rank: number): string {
-  if (rank >= 1_000_000) return `${(rank / 1_000_000).toFixed(1)}M`;
-  if (rank >= 10_000) return `${(rank / 1_000).toFixed(1)}K`;
-  return rank.toLocaleString("en-GB");
-}
-
-function NotStarted({ gameweek }: { gameweek: number }) {
+// Shown in place of your own review when your team hadn't started that week.
+export function NotStarted({ gameweek }: { gameweek: number }) {
   return (
     <section className="card">
       <div className="card-head"><h2>Your week</h2></div>
@@ -117,7 +47,7 @@ function Decision({ label, verdict, tone, headline, detail }: DecisionProps) {
 }
 
 // Captain, transfers, chip, bench and the model's forecast: tiles that fill the height of the pitch beside them.
-function Decisions({ review, team, snapshot }: { review: GameweekReview; team: ReviewTeam; snapshot: Snapshot }) {
+export function Decisions({ review, team, snapshot }: { review: GameweekReview; team: ReviewTeam; snapshot: Snapshot }) {
   return (
     <section className="card review-decisions">
       <div className="card-head"><h2>Your decisions</h2></div>
@@ -248,7 +178,7 @@ function ForecastDecision({ team }: { team: ReviewTeam }) {
 }
 
 // Each player's points minus his expected points, largest gain first, as bars either side of zero.
-function ExpectedVsScored({ team, snapshot }: { team: ReviewTeam; snapshot: Snapshot }) {
+export function ExpectedVsScored({ team, snapshot }: { team: ReviewTeam; snapshot: Snapshot }) {
   const name = (id: number) => snapshot.players[String(id)]?.name ?? `#${id}`;
   const benchCounted = team.chip === "bboost";
   const lines = [...team.starters, ...(benchCounted ? team.bench ?? [] : [])]
@@ -287,7 +217,7 @@ function ExpectedVsScored({ team, snapshot }: { team: ReviewTeam; snapshot: Snap
 }
 
 // The week for everyone: highest score, average, most captained and FPL's top scorers.
-function AcrossFpl({ review, snapshot }: { review: GameweekReview; snapshot: Snapshot }) {
+export function AcrossFpl({ review, snapshot }: { review: GameweekReview; snapshot: Snapshot }) {
   const name = (id: number) => snapshot.players[String(id)]?.name ?? `#${id}`;
   return (
     <section className="card">

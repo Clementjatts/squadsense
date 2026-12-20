@@ -1,4 +1,4 @@
-// Helpers for the Top managers page and the Live page's top-manager cards:
+// Helpers for the Top managers page and the Gameweek page's top-manager cards:
 // picking a tier, the wording of shares and swings, the chips row, and the
 // live sums worked out from each tier's effective ownership.
 
