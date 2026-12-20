@@ -594,3 +594,45 @@ Every season, width 1.12           104   6.7%   80.8%  12.5%
 - The simulation on its own is too narrow: 30% of weeks landed outside instead of 20%. Widening it by 1.12 (`SPREAD_SCALE`) puts 78.8% inside on average across the seasons left out of each fit, close to the 80% the range claims, so it is on.
 - More weeks land above the range than below. That eleven scored 2.3 points a week more than its xP: it is the best eleven in the league with no budget, and its players' hauls run past the model's average. Splitting the width into a low and a high side would need more than 104 weeks to trust.
 - Automatic subs are left out on both sides.
+
+## What other managers do, as a nudge on xP (20 December 2026)
+
+Clement asked for the top managers' choices to count for a small share of each decision, so the Planner can be followed without his own judgment. `crowd.py` turns two signals into a multiplier on every player's xP, for every week the model forecasts: 1 + `OWNERSHIP_WEIGHT` x ownership + `TRANSFER_WEIGHT` x transfers. Ownership is 2 x owned / most owned - 1 (the most-owned player is +1, an unowned one -1); live it reads the top 1,000's picks at the last deadline, since their new picks stay hidden until the next one passes. Transfers are this week's net transfers across FPL against the biggest mover's, from -1 to +1.
+
+Past seasons have no top-1,000 picks, and backfilling them from today's top 1,000 would favor managers whose picks happened to work. So both backtests use overall ownership (`selected`) and net transfers (`transfers_balance`) from each week's history rows, which FPL sets at that week's deadline.
+
+All players, past seasons (`--all-players --set OWNERSHIP_WEIGHT=...`), with this season up to GW13 in brackets:
+
+```
+                     top20          captain        mae
+Live (off)           5.06 (4.75)    8.45 (6.12)    1.70 (1.75)
+Ownership 1%         5.08 (4.78)    8.50 (6.12)    1.69 (1.75)
+Ownership 2%         5.08 (4.88)    8.45 (6.12)    1.69 (1.74)
+Ownership 5%         5.08 (4.86)    8.42 (6.00)    1.67 (1.73)
+Ownership 10%        5.07 (4.85)    8.38 (6.00)    1.64 (1.70)
+Ownership 20%        5.14 (5.02)    8.38 (6.00)    1.59 (1.66)
+Transfers 2%         5.08 (4.75)    8.25 (6.12)    1.70 (1.75)
+Transfers 10%        5.09 (4.72)    8.57 (6.25)    1.70 (1.75)
+Transfers 20%        5.08 (4.78)    8.65 (6.25)    1.70 (1.75)
+Both 2%              5.11 (4.88)    8.68 (6.75)    1.69 (1.74)
+Both 5%              5.09 (4.79)    8.60 (6.00)    1.67 (1.73)
+Both 10%             5.10 (4.85)    8.57 (6.00)    1.64 (1.70)
+```
+
+The five-week plan (`plan_backtest --managers strategy,strategy+own0.02,strategy+crowd0.02,strategy+own0.05,strategy+crowd0.1`), real points per half after hits:
+
+```
+half            strategy  own 2%  both 2%  own 5%  both 10%
+2022-23 4-19         982     952      916     974      1000
+2022-23 20-38       1348    1337     1349    1310      1383
+2023-24 4-19         923     873      930     888       897
+2023-24 20-38       1381    1314     1307    1360      1307
+2024-25 4-19        1008    1028     1001    1054      1019
+2024-25 20-38       1084    1162     1164    1140      1156
+average           1121.0  1111.0   1111.2  1121.0    1127.0
+```
+
+- Ownership lowers the average miss only because most players are owned less than the top player, so their xP falls; that is the optimism question left for later, not a better pick. The top 20 and the captain barely move.
+- Transfers on their own change almost nothing: few players move enough to shift a pick.
+- The best plan result, both at 10%, is 6 points a half ahead, winning 4 of 6 halves, against a standard error of about 25. Every nudged manager gained 56 to 80 points in 2024-25's second half and lost 21 to 74 in 2023-24's, so the halves decide more than the weight does.
+- Both weights stay 0. The top 1,000's ownership may carry more than overall ownership, so `python -m squadsense.crowd_check` scores it at 1% to 10% on every saved week with final points, from GW16 (top_managers/15). Switch it on only if it beats the live model over about eight weeks.

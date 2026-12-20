@@ -96,6 +96,8 @@ def history_row(row, fixtures_by_id):
         **{field: int(row.get(field) or 0) for field in ("yellow_cards", "red_cards", "own_goals", "penalties_missed", "penalties_saved")},
         # Defensive contribution points started in 2025/26, so older rows leave the field out.
         **({"defensive_contribution": int(row["defensive_contribution"] or 0)} if "defensive_contribution" in row else {}),
+        # Owners and net transfers at the week's deadline, for crowd.history_signals.
+        "selected": int(row.get("selected") or 0), "transfers_balance": int(row.get("transfers_balance") or 0),
     }
 
 
